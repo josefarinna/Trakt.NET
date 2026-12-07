@@ -127,6 +127,7 @@ namespace TraktNET
                     new TraktAwardKindJsonConverter(),
                     new TraktAwardMediaTypeJsonConverter(),
                     new TraktCalendarMediaTypeJsonConverter(),
+                    new TraktCleanupReasonTypeJsonConverter(),
                     new TraktCommentObjectTypeJsonConverter(),
                     new TraktCommentSortOrderJsonConverter(),
                     new TraktCommentTypeJsonConverter(),

@@ -35,6 +35,8 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 - **Lists & Response Headers**
   - Added optional `TotalRuntime` (`total_runtime`) to `TraktList`.
   - Added `ListTotalRuntime` (`X-List-Total-Runtime` response header) to `ITraktResponseHeaders`, `TraktResponseHeaders`, and `TraktResponse`.
+  - Added `TraktCleanupReason`, `TraktCleanupReasonType`, and optional `CleanupReasons` (`cleanup_reasons`) to `TraktListItem` and `TraktWatchlistItem`.
+  - Added `TraktSortBy.ForYou` (`for_you`) and `TraktSortBy.Cleanup` (`cleanup`) watchlist VIP sort values.
 
 ### Breaking Changes
 
