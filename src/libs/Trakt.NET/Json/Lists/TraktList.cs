@@ -41,6 +41,12 @@ namespace TraktNET
         /// <summary>The list's item count.</summary>
         public uint? ItemCount { get; set; }
 
+        /// <summary>
+        /// The total runtime in minutes of every item on the list (movie and episode runtimes,
+        /// plus the aired runtime of each show and season).
+        /// </summary>
+        public uint? TotalRuntime { get; set; }
+
         /// <summary>The list's comment count.</summary>
         public uint? CommentCount { get; set; }
 

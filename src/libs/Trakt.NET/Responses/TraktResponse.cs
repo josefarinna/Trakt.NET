@@ -83,6 +83,9 @@ namespace TraktNET
         /// <summary>The Trakt "X-Account-Deactivated" header.</summary>
         public bool? IsAccountDeactivated => TraktHeaders?.IsAccountDeactivated;
 
+        /// <summary>The Trakt "X-List-Total-Runtime" header.</summary>
+        public uint? ListTotalRuntime => TraktHeaders?.ListTotalRuntime;
+
         /// <summary>Implicit conversion to bool for this response.</summary>
         /// <param name="response">The <see cref="TraktResponse" /> instance, which will be converted to bool.</param>
         public static implicit operator bool(TraktResponse response) => response.IsSuccess;

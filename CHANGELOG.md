@@ -32,6 +32,9 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - Added optional `Title`, `Year`, and `Seasons` (`TraktPostResponseNotFoundShowSeason`, `TraktPostResponseNotFoundShowEpisode`) to `TraktPostResponseNotFoundShow`, `TraktPostResponseNotFoundSeason`, and `TraktPostResponseNotFoundEpisode`, and `Title`/`Year` to `TraktSyncRatingsPostResponseNotFoundShow`, to preserve show-shaped `not_found` entries returned by the Trakt API.
 - **User Statistics Model**
   - Added optional `ListComments` (`list_comments`) to `TraktUserStatistics`.
+- **Lists & Response Headers**
+  - Added optional `TotalRuntime` (`total_runtime`) to `TraktList`.
+  - Added `ListTotalRuntime` (`X-List-Total-Runtime` response header) to `ITraktResponseHeaders`, `TraktResponseHeaders`, and `TraktResponse`.
 
 ### Breaking Changes
 

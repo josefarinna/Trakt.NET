@@ -231,6 +231,8 @@ namespace TraktNET
             internal const string HEADER_ACCOUNT_LOCKED = "X-Account-Locked";
 
             internal const string HEADER_ACCOUNT_DEACTIVATED = "X-Account-Deactivated";
+
+            internal const string HEADER_LIST_TOTAL_RUNTIME = "X-List-Total-Runtime";
         }
     }
 }

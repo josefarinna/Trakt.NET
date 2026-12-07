@@ -36,6 +36,7 @@ namespace TraktNET.ListsModule
             responseValue.CreatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2015-07-16T14:59:57.000Z"));
             responseValue.UpdatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2024-10-04T06:47:38.000Z"));
             responseValue.ItemCount.ShouldBe(218U);
+            responseValue.TotalRuntime.ShouldBe(15420U);
             responseValue.CommentCount.ShouldBe(33U);
             responseValue.Likes.ShouldBe(4668U);
             responseValue.IDs.ShouldNotBeNull();
