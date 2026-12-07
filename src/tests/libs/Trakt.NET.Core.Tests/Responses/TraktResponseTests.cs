@@ -33,6 +33,7 @@ namespace TraktNET.Responses
             response.AccountLimit.ShouldBeNull();
             response.IsAccountLocked.ShouldBeNull();
             response.IsAccountDeactivated.ShouldBeNull();
+            response.ListTotalRuntime.ShouldBeNull();
         }
 
         [Fact]
@@ -59,6 +60,7 @@ namespace TraktNET.Responses
             response.AccountLimit.ShouldBe(100U);
             response.IsAccountLocked.ShouldBe(false);
             response.IsAccountDeactivated.ShouldBe(false);
+            response.ListTotalRuntime.ShouldBe(15420U);
         }
 
         [Theory]
@@ -226,7 +228,8 @@ namespace TraktNET.Responses
                 IsVIPUser = true,
                 AccountLimit = 100,
                 IsAccountLocked = false,
-                IsAccountDeactivated = false
+                IsAccountDeactivated = false,
+                ListTotalRuntime = 15420
             };
     }
 }

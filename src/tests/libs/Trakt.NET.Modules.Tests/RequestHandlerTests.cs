@@ -194,6 +194,7 @@ namespace TraktNET
                 response.Headers.TryAddWithoutValidation("X-Applied-Sort-How", "desc");
                 response.Headers.TryAddWithoutValidation("X-Start-Date", "2026-01-01T00:00:00Z");
                 response.Headers.TryAddWithoutValidation("X-Private-User", "true");
+                response.Headers.TryAddWithoutValidation("X-List-Total-Runtime", "15420");
                 return response;
             });
 
@@ -205,6 +206,7 @@ namespace TraktNET
             response.AppliedSortHow.ShouldBe(TraktSortHow.Descending);
             response.StartDate.ShouldBe(TestUtility.ParseUTCDateTime("2026-01-01T00:00:00Z"));
             response.IsPrivateUser.ShouldBe(true);
+            response.ListTotalRuntime.ShouldBe(15420U);
         }
 
         [Fact]
@@ -216,6 +218,7 @@ namespace TraktNET
                 response.Headers.TryAddWithoutValidation("X-Start-Date", InvalidJson);
                 response.Headers.TryAddWithoutValidation("X-Private-User", InvalidJson);
                 response.Headers.TryAddWithoutValidation("X-Pagination-Page", InvalidJson);
+                response.Headers.TryAddWithoutValidation("X-List-Total-Runtime", InvalidJson);
                 return response;
             });
 
@@ -224,6 +227,7 @@ namespace TraktNET
             response.StartDate.ShouldBeNull();
             response.IsPrivateUser.ShouldBeNull();
             response.Page.ShouldBeNull();
+            response.ListTotalRuntime.ShouldBeNull();
         }
 
         [Theory]

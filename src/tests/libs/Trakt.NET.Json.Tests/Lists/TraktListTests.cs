@@ -19,6 +19,7 @@ namespace TraktNET.Json.Lists
             list.CreatedAt.ShouldBeNull();
             list.UpdatedAt.ShouldBeNull();
             list.ItemCount.ShouldBeNull();
+            list.TotalRuntime.ShouldBeNull();
             list.CommentCount.ShouldBeNull();
             list.Likes.ShouldBeNull();
             list.IDs.ShouldBeNull();
@@ -47,6 +48,7 @@ namespace TraktNET.Json.Lists
             list.CreatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2015-07-16T14:59:57.000Z"));
             list.UpdatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2024-10-04T06:47:38.000Z"));
             list.ItemCount.ShouldBe(218U);
+            list.TotalRuntime.ShouldBe(15420U);
             list.CommentCount.ShouldBe(33U);
             list.Likes.ShouldBe(4668U);
 
