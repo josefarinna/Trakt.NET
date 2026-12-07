@@ -217,5 +217,25 @@
             item.Person.Birthplace.ShouldBe("San Fernando Valley, California, USA");
             item.Person.Homepage.ShouldBe("http://www.bryancranston.com/");
         }
+
+        [Fact]
+        public async Task TestListItemWithCleanupReasonsFromJson()
+        {
+            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Watchlist\\watchlistitemmovie_cleanup.json");
+
+            item.ShouldNotBeNull();
+            item.ID.ShouldBe(101U);
+            item.Rank.ShouldBe(1U);
+            item.Type.ShouldBe(TraktListItemType.Movie);
+            item.CleanupReasons.ShouldNotBeNull();
+            item.CleanupReasons.Count.ShouldBe(2);
+
+            item.CleanupReasons[0].Type.ShouldBe(TraktCleanupReasonType.Age);
+            item.CleanupReasons[0].Years.ShouldBe(5U);
+
+            item.CleanupReasons[1].Type.ShouldBe(TraktCleanupReasonType.Rating);
+            item.CleanupReasons[1].Source.ShouldBe("tmdb");
+            item.CleanupReasons[1].Rating.ShouldBe(5.2f);
+        }
     }
 }

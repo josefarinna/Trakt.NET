@@ -68,6 +68,12 @@
         Watched,
 
         /// <summary>Items are ordered by collected timestamp.</summary>
-        Collected
+        Collected,
+
+        /// <summary>Items are ordered by personalized recommendations (watchlist-only VIP sort).</summary>
+        ForYou,
+
+        /// <summary>Items are ordered by cleanup suggestions (watchlist-only VIP sort).</summary>
+        Cleanup
     }
 }
