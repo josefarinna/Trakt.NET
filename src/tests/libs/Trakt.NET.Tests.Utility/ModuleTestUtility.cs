@@ -117,33 +117,6 @@ namespace TraktNET
             client.HttpClientProvider = httpClientProvider;
         }
 
-        public static TraktClient GetOAuthClientForSandbox(string requestUri, string responseContent, uint? page, uint? pageCount,
-            uint? limit, uint? itemCount)
-        {
-            var client = TraktClient.CreateForSandbox(TestConstants.ClientID, TestConstants.ClientSecret);
-            client.Authorization = TestConstants.MockAuthorization;
-
-            string baseUrl = GetBaseUrl(requestUri);
-
-            var httpClientProvider = new TestHttpClientProvider(baseUrl);
-            httpClientProvider.SetupOAuthMockResponse(requestUri, responseContent, page, pageCount, limit, itemCount);
-            client.HttpClientProvider = httpClientProvider;
-            return client;
-        }
-
-        public static TraktClient GetOAuthClientForSandbox(string requestUri, HttpStatusCode statusCode)
-        {
-            var client = TraktClient.CreateForSandbox(TestConstants.ClientID, TestConstants.ClientSecret);
-            client.Authorization = TestConstants.MockAuthorization;
-
-            string baseUrl = GetBaseUrl(requestUri);
-
-            var httpClientProvider = new TestHttpClientProvider(baseUrl);
-            httpClientProvider.SetupOAuthMockResponse(requestUri, statusCode);
-            client.HttpClientProvider = httpClientProvider;
-            return client;
-        }
-
         public static void AddMockExpectationResponse(TraktClient client, string requestUri, string requestContent, string responseContent)
         {
             if (client.HttpClientProvider is TestHttpClientProvider httpClientProvider)

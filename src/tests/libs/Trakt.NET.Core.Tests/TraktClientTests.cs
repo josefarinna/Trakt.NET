@@ -45,27 +45,6 @@ namespace TraktNET
         }
 
         [Fact]
-        public void TestTraktClientCreateForSandbox()
-        {
-            var client = TraktClient.CreateForSandbox(TestConstants.ClientID, TestConstants.ClientSecret);
-
-            client.ClientID.ShouldBe(TestConstants.ClientID);
-            client.ClientSecret.ShouldBe(TestConstants.ClientSecret);
-            client.UserAgent.ShouldNotBeNullOrEmpty();
-        }
-
-        [Fact]
-        public void TestTraktClientCreateForSandboxWithUserAgent()
-        {
-            const string customUserAgent = "CustomUserAgent/1.0";
-            var client = TraktClient.CreateForSandbox(TestConstants.ClientID, TestConstants.ClientSecret, customUserAgent);
-
-            client.ClientID.ShouldBe(TestConstants.ClientID);
-            client.ClientSecret.ShouldBe(TestConstants.ClientSecret);
-            client.UserAgent.ShouldBe(customUserAgent);
-        }
-
-        [Fact]
         public void TestTraktClientThrowsArgumentNullExceptionWhenContextIsNull()
         {
             Action act = () => _ = new TraktClient(null!);
