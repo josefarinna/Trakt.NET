@@ -11,7 +11,7 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrl()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, TestConstants.ClientID, TestConstants.RedirectURI);
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(TestConstants.ClientID, TestConstants.RedirectURI);
 
             string createdUrl = client.Auth.CreateAuthorizationUrl();
             createdUrl.ShouldNotBeNullOrEmpty();
@@ -22,7 +22,7 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithSignupTrue()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, TestConstants.ClientID, TestConstants.RedirectURI, null, true);
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(TestConstants.ClientID, TestConstants.RedirectURI, null, true);
 
             string createdUrl = client.Auth.CreateAuthorizationUrl(true);
             createdUrl.ShouldNotBeNullOrEmpty();
@@ -33,7 +33,7 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithForceLoginPromptTrue()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, TestConstants.ClientID, TestConstants.RedirectURI, null, null, true);
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(TestConstants.ClientID, TestConstants.RedirectURI, null, null, true);
 
             string createdUrl = client.Auth.CreateAuthorizationUrl(forceLoginPrompt: true);
             createdUrl.ShouldNotBeNullOrEmpty();
@@ -41,21 +41,10 @@ namespace TraktNET.AuthModule
         }
 
         [Fact]
-        public async Task TestCreateAuthorizationUrlInSandbox()
-        {
-            TraktClient client = ModuleTestUtility.GetOAuthClientForSandbox(RequestUri, "{}", null, null, null, null);
-            string encodedStagingUrl = await TestUtility.BuildEncodedAuthorizeUrl(true, TestConstants.ClientID, TestConstants.RedirectURI);
-
-            string createdUrl = client.Auth.CreateAuthorizationUrl();
-            createdUrl.ShouldNotBeNullOrEmpty();
-            createdUrl.ShouldBe(encodedStagingUrl);
-        }
-
-        [Fact]
         public async Task TestCreateAuthorizationUrlWithClientID()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, CustomClientID, TestConstants.RedirectURI);
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(CustomClientID, TestConstants.RedirectURI);
 
             string createdUrl = client.Auth.CreateAuthorizationUrl(CustomClientID);
             createdUrl.ShouldNotBeNullOrEmpty();
@@ -66,7 +55,7 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithClientIDAndRedirectUri()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, CustomClientID, CustomRedirectUri);
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(CustomClientID, CustomRedirectUri);
 
             string createdUrl = client.Auth.CreateAuthorizationUrl(CustomClientID, CustomRedirectUri);
             createdUrl.ShouldNotBeNullOrEmpty();
@@ -82,7 +71,7 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithAllParameters()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, CustomClientID, CustomRedirectUri, CustomState, true, true);
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(CustomClientID, CustomRedirectUri, CustomState, true, true);
 
             string createdUrl = client.Auth.CreateAuthorizationUrl(CustomClientID, CustomRedirectUri, CustomState, true, true);
             createdUrl.ShouldNotBeNullOrEmpty();
