@@ -78,7 +78,6 @@
         "release_date_ignore_runtime": false,
         "display_early_ratings": true,
         "hide_episode_type_tags": false,
-        "hide_unsaved_filters_prompt": true,
         "spoilers": {
             "episodes": "hide",
             "shows": "hide",

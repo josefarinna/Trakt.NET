@@ -181,13 +181,6 @@ namespace TraktNET
         internal string? RatingFilter { get; set; }
     }
 
-    [TraktGetRequest("users/saved_filters", SupportsPagination = true, OAuthRequirement = TraktOAuthRequirement.Required)]
-    internal sealed partial class UserSavedFiltersGetRequest
-    {
-        [TraktRequestQuery("section")]
-        internal TraktFilterSection? Section { get; set; }
-    }
-
     [TraktGetRequest("users/settings", SupportsPagination = true, OAuthRequirement = TraktOAuthRequirement.Required)]
     internal sealed partial class UserSettingsGetRequest
     {

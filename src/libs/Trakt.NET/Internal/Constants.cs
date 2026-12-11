@@ -135,7 +135,6 @@ namespace TraktNET
                     new TraktFavoriteObjectTypeJsonConverter(),
                     new TraktFilterHideJsonConverter(),
                     new TraktFilterOperatorJsonConverter(),
-                    new TraktFilterSectionJsonConverter(),
                     new TraktGenderJsonConverter(),
                     new TraktGenreTypeJsonConverter(),
                     new TraktHiddenItemsSectionJsonConverter(),
