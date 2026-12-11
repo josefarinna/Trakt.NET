@@ -40,6 +40,12 @@ namespace TraktNET
         internal override TraktRequestObjectType RequestObjectType => TraktRequestObjectType.Person;
     }
 
+    [TraktGetRequest("people/{id!!}/shows/{show_id!!}/episodes", SupportsExtendedInfo = true, SupportsPagination = true)]
+    internal sealed partial class PersonShowEpisodeCreditsGetRequest
+    {
+        internal override TraktRequestObjectType RequestObjectType => TraktRequestObjectType.Person;
+    }
+
     [TraktGetRequest("people/{id!!}", SupportsExtendedInfo = true)]
     internal sealed partial class PersonSummaryGetRequest
     {
