@@ -132,9 +132,6 @@ namespace TraktNET
         public static TraktContext Create(string clientID, string? clientSecret = null, string? userAgent = null)
             => new TraktDefaultContext(clientID, clientSecret, userAgent);
 
-        public static TraktContext CreateForSandbox(string clientID, string? clientSecret = null, string? userAgent = null)
-            => new TraktSandboxContext(clientID, clientSecret, userAgent);
-
         internal Uri BaseUri { get; set; }
 
         internal Uri BaseAuthorizationUri { get; set; }

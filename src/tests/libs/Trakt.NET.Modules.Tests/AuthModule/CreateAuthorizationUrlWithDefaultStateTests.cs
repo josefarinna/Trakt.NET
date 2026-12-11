@@ -10,7 +10,7 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithDefaultState()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, TestConstants.ClientID, TestConstants.RedirectURI, client.AntiForgeryToken);
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(TestConstants.ClientID, TestConstants.RedirectURI, client.AntiForgeryToken);
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithDefaultState();
             createdUrl.ShouldNotBeNullOrEmpty();
@@ -21,7 +21,7 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithDefaultStateWithSignupTrue()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, TestConstants.ClientID, TestConstants.RedirectURI, client.AntiForgeryToken, true);
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(TestConstants.ClientID, TestConstants.RedirectURI, client.AntiForgeryToken, true);
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithDefaultState(true);
             createdUrl.ShouldNotBeNullOrEmpty();
@@ -32,7 +32,7 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithDefaultStateWithForceLoginPromptTrue()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, TestConstants.ClientID, TestConstants.RedirectURI, client.AntiForgeryToken, null, true);
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(TestConstants.ClientID, TestConstants.RedirectURI, client.AntiForgeryToken, null, true);
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithDefaultState(forceLoginPrompt: true);
             createdUrl.ShouldNotBeNullOrEmpty();
@@ -40,21 +40,10 @@ namespace TraktNET.AuthModule
         }
 
         [Fact]
-        public async Task TestCreateAuthorizationUrlWithDefaultStateInSandbox()
-        {
-            TraktClient client = ModuleTestUtility.GetOAuthClientForSandbox(RequestUri, "{}", null, null, null, null);
-            string encodedStagingUrl = await TestUtility.BuildEncodedAuthorizeUrl(true, TestConstants.ClientID, TestConstants.RedirectURI, client.AntiForgeryToken);
-
-            string createdUrl = client.Auth.CreateAuthorizationUrlWithDefaultState();
-            createdUrl.ShouldNotBeNullOrEmpty();
-            createdUrl.ShouldBe(encodedStagingUrl);
-        }
-
-        [Fact]
         public async Task TestCreateAuthorizationUrlWithDefaultStateWithClientID()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, CustomClientID, TestConstants.RedirectURI, client.AntiForgeryToken);
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(CustomClientID, TestConstants.RedirectURI, client.AntiForgeryToken);
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithDefaultState(CustomClientID);
             createdUrl.ShouldNotBeNullOrEmpty();
@@ -65,7 +54,7 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithDefaultStateWithClientIDAndRedirectUri()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, CustomClientID, CustomRedirectUri, client.AntiForgeryToken);
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(CustomClientID, CustomRedirectUri, client.AntiForgeryToken);
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithDefaultState(CustomClientID, CustomRedirectUri);
             createdUrl.ShouldNotBeNullOrEmpty();
@@ -76,7 +65,7 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithDefaultStateWithAllParameters()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, CustomClientID, CustomRedirectUri, client.AntiForgeryToken, true, true);
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(CustomClientID, CustomRedirectUri, client.AntiForgeryToken, true, true);
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithDefaultState(CustomClientID, CustomRedirectUri, true, true);
             createdUrl.ShouldNotBeNullOrEmpty();

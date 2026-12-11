@@ -42,7 +42,7 @@ namespace TraktNET
         public void TestDefaultHttpClientProviderUsesSeparateClientsPerContext()
         {
             var context1 = TraktContext.Create(TestConstants.ClientID, TestConstants.ClientSecret);
-            var context2 = TraktContext.CreateForSandbox(TestConstants.ClientID, TestConstants.ClientSecret);
+            var context2 = TraktContext.Create(TestConstants.ClientID, TestConstants.ClientSecret);
 
             HttpClient client1 = context1.GetHttpClient();
             HttpClient client2 = context2.GetHttpClient();
@@ -98,24 +98,6 @@ namespace TraktNET
         }
 
         [Fact]
-        public void TestAddTraktSandboxClientCreatesIsolatedContextPerResolvedClient()
-        {
-            var services = new ServiceCollection();
-            services.AddTraktSandboxClient(TestConstants.ClientID, TestConstants.ClientSecret);
-
-            using ServiceProvider serviceProvider = services.BuildServiceProvider();
-
-            TraktClient client1 = serviceProvider.GetRequiredService<TraktClient>();
-            TraktClient client2 = serviceProvider.GetRequiredService<TraktClient>();
-
-            client1.ShouldNotBeSameAs(client2);
-            client1.Context.ShouldNotBeSameAs(client2.Context);
-
-            client1.Authorization = TraktAuthorization.CreateWith("sandbox-token-1");
-            client2.Authorization.ShouldBeNull();
-        }
-
-        [Fact]
         public void TestAddTraktClientConfiguresBaseAddressAndAcceptHeader()
         {
             var services = new ServiceCollection();
@@ -135,33 +117,13 @@ namespace TraktNET
         }
 
         [Fact]
-        public void TestAddTraktSandboxClientConfiguresBaseAddressAndAcceptHeader()
-        {
-            var services = new ServiceCollection();
-            services.AddTraktSandboxClient(TestConstants.ClientID, TestConstants.ClientSecret);
-
-            using ServiceProvider serviceProvider = services.BuildServiceProvider();
-
-            TraktClient client = serviceProvider.GetRequiredService<TraktClient>();
-
-            HttpClient apiHttpClient = client.Context.GetHttpClient();
-            apiHttpClient.BaseAddress.ShouldBe(new Uri(Constants.Api.StagingBaseURL));
-            apiHttpClient.DefaultRequestHeaders.Accept.ShouldContain(h => h.MediaType == "application/json");
-
-            HttpClient authHttpClient = client.Context.GetHttpClient(baseAuthRequest: true);
-            authHttpClient.BaseAddress.ShouldBe(new Uri(Constants.Api.StagingBaseAuthorizationURL));
-            authHttpClient.DefaultRequestHeaders.Accept.ShouldContain(h => h.MediaType == "application/json");
-        }
-
-        [Fact]
         public void TestAddTraktClientWithConfigurationCreatesIsolatedContextAndHeaders()
         {
             IConfiguration configuration = new ConfigurationBuilder()
                 .AddInMemoryCollection(new Dictionary<string, string?>
                 {
                     ["TraktNET:ClientID"] = TestConstants.ClientID,
-                    ["TraktNET:ClientSecret"] = TestConstants.ClientSecret,
-                    ["TraktNET:Sandbox"] = "true"
+                    ["TraktNET:ClientSecret"] = TestConstants.ClientSecret
                 })
                 .Build();
 
@@ -178,7 +140,7 @@ namespace TraktNET
             client1.ClientSecret.ShouldBe(TestConstants.ClientSecret);
 
             HttpClient apiHttpClient = client1.Context.GetHttpClient();
-            apiHttpClient.BaseAddress.ShouldBe(new Uri(Constants.Api.StagingBaseURL));
+            apiHttpClient.BaseAddress.ShouldBe(new Uri(Constants.Api.BaseURL));
             apiHttpClient.DefaultRequestHeaders.Accept.ShouldContain(h => h.MediaType == "application/json");
         }
 #endif

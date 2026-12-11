@@ -301,6 +301,7 @@ namespace TraktNET
             typeof(TraktPersonShowCreditsCastItem),
             typeof(TraktPersonShowCreditsCrew),
             typeof(TraktPersonShowCreditsCrewItem),
+            typeof(TraktPersonShowEpisodeCredit),
             typeof(TraktPersonSocialIDs),
             typeof(TraktRecentlyUpdatedPerson)
         });
@@ -870,6 +871,7 @@ namespace TraktNET
             typeof(TraktPersonShowCreditsCastItem),
             typeof(TraktPersonShowCreditsCrew),
             typeof(TraktPersonShowCreditsCrewItem),
+            typeof(TraktPersonShowEpisodeCredit),
             typeof(TraktPersonSocialIDs),
             typeof(TraktRecentlyUpdatedPerson)
         ];

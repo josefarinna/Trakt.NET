@@ -15,7 +15,7 @@ internal static class FavoritesPostBuilderExample
         Console.WriteLine("Please enter your Trakt Client-Secret:");
         string clientSecret = Console.ReadLine() ?? "";
 
-        var client = TraktClient.CreateForSandbox(clientID, clientSecret);
+        var client = TraktClient.Create(clientID, clientSecret);
 
         try
         {

@@ -21,7 +21,7 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithPkce()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, TestConstants.ClientID, TestConstants.RedirectURI,
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(TestConstants.ClientID, TestConstants.RedirectURI,
                 null, null, null, CodeChallenge);
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithPkce(s_pkce);
@@ -33,7 +33,7 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithPkceWithoutCodeChallengeMethodUsesS256()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, TestConstants.ClientID, TestConstants.RedirectURI,
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(TestConstants.ClientID, TestConstants.RedirectURI,
                 null, null, null, CodeChallenge);
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithPkce(new TraktPkceChallenge(CodeVerifier, CodeChallenge, null!));
@@ -43,7 +43,7 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithPkceWithSignupAndForceLogin()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, TestConstants.ClientID, TestConstants.RedirectURI,
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(TestConstants.ClientID, TestConstants.RedirectURI,
                 null, true, true, CodeChallenge);
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithPkce(s_pkce, true, true);
@@ -51,21 +51,10 @@ namespace TraktNET.AuthModule
         }
 
         [Fact]
-        public async Task TestCreateAuthorizationUrlWithPkceInSandbox()
-        {
-            TraktClient client = ModuleTestUtility.GetOAuthClientForSandbox(RequestUri, "{}", null, null, null, null);
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(true, TestConstants.ClientID, TestConstants.RedirectURI,
-                null, null, null, CodeChallenge);
-
-            string createdUrl = client.Auth.CreateAuthorizationUrlWithPkce(s_pkce);
-            createdUrl.ShouldBe(encodedUrl);
-        }
-
-        [Fact]
         public async Task TestCreateAuthorizationUrlWithPkceWithClientID()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, CustomClientID, TestConstants.RedirectURI,
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(CustomClientID, TestConstants.RedirectURI,
                 null, null, null, CodeChallenge);
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithPkce(s_pkce, CustomClientID);
@@ -76,7 +65,7 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithPkceWithAllParameters()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, CustomClientID, CustomRedirectUri,
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(CustomClientID, CustomRedirectUri,
                 CustomState, true, true, CodeChallenge);
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithPkce(s_pkce, CustomClientID, CustomRedirectUri, CustomState, true, true);
@@ -88,7 +77,7 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithDefaultStateAndPkce()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, TestConstants.ClientID, TestConstants.RedirectURI,
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(TestConstants.ClientID, TestConstants.RedirectURI,
                 client.AntiForgeryToken, null, null, CodeChallenge);
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithDefaultStateAndPkce(s_pkce);
@@ -100,7 +89,7 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithDefaultStateAndPkceWithClientID()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, CustomClientID, TestConstants.RedirectURI,
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(CustomClientID, TestConstants.RedirectURI,
                 client.AntiForgeryToken, null, null, CodeChallenge);
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithDefaultStateAndPkce(s_pkce, CustomClientID);
@@ -111,7 +100,7 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithDefaultStateAndPkceWithAllParameters()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(false, CustomClientID, CustomRedirectUri,
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(CustomClientID, CustomRedirectUri,
                 client.AntiForgeryToken, true, true, CodeChallenge);
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithDefaultStateAndPkce(s_pkce, CustomClientID, CustomRedirectUri, true, true);

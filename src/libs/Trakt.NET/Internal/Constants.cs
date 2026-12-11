@@ -9,11 +9,7 @@ namespace TraktNET
         {
             internal const string BaseURL = "https://api.trakt.tv/";
 
-            internal const string StagingBaseURL = "https://api-staging.trakt.tv/";
-
             internal const string BaseAuthorizationURL = "https://auth.trakt.tv/";
-
-            internal const string StagingBaseAuthorizationURL = "https://auth-staging.trakt.tv/";
 
             internal const int Version = 2;
 

@@ -15,6 +15,9 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 - **Smart List Award Filters (`client.SmartLists`)**
   - Added award filters (`awards`, `award_years`, `award_won`) to `TraktSmartListFilters`.
 
+- **People Show Episode Credits (`client.People`)**
+  - Added `GetPersonShowEpisodeCreditsAsync` (`GET /people/{id}/shows/{show_id}/episodes`) with pagination and extended info support.
+
 ### Added & Updated Data Models
 
 - **Awards Models**
@@ -37,6 +40,8 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - Added `ListTotalRuntime` (`X-List-Total-Runtime` response header) to `ITraktResponseHeaders`, `TraktResponseHeaders`, and `TraktResponse`.
   - Added `TraktCleanupReason`, `TraktCleanupReasonType`, and optional `CleanupReasons` (`cleanup_reasons`) to `TraktListItem` and `TraktWatchlistItem`.
   - Added `TraktSortBy.ForYou` (`for_you`) and `TraktSortBy.Cleanup` (`cleanup`) watchlist VIP sort values.
+- **People Models**
+  - Added `TraktPersonShowEpisodeCredit`.
 
 ### Breaking Changes
 
@@ -47,6 +52,7 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 - Removed deprecated hot and streaming chart endpoints (`GetHotMoviesAsync`, `GetStreamingMoviesAsync`, `GetHotShowsAsync`, `GetStreamingShowsAsync`) and their models (`TraktHotMovie`, `TraktStreamingMovie`, `TraktHotShow`, `TraktStreamingShow`) as they are no longer served by the Trakt API.
 - Removed all retired Plex settings endpoints (`GetPlexSettingsAsync`, `UpdatePlexSettingsAsync`, `ConnectPlexAsync`, `DisconnectPlexAsync`, `GetPlexServersAsync`, `GetPlexServerAccountsAsync`, `SyncPlexAsync`) and their models (`TraktPlex*`) as they are no longer served by the Trakt API.
 - Removed retired saved filters endpoint and types (`GetSavedFiltersAsync`, `TraktUserSavedFilter`, `TraktFilterSection`) and `TraktUserBrowsingSettings.HideUnsavedFiltersPrompt` as saved filters are retired by the Trakt API (`410 saved_filters_retired`).
+- Removed the retired sandbox/staging environment (`TraktSandboxContext`, `TraktContext.CreateForSandbox`, `TraktClient.CreateForSandbox`, `HttpClientFactoryExtensions.AddTraktSandboxClient`, and the `TraktNET:Sandbox` configuration key) because `api-staging.trakt.tv` is no longer served by Trakt.
 - Changed `MinutesLeft` in `TraktShowStats` and `TraktSeasonStats` from `uint?` to `int?`, because the Trakt API can return negative values (e.g. in `GET /sync/progress/watched`), which made deserialization throw a `JsonException`.
 - `BestID` of `TraktShowIDs`, `TraktMovieIDs`, `TraktPersonIDs`, `TraktSeasonIDs`, `TraktEpisodeIDs`, `TraktNetworkIDs`, and `TraktStudioIDs` no longer falls back to the TMDB or TVDB ID, because the Trakt API does not accept them in request URLs and interpreted them as Trakt IDs, returning a different item. Methods that take an IDs object now throw an `ArgumentException` if only TMDB or TVDB IDs are set; use `client.Search.GetIDLookupResultsAsync` to resolve them first.
 

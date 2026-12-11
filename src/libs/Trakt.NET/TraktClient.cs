@@ -155,16 +155,6 @@ namespace TraktNET
         /// <returns>A <see cref="TraktClient" /> instance.</returns>
         public static TraktClient Create(string clientID, string? clientSecret = null, string? userAgent = null) => new(new TraktDefaultContext(clientID, clientSecret, userAgent));
 
-        /// <summary>
-        /// Create the a <see cref="TraktClient" /> with the given <paramref name="clientID" /> and <paramref name="clientSecret" />.
-        /// <para>The created <see cref="TraktClient" /> uses Trakt's sandbox environment.</para>
-        /// </summary>
-        /// <param name="clientID">The Trakt Client ID to be used in the <see cref="TraktClient" />.</param>
-        /// <param name="clientSecret">The Trakt Client Secret to be used in the <see cref="TraktClient" />.</param>
-        /// <param name="userAgent">The User Agent to be used in the <see cref="TraktClient" />.</param>
-        /// <returns>A <see cref="TraktClient" /> instance.</returns>
-        public static TraktClient CreateForSandbox(string clientID, string? clientSecret = null, string? userAgent = null) => new(new TraktSandboxContext(clientID, clientSecret, userAgent));
-
         /// <summary>Initializes a new instance of the <see cref="TraktClient" /> class.</summary>
         /// <param name="clientID">The Trakt Client ID. See <seealso cref="ClientID" />.</param>
         /// <param name="clientSecret">The Trakt Client Secret. See <seealso cref="ClientSecret" />.</param>
