@@ -15,6 +15,9 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 - **Smart List Award Filters (`client.SmartLists`)**
   - Added award filters (`awards`, `award_years`, `award_won`) to `TraktSmartListFilters`.
 
+- **People Show Episode Credits (`client.People`)**
+  - Added `GetPersonShowEpisodeCreditsAsync` (`GET /people/{id}/shows/{show_id}/episodes`) with pagination and extended info support.
+
 ### Added & Updated Data Models
 
 - **Awards Models**
@@ -37,6 +40,8 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - Added `ListTotalRuntime` (`X-List-Total-Runtime` response header) to `ITraktResponseHeaders`, `TraktResponseHeaders`, and `TraktResponse`.
   - Added `TraktCleanupReason`, `TraktCleanupReasonType`, and optional `CleanupReasons` (`cleanup_reasons`) to `TraktListItem` and `TraktWatchlistItem`.
   - Added `TraktSortBy.ForYou` (`for_you`) and `TraktSortBy.Cleanup` (`cleanup`) watchlist VIP sort values.
+- **People Models**
+  - Added `TraktPersonShowEpisodeCredit`.
 
 ### Breaking Changes
 
