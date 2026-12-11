@@ -90,8 +90,6 @@ namespace TraktNET
     [JsonSerializable(typeof(IReadOnlyList<TraktUserRemovePostShowEpisode>))]
     [JsonSerializable(typeof(TraktUserRemovePostShowSeason))]
     [JsonSerializable(typeof(IReadOnlyList<TraktUserRemovePostShowSeason>))]
-    [JsonSerializable(typeof(TraktUserSavedFilter))]
-    [JsonSerializable(typeof(IReadOnlyList<TraktUserSavedFilter>))]
     [JsonSerializable(typeof(TraktUserSettings))]
     [JsonSerializable(typeof(TraktUserWatchingItem))]
     [JsonSerializable(typeof(TraktUserWatchlistLimits))]

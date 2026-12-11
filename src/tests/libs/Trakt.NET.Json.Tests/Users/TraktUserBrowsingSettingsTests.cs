@@ -19,7 +19,6 @@ namespace TraktNET.Json.Users
             settings.ReleaseDateIgnoreRuntime.ShouldBeNull();
             settings.DisplayEarlyRatings.ShouldBeNull();
             settings.HideEpisodeTypeTags.ShouldBeNull();
-            settings.HideUnsavedFiltersPrompt.ShouldBeNull();
             settings.Spoilers.ShouldBeNull();
             settings.Calendar.ShouldBeNull();
             settings.Progress.ShouldBeNull();
@@ -53,7 +52,6 @@ namespace TraktNET.Json.Users
             settings.ReleaseDateIgnoreRuntime.ShouldBe(false);
             settings.DisplayEarlyRatings.ShouldBe(true);
             settings.HideEpisodeTypeTags.ShouldBe(false);
-            settings.HideUnsavedFiltersPrompt.ShouldBe(true);
 
             // Spoilers
             settings.Spoilers.ShouldNotBeNull();

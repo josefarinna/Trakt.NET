@@ -126,32 +126,6 @@ namespace TraktNET
             CancellationToken cancellationToken = default)
             => GetHiddenItemsImplAsync(hiddenItemsSection, hiddenItemType, extendedInfo, page, limit, cancellationToken);
 
-        /// <summary>Gets the saved filters a user has created.</summary>
-        /// <param name="section">Determines, from which section the saved filters should be queried. See also <seealso cref="TraktFilterSection" />.</param>
-        /// <param name="page">Specifies the page which should be queried. Defaults to the first page.</param>
-        /// <param name="limit">Specifies the number of items which should be queried per page. Defaults to 10.</param>
-        /// <param name="cancellationToken">
-        /// Propagates notification that the request should be canceled.
-        /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
-        /// </param>
-        /// <returns>
-        /// A paged response of type <see cref="TraktPagedResponse{TResponseContentType}" /> containing the queried saved filters.
-        /// <para>The response also contains information about the queried page number, the page's item count, maximum page count</para>
-        /// and maximum item count.
-        /// <para>See also <seealso cref="TraktPagedResponse{TResponseContentType}" /> and <seealso cref="TraktUserSavedFilter" />.</para>
-        /// </returns>
-        /// <remarks>
-        /// OAuth authorization is required.
-        /// <para>VIP only.</para>
-        /// <para><see href="https://docs.trakt.tv/reference/getusersfilterssaved">
-        /// Trakt API Documentation: Users: Saved Filters
-        /// </see></para>
-        /// </remarks>
-        /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
-        public Task<TraktPagedResponse<TraktUserSavedFilter>> GetSavedFiltersAsync(TraktFilterSection? section = null,
-            uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
-            => GetSavedFiltersImplAsync(section, page, limit, cancellationToken);
-
         /// <summary>Adds items to an user's hidden list. Accepts shows, seasons and movies.</summary>
         /// <param name="hiddenItemsPost">An <see cref="TraktUserHiddenItemsPost" /> instance containing all shows, seasons and movies, which should be added.</param>
         /// <param name="hiddenItemsSection">Determines, which type of hidden items section should be queried. <see cref="TraktHiddenItemsSection "/></param>

@@ -69,25 +69,6 @@ namespace TraktNET
                 }, cancellationToken);
         }
 
-        private Task<TraktPagedResponse<TraktUserSavedFilter>> GetSavedFiltersImplAsync(TraktFilterSection? section = null,
-            uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
-        {
-            var request = new UserSavedFiltersGetRequest
-            {
-                Section = section,
-                Page = page,
-                Limit = limit
-            };
-
-            return RequestHandler.ExecutePagedListRequestAsync<TraktUserSavedFilter>(_context, request, (page, limit)
-                => new UserSavedFiltersGetRequest
-                {
-                    Section = section,
-                    Page = page,
-                    Limit = limit
-                }, cancellationToken);
-        }
-
         private Task<TraktResponse<TraktUserHiddenItemsPostResponse>> AddHiddenItemsImplAsync(TraktUserHiddenItemsPost hiddenItemsPost,
             TraktHiddenItemsSection hiddenItemsSection, CancellationToken cancellationToken = default)
         {
