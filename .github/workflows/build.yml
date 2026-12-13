@@ -40,6 +40,10 @@ on:
         required: true
         type: boolean
 
+env:
+  DOTNET_COVERAGE_TELEMETRY_OPTOUT: 1
+  DOTNET_COVERAGE_NOLOGO: 1
+
 jobs:
   build:
     if: ${{ inputs.should_run }}
