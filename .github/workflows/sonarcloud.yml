@@ -21,6 +21,9 @@ jobs:
   sonarcloud:
     name: SonarCloud
     runs-on: windows-latest
+    permissions:
+      contents: read
+      id-token: write  # Lets the job request the GitHub OIDC token for the secretless analysis
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -49,10 +52,18 @@ jobs:
         shell: pwsh
         run: dotnet tool update -g dotnet-coverage
 
+      # Secretless analysis: exchanges the GitHub OIDC token for a short-lived, project-scoped SonarQube Cloud token.
+      # It is only given to the analysis step instead of being exported to the whole job.
+      - name: SonarQube Cloud authentication
+        id: sonar-auth
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
+        with:
+          export-env: false
+
       - name: Build and analyze
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Needed to get PR information, if any
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_TOKEN: ${{ steps.sonar-auth.outputs.sonar-token }}
         shell: pwsh
         run: |
           .\.sonar\scanner\dotnet-sonarscanner begin /k:"josefarinna_Trakt.NET" /o:"josefarinna" /n:"Trakt.NET" /d:sonar.exclusions="**/docs/**" /d:sonar.coverage.exclusions="**/tests/**,**/tools/sourcegeneration/**" /d:sonar.cs.vscoveragexml.reportsPaths="coverage.xml" /d:sonar.sourceEncoding="UTF-8" /d:sonar.token="$env:SONAR_TOKEN" /d:sonar.host.url="https://sonarcloud.io"
