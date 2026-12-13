@@ -1,6 +1,6 @@
 # Trakt.NET (Extended & Modernized Fork)
 
-> **Note**: This repository is a modernized, high-performance fork of `Trakt.NET`. It introduces full support for media image retrieval across Trakt.tv endpoints, source-generated `System.Text.Json` serialization, Native AOT & Trimming compatibility, concrete C# record data models (no interfaces), support for modern .NET runtimes (.NET 6 through .NET 10), and new API modules (Smart Lists, Social Recommendations, Notes, Team, WatchNow, Younify, Plex integration).
+> **Note**: This repository is a modernized, high-performance fork of `Trakt.NET`. It introduces full support for media image retrieval across Trakt.tv endpoints, source-generated `System.Text.Json` serialization, Native AOT & Trimming compatibility, concrete C# record data models (no interfaces), support for modern .NET runtimes (.NET 6 through .NET 10), and new API modules (Awards, Smart Lists, Notes, Team, WatchNow, Younify).
 
 [![NuGet Package](https://img.shields.io/nuget/v/Trakt.NET.Ex.svg?label=Latest%20Version%20on%20NuGet&color=blue&style=flat)](https://www.nuget.org/packages/Trakt.NET.Ex)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg?style=flat)](https://opensource.org/licenses/MIT)
@@ -13,7 +13,7 @@
 Key capabilities include:
 - Fetching rich metadata for movies, TV shows, seasons, episodes, and people (including full media image URLs).
 - Tracking user watch histories, scrobbles, ratings, and watchlists.
-- Recommending TV shows and movies based on watch history and social recommendations.
+- Recommending TV shows and movies based on watch history.
 - Managing custom lists, smart lists, notes, comments, and personal collections.
 
 To use this library, you will need a Client ID and Client Secret from your [Trakt.tv API Application](https://trakt.tv/oauth/applications).
@@ -36,6 +36,7 @@ Below is the list of supported API modules available via `TraktClient`:
 | Module | Property | Description |
 |---|---|---|
 | **Auth** | `client.Auth` | OAuth 2.0 and Device authentication flows |
+| **Awards** *(New)* | `client.Awards` | Award catalog and ceremonies |
 | **Calendar** | `client.Calendar` | User & global show/movie release calendars |
 | **Certifications** | `client.Certifications` | Movie & show content certification ratings |
 | **Checkins** | `client.Checkins` | Check-in to movies and episodes |
@@ -52,10 +53,9 @@ Below is the list of supported API modules available via `TraktClient`:
 | **Scrobble** | `client.Scrobble` | Real-time playback status tracking (start, pause, stop) |
 | **Search** | `client.Search` | Search by query or ID (IMDb, TMDB, TVDB) |
 | **Smart Lists** *(New)* | `client.SmartLists` | Create, manage, and filter Smart Lists |
-| **Social Recommendations** *(New)* | `client.SocialRecommendations` | Friend & social network media recommendations |
 | **Sync** | `client.Sync` | Sync watch history, ratings, collection, favorites, and watchlist |
 | **Team** *(New)* | `client.Team` | Trakt Team staff and contributor information |
-| **Users** | `client.Users` | User profiles, Plex settings integration, limits, and stats |
+| **Users** | `client.Users` | User profiles, settings, limits, and stats |
 | **WatchNow** *(New / Notice)* | `client.Watchnow` | Streaming availability and sources *(Note: Provided for API visibility/completeness; availability may vary or be non-functional depending on Trakt backend support)* |
 | **Younify** *(New)* | `client.Younify` | Younify integration management |
 

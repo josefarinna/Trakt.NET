@@ -8,6 +8,12 @@ This module contains all methods described in the Trakt API OAuth and Device Aut
 
 Access this module via [`TraktClient.Auth`](xref:TraktNET.TraktClient.Auth).
 
+## Awards
+
+This module contains all methods described in the Trakt API Awards section (award catalog and ceremonies). The awards of a movie, show or person are in the Movies, Shows and People modules.
+
+Access this module via [`TraktClient.Awards`](xref:TraktNET.TraktClient.Awards).
+
 ## Calendar
 
 This module contains all methods described in the Trakt API Calendar section.
@@ -127,12 +133,6 @@ Access this module via [`TraktClient.Episodes`](xref:TraktNET.TraktClient.Episod
 This module contains all methods described in the Trakt API Smart Lists section.
 
 Access this module via [`TraktClient.SmartLists`](xref:TraktNET.TraktClient.SmartLists).
-
-## Social Recommendations
-
-This module contains all methods described in the Trakt API Social Recommendations section.
-
-Access this module via [`TraktClient.SocialRecommendations`](xref:TraktNET.TraktClient.SocialRecommendations).
 
 ## Sync
 

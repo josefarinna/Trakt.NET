@@ -68,7 +68,7 @@ This exception provides detailed information about the rate limit.
 ## Failed VIP Validation Exception
 
 The Trakt.tv API provides requests which can only be used by VIP users.
-If a non-VIP user tries to use such a request, a [`TraktApiVIPValidationException`](xref:TraktNET.TraktApiVIPValidationException) is thrown.
+If a non-VIP user tries to use such a request, a [`TraktApiVipValidationException`](xref:TraktNET.TraktApiVipValidationException) is thrown.
 This exception provides an `UpgradeURL` where the user can sign up for Trakt.tv VIP.
 
 ## User Account Limit Exception
