@@ -83,7 +83,7 @@ Some examples that **Trakt.NET** can be used for include:
 To use **Trakt.NET**, you will need to [obtain an API key](https://trakt.tv/oauth/applications) from Trakt and follow the guidelines for using the [API](https://docs.trakt.tv/reference).
 
 ## Features
-- Full Trakt.tv API Coverage & Expanded Modules (Smart Lists, Social Recommendations, Notes, Team, WatchNow, Younify)
+- Full Trakt.tv API Coverage & Expanded Modules (Awards, Smart Lists, Notes, Team, WatchNow, Younify)
 - Concrete Record Class Models (`TraktShow`, `TraktMovie`, `TraktEpisode`, etc.) without interface overhead
 - Media Image Support across all supported Trakt objects (`TraktExtendedInfo.Images`)
 - System.Text.Json Source Generation for zero-reflection serialization (`Trakt.NET.SourceGeneration`)
