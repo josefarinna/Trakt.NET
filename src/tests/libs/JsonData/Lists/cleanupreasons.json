@@ -1,0 +1,24 @@
+[
+    {
+        "type": "age",
+        "years": 3
+    },
+    {
+        "type": "rating",
+        "source": "tmdb",
+        "rating": 4.8
+    },
+    {
+        "type": "ended",
+        "status": "canceled",
+        "seasons": 2
+    },
+    {
+        "type": "runtime",
+        "minutes": 210
+    },
+    {
+        "type": "taste"
+    }
+]
+

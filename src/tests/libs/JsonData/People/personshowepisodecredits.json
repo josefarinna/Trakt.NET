@@ -1,0 +1,45 @@
+[
+    {
+        "characters": [
+            "Walter White"
+        ],
+        "jobs": {
+            "directing": [
+                "Director"
+            ],
+            "production": [
+                "Producer"
+            ]
+        },
+        "episode": {
+            "season": 2,
+            "number": 1,
+            "title": "Seven Thirty-Seven",
+            "ids": {
+                "trakt": 73489,
+                "tvdb": 438136,
+                "imdb": "tt1232244",
+                "tmdb": 62092
+            }
+        }
+    },
+    {
+        "characters": [],
+        "jobs": {
+            "directing": [
+                "Director"
+            ]
+        },
+        "episode": {
+            "season": 5,
+            "number": 9,
+            "title": "Blood Money",
+            "ids": {
+                "trakt": 73535,
+                "tvdb": 4560871,
+                "imdb": "tt2301455",
+                "tmdb": 62155
+            }
+        }
+    }
+]

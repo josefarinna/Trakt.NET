@@ -82,6 +82,40 @@ namespace TraktNET
             cancellationToken);
         }
 
+        private Task<TraktPagedResponse<TraktPersonShowEpisodeCredit>> GetPersonShowEpisodeCreditsImplAsync(
+            string personIDOrSlug, string showIDOrSlug, TraktExtendedInfo? extendedInfo = null,
+            uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
+        {
+            var request = new PersonShowEpisodeCreditsGetRequest
+            {
+                Id = personIDOrSlug,
+                ShowId = showIDOrSlug,
+                ExtendedInfo = extendedInfo,
+                Page = page,
+                Limit = limit
+            };
+
+            return RequestHandler.ExecutePagedListRequestAsync<TraktPersonShowEpisodeCredit>(_context, request, (nextPage, nextLimit)
+                => new PersonShowEpisodeCreditsGetRequest
+                {
+                    Id = personIDOrSlug,
+                    ShowId = showIDOrSlug,
+                    ExtendedInfo = extendedInfo,
+                    Page = nextPage,
+                    Limit = nextLimit
+                }, cancellationToken);
+        }
+
+        private Task<TraktListResponse<TraktPersonAward>> GetPersonAwardsImplAsync(string personIdOrSlug, CancellationToken cancellationToken = default)
+        {
+            var request = new PersonAwardsGetRequest
+            {
+                Id = personIdOrSlug
+            };
+
+            return RequestHandler.ExecuteListRequestAsync<TraktPersonAward>(_context, request, cancellationToken);
+        }
+
         private Task<TraktResponse> ReportPersonImplAsync(string personIdOrSlug, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
         {
             var content = new TraktReportPost

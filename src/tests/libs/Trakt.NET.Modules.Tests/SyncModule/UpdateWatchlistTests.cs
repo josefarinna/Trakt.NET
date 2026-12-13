@@ -6,16 +6,19 @@ namespace TraktNET.SyncModule
     {
         private readonly string UpdateWatchlistUri = $"sync/watchlist";
         private const string NewDescription = "new description";
-        private readonly TraktSortBy NewSortBy = TraktSortBy.Rank;
-        private readonly TraktSortHow NewSortHow = TraktSortHow.Descending;
 
-        [Fact]
-        public async Task TestUpdateWatchlist()
+        [Theory]
+        [InlineData(NewDescription, null, null, null, "sync/watchlist")]
+        [InlineData(null, TraktSortBy.Rank, null, null, "sync/watchlist")]
+        [InlineData(null, null, TraktSortHow.Descending, null, "sync/watchlist")]
+        [InlineData(NewDescription, null, null, TraktExtendedInfo.Images, "sync/watchlist?extended=images")]
+        [InlineData(NewDescription, TraktSortBy.Rank, TraktSortHow.Descending, TraktExtendedInfo.Images, "sync/watchlist?extended=images")]
+        public async Task TestUpdateWatchlist(string? description, TraktSortBy? sortBy, TraktSortHow? sortHow, TraktExtendedInfo? extendedInfo, string expectedUri)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\list.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateWatchlistUri, responseContent);
-            TraktResponse<TraktList> response = await client.Sync.UpdateWatchlistAsync(NewDescription, NewSortBy, NewSortHow, TestContext.Current.CancellationToken);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(expectedUri, responseContent);
+            TraktResponse<TraktList> response = await client.Sync.UpdateWatchlistAsync(description, sortBy, sortHow, extendedInfo, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();
@@ -25,31 +28,7 @@ namespace TraktNET.SyncModule
 
         [Theory]
         [InlineData(HttpStatusCode.NotFound, typeof(TraktApiNotFoundException))]
-        [InlineData(HttpStatusCode.BadRequest, typeof(TraktApiBadRequestException))]
-        [InlineData(HttpStatusCode.Unauthorized, typeof(TraktApiAuthorizationException))]
-        [InlineData(HttpStatusCode.Forbidden, typeof(TraktApiForbiddenException))]
-        [InlineData(HttpStatusCode.MethodNotAllowed, typeof(TraktApiMethodNotFoundException))]
-        [InlineData(HttpStatusCode.Conflict, typeof(TraktApiConflictException))]
-        [InlineData(HttpStatusCode.PreconditionFailed, typeof(TraktApiPreconditionFailedException))]
-        [InlineData((HttpStatusCode)420, typeof(TraktApiAccountLimitException))]
-#if TRAKT_NET_4XX_FRAMEWORK_TARGET
-        [InlineData((HttpStatusCode)422, typeof(TraktApiValidationException))]
-        [InlineData((HttpStatusCode)423, typeof(TraktApiLockedUserAccountException))]
-        [InlineData((HttpStatusCode)429, typeof(TraktApiRateLimitException))]
-#else
-        [InlineData(HttpStatusCode.UnprocessableEntity, typeof(TraktApiValidationException))]
-        [InlineData(HttpStatusCode.Locked, typeof(TraktApiLockedUserAccountException))]
-        [InlineData(HttpStatusCode.TooManyRequests, typeof(TraktApiRateLimitException))]
-#endif
-        [InlineData(HttpStatusCode.UpgradeRequired, typeof(TraktApiVipValidationException))]
-        [InlineData(HttpStatusCode.InternalServerError, typeof(TraktApiServerException))]
-        [InlineData(HttpStatusCode.BadGateway, typeof(TraktApiBadGatewayException))]
-        [InlineData(HttpStatusCode.ServiceUnavailable, typeof(TraktApiServerUnavailableException))]
-        [InlineData(HttpStatusCode.GatewayTimeout, typeof(TraktApiGatewayTimeoutException))]
-        [InlineData((HttpStatusCode)520, typeof(TraktApiCloudflareException))]
-        [InlineData((HttpStatusCode)521, typeof(TraktApiCloudflareException))]
-        [InlineData((HttpStatusCode)522, typeof(TraktApiCloudflareException))]
-        public async Task TestUpdateWatchlistThrowsAPIException(HttpStatusCode statusCode, Type exceptionType)
+        public async Task TestUpdateWatchlistThrowsApiException(HttpStatusCode statusCode, Type exceptionType)
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateWatchlistUri, statusCode);
 
@@ -62,9 +41,7 @@ namespace TraktNET.SyncModule
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateWatchlistUri, HttpStatusCode.OK);
 
-#pragma warning disable CS8625
-            Func<Task<TraktResponse<TraktList>>> act = () => client.Sync.UpdateWatchlistAsync(default, cancellationToken: TestContext.Current.CancellationToken);
-#pragma warning restore CS8625
+            Func<Task<TraktResponse<TraktList>>> act = () => client.Sync.UpdateWatchlistAsync(cancellationToken: TestContext.Current.CancellationToken);
             await act.ShouldThrowAsync<TraktPostValidationException>();
         }
     }

@@ -8,20 +8,6 @@ using TraktNET;
 var client = new TraktClient("ClientID", "ClientSecret");
 ```
 
-## Sandbox Environment
-
-The library allows you to use the [sandbox environment](https://docs.trakt.tv/referenceintroduction/api-url) of the Trakt API, which is disabled by default.
-
-You can enable the usage of the sandbox environment with the following setting:
-
-```csharp
-client.Configuration.UseSandboxEnvironment = true;
-```
-
-> [!IMPORTANT]
-> You can't use your **Production**-Client-ID and -Client-Secret in the **Sandbox**-Environment.
-> For the **Sandbox**-Environment, you need to create an app on [Staging Trakt.tv](https://staging.trakt.tv/).
-
 ## Forced Authorization
 
 Some API requests support optional OAuth authorization.

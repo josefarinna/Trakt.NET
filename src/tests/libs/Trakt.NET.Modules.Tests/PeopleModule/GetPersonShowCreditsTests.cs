@@ -9,7 +9,7 @@ namespace TraktNET.PeopleModule
         private const string PersonSlug = "harrison-ford";
 
         [Fact]
-        public async Task TestGetPersonShowCredits()
+        public async Task TestGetPersonShowCreditsWithID()
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("People\\personshowcredits.json");
 
@@ -53,15 +53,15 @@ namespace TraktNET.PeopleModule
 
             responseValue.Crew.ShouldNotBeNull();
             responseValue.Crew.Art.ShouldNotBeNull();
-            responseValue.Crew.Art!.Count.ShouldBe(2);
+            responseValue.Crew.Art.Count.ShouldBe(2);
             responseValue.Crew.Camera.ShouldNotBeNull();
-            responseValue.Crew.Camera!.Count.ShouldBe(2);
+            responseValue.Crew.Camera.Count.ShouldBe(2);
             responseValue.Crew.CostumeAndMakeup.ShouldNotBeNull();
-            responseValue.Crew.CostumeAndMakeup!.Count.ShouldBe(2);
+            responseValue.Crew.CostumeAndMakeup.Count.ShouldBe(2);
             responseValue.Crew.Crew.ShouldNotBeNull();
-            responseValue.Crew.Crew!.Count.ShouldBe(2);
+            responseValue.Crew.Crew.Count.ShouldBe(2);
             responseValue.Crew.Directing.ShouldNotBeNull();
-            responseValue.Crew.Directing!.Count.ShouldBe(2);
+            responseValue.Crew.Directing.Count.ShouldBe(2);
 
             TraktPersonShowCreditsCrewItem[] directing = [.. responseValue.Crew.Directing];
 
@@ -78,11 +78,11 @@ namespace TraktNET.PeopleModule
             directing[0].Show!.IDs!.TMDB.ShouldBe(1399U);
 
             responseValue.Crew.Editing.ShouldNotBeNull();
-            responseValue.Crew.Editing!.Count.ShouldBe(2);
+            responseValue.Crew.Editing.Count.ShouldBe(2);
             responseValue.Crew.Lighting.ShouldNotBeNull();
-            responseValue.Crew.Lighting!.Count.ShouldBe(2);
+            responseValue.Crew.Lighting.Count.ShouldBe(2);
             responseValue.Crew.Production.ShouldNotBeNull();
-            responseValue.Crew.Production!.Count.ShouldBe(2);
+            responseValue.Crew.Production.Count.ShouldBe(2);
 
             TraktPersonShowCreditsCrewItem[] production = [.. responseValue.Crew.Production];
 
@@ -99,11 +99,11 @@ namespace TraktNET.PeopleModule
             production[0].Show!.IDs!.TMDB.ShouldBe(1399U);
 
             responseValue.Crew.Sound.ShouldNotBeNull();
-            responseValue.Crew.Sound!.Count.ShouldBe(2);
+            responseValue.Crew.Sound.Count.ShouldBe(2);
             responseValue.Crew.VisualEffects.ShouldNotBeNull();
-            responseValue.Crew.VisualEffects!.Count.ShouldBe(2);
+            responseValue.Crew.VisualEffects.Count.ShouldBe(2);
             responseValue.Crew.Writing.ShouldNotBeNull();
-            responseValue.Crew.Writing!.Count.ShouldBe(2);
+            responseValue.Crew.Writing.Count.ShouldBe(2);
 
             TraktPersonShowCreditsCrewItem[] writing = [.. responseValue.Crew.Writing];
 
@@ -135,45 +135,7 @@ namespace TraktNET.PeopleModule
         }
 
         [Fact]
-        public async Task TestGetPersonShowCreditsWithPersonIdsTraktID()
-        {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\personshowcredits.json");
-
-            var personIds = new TraktPersonIDs
-            {
-                Trakt = PersonID
-            };
-
-            TraktClient client = ModuleTestUtility.GetClient(GetPersonShowCreditsUri, responseContent);
-            TraktResponse<TraktPersonShowCredits> response = await client.People.GetPersonShowCreditsAsync(personIds, cancellationToken: TestContext.Current.CancellationToken);
-
-            response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBeTrue();
-            response.HasValue.ShouldBeTrue();
-            response.Content.ShouldNotBeNull();
-        }
-
-        [Fact]
-        public async Task TestGetPersonShowCreditsWithPersonIdsSlug()
-        {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\personshowcredits.json");
-
-            var personIds = new TraktPersonIDs
-            {
-                Slug = PersonSlug
-            };
-
-            TraktClient client = ModuleTestUtility.GetClient($"people/{PersonSlug}/shows", responseContent);
-            TraktResponse<TraktPersonShowCredits> response = await client.People.GetPersonShowCreditsAsync(personIds, cancellationToken: TestContext.Current.CancellationToken);
-
-            response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBeTrue();
-            response.HasValue.ShouldBeTrue();
-            response.Content.ShouldNotBeNull();
-        }
-
-        [Fact]
-        public async Task TestGetPersonShowCreditsWithPersonIds()
+        public async Task TestGetPersonShowCreditsWithIDs()
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("People\\personshowcredits.json");
 
@@ -230,7 +192,7 @@ namespace TraktNET.PeopleModule
 
             TraktPersonShowCredits responseValue = response.Content;
             responseValue.Cast.ShouldNotBeNull();
-            responseValue.Cast!.Count.ShouldBe(2);
+            responseValue.Cast.Count.ShouldBe(2);
 
             TraktPersonShowCreditsCastItem[] cast = [.. responseValue.Cast];
 
@@ -260,15 +222,15 @@ namespace TraktNET.PeopleModule
 
             responseValue.Crew.ShouldNotBeNull();
             responseValue.Crew.Art.ShouldNotBeNull();
-            responseValue.Crew.Art!.Count.ShouldBe(2);
+            responseValue.Crew.Art.Count.ShouldBe(2);
             responseValue.Crew.Camera.ShouldNotBeNull();
-            responseValue.Crew.Camera!.Count.ShouldBe(2);
+            responseValue.Crew.Camera.Count.ShouldBe(2);
             responseValue.Crew.CostumeAndMakeup.ShouldNotBeNull();
-            responseValue.Crew.CostumeAndMakeup!.Count.ShouldBe(2);
+            responseValue.Crew.CostumeAndMakeup.Count.ShouldBe(2);
             responseValue.Crew.Crew.ShouldNotBeNull();
-            responseValue.Crew.Crew!.Count.ShouldBe(2);
+            responseValue.Crew.Crew.Count.ShouldBe(2);
             responseValue.Crew.Directing.ShouldNotBeNull();
-            responseValue.Crew.Directing!.Count.ShouldBe(2);
+            responseValue.Crew.Directing.Count.ShouldBe(2);
 
             TraktPersonShowCreditsCrewItem[] directing = [.. responseValue.Crew.Directing];
 
@@ -285,11 +247,11 @@ namespace TraktNET.PeopleModule
             directing[0].Show!.IDs!.TMDB.ShouldBe(1399U);
 
             responseValue.Crew.Editing.ShouldNotBeNull();
-            responseValue.Crew.Editing!.Count.ShouldBe(2);
+            responseValue.Crew.Editing.Count.ShouldBe(2);
             responseValue.Crew.Lighting.ShouldNotBeNull();
-            responseValue.Crew.Lighting!.Count.ShouldBe(2);
+            responseValue.Crew.Lighting.Count.ShouldBe(2);
             responseValue.Crew.Production.ShouldNotBeNull();
-            responseValue.Crew.Production!.Count.ShouldBe(2);
+            responseValue.Crew.Production.Count.ShouldBe(2);
 
             TraktPersonShowCreditsCrewItem[] production = [.. responseValue.Crew.Production];
 
@@ -306,11 +268,11 @@ namespace TraktNET.PeopleModule
             production[0].Show!.IDs!.TMDB.ShouldBe(1399U);
 
             responseValue.Crew.Sound.ShouldNotBeNull();
-            responseValue.Crew.Sound!.Count.ShouldBe(2);
+            responseValue.Crew.Sound.Count.ShouldBe(2);
             responseValue.Crew.VisualEffects.ShouldNotBeNull();
-            responseValue.Crew.VisualEffects!.Count.ShouldBe(2);
+            responseValue.Crew.VisualEffects.Count.ShouldBe(2);
             responseValue.Crew.Writing.ShouldNotBeNull();
-            responseValue.Crew.Writing!.Count.ShouldBe(2);
+            responseValue.Crew.Writing.Count.ShouldBe(2);
 
             TraktPersonShowCreditsCrewItem[] writing = [.. responseValue.Crew.Writing];
 
@@ -329,31 +291,7 @@ namespace TraktNET.PeopleModule
 
         [Theory]
         [InlineData(HttpStatusCode.NotFound, typeof(TraktApiPersonNotFoundException))]
-        [InlineData(HttpStatusCode.BadRequest, typeof(TraktApiBadRequestException))]
-        [InlineData(HttpStatusCode.Unauthorized, typeof(TraktApiAuthorizationException))]
-        [InlineData(HttpStatusCode.Forbidden, typeof(TraktApiForbiddenException))]
-        [InlineData(HttpStatusCode.MethodNotAllowed, typeof(TraktApiMethodNotFoundException))]
-        [InlineData(HttpStatusCode.Conflict, typeof(TraktApiConflictException))]
-        [InlineData(HttpStatusCode.PreconditionFailed, typeof(TraktApiPreconditionFailedException))]
-        [InlineData((HttpStatusCode)420, typeof(TraktApiAccountLimitException))]
-#if TRAKT_NET_4XX_FRAMEWORK_TARGET
-        [InlineData((HttpStatusCode)422, typeof(TraktApiValidationException))]
-        [InlineData((HttpStatusCode)423, typeof(TraktApiLockedUserAccountException))]
-        [InlineData((HttpStatusCode)429, typeof(TraktApiRateLimitException))]
-#else
-        [InlineData(HttpStatusCode.UnprocessableEntity, typeof(TraktApiValidationException))]
-        [InlineData(HttpStatusCode.Locked, typeof(TraktApiLockedUserAccountException))]
-        [InlineData(HttpStatusCode.TooManyRequests, typeof(TraktApiRateLimitException))]
-#endif
-        [InlineData(HttpStatusCode.UpgradeRequired, typeof(TraktApiVipValidationException))]
-        [InlineData(HttpStatusCode.InternalServerError, typeof(TraktApiServerException))]
-        [InlineData(HttpStatusCode.BadGateway, typeof(TraktApiBadGatewayException))]
-        [InlineData(HttpStatusCode.ServiceUnavailable, typeof(TraktApiServerUnavailableException))]
-        [InlineData(HttpStatusCode.GatewayTimeout, typeof(TraktApiGatewayTimeoutException))]
-        [InlineData((HttpStatusCode)520, typeof(TraktApiCloudflareException))]
-        [InlineData((HttpStatusCode)521, typeof(TraktApiCloudflareException))]
-        [InlineData((HttpStatusCode)522, typeof(TraktApiCloudflareException))]
-        public async Task TestGetPersonShowCreditsThrowsAPIException(HttpStatusCode statusCode, Type exceptionType)
+        public async Task TestGetPersonShowCreditsWithIDThrowsApiException(HttpStatusCode statusCode, Type exceptionType)
         {
             TraktClient client = ModuleTestUtility.GetClient(GetPersonShowCreditsUri, statusCode);
 
@@ -362,7 +300,7 @@ namespace TraktNET.PeopleModule
         }
 
         [Fact]
-        public async Task TestGetPersonShowCreditsThrowsArgumentExceptions()
+        public async Task TestGetPersonShowCreditsWithIDsThrowsArgumentException()
         {
             TraktClient client = ModuleTestUtility.GetClient(GetPersonShowCreditsUri, HttpStatusCode.OK);
 

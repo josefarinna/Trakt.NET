@@ -58,7 +58,7 @@ namespace TraktNET
 #endif
 
         private static string GetJsonFilepath(string jsonFilename)
-            => Path.Combine(GetLocation(), Path.Combine("..\\..\\..\\..\\JsonData", jsonFilename));
+            => Path.Combine(GetLocation(), "..\\..\\..\\..\\JsonData", jsonFilename);
 
         private static string GetLocation() => _location ??= GetExecutingAssemblyDirectory();
 
@@ -73,11 +73,11 @@ namespace TraktNET
                 ?? throw new InvalidOperationException($"cannot determine the directory of '{assemblyPath}'");
         }
 
-        public static async Task<string> BuildEncodedAuthorizeUrl(bool staging, string clientId, string redirectUri, string? state = null,
+        public static async Task<string> BuildEncodedAuthorizeUrl(string clientId, string redirectUri, string? state = null,
                                                                    bool? showSignupPage = null, bool? forceLoginPrompt = null,
                                                                    string? codeChallenge = null)
         {
-            string baseUrl = staging ? Constants.Api.StagingBaseAuthorizationURL : Constants.Api.BaseAuthorizationURL;
+            const string baseUrl = Constants.Api.BaseAuthorizationURL;
 
             var uriParams = new Dictionary<string, string>
             {

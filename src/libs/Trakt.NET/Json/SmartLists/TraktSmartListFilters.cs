@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace TraktNET
 {
     /// <summary>Filter constraints applied to the source of a smart list.</summary>
@@ -55,19 +57,21 @@ namespace TraktNET
         public uint[]? Runtimes { get; set; }
 
         /// <summary>IMDb ratings range [min, max]. Max 2 items.</summary>
-        public float[]? ImdbRatings { get; set; }
+        public float[]? IMDBRatings { get; set; }
 
         /// <summary>Rotten Tomatoes tomatometer range [min, max]. Max 2 items.</summary>
-        public uint[]? RtMeters { get; set; }
+        [JsonPropertyName("rt_meters")]
+        public uint[]? RottenTomatoesMeters { get; set; }
 
         /// <summary>Rotten Tomatoes audience score range [min, max]. Max 2 items.</summary>
-        public uint[]? RtUserMeters { get; set; }
+        [JsonPropertyName("rt_user_meters")]
+        public uint[]? RottenTomatoesUserMeters { get; set; }
 
         /// <summary>Letterboxd ratings range [min, max]. Max 2 items.</summary>
         public float[]? LetterboxdRatings { get; set; }
 
         /// <summary>MyAnimeList ratings range [min, max]. Max 2 items.</summary>
-        public float[]? MalRatings { get; set; }
+        public float[]? MALRatings { get; set; }
 
         /// <summary>Parental guide nudity severity range [min, max] from 0 (none) to 3 (severe). Max 2 items.</summary>
         public uint[]? ParentalNudity { get; set; }
@@ -133,7 +137,7 @@ namespace TraktNET
         public uint? ReleasedWithinDays { get; set; }
 
         /// <summary>TMDb ratings range [min, max]. Max 2 items.</summary>
-        public float[]? TmdbRatings { get; set; }
+        public float[]? TMDBRatings { get; set; }
 
         /// <summary>Metascore range [min, max]. Max 2 items.</summary>
         public uint[]? Metascores { get; set; }
@@ -142,8 +146,15 @@ namespace TraktNET
         public uint[]? Votes { get; set; }
 
         /// <summary>IMDb votes range [min, max]. Max 2 items.</summary>
-        public uint[]? ImdbVotes { get; set; }
+        public uint[]? IMDBVotes { get; set; }
+
+        /// <summary>Award slugs.</summary>
+        public string[]? Awards { get; set; }
+
+        /// <summary>Award year range [min, max]. Max 2 items.</summary>
+        public uint[]? AwardYears { get; set; }
+
+        /// <summary>Gets or sets whether only awarded items should be included.</summary>
+        public bool? AwardWon { get; set; }
     }
 }
-
-

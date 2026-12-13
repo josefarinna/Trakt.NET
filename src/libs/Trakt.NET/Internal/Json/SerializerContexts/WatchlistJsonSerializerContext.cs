@@ -7,6 +7,8 @@ namespace TraktNET
     [ExcludeFromCodeCoverage]
     [JsonSerializable(typeof(TraktWatchlistItem))]
     [JsonSerializable(typeof(IReadOnlyList<TraktWatchlistItem>))]
+    [JsonSerializable(typeof(TraktCleanupReason))]
+    [JsonSerializable(typeof(IReadOnlyList<TraktCleanupReason>))]
     public sealed partial class WatchlistJsonSerializerContext : JsonSerializerContext
     {
     }

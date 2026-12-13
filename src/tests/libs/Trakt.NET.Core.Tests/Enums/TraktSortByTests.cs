@@ -27,6 +27,8 @@ namespace TraktNET.Enums
             TraktSortBy.Random.ToJson().ShouldBe("random");
             TraktSortBy.Watched.ToJson().ShouldBe("watched");
             TraktSortBy.Collected.ToJson().ShouldBe("collected");
+            TraktSortBy.ForYou.ToJson().ShouldBe("for_you");
+            TraktSortBy.Cleanup.ToJson().ShouldBe("cleanup");
             ((TraktSortBy)99).ToJson().ShouldBeNull();
         }
 
@@ -53,6 +55,8 @@ namespace TraktNET.Enums
             "random".ToTraktSortBy().ShouldBe(TraktSortBy.Random);
             "watched".ToTraktSortBy().ShouldBe(TraktSortBy.Watched);
             "collected".ToTraktSortBy().ShouldBe(TraktSortBy.Collected);
+            "for_you".ToTraktSortBy().ShouldBe(TraktSortBy.ForYou);
+            "cleanup".ToTraktSortBy().ShouldBe(TraktSortBy.Cleanup);
 
             string? nullValue = null;
             nullValue.ToTraktSortBy().ShouldBe(TraktSortBy.Unspecified);
@@ -83,6 +87,8 @@ namespace TraktNET.Enums
             TraktSortBy.Random.ToURI().ShouldBe("random");
             TraktSortBy.Watched.ToURI().ShouldBe("watched");
             TraktSortBy.Collected.ToURI().ShouldBe("collected");
+            TraktSortBy.ForYou.ToURI().ShouldBe("for_you");
+            TraktSortBy.Cleanup.ToURI().ShouldBe("cleanup");
             ((TraktSortBy)99).ToURI().ShouldBe(string.Empty);
         }
 
@@ -109,6 +115,8 @@ namespace TraktNET.Enums
             TraktSortBy.Random.AsPathParameter().ShouldBe("random");
             TraktSortBy.Watched.AsPathParameter().ShouldBe("watched");
             TraktSortBy.Collected.AsPathParameter().ShouldBe("collected");
+            TraktSortBy.ForYou.AsPathParameter().ShouldBe("for_you");
+            TraktSortBy.Cleanup.AsPathParameter().ShouldBe("cleanup");
             ((TraktSortBy)99).AsPathParameter().ShouldBe(string.Empty);
         }
 
@@ -135,6 +143,8 @@ namespace TraktNET.Enums
             TraktSortBy.Random.DisplayName().ShouldBe("Random");
             TraktSortBy.Watched.DisplayName().ShouldBe("Watched");
             TraktSortBy.Collected.DisplayName().ShouldBe("Collected");
+            TraktSortBy.ForYou.DisplayName().ShouldBe("For You");
+            TraktSortBy.Cleanup.DisplayName().ShouldBe("Cleanup");
             ((TraktSortBy)99).DisplayName().ShouldBe("99");
         }
 

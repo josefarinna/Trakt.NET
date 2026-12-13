@@ -96,7 +96,6 @@ namespace TraktNET.Json.Users
             userSettings.Browsing.ReleaseDateIgnoreRuntime.ShouldBe(false);
             userSettings.Browsing.DisplayEarlyRatings.ShouldBe(true);
             userSettings.Browsing.HideEpisodeTypeTags.ShouldBe(false);
-            userSettings.Browsing.HideUnsavedFiltersPrompt.ShouldBe(true);
             
             userSettings.Browsing.Spoilers.ShouldNotBeNull();
             userSettings.Browsing.Spoilers.Episodes.ShouldBe("hide");

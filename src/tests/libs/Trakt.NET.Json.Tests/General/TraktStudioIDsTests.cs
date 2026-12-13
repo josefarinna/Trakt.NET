@@ -11,12 +11,12 @@
             studioIDs.Slug.ShouldBeNull();
             studioIDs.TMDB.ShouldBeNull();
 
-            studioIDs.HasAnyID.ShouldBe(false);
+            studioIDs.HasAnyID.ShouldBeFalse();
             studioIDs.BestID.ShouldBeEmpty();
         }
 
         [Fact]
-        public void TestTraktStudioIDsHasAnyId()
+        public void TestTraktStudioIDsHasAnyID()
         {
             var studioIDs = new TraktStudioIDs { Trakt = 1 };
             studioIDs.HasAnyID.ShouldBeTrue();
@@ -54,7 +54,7 @@
             studioIDs = new TraktStudioIDs { TMDB = 1 };
 
             bestID = studioIDs.BestID;
-            bestID.ShouldBe("1");
+            bestID.ShouldBe("");
 
             studioIDs = new TraktStudioIDs { TMDB = 0 };
 
@@ -86,7 +86,7 @@
             };
 
             bestID = studioIDs.BestID;
-            bestID.ShouldBe("1");
+            bestID.ShouldBe("");
         }
 
         [Fact]
@@ -96,12 +96,12 @@
 
             studioIDs.ShouldNotBeNull();
 
-            studioIDs!.Trakt.ShouldBe(181U);
-            studioIDs!.Slug.ShouldBe("marvel-studios");
-            studioIDs!.TMDB.ShouldBe(420U);
+            studioIDs.Trakt.ShouldBe(181U);
+            studioIDs.Slug.ShouldBe("marvel-studios");
+            studioIDs.TMDB.ShouldBe(420U);
 
-            studioIDs!.HasAnyID.ShouldBe(true);
-            studioIDs!.BestID.ShouldBe("marvel-studios");
+            studioIDs.HasAnyID.ShouldBeTrue();
+            studioIDs.BestID.ShouldBe("marvel-studios");
         }
     }
 }

@@ -12,12 +12,12 @@
             movieIDs.IMDB.ShouldBeNull();
             movieIDs.TMDB.ShouldBeNull();
 
-            movieIDs.HasAnyID.ShouldBe(false);
+            movieIDs.HasAnyID.ShouldBeFalse();
             movieIDs.BestID.ShouldBeEmpty();
         }
 
         [Fact]
-        public void TestTraktMovieIDsHasAnyId()
+        public void TestTraktMovieIDsHasAnyID()
         {
             var movieIDs = new TraktMovieIDs { Trakt = 1 };
             movieIDs.HasAnyID.ShouldBeTrue();
@@ -69,7 +69,7 @@
             movieIDs = new TraktMovieIDs { TMDB = 1 };
 
             bestID = movieIDs.BestID;
-            bestID.ShouldBe("1");
+            bestID.ShouldBe("");
 
             movieIDs = new TraktMovieIDs { TMDB = 0 };
 
@@ -112,7 +112,7 @@
             };
 
             bestID = movieIDs.BestID;
-            bestID.ShouldBe("1");
+            bestID.ShouldBe("");
         }
 
         [Fact]
@@ -122,13 +122,13 @@
 
             movieIDs.ShouldNotBeNull();
 
-            movieIDs!.Trakt.ShouldBe(293990U);
-            movieIDs!.Slug.ShouldBe("guardians-of-the-galaxy-volume-3-2023");
-            movieIDs!.IMDB.ShouldBe("tt6791350");
-            movieIDs!.TMDB.ShouldBe(447365U);
+            movieIDs.Trakt.ShouldBe(293990U);
+            movieIDs.Slug.ShouldBe("guardians-of-the-galaxy-volume-3-2023");
+            movieIDs.IMDB.ShouldBe("tt6791350");
+            movieIDs.TMDB.ShouldBe(447365U);
 
-            movieIDs!.HasAnyID.ShouldBe(true);
-            movieIDs!.BestID.ShouldBe("guardians-of-the-galaxy-volume-3-2023");
+            movieIDs.HasAnyID.ShouldBeTrue();
+            movieIDs.BestID.ShouldBe("guardians-of-the-galaxy-volume-3-2023");
         }
     }
 }

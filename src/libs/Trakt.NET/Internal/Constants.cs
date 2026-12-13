@@ -9,11 +9,7 @@ namespace TraktNET
         {
             internal const string BaseURL = "https://api.trakt.tv/";
 
-            internal const string StagingBaseURL = "https://api-staging.trakt.tv/";
-
             internal const string BaseAuthorizationURL = "https://auth.trakt.tv/";
-
-            internal const string StagingBaseAuthorizationURL = "https://auth-staging.trakt.tv/";
 
             internal const int Version = 2;
 
@@ -124,7 +120,10 @@ namespace TraktNET
                     new TraktAccessTokenGrantTypeJsonConverter(),
                     new TraktAccessTokenTypeJsonConverter(),
                     new TraktAvailableOnJsonConverter(),
+                    new TraktAwardKindJsonConverter(),
+                    new TraktAwardMediaTypeJsonConverter(),
                     new TraktCalendarMediaTypeJsonConverter(),
+                    new TraktCleanupReasonTypeJsonConverter(),
                     new TraktCommentObjectTypeJsonConverter(),
                     new TraktCommentSortOrderJsonConverter(),
                     new TraktCommentTypeJsonConverter(),
@@ -136,7 +135,6 @@ namespace TraktNET
                     new TraktFavoriteObjectTypeJsonConverter(),
                     new TraktFilterHideJsonConverter(),
                     new TraktFilterOperatorJsonConverter(),
-                    new TraktFilterSectionJsonConverter(),
                     new TraktGenderJsonConverter(),
                     new TraktGenreTypeJsonConverter(),
                     new TraktHiddenItemsSectionJsonConverter(),
@@ -229,6 +227,8 @@ namespace TraktNET
             internal const string HEADER_ACCOUNT_LOCKED = "X-Account-Locked";
 
             internal const string HEADER_ACCOUNT_DEACTIVATED = "X-Account-Deactivated";
+
+            internal const string HEADER_LIST_TOTAL_RUNTIME = "X-List-Total-Runtime";
         }
     }
 }

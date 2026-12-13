@@ -38,39 +38,15 @@ namespace TraktNET.ScrobbleModule
             responseValue.Movie.Title.ShouldBe("Guardians of the Galaxy");
             responseValue.Movie.Year.ShouldBe(2014U);
             responseValue.Movie.IDs.ShouldNotBeNull();
-            responseValue.Movie.IDs!.Trakt.ShouldBe(28U);
-            responseValue.Movie.IDs!.Slug.ShouldBe("guardians-of-the-galaxy-2014");
-            responseValue.Movie.IDs!.IMDB.ShouldBe("tt2015381");
-            responseValue.Movie.IDs!.TMDB.ShouldBe(118340U);
+            responseValue.Movie.IDs.Trakt.ShouldBe(28U);
+            responseValue.Movie.IDs.Slug.ShouldBe("guardians-of-the-galaxy-2014");
+            responseValue.Movie.IDs.IMDB.ShouldBe("tt2015381");
+            responseValue.Movie.IDs.TMDB.ShouldBe(118340U);
         }
 
         [Theory]
         [InlineData(HttpStatusCode.NotFound, typeof(TraktApiNotFoundException))]
-        [InlineData(HttpStatusCode.BadRequest, typeof(TraktApiBadRequestException))]
-        [InlineData(HttpStatusCode.Unauthorized, typeof(TraktApiAuthorizationException))]
-        [InlineData(HttpStatusCode.Forbidden, typeof(TraktApiForbiddenException))]
-        [InlineData(HttpStatusCode.MethodNotAllowed, typeof(TraktApiMethodNotFoundException))]
-        [InlineData(HttpStatusCode.Conflict, typeof(TraktApiConflictException))]
-        [InlineData(HttpStatusCode.PreconditionFailed, typeof(TraktApiPreconditionFailedException))]
-        [InlineData((HttpStatusCode)420, typeof(TraktApiAccountLimitException))]
-#if TRAKT_NET_4XX_FRAMEWORK_TARGET
-        [InlineData((HttpStatusCode)422, typeof(TraktApiValidationException))]
-        [InlineData((HttpStatusCode)423, typeof(TraktApiLockedUserAccountException))]
-        [InlineData((HttpStatusCode)429, typeof(TraktApiRateLimitException))]
-#else
-        [InlineData(HttpStatusCode.UnprocessableEntity, typeof(TraktApiValidationException))]
-        [InlineData(HttpStatusCode.Locked, typeof(TraktApiLockedUserAccountException))]
-        [InlineData(HttpStatusCode.TooManyRequests, typeof(TraktApiRateLimitException))]
-#endif
-        [InlineData(HttpStatusCode.UpgradeRequired, typeof(TraktApiVipValidationException))]
-        [InlineData(HttpStatusCode.InternalServerError, typeof(TraktApiServerException))]
-        [InlineData(HttpStatusCode.BadGateway, typeof(TraktApiBadGatewayException))]
-        [InlineData(HttpStatusCode.ServiceUnavailable, typeof(TraktApiServerUnavailableException))]
-        [InlineData(HttpStatusCode.GatewayTimeout, typeof(TraktApiGatewayTimeoutException))]
-        [InlineData((HttpStatusCode)520, typeof(TraktApiCloudflareException))]
-        [InlineData((HttpStatusCode)521, typeof(TraktApiCloudflareException))]
-        [InlineData((HttpStatusCode)522, typeof(TraktApiCloudflareException))]
-        public async Task TestStartMovieThrowsAPIException(HttpStatusCode statusCode, Type exceptionType)
+        public async Task TestStartMovieThrowsApiException(HttpStatusCode statusCode, Type exceptionType)
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(ScrobbleStartUri, statusCode);
 

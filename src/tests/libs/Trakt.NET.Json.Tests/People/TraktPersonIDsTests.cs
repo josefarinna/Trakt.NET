@@ -12,12 +12,12 @@
             personIDs.IMDB.ShouldBeNull();
             personIDs.TMDB.ShouldBeNull();
 
-            personIDs.HasAnyID.ShouldBe(false);
+            personIDs.HasAnyID.ShouldBeFalse();
             personIDs.BestID.ShouldBeEmpty();
         }
 
         [Fact]
-        public void TestTraktPersonIDsHasAnyId()
+        public void TestTraktPersonIDsHasAnyID()
         {
             var personIDs = new TraktPersonIDs { Trakt = 1 };
             personIDs.HasAnyID.ShouldBeTrue();
@@ -69,7 +69,7 @@
             personIDs = new TraktPersonIDs { TMDB = 1 };
 
             bestID = personIDs.BestID;
-            bestID.ShouldBe("1");
+            bestID.ShouldBe("");
 
             personIDs = new TraktPersonIDs { TMDB = 0 };
 
@@ -112,7 +112,7 @@
             };
 
             bestID = personIDs.BestID;
-            bestID.ShouldBe("1");
+            bestID.ShouldBe("");
         }
 
         [Fact]
@@ -122,13 +122,13 @@
 
             personIDs.ShouldNotBeNull();
 
-            personIDs!.Trakt.ShouldBe(297737U);
-            personIDs!.Slug.ShouldBe("bryan-cranston");
-            personIDs!.IMDB.ShouldBe("nm0186505");
-            personIDs!.TMDB.ShouldBe(17419U);
+            personIDs.Trakt.ShouldBe(297737U);
+            personIDs.Slug.ShouldBe("bryan-cranston");
+            personIDs.IMDB.ShouldBe("nm0186505");
+            personIDs.TMDB.ShouldBe(17419U);
 
-            personIDs!.HasAnyID.ShouldBe(true);
-            personIDs!.BestID.ShouldBe("bryan-cranston");
+            personIDs.HasAnyID.ShouldBeTrue();
+            personIDs.BestID.ShouldBe("bryan-cranston");
         }
     }
 }

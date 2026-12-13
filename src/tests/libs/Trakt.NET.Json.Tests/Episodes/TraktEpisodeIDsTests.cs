@@ -12,12 +12,12 @@ namespace TraktNET.Json.Episodes
             episodeIDs.IMDB.ShouldBeNull();
             episodeIDs.TMDB.ShouldBeNull();
 
-            episodeIDs.HasAnyID.ShouldBe(false);
+            episodeIDs.HasAnyID.ShouldBeFalse();
             episodeIDs.BestID.ShouldBeEmpty();
         }
 
         [Fact]
-        public void TestTraktEpisodeIDsHasAnyId()
+        public void TestTraktEpisodeIDsHasAnyID()
         {
             var episodeIDs = new TraktEpisodeIDs { Trakt = 1 };
             episodeIDs.HasAnyID.ShouldBeTrue();
@@ -62,7 +62,7 @@ namespace TraktNET.Json.Episodes
             episodeIDs = new TraktEpisodeIDs { TVDB = 1 };
 
             bestID = episodeIDs.BestID;
-            bestID.ShouldBe("1");
+            bestID.ShouldBe("");
 
             episodeIDs = new TraktEpisodeIDs { TVDB = 0 };
 
@@ -77,7 +77,7 @@ namespace TraktNET.Json.Episodes
             episodeIDs = new TraktEpisodeIDs { TMDB = 1 };
 
             bestID = episodeIDs.BestID;
-            bestID.ShouldBe("1");
+            bestID.ShouldBe("");
 
             episodeIDs = new TraktEpisodeIDs { TMDB = 0 };
 
@@ -103,7 +103,7 @@ namespace TraktNET.Json.Episodes
             };
 
             bestID = episodeIDs.BestID;
-            bestID.ShouldBe("1");
+            bestID.ShouldBe("imdb");
 
             episodeIDs = new TraktEpisodeIDs
             {
@@ -120,11 +120,11 @@ namespace TraktNET.Json.Episodes
             };
 
             bestID = episodeIDs.BestID;
-            bestID.ShouldBe("1");
+            bestID.ShouldBe("");
         }
 
         [Fact]
-        public async Task TestTraktepisodeIDsFromJson()
+        public async Task TestTraktEpisodeIDsFromJson()
         {
             TraktEpisodeIDs? episodeIDs = await TestUtility.DeserializeJsonAsync<TraktEpisodeIDs>("Episodes\\episodeIDs.json");
 
@@ -135,7 +135,7 @@ namespace TraktNET.Json.Episodes
             episodeIDs.IMDB.ShouldBe("tt1480055");
             episodeIDs.TMDB.ShouldBe(63056U);
 
-            episodeIDs.HasAnyID.ShouldBe(true);
+            episodeIDs.HasAnyID.ShouldBeTrue();
             episodeIDs.BestID.ShouldBe("73640");
         }
     }

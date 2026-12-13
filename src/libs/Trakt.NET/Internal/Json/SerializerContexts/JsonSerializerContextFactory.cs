@@ -27,6 +27,7 @@ namespace TraktNET
             throw new NotSupportedException($"Json type {jsonObjectType.FullName} has no registered json serializer context.");
         }
 
+        private const string AwardsContextCacheKey = "awards";
         private const string AuthenticationContextCacheKey = "authentication";
         private const string CalendarsContextCacheKey = "calendars";
         private const string CertificationsContextCacheKey = "certifications";
@@ -68,6 +69,7 @@ namespace TraktNET
 #if NET8_0_OR_GREATER
         private static readonly FrozenDictionary<string, JsonSerializerContext> s_jsonSerializerContexts = FrozenDictionary.ToFrozenDictionary(new[]
         {
+            new KeyValuePair<string, JsonSerializerContext>(AwardsContextCacheKey, new AwardsJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new KeyValuePair<string, JsonSerializerContext>(AuthenticationContextCacheKey, new AuthenticationJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new KeyValuePair<string, JsonSerializerContext>(CalendarsContextCacheKey, new CalendarsJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new KeyValuePair<string, JsonSerializerContext>(CertificationsContextCacheKey, new CertificationsJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
@@ -101,6 +103,17 @@ namespace TraktNET
             new KeyValuePair<string, JsonSerializerContext>(WatchnowContextCacheKey, new WatchnowJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions))),
             new KeyValuePair<string, JsonSerializerContext>(YounifyContextCacheKey, new YounifyJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions)))
         }, StringComparer.OrdinalIgnoreCase);
+
+        private static readonly FrozenSet<Type> s_awardsJsonTypes = FrozenSet.ToFrozenSet(new[]
+        {
+            typeof(TraktAward),
+            typeof(TraktAwardCatalogAward),
+            typeof(TraktAwardCatalogCeremony),
+            typeof(TraktAwardCeremony),
+            typeof(TraktPersonAward),
+            typeof(TraktTitleAward),
+            typeof(TraktUpcomingCeremony)
+        });
 
         private static readonly FrozenSet<Type> s_authenticationJsonTypes = FrozenSet.ToFrozenSet(new[]
         {
@@ -219,6 +232,7 @@ namespace TraktNET
             typeof(TraktListIDs),
             typeof(TraktListImages),
             typeof(TraktListItem),
+            typeof(TraktCleanupReason),
             typeof(TraktListItemsReorderPost),
             typeof(TraktListItemsReorderPostResponse),
             typeof(TraktListItemUpdatePost),
@@ -240,7 +254,6 @@ namespace TraktNET
         {
             typeof(TraktBoxOfficeMovie),
             typeof(TraktCollectionMovie),
-            typeof(TraktHotMovie),
             typeof(TraktMostAnticipatedMovie),
             typeof(TraktMostCollectedMovie),
             typeof(TraktMostFavoritedMovie),
@@ -256,7 +269,6 @@ namespace TraktNET
             typeof(TraktMovieSocialIDs),
             typeof(TraktMovieStatistics),
             typeof(TraktMovieTranslation),
-            typeof(TraktStreamingMovie),
             typeof(TraktTrendingMovie),
             typeof(TraktUpdatedMovie)
         });
@@ -289,6 +301,7 @@ namespace TraktNET
             typeof(TraktPersonShowCreditsCastItem),
             typeof(TraktPersonShowCreditsCrew),
             typeof(TraktPersonShowCreditsCrewItem),
+            typeof(TraktPersonShowEpisodeCredit),
             typeof(TraktPersonSocialIDs),
             typeof(TraktRecentlyUpdatedPerson)
         });
@@ -300,6 +313,9 @@ namespace TraktNET
 
         private static readonly FrozenSet<Type> s_recommendationsJsonTypes = FrozenSet.ToFrozenSet(new[]
         {
+            typeof(TraktAnticipatedMediaRecommendation),
+            typeof(TraktAnticipatedMovieRecommendation),
+            typeof(TraktAnticipatedShowRecommendation),
             typeof(TraktFavoritedBy),
             typeof(TraktRecommendedMovie),
             typeof(TraktRecommendedShow)
@@ -313,6 +329,8 @@ namespace TraktNET
             typeof(TraktPostResponseNotFoundPerson),
             typeof(TraktPostResponseNotFoundSeason),
             typeof(TraktPostResponseNotFoundShow),
+            typeof(TraktPostResponseNotFoundShowSeason),
+            typeof(TraktPostResponseNotFoundShowEpisode),
             typeof(TraktPostResponseNotFoundUser)
         });
 
@@ -350,7 +368,6 @@ namespace TraktNET
         private static readonly FrozenSet<Type> s_showsJsonTypes = FrozenSet.ToFrozenSet(new[]
         {
             typeof(TraktCollectionShow),
-            typeof(TraktHotShow),
             typeof(TraktMostAnticipatedShow),
             typeof(TraktMostCollectedShow),
             typeof(TraktMostFavoritedShow),
@@ -372,7 +389,6 @@ namespace TraktNET
             typeof(TraktShowStats),
             typeof(TraktShowTranslation),
             typeof(TraktShowWatchedProgress),
-            typeof(TraktStreamingShow),
             typeof(TraktTrendingShow),
             typeof(TraktUpdatedShow)
         });
@@ -554,7 +570,6 @@ namespace TraktNET
             typeof(TraktUserRemovePostShow),
             typeof(TraktUserRemovePostShowEpisode),
             typeof(TraktUserRemovePostShowSeason),
-            typeof(TraktUserSavedFilter),
             typeof(TraktUserSettings),
             typeof(TraktUserWatchingItem),
             typeof(TraktUserWatchlistLimits),
@@ -581,46 +596,6 @@ namespace TraktNET
             typeof(TraktUserBrowsingProfileMoviesSettings),
             typeof(TraktUserBrowsingSearchSettings),
             typeof(TraktUserBrowsingRecentQuery),
-            typeof(TraktPlexSettings),
-            typeof(TraktPlexConnection),
-            typeof(TraktPlexWebhook),
-            typeof(TraktPlexSync),
-            typeof(TraktPlexSelection),
-            typeof(TraktPlexLibrary),
-            typeof(TraktPlexSyncToggles),
-            typeof(TraktPlexMovieSyncToggles),
-            typeof(TraktPlexShowSyncToggles),
-            typeof(TraktPlexSeasonSyncToggles),
-            typeof(TraktPlexEpisodeSyncToggles),
-            typeof(TraktPlexScrobbler),
-            typeof(TraktPlexScrobblerToggles),
-            typeof(TraktPlexMovieScrobblerToggles),
-            typeof(TraktPlexShowScrobblerToggles),
-            typeof(TraktPlexSeasonScrobblerToggles),
-            typeof(TraktPlexEpisodeScrobblerToggles),
-            typeof(TraktPlexSettingsUpdate),
-            typeof(TraktPlexSyncUpdate),
-            typeof(TraktPlexSyncTogglesUpdate),
-            typeof(TraktPlexMovieSyncTogglesUpdate),
-            typeof(TraktPlexShowSyncTogglesUpdate),
-            typeof(TraktPlexSeasonSyncTogglesUpdate),
-            typeof(TraktPlexEpisodeSyncTogglesUpdate),
-            typeof(TraktPlexScrobblerUpdate),
-            typeof(TraktPlexScrobblerTogglesUpdate),
-            typeof(TraktPlexMovieScrobblerTogglesUpdate),
-            typeof(TraktPlexShowScrobblerTogglesUpdate),
-            typeof(TraktPlexSeasonScrobblerTogglesUpdate),
-            typeof(TraktPlexEpisodeScrobblerTogglesUpdate),
-            typeof(TraktPlexWebhookUpdate),
-            typeof(TraktPlexTriggerSync),
-            typeof(TraktPlexConnectPost),
-            typeof(TraktPlexConnectResponse),
-            typeof(TraktPlexServer),
-            typeof(TraktPlexServersResponse),
-            typeof(TraktPlexServerAccountsAndLibraries),
-            typeof(TraktPlexAccount),
-            typeof(TraktPlexLibraryInfo),
-            typeof(TraktPlexSyncPost),
             typeof(TraktUserAvatarPost),
             typeof(TraktUserAvatarPostUser),
             typeof(TraktUserCoverPost),
@@ -682,6 +657,7 @@ namespace TraktNET
 #else
         private static readonly Dictionary<string, JsonSerializerContext> s_jsonSerializerContexts = new()
         {
+            { AwardsContextCacheKey, new AwardsJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions)) },
             { AuthenticationContextCacheKey, new AuthenticationJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions)) },
             { CalendarsContextCacheKey, new CalendarsJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions)) },
             { CertificationsContextCacheKey, new CertificationsJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions)) },
@@ -715,6 +691,16 @@ namespace TraktNET
             { WatchnowContextCacheKey, new WatchnowJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions)) },
             { YounifyContextCacheKey, new YounifyJsonSerializerContext(new JsonSerializerOptions(Constants.Json.JsonOptions)) }
         };
+
+        private static readonly HashSet<Type> s_awardsJsonTypes = [
+            typeof(TraktAward),
+            typeof(TraktAwardCatalogAward),
+            typeof(TraktAwardCatalogCeremony),
+            typeof(TraktAwardCeremony),
+            typeof(TraktPersonAward),
+            typeof(TraktTitleAward),
+            typeof(TraktUpcomingCeremony)
+        ];
 
         private static readonly HashSet<Type> s_authenticationJsonTypes = [
             typeof(TraktAuthorization),
@@ -821,6 +807,7 @@ namespace TraktNET
             typeof(TraktListIDs),
             typeof(TraktListImages),
             typeof(TraktListItem),
+            typeof(TraktCleanupReason),
             typeof(TraktListItemsReorderPost),
             typeof(TraktListItemsReorderPostResponse),
             typeof(TraktListItemUpdatePost),
@@ -840,7 +827,6 @@ namespace TraktNET
         private static readonly HashSet<Type> s_movieJsonTypes = [
             typeof(TraktBoxOfficeMovie),
             typeof(TraktCollectionMovie),
-            typeof(TraktHotMovie),
             typeof(TraktMostAnticipatedMovie),
             typeof(TraktMostCollectedMovie),
             typeof(TraktMostFavoritedMovie),
@@ -856,7 +842,6 @@ namespace TraktNET
             typeof(TraktMovieSocialIDs),
             typeof(TraktMovieStatistics),
             typeof(TraktMovieTranslation),
-            typeof(TraktStreamingMovie),
             typeof(TraktTrendingMovie),
             typeof(TraktUpdatedMovie)
         ];
@@ -886,6 +871,7 @@ namespace TraktNET
             typeof(TraktPersonShowCreditsCastItem),
             typeof(TraktPersonShowCreditsCrew),
             typeof(TraktPersonShowCreditsCrewItem),
+            typeof(TraktPersonShowEpisodeCredit),
             typeof(TraktPersonSocialIDs),
             typeof(TraktRecentlyUpdatedPerson)
         ];
@@ -895,6 +881,9 @@ namespace TraktNET
         ];
 
         private static readonly HashSet<Type> s_recommendationsJsonTypes = [
+            typeof(TraktAnticipatedMediaRecommendation),
+            typeof(TraktAnticipatedMovieRecommendation),
+            typeof(TraktAnticipatedShowRecommendation),
             typeof(TraktFavoritedBy),
             typeof(TraktRecommendedMovie),
             typeof(TraktRecommendedShow)
@@ -907,6 +896,8 @@ namespace TraktNET
             typeof(TraktPostResponseNotFoundPerson),
             typeof(TraktPostResponseNotFoundSeason),
             typeof(TraktPostResponseNotFoundShow),
+            typeof(TraktPostResponseNotFoundShowSeason),
+            typeof(TraktPostResponseNotFoundShowEpisode),
             typeof(TraktPostResponseNotFoundUser)
         ];
 
@@ -940,7 +931,6 @@ namespace TraktNET
 
         private static readonly HashSet<Type> s_showsJsonTypes = [
             typeof(TraktCollectionShow),
-            typeof(TraktHotShow),
             typeof(TraktMostAnticipatedShow),
             typeof(TraktMostCollectedShow),
             typeof(TraktMostFavoritedShow),
@@ -962,7 +952,6 @@ namespace TraktNET
             typeof(TraktShowStats),
             typeof(TraktShowTranslation),
             typeof(TraktShowWatchedProgress),
-            typeof(TraktStreamingShow),
             typeof(TraktTrendingShow),
             typeof(TraktUpdatedShow)
         ];
@@ -1139,7 +1128,6 @@ namespace TraktNET
             typeof(TraktUserRemovePostShow),
             typeof(TraktUserRemovePostShowEpisode),
             typeof(TraktUserRemovePostShowSeason),
-            typeof(TraktUserSavedFilter),
             typeof(TraktUserSettings),
             typeof(TraktUserWatchingItem),
             typeof(TraktUserWatchlistLimits),
@@ -1166,46 +1154,6 @@ namespace TraktNET
             typeof(TraktUserBrowsingProfileMoviesSettings),
             typeof(TraktUserBrowsingSearchSettings),
             typeof(TraktUserBrowsingRecentQuery),
-            typeof(TraktPlexSettings),
-            typeof(TraktPlexConnection),
-            typeof(TraktPlexWebhook),
-            typeof(TraktPlexSync),
-            typeof(TraktPlexSelection),
-            typeof(TraktPlexLibrary),
-            typeof(TraktPlexSyncToggles),
-            typeof(TraktPlexMovieSyncToggles),
-            typeof(TraktPlexShowSyncToggles),
-            typeof(TraktPlexSeasonSyncToggles),
-            typeof(TraktPlexEpisodeSyncToggles),
-            typeof(TraktPlexScrobbler),
-            typeof(TraktPlexScrobblerToggles),
-            typeof(TraktPlexMovieScrobblerToggles),
-            typeof(TraktPlexShowScrobblerToggles),
-            typeof(TraktPlexSeasonScrobblerToggles),
-            typeof(TraktPlexEpisodeScrobblerToggles),
-            typeof(TraktPlexSettingsUpdate),
-            typeof(TraktPlexSyncUpdate),
-            typeof(TraktPlexSyncTogglesUpdate),
-            typeof(TraktPlexMovieSyncTogglesUpdate),
-            typeof(TraktPlexShowSyncTogglesUpdate),
-            typeof(TraktPlexSeasonSyncTogglesUpdate),
-            typeof(TraktPlexEpisodeSyncTogglesUpdate),
-            typeof(TraktPlexScrobblerUpdate),
-            typeof(TraktPlexScrobblerTogglesUpdate),
-            typeof(TraktPlexMovieScrobblerTogglesUpdate),
-            typeof(TraktPlexShowScrobblerTogglesUpdate),
-            typeof(TraktPlexSeasonScrobblerTogglesUpdate),
-            typeof(TraktPlexEpisodeScrobblerTogglesUpdate),
-            typeof(TraktPlexWebhookUpdate),
-            typeof(TraktPlexTriggerSync),
-            typeof(TraktPlexConnectPost),
-            typeof(TraktPlexConnectResponse),
-            typeof(TraktPlexServer),
-            typeof(TraktPlexServersResponse),
-            typeof(TraktPlexServerAccountsAndLibraries),
-            typeof(TraktPlexAccount),
-            typeof(TraktPlexLibraryInfo),
-            typeof(TraktPlexSyncPost),
             typeof(TraktUserAvatarPost),
             typeof(TraktUserAvatarPostUser),
             typeof(TraktUserCoverPost),
@@ -1265,6 +1213,7 @@ namespace TraktNET
         // Order matters: a type registered in multiple sets resolves to the first matching context.
         private static readonly (IReadOnlySet<Type> JsonTypes, string ContextCacheKey)[] s_contextLookup =
         [
+            (s_awardsJsonTypes, AwardsContextCacheKey),
             (s_authenticationJsonTypes, AuthenticationContextCacheKey),
             (s_calendarssJsonTypes, CalendarsContextCacheKey),
             (s_certificationsJsonTypes, CertificationsContextCacheKey),

@@ -25,6 +25,8 @@ namespace TraktNET
     [JsonSerializable(typeof(TraktSmartListPostResponse))]
     [JsonSerializable(typeof(TraktListStaleOrigin))]
     [JsonSerializable(typeof(IReadOnlyList<TraktListStaleOrigin>))]
+    [JsonSerializable(typeof(TraktCleanupReason))]
+    [JsonSerializable(typeof(IReadOnlyList<TraktCleanupReason>))]
     public sealed partial class ListsJsonSerializerContext : JsonSerializerContext
     {
     }

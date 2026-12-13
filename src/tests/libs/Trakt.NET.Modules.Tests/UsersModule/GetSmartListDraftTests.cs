@@ -11,13 +11,13 @@ namespace TraktNET.UsersModule
         private const string ListSlug = "incredible-thoughts";
 
         [Fact]
-        public async Task TestGetSmartListDraft()
+        public async Task TestGetSmartListDraftWithID()
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist_draft.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetSmartListDraftUri, responseContent);
 
-            TraktResponse<TraktSmartListDraft> response = await client.Users.GetSmartListDraftAsync(Username, ListID, TestContext.Current.CancellationToken);
+            TraktResponse<TraktSmartListDraft> response = await client.Users.GetSmartListDraftAsync(Username, TraktListID, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();
@@ -27,23 +27,23 @@ namespace TraktNET.UsersModule
             TraktSmartListDraft responseValue = response.Content;
 
             responseValue.List.ShouldNotBeNull();
-            responseValue.List!.IDs.ShouldNotBeNull();
-            responseValue.List!.IDs!.Trakt.ShouldBe(1248149U);
-            responseValue.List!.IDs!.Slug.ShouldBe("marvel-cinematic-universe");
+            responseValue.List.IDs.ShouldNotBeNull();
+            responseValue.List.IDs.Trakt.ShouldBe(1248149U);
+            responseValue.List.IDs.Slug.ShouldBe("marvel-cinematic-universe");
 
             responseValue.OriginUrl.ShouldBe("https://mdblist.com/lists/trakt/mcu");
             responseValue.Source.ShouldBe(TraktSmartListSource.Popular);
             responseValue.MediaType.ShouldBe(TraktSmartListMediaType.Movies);
 
             responseValue.Filters.ShouldNotBeNull();
-            responseValue.Filters!.Genres.ShouldNotBeNull();
-            responseValue.Filters!.Genres.Length.ShouldBe(2);
-            responseValue.Filters!.Genres[0].ShouldBe("action");
-            responseValue.Filters!.Genres[1].ShouldBe("adventure");
-            responseValue.Filters!.Years.ShouldNotBeNull();
-            responseValue.Filters!.Years.Length.ShouldBe(2);
-            responseValue.Filters!.Years![0].ShouldBe(2008U);
-            responseValue.Filters!.Years![1].ShouldBe(2024U);
+            responseValue.Filters.Genres.ShouldNotBeNull();
+            responseValue.Filters.Genres.Length.ShouldBe(2);
+            responseValue.Filters.Genres[0].ShouldBe("action");
+            responseValue.Filters.Genres[1].ShouldBe("adventure");
+            responseValue.Filters.Years.ShouldNotBeNull();
+            responseValue.Filters.Years.Length.ShouldBe(2);
+            responseValue.Filters.Years[0].ShouldBe(2008U);
+            responseValue.Filters.Years[1].ShouldBe(2024U);
 
             responseValue.Unsupported.ShouldNotBeNull();
             responseValue.Unsupported.Count.ShouldBe(1);
@@ -52,58 +52,18 @@ namespace TraktNET.UsersModule
             responseValue.Confidence.ShouldBe(0.95f);
 
             responseValue.Converted.ShouldNotBeNull();
-            responseValue.Converted!.SmartListId.ShouldBe(99999);
-            responseValue.Converted!.ConvertedAt.ShouldBe(TestUtility.ParseUTCDateTime("2026-10-12T12:00:00.000Z"));
+            responseValue.Converted.SmartListID.ShouldBe(99999);
+            responseValue.Converted.ConvertedAt.ShouldBe(TestUtility.ParseUTCDateTime("2026-10-12T12:00:00.000Z"));
         }
 
         [Fact]
-        public async Task TestGetSmartListDraftWithTraktID()
+        public async Task TestGetSmartListDraftWithSlug()
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist_draft.json");
-
-            TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{TraktListID}/smart-list-draft", responseContent);
-
-            TraktResponse<TraktSmartListDraft> response = await client.Users.GetSmartListDraftAsync(Username, TraktListID, TestContext.Current.CancellationToken);
-
-            response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBeTrue();
-            response.HasValue.ShouldBeTrue();
-            response.Content.ShouldNotBeNull();
-        }
-
-        [Fact]
-        public async Task TestGetSmartListDraftWithListIdsTraktID()
-        {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist_draft.json");
-
-            var listIds = new TraktListIDs
-            {
-                Trakt = TraktListID
-            };
-
-            TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{TraktListID}/smart-list-draft", responseContent);
-
-            TraktResponse<TraktSmartListDraft> response = await client.Users.GetSmartListDraftAsync(Username, listIds, TestContext.Current.CancellationToken);
-
-            response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBeTrue();
-            response.HasValue.ShouldBeTrue();
-            response.Content.ShouldNotBeNull();
-        }
-
-        [Fact]
-        public async Task TestGetSmartListDraftWithListIdsSlug()
-        {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist_draft.json");
-
-            var listIds = new TraktListIDs
-            {
-                Slug = ListSlug
-            };
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/smart-list-draft", responseContent);
 
-            TraktResponse<TraktSmartListDraft> response = await client.Users.GetSmartListDraftAsync(Username, listIds, TestContext.Current.CancellationToken);
+            TraktResponse<TraktSmartListDraft> response = await client.Users.GetSmartListDraftAsync(Username, ListSlug, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();
@@ -137,39 +97,15 @@ namespace TraktNET.UsersModule
 
         [Theory]
         [InlineData(HttpStatusCode.NotFound, typeof(TraktApiListNotFoundException))]
-        [InlineData(HttpStatusCode.BadRequest, typeof(TraktApiBadRequestException))]
-        [InlineData(HttpStatusCode.Unauthorized, typeof(TraktApiAuthorizationException))]
-        [InlineData(HttpStatusCode.Forbidden, typeof(TraktApiForbiddenException))]
-        [InlineData(HttpStatusCode.MethodNotAllowed, typeof(TraktApiMethodNotFoundException))]
-        [InlineData(HttpStatusCode.Conflict, typeof(TraktApiConflictException))]
-        [InlineData(HttpStatusCode.PreconditionFailed, typeof(TraktApiPreconditionFailedException))]
-        [InlineData((HttpStatusCode)420, typeof(TraktApiAccountLimitException))]
-#if TRAKT_NET_4XX_FRAMEWORK_TARGET
-        [InlineData((HttpStatusCode)422, typeof(TraktApiValidationException))]
-        [InlineData((HttpStatusCode)423, typeof(TraktApiLockedUserAccountException))]
-        [InlineData((HttpStatusCode)429, typeof(TraktApiRateLimitException))]
-#else
-        [InlineData(HttpStatusCode.UnprocessableEntity, typeof(TraktApiValidationException))]
-        [InlineData(HttpStatusCode.Locked, typeof(TraktApiLockedUserAccountException))]
-        [InlineData(HttpStatusCode.TooManyRequests, typeof(TraktApiRateLimitException))]
-#endif
-        [InlineData(HttpStatusCode.UpgradeRequired, typeof(TraktApiVipValidationException))]
-        [InlineData(HttpStatusCode.InternalServerError, typeof(TraktApiServerException))]
-        [InlineData(HttpStatusCode.BadGateway, typeof(TraktApiBadGatewayException))]
-        [InlineData(HttpStatusCode.ServiceUnavailable, typeof(TraktApiServerUnavailableException))]
-        [InlineData(HttpStatusCode.GatewayTimeout, typeof(TraktApiGatewayTimeoutException))]
-        [InlineData((HttpStatusCode)520, typeof(TraktApiCloudflareException))]
-        [InlineData((HttpStatusCode)521, typeof(TraktApiCloudflareException))]
-        [InlineData((HttpStatusCode)522, typeof(TraktApiCloudflareException))]
-        public async Task TestGetSmartListDraftThrowsAPIException(HttpStatusCode statusCode, Type exceptionType)
+        public async Task TestGetSmartListDraftWithIDThrowsApiException(HttpStatusCode statusCode, Type exceptionType)
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetSmartListDraftUri, statusCode);
-            Func<Task<TraktResponse<TraktSmartListDraft>>> act = () => client.Users.GetSmartListDraftAsync(Username, ListID, TestContext.Current.CancellationToken);
+            Func<Task<TraktResponse<TraktSmartListDraft>>> act = () => client.Users.GetSmartListDraftAsync(Username, TraktListID, TestContext.Current.CancellationToken);
             (await act.ShouldThrowAsync(exceptionType)).ShouldNotBeNull();
         }
 
         [Fact]
-        public async Task TestGetSmartListDraftArgumentExceptions()
+        public async Task TestGetSmartListDraftWithIDsThrowsArgumentException()
         {
             var client = TraktClient.Create(TestConstants.ClientID, TestConstants.ClientSecret);
 

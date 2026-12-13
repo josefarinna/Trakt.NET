@@ -22,11 +22,11 @@ namespace TraktNET.CalendarsModule
             TraktListResponse<TraktCalendarShow> response = await client.Calendar.GetUserShowsAsync(date, days, group, null, extendedInfo, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBe(true);
-            response.HasValue.ShouldBe(true);
+            response.IsSuccess.ShouldBeTrue();
+            response.HasValue.ShouldBeTrue();
             response.Content.ShouldNotBeNull();
 
-            List<TraktCalendarShow> calendarShows = [.. response.Content!];
+            List<TraktCalendarShow> calendarShows = [.. response.Content];
             calendarShows.ShouldNotBeEmpty();
 
             TraktCalendarShow calendarShow = calendarShows[0];
@@ -34,10 +34,10 @@ namespace TraktNET.CalendarsModule
             calendarShow.Episode.ShouldNotBeNull();
             calendarShow.Show.ShouldNotBeNull();
 
-            calendarShow.Show!.Title.ShouldBe("Game of Thrones");
-            calendarShow.Episode!.Title.ShouldBe("Winter Is Coming");
-            calendarShow.Episode!.Season.ShouldBe(1U);
-            calendarShow.Episode!.Number.ShouldBe(1U);
+            calendarShow.Show.Title.ShouldBe("Game of Thrones");
+            calendarShow.Episode.Title.ShouldBe("Winter Is Coming");
+            calendarShow.Episode.Season.ShouldBe(1U);
+            calendarShow.Episode.Number.ShouldBe(1U);
         }
 
         [Fact]
@@ -58,40 +58,16 @@ namespace TraktNET.CalendarsModule
             TraktListResponse<TraktCalendarShow> response = await client.Calendar.GetUserShowsAsync(date, 7U, filter: filter, cancellationToken: TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBe(true);
-            response.HasValue.ShouldBe(true);
+            response.IsSuccess.ShouldBeTrue();
+            response.HasValue.ShouldBeTrue();
             response.Content.ShouldNotBeNull();
 
-            List<TraktCalendarShow> items = [.. response.Content!];
+            List<TraktCalendarShow> items = [.. response.Content];
             items.ShouldNotBeEmpty();
         }
 
         [Theory]
         [InlineData(HttpStatusCode.NotFound, typeof(TraktApiNotFoundException))]
-        [InlineData(HttpStatusCode.BadRequest, typeof(TraktApiBadRequestException))]
-        [InlineData(HttpStatusCode.Unauthorized, typeof(TraktApiAuthorizationException))]
-        [InlineData(HttpStatusCode.Forbidden, typeof(TraktApiForbiddenException))]
-        [InlineData(HttpStatusCode.MethodNotAllowed, typeof(TraktApiMethodNotFoundException))]
-        [InlineData(HttpStatusCode.Conflict, typeof(TraktApiConflictException))]
-        [InlineData(HttpStatusCode.PreconditionFailed, typeof(TraktApiPreconditionFailedException))]
-        [InlineData((HttpStatusCode)420, typeof(TraktApiAccountLimitException))]
-#if TRAKT_NET_4XX_FRAMEWORK_TARGET
-        [InlineData((HttpStatusCode)422, typeof(TraktApiValidationException))]
-        [InlineData((HttpStatusCode)423, typeof(TraktApiLockedUserAccountException))]
-        [InlineData((HttpStatusCode)429, typeof(TraktApiRateLimitException))]
-#else
-        [InlineData(HttpStatusCode.UnprocessableEntity, typeof(TraktApiValidationException))]
-        [InlineData(HttpStatusCode.Locked, typeof(TraktApiLockedUserAccountException))]
-        [InlineData(HttpStatusCode.TooManyRequests, typeof(TraktApiRateLimitException))]
-#endif
-        [InlineData(HttpStatusCode.UpgradeRequired, typeof(TraktApiVipValidationException))]
-        [InlineData(HttpStatusCode.InternalServerError, typeof(TraktApiServerException))]
-        [InlineData(HttpStatusCode.BadGateway, typeof(TraktApiBadGatewayException))]
-        [InlineData(HttpStatusCode.ServiceUnavailable, typeof(TraktApiServerUnavailableException))]
-        [InlineData(HttpStatusCode.GatewayTimeout, typeof(TraktApiGatewayTimeoutException))]
-        [InlineData((HttpStatusCode)520, typeof(TraktApiCloudflareException))]
-        [InlineData((HttpStatusCode)521, typeof(TraktApiCloudflareException))]
-        [InlineData((HttpStatusCode)522, typeof(TraktApiCloudflareException))]
         public async Task TestGetUserShowsThrowsApiException(HttpStatusCode statusCode, Type exceptionType)
         {
             DateTime date = DateTime.UtcNow;

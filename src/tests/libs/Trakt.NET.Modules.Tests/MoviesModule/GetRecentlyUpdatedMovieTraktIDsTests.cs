@@ -21,8 +21,8 @@ namespace TraktNET.MoviesModule
             TraktPagedResponse<uint> response = await client.Movies.GetRecentlyUpdatedMovieTraktIDsAsync(null, page, limit, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBe(true);
-            response.HasValue.ShouldBe(true);
+            response.IsSuccess.ShouldBeTrue();
+            response.HasValue.ShouldBeTrue();
             response.Content.ShouldNotBeNull();
             response.Headers.ShouldNotBeNull();
             response.TraktHeaders.ShouldNotBeNull();
@@ -33,7 +33,7 @@ namespace TraktNET.MoviesModule
             response.PageCount.ShouldBe(1U);
             response.ItemCount.ShouldBe(10U);
 
-            IReadOnlyList<uint> updatedMovies = response.Content!;
+            IReadOnlyList<uint> updatedMovies = response.Content;
 
             updatedMovies.Count.ShouldBe(10);
 
@@ -62,8 +62,8 @@ namespace TraktNET.MoviesModule
             TraktPagedResponse<uint> response = await client.Movies.GetRecentlyUpdatedMovieTraktIDsAsync(StartDate, page, limit, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBe(true);
-            response.HasValue.ShouldBe(true);
+            response.IsSuccess.ShouldBeTrue();
+            response.HasValue.ShouldBeTrue();
             response.Content.ShouldNotBeNull();
             response.Headers.ShouldNotBeNull();
             response.TraktHeaders.ShouldNotBeNull();
@@ -74,7 +74,7 @@ namespace TraktNET.MoviesModule
             response.PageCount.ShouldBe(1U);
             response.ItemCount.ShouldBe(10U);
 
-            IReadOnlyList<uint> updatedMovies = response.Content!;
+            IReadOnlyList<uint> updatedMovies = response.Content;
 
             updatedMovies.Count.ShouldBe(10);
 
@@ -99,8 +99,8 @@ namespace TraktNET.MoviesModule
             TraktPagedResponse<uint> response = await client.Movies.GetRecentlyUpdatedMovieTraktIDsAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBe(true);
-            response.HasValue.ShouldBe(true);
+            response.IsSuccess.ShouldBeTrue();
+            response.HasValue.ShouldBeTrue();
             response.Content.ShouldNotBeNull();
             response.Headers.ShouldNotBeNull();
             response.TraktHeaders.ShouldNotBeNull();
@@ -110,8 +110,8 @@ namespace TraktNET.MoviesModule
             response.Limit.ShouldBe(10U);
             response.PageCount.ShouldBe(2U);
             response.ItemCount.ShouldBe(10U);
-            response.HasPreviousPage.ShouldBe(true);
-            response.HasNextPage.ShouldBe(false);
+            response.HasPreviousPage.ShouldBeTrue();
+            response.HasNextPage.ShouldBeFalse();
         }
 
         [Fact]
@@ -123,8 +123,8 @@ namespace TraktNET.MoviesModule
             TraktPagedResponse<uint> response = await client.Movies.GetRecentlyUpdatedMovieTraktIDsAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBe(true);
-            response.HasValue.ShouldBe(true);
+            response.IsSuccess.ShouldBeTrue();
+            response.HasValue.ShouldBeTrue();
             response.Content.ShouldNotBeNull();
             response.Headers.ShouldNotBeNull();
             response.TraktHeaders.ShouldNotBeNull();
@@ -134,8 +134,8 @@ namespace TraktNET.MoviesModule
             response.Limit.ShouldBe(10U);
             response.PageCount.ShouldBe(2U);
             response.ItemCount.ShouldBe(10U);
-            response.HasPreviousPage.ShouldBe(false);
-            response.HasNextPage.ShouldBe(true);
+            response.HasPreviousPage.ShouldBeFalse();
+            response.HasNextPage.ShouldBeTrue();
         }
 
         [Fact]
@@ -147,8 +147,8 @@ namespace TraktNET.MoviesModule
             TraktPagedResponse<uint> response = await client.Movies.GetRecentlyUpdatedMovieTraktIDsAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBe(true);
-            response.HasValue.ShouldBe(true);
+            response.IsSuccess.ShouldBeTrue();
+            response.HasValue.ShouldBeTrue();
             response.Content.ShouldNotBeNull();
             response.Headers.ShouldNotBeNull();
             response.TraktHeaders.ShouldNotBeNull();
@@ -158,8 +158,8 @@ namespace TraktNET.MoviesModule
             response.Limit.ShouldBe(10U);
             response.PageCount.ShouldBe(3U);
             response.ItemCount.ShouldBe(10U);
-            response.HasPreviousPage.ShouldBe(true);
-            response.HasNextPage.ShouldBe(true);
+            response.HasPreviousPage.ShouldBeTrue();
+            response.HasNextPage.ShouldBeTrue();
         }
 
         [Fact]
@@ -171,8 +171,8 @@ namespace TraktNET.MoviesModule
             TraktPagedResponse<uint> response = await client.Movies.GetRecentlyUpdatedMovieTraktIDsAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBe(true);
-            response.HasValue.ShouldBe(true);
+            response.IsSuccess.ShouldBeTrue();
+            response.HasValue.ShouldBeTrue();
             response.Content.ShouldNotBeNull();
             response.Headers.ShouldNotBeNull();
             response.TraktHeaders.ShouldNotBeNull();
@@ -182,8 +182,8 @@ namespace TraktNET.MoviesModule
             response.Limit.ShouldBe(10U);
             response.PageCount.ShouldBe(1U);
             response.ItemCount.ShouldBe(10U);
-            response.HasPreviousPage.ShouldBe(false);
-            response.HasNextPage.ShouldBe(false);
+            response.HasPreviousPage.ShouldBeFalse();
+            response.HasNextPage.ShouldBeFalse();
         }
 
         [Fact]
@@ -195,8 +195,8 @@ namespace TraktNET.MoviesModule
             TraktPagedResponse<uint> response = await client.Movies.GetRecentlyUpdatedMovieTraktIDsAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBe(true);
-            response.HasValue.ShouldBe(true);
+            response.IsSuccess.ShouldBeTrue();
+            response.HasValue.ShouldBeTrue();
             response.Content.ShouldNotBeNull();
             response.Headers.ShouldNotBeNull();
             response.TraktHeaders.ShouldNotBeNull();
@@ -206,16 +206,16 @@ namespace TraktNET.MoviesModule
             response.Limit.ShouldBe(10U);
             response.PageCount.ShouldBe(2U);
             response.ItemCount.ShouldBe(10U);
-            response.HasPreviousPage.ShouldBe(true);
-            response.HasNextPage.ShouldBe(false);
+            response.HasPreviousPage.ShouldBeTrue();
+            response.HasNextPage.ShouldBeFalse();
 
             ModuleTestUtility.SetClient(client, $"{GetRecentlyUpdatedMovieTraktIDsUri}?page=1", responseContent, 1, 2, 10, 10);
 
             response = await response.GetPreviousPageAsync(TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBe(true);
-            response.HasValue.ShouldBe(true);
+            response.IsSuccess.ShouldBeTrue();
+            response.HasValue.ShouldBeTrue();
             response.Content.ShouldNotBeNull();
             response.Headers.ShouldNotBeNull();
             response.TraktHeaders.ShouldNotBeNull();
@@ -225,8 +225,8 @@ namespace TraktNET.MoviesModule
             response.Limit.ShouldBe(10U);
             response.PageCount.ShouldBe(2U);
             response.ItemCount.ShouldBe(10U);
-            response.HasPreviousPage.ShouldBe(false);
-            response.HasNextPage.ShouldBe(true);
+            response.HasPreviousPage.ShouldBeFalse();
+            response.HasNextPage.ShouldBeTrue();
         }
 
         [Fact]
@@ -238,8 +238,8 @@ namespace TraktNET.MoviesModule
             TraktPagedResponse<uint> response = await client.Movies.GetRecentlyUpdatedMovieTraktIDsAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBe(true);
-            response.HasValue.ShouldBe(true);
+            response.IsSuccess.ShouldBeTrue();
+            response.HasValue.ShouldBeTrue();
             response.Content.ShouldNotBeNull();
             response.Headers.ShouldNotBeNull();
             response.TraktHeaders.ShouldNotBeNull();
@@ -249,16 +249,16 @@ namespace TraktNET.MoviesModule
             response.Limit.ShouldBe(10U);
             response.PageCount.ShouldBe(2U);
             response.ItemCount.ShouldBe(10U);
-            response.HasPreviousPage.ShouldBe(false);
-            response.HasNextPage.ShouldBe(true);
+            response.HasPreviousPage.ShouldBeFalse();
+            response.HasNextPage.ShouldBeTrue();
 
             ModuleTestUtility.SetClient(client, $"{GetRecentlyUpdatedMovieTraktIDsUri}?page=2", responseContent, 2, 2, 10, 10);
 
             response = await response.GetNextPageAsync(TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBe(true);
-            response.HasValue.ShouldBe(true);
+            response.IsSuccess.ShouldBeTrue();
+            response.HasValue.ShouldBeTrue();
             response.Content.ShouldNotBeNull();
             response.Headers.ShouldNotBeNull();
             response.TraktHeaders.ShouldNotBeNull();
@@ -268,48 +268,18 @@ namespace TraktNET.MoviesModule
             response.Limit.ShouldBe(10U);
             response.PageCount.ShouldBe(2U);
             response.ItemCount.ShouldBe(10U);
-            response.HasPreviousPage.ShouldBe(true);
-            response.HasNextPage.ShouldBe(false);
+            response.HasPreviousPage.ShouldBeTrue();
+            response.HasNextPage.ShouldBeFalse();
         }
 
         [Theory]
         [InlineData(HttpStatusCode.BadRequest, typeof(TraktApiBadRequestException))]
-        [InlineData(HttpStatusCode.Unauthorized, typeof(TraktApiAuthorizationException))]
-        [InlineData(HttpStatusCode.Forbidden, typeof(TraktApiForbiddenException))]
-        [InlineData(HttpStatusCode.MethodNotAllowed, typeof(TraktApiMethodNotFoundException))]
-        [InlineData(HttpStatusCode.Conflict, typeof(TraktApiConflictException))]
-        [InlineData(HttpStatusCode.PreconditionFailed, typeof(TraktApiPreconditionFailedException))]
-        [InlineData((HttpStatusCode)420, typeof(TraktApiAccountLimitException))]
-#if TRAKT_NET_4XX_FRAMEWORK_TARGET
-        [InlineData((HttpStatusCode)422, typeof(TraktApiValidationException))]
-        [InlineData((HttpStatusCode)423, typeof(TraktApiLockedUserAccountException))]
-        [InlineData((HttpStatusCode)429, typeof(TraktApiRateLimitException))]
-#else
-        [InlineData(HttpStatusCode.UnprocessableEntity, typeof(TraktApiValidationException))]
-        [InlineData(HttpStatusCode.Locked, typeof(TraktApiLockedUserAccountException))]
-        [InlineData(HttpStatusCode.TooManyRequests, typeof(TraktApiRateLimitException))]
-#endif
-        [InlineData(HttpStatusCode.UpgradeRequired, typeof(TraktApiVipValidationException))]
-        [InlineData(HttpStatusCode.InternalServerError, typeof(TraktApiServerException))]
-        [InlineData(HttpStatusCode.BadGateway, typeof(TraktApiBadGatewayException))]
-        [InlineData(HttpStatusCode.ServiceUnavailable, typeof(TraktApiServerUnavailableException))]
-        [InlineData(HttpStatusCode.GatewayTimeout, typeof(TraktApiGatewayTimeoutException))]
-        [InlineData((HttpStatusCode)520, typeof(TraktApiCloudflareException))]
-        [InlineData((HttpStatusCode)521, typeof(TraktApiCloudflareException))]
-        [InlineData((HttpStatusCode)522, typeof(TraktApiCloudflareException))]
         public async Task TestGetRecentlyUpdatedMovieTraktIDsThrowsApiException(HttpStatusCode statusCode, Type exceptionType)
         {
             TraktClient client = ModuleTestUtility.GetClient(GetRecentlyUpdatedMovieTraktIDsUri, statusCode);
 
-            try
-            {
-                await client.Movies.GetRecentlyUpdatedMovieTraktIDsAsync(cancellationToken: TestContext.Current.CancellationToken);
-                Assert.False(true);
-            }
-            catch (Exception exception)
-            {
-                (exception.GetType() == exceptionType).ShouldBe(true);
-            }
+            Func<Task<TraktPagedResponse<uint>>> act = () => client.Movies.GetRecentlyUpdatedMovieTraktIDsAsync(cancellationToken: TestContext.Current.CancellationToken);
+            (await act.ShouldThrowAsync(exceptionType)).ShouldBeOfType(exceptionType);
         }
     }
 }

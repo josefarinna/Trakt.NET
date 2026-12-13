@@ -30,7 +30,8 @@ namespace TraktNET
                 IsVIPUser = GetBoolHeaderValue(responseHeaders, Constants.ResponseHeaders.HEADER_VIP_USER),
                 AccountLimit = GetUIntHeaderValue(responseHeaders, Constants.ResponseHeaders.HEADER_ACCOUNT_LIMIT),
                 IsAccountLocked = GetBoolHeaderValue(responseHeaders, Constants.ResponseHeaders.HEADER_ACCOUNT_LOCKED),
-                IsAccountDeactivated = GetBoolHeaderValue(responseHeaders, Constants.ResponseHeaders.HEADER_ACCOUNT_DEACTIVATED)
+                IsAccountDeactivated = GetBoolHeaderValue(responseHeaders, Constants.ResponseHeaders.HEADER_ACCOUNT_DEACTIVATED),
+                ListTotalRuntime = GetUIntHeaderValue(responseHeaders, Constants.ResponseHeaders.HEADER_LIST_TOTAL_RUNTIME)
             };
 
             return headers;

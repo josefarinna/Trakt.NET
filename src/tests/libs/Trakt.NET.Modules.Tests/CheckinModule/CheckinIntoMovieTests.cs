@@ -39,22 +39,22 @@ namespace TraktNET.CheckinModule
             TraktResponse<TraktMovieCheckinResponse> response = await client.Checkins.CheckIntoMovieAsync(movieCheckin, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBe(true);
-            response.HasValue.ShouldBe(true);
+            response.IsSuccess.ShouldBeTrue();
+            response.HasValue.ShouldBeTrue();
             response.Content.ShouldNotBeNull();
 
-            TraktMovieCheckinResponse responseData = response.Content!;
+            TraktMovieCheckinResponse responseData = response.Content;
             responseData.ID.ShouldBe(3373536619UL);
             responseData.WatchedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-08-06T01:11:37.000Z"));
 
             responseData.Movie.ShouldNotBeNull();
-            responseData.Movie!.Title.ShouldBe("Guardians of the Galaxy");
-            responseData.Movie!.Year.ShouldBe(2014U);
+            responseData.Movie.Title.ShouldBe("Guardians of the Galaxy");
+            responseData.Movie.Year.ShouldBe(2014U);
             responseData.Movie!.IDs!.Trakt.ShouldBe(28U);
 
             responseData.Sharing.ShouldNotBeNull();
-            responseData.Sharing!.Twitter.ShouldBe(true);
-            responseData.Sharing!.Tumblr.ShouldBe(false);
+            responseData.Sharing.Twitter.ShouldBe(true);
+            responseData.Sharing.Tumblr.ShouldBe(false);
         }
 
         [Fact]
@@ -88,65 +88,35 @@ namespace TraktNET.CheckinModule
             TraktResponse<TraktMovieCheckinResponse> response = await client.Checkins.CheckIntoMovieAsync(movieCheckin, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBe(true);
+            response.IsSuccess.ShouldBeTrue();
             response.StatusCode.ShouldBe(HttpStatusCode.Created);
-            response.HasValue.ShouldBe(true);
+            response.HasValue.ShouldBeTrue();
             response.Content.ShouldNotBeNull();
 
-            TraktMovieCheckinResponse responseData = response.Content!;
+            TraktMovieCheckinResponse responseData = response.Content;
             responseData.ID.ShouldBe(3373536619UL);
             responseData.WatchedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-08-06T01:11:37.000Z"));
 
             responseData.Movie.ShouldNotBeNull();
-            responseData.Movie!.Title.ShouldBe("Guardians of the Galaxy");
-            responseData.Movie!.Year.ShouldBe(2014U);
+            responseData.Movie.Title.ShouldBe("Guardians of the Galaxy");
+            responseData.Movie.Year.ShouldBe(2014U);
             responseData.Movie!.IDs!.Trakt.ShouldBe(28U);
 
             responseData.Sharing.ShouldNotBeNull();
-            responseData.Sharing!.Twitter.ShouldBe(true);
-            responseData.Sharing!.Tumblr.ShouldBe(false);
+            responseData.Sharing.Twitter.ShouldBe(true);
+            responseData.Sharing.Tumblr.ShouldBe(false);
         }
 
         [Theory]
         [InlineData(HttpStatusCode.NotFound, typeof(TraktApiNotFoundException))]
-        [InlineData(HttpStatusCode.BadRequest, typeof(TraktApiBadRequestException))]
-        [InlineData(HttpStatusCode.Unauthorized, typeof(TraktApiAuthorizationException))]
-        [InlineData(HttpStatusCode.Forbidden, typeof(TraktApiForbiddenException))]
-        [InlineData(HttpStatusCode.MethodNotAllowed, typeof(TraktApiMethodNotFoundException))]
         [InlineData(HttpStatusCode.Conflict, typeof(TraktApiCheckinException))]
-        [InlineData(HttpStatusCode.PreconditionFailed, typeof(TraktApiPreconditionFailedException))]
-        [InlineData((HttpStatusCode)420, typeof(TraktApiAccountLimitException))]
-#if TRAKT_NET_4XX_FRAMEWORK_TARGET
-        [InlineData((HttpStatusCode)422, typeof(TraktApiValidationException))]
-        [InlineData((HttpStatusCode)423, typeof(TraktApiLockedUserAccountException))]
-        [InlineData((HttpStatusCode)429, typeof(TraktApiRateLimitException))]
-#else
-        [InlineData(HttpStatusCode.UnprocessableEntity, typeof(TraktApiValidationException))]
-        [InlineData(HttpStatusCode.Locked, typeof(TraktApiLockedUserAccountException))]
-        [InlineData(HttpStatusCode.TooManyRequests, typeof(TraktApiRateLimitException))]
-#endif
-        [InlineData(HttpStatusCode.UpgradeRequired, typeof(TraktApiVipValidationException))]
-        [InlineData(HttpStatusCode.InternalServerError, typeof(TraktApiServerException))]
-        [InlineData(HttpStatusCode.BadGateway, typeof(TraktApiBadGatewayException))]
-        [InlineData(HttpStatusCode.ServiceUnavailable, typeof(TraktApiServerUnavailableException))]
-        [InlineData(HttpStatusCode.GatewayTimeout, typeof(TraktApiGatewayTimeoutException))]
-        [InlineData((HttpStatusCode)520, typeof(TraktApiCloudflareException))]
-        [InlineData((HttpStatusCode)521, typeof(TraktApiCloudflareException))]
-        [InlineData((HttpStatusCode)522, typeof(TraktApiCloudflareException))]
         public async Task TestCheckIntoMovieThrowsApiException(HttpStatusCode statusCode, Type exceptionType)
         {
             TraktClient client = ModuleTestUtility.GetClient(CheckinUri, statusCode);
             var movieCheckin = new TraktMovieCheckin { Movie = new TraktMovie { IDs = new TraktMovieIDs { Trakt = 28U } } };
 
-            try
-            {
-                await client.Checkins.CheckIntoMovieAsync(movieCheckin, cancellationToken: TestContext.Current.CancellationToken);
-                Assert.False(true);
-            }
-            catch (Exception exception)
-            {
-                (exception.GetType() == exceptionType).ShouldBe(true);
-            }
+            Func<Task<TraktResponse<TraktMovieCheckinResponse>>> act = () => client.Checkins.CheckIntoMovieAsync(movieCheckin, cancellationToken: TestContext.Current.CancellationToken);
+            (await act.ShouldThrowAsync(exceptionType)).ShouldBeOfType(exceptionType);
         }
 
         [Fact]

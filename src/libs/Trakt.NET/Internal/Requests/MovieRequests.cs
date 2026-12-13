@@ -16,6 +16,12 @@ namespace TraktNET
         internal override TraktRequestObjectType RequestObjectType => TraktRequestObjectType.Movie;
     }
 
+    [TraktGetRequest("movies/{id!!}/awards")]
+    internal sealed partial class MovieAwardsGetRequest
+    {
+        internal override TraktRequestObjectType RequestObjectType => TraktRequestObjectType.Movie;
+    }
+
     [TraktGetRequest("movies/{id!!}/comments", SupportsExtendedInfo = true, SupportsPagination = true,
         OAuthRequirement = TraktOAuthRequirement.Optional)]
     internal sealed partial class MovieCommentsGetRequest
@@ -122,6 +128,12 @@ namespace TraktNET
         public TraktFilter? Filter { get; set; }
     }
 
+    [TraktGetRequest("movies/recommendations/anticipated", SupportsExtendedInfo = true, SupportsPagination = true,
+        OAuthRequirement = TraktOAuthRequirement.Required)]
+    internal sealed partial class AnticipatedMovieRecommendationsGetRequest
+    {
+    }
+
     [TraktGetRequest("movies/collected", SupportsExtendedInfo = true, SupportsPagination = true)]
     internal sealed partial class MostCollectedMoviesGetRequest
     {
@@ -181,23 +193,6 @@ namespace TraktNET
     {
         [TraktRequestParameter(UseCacheEfficientDateTime = true)]
         internal DateTime? StartDate { get; set; }
-    }
-
-    [TraktGetRequest("movies/streaming", SupportsExtendedInfo = true, SupportsPagination = true)]
-    internal sealed partial class StreamingMoviesGetRequest
-    {
-        [TraktRequestParameter]
-        internal TraktTimePeriod? TimePeriod { get; set; }
-
-        [TraktRequestQuery("filter")]
-        public TraktFilter? Filter { get; set; }
-    }
-
-    [TraktGetRequest("movies/hot", SupportsExtendedInfo = true, SupportsPagination = true)]
-    internal sealed partial class HotMoviesGetRequest
-    {
-        [TraktRequestQuery("filter")]
-        public TraktFilter? Filter { get; set; }
     }
 
     [TraktGetRequest("movies/trending", SupportsExtendedInfo = true, SupportsPagination = true)]

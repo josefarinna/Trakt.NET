@@ -60,33 +60,6 @@ namespace TraktNET.Contexts
         }
 
         [Fact]
-        public void TestTraktContextCreateForSandbox()
-        {
-            var context = TraktContext.CreateForSandbox(ClientID, ClientSecret);
-
-            context.ShouldNotBeNull();
-            context.ShouldBeOfType<TraktSandboxContext>();
-            context.ID.ShouldNotBeNullOrEmpty();
-            context.ClientID.ShouldBe(ClientID);
-            context.ClientSecret.ShouldBe(ClientSecret);
-            context.BaseUri.AbsoluteUri.ShouldBe("https://api-staging.trakt.tv/");
-            context.BaseAuthorizationUri.AbsoluteUri.ShouldBe("https://auth-staging.trakt.tv/");
-        }
-
-        [Fact]
-        public void TestTraktContextCreateForSandboxWithUserAgent()
-        {
-            const string customUserAgent = "CustomUserAgent/1.0";
-            var context = TraktContext.CreateForSandbox(ClientID, ClientSecret, customUserAgent);
-
-            context.ShouldNotBeNull();
-            context.ShouldBeOfType<TraktSandboxContext>();
-            context.ClientID.ShouldBe(ClientID);
-            context.ClientSecret.ShouldBe(ClientSecret);
-            context.UserAgent.ShouldBe(customUserAgent);
-        }
-
-        [Fact]
         public void TestTraktContextInvalidClientID()
         {
             Action act = () => _ = new TraktDefaultContext(string.Empty, ClientSecret, null);

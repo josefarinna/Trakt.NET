@@ -18,6 +18,12 @@ namespace TraktNET
         /// <summary>Gets or sets the list item notes.</summary>
         public string? Notes { get; set; }
 
+        /// <summary>
+        /// Gets or sets up to 2 reasons the item could be removed, returned by watchlists when sorted by
+        /// <see cref="TraktSortBy.Cleanup" />. See also <seealso cref="TraktCleanupReason" />.
+        /// </summary>
+        public IReadOnlyList<TraktCleanupReason>? CleanupReasons { get; set; }
+
         /// <summary>Gets or sets the list item type. See also <seealso cref="TraktListItemType" />.</summary>
         public TraktListItemType Type { get; set; }
 

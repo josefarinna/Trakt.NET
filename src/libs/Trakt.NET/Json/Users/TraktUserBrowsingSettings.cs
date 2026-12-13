@@ -41,9 +41,6 @@ namespace TraktNET
         /// <summary>Gets or sets whether to hide episode type tags.</summary>
         public bool? HideEpisodeTypeTags { get; set; }
 
-        /// <summary>Gets or sets whether to hide unsaved filters prompt.</summary>
-        public bool? HideUnsavedFiltersPrompt { get; set; }
-
         /// <summary>Gets or sets the spoilers settings.</summary>
         public TraktUserBrowsingSpoilersSettings? Spoilers { get; set; }
 

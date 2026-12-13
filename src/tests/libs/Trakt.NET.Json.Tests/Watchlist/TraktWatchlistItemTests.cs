@@ -11,6 +11,7 @@
             watchlistItem.Rank.ShouldBeNull();
             watchlistItem.ListedAt.ShouldBeNull();
             watchlistItem.Notes.ShouldBeNull();
+            watchlistItem.CleanupReasons.ShouldBeNull();
             watchlistItem.Type.ShouldBeNull();
             watchlistItem.Movie.ShouldBeNull();
             watchlistItem.Show.ShouldBeNull();
@@ -437,6 +438,26 @@
             translations[1].Title.ShouldBe("Se acerca el invierno");
             translations[1].Overview.ShouldBe("El Lord Ned Stark está preocupado por los perturbantes reportes de un desertor del Nights Watch; El Rey Robert y los Lannisters llegan a Winterfell; el exiliado Viserys Targaryen forja una nueva y poderosa alianza.");
             translations[1].Language.ShouldBe("es");
+        }
+
+        [Fact]
+        public async Task TestTraktWatchlistItemWithCleanupReasonsFromJson()
+        {
+            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist\\watchlistitemmovie_cleanup.json");
+
+            watchlistItem.ShouldNotBeNull();
+            watchlistItem.ID.ShouldBe(101U);
+            watchlistItem.Rank.ShouldBe(1);
+            watchlistItem.Type.ShouldBe(TraktSyncItemType.Movie);
+            watchlistItem.CleanupReasons.ShouldNotBeNull();
+            watchlistItem.CleanupReasons.Count.ShouldBe(2);
+
+            watchlistItem.CleanupReasons[0].Type.ShouldBe(TraktCleanupReasonType.Age);
+            watchlistItem.CleanupReasons[0].Years.ShouldBe(5U);
+
+            watchlistItem.CleanupReasons[1].Type.ShouldBe(TraktCleanupReasonType.Rating);
+            watchlistItem.CleanupReasons[1].Source.ShouldBe("tmdb");
+            watchlistItem.CleanupReasons[1].Rating.ShouldBe(5.2f);
         }
     }
 }

@@ -65,5 +65,8 @@
 
         /// <summary>The Trakt "X-Account-Deactivated" header.</summary>
         public bool? IsAccountDeactivated { get; internal set; }
+
+        /// <summary>The Trakt "X-List-Total-Runtime" header.</summary>
+        public uint? ListTotalRuntime { get; internal set; }
     }
 }

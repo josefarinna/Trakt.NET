@@ -16,6 +16,12 @@ namespace TraktNET
         internal override TraktRequestObjectType RequestObjectType => TraktRequestObjectType.Show;
     }
 
+    [TraktGetRequest("shows/{id!!}/awards")]
+    internal sealed partial class ShowAwardsGetRequest
+    {
+        internal override TraktRequestObjectType RequestObjectType => TraktRequestObjectType.Show;
+    }
+
     [TraktGetRequest("shows/{id!!}/certifications")]
     internal sealed partial class ShowCertificationsGetRequest
     {
@@ -162,6 +168,12 @@ namespace TraktNET
         public TraktFilter? Filter { get; set; }
     }
 
+    [TraktGetRequest("shows/recommendations/anticipated", SupportsExtendedInfo = true, SupportsPagination = true,
+        OAuthRequirement = TraktOAuthRequirement.Required)]
+    internal sealed partial class AnticipatedShowRecommendationsGetRequest
+    {
+    }
+
     [TraktGetRequest("shows/collected", SupportsExtendedInfo = true, SupportsPagination = true)]
     internal sealed partial class MostCollectedShowsGetRequest
     {
@@ -221,23 +233,6 @@ namespace TraktNET
     {
         [TraktRequestParameter(UseCacheEfficientDateTime = true)]
         internal DateTime? StartDate { get; set; }
-    }
-
-    [TraktGetRequest("shows/streaming", SupportsExtendedInfo = true, SupportsPagination = true)]
-    internal sealed partial class StreamingShowsGetRequest
-    {
-        [TraktRequestParameter]
-        internal TraktTimePeriod? TimePeriod { get; set; }
-
-        [TraktRequestQuery("filter")]
-        public TraktFilter? Filter { get; set; }
-    }
-
-    [TraktGetRequest("shows/hot", SupportsExtendedInfo = true, SupportsPagination = true)]
-    internal sealed partial class HotShowsGetRequest
-    {
-        [TraktRequestQuery("filter")]
-        public TraktFilter? Filter { get; set; }
     }
 
     [TraktGetRequest("shows/trending", SupportsExtendedInfo = true, SupportsPagination = true)]
