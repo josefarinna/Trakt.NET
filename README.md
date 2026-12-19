@@ -123,7 +123,7 @@ catch (TraktException ex)
 
 ### Documentation
 
-- [Changelog](https://github.com/josefarinna/Trakt.NET/blob/develop/CHANGELOG.md)
+- [Changelog](https://github.com/josefarinna/Trakt.NET/blob/main/CHANGELOG.md)
 - [Official Trakt API Documentation](https://developer.trakt.tv/)
 
 ### License

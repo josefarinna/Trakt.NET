@@ -30,7 +30,7 @@
       "_appName": "Trakt.NET",
       "_appFooter": "<span>Made with <a href='https://dotnet.github.io/docfx/'>docfx</a></span><br />Copyright © 2026 - Current José Fariña et al.",
       "_gitContribute": {
-        "branch": "develop"
+        "branch": "main"
       }
     },
     "sitemap": {
