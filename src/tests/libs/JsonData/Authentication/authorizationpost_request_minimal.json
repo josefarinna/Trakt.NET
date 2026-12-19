@@ -1,0 +1,5 @@
+{
+  "code": "mockAuthCode",
+  "client_id": "traktClientID",
+  "grant_type": "authorization_code"
+}

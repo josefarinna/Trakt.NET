@@ -158,7 +158,21 @@ namespace TraktNET.Json.Authentication
         }
 
         [Fact]
-        public void TestTraktAuthorizationPollPostSerializationOmitsNullClientSecret()
+        public async Task TestTraktAuthorizationPollPostSerialization()
+        {
+            var post = new TraktAuthorizationPollPost
+            {
+                Device = TestConstants.MockDevice,
+                ClientID = TestConstants.ClientID,
+                ClientSecret = TestConstants.ClientSecret
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication\\authorizationpollpost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktAuthorizationPollPostSerializationOmitsNullClientSecret()
         {
             var post = new TraktAuthorizationPollPost
             {
@@ -167,11 +181,8 @@ namespace TraktNET.Json.Authentication
                 ClientSecret = null
             };
 
-            string json = TestUtility.SerializeObject(post);
-
-            json.ShouldContain("\"code\"");
-            json.ShouldContain("\"client_id\"");
-            json.ShouldNotContain("client_secret");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication\\authorizationpollpost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
         [Theory]

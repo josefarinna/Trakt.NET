@@ -5,6 +5,7 @@ namespace TraktNET.AuthModule
     public sealed class GenerateDeviceTests
     {
         private const string GetDeviceUri = "oauth/device/code";
+        private const string RequestContent = """{"client_id":"traktClientID"}""";
 
         [Fact]
         public async Task TestGenerateDevice()
@@ -12,7 +13,8 @@ namespace TraktNET.AuthModule
             string deviceJson = TestUtility.SerializeObject(TestConstants.MockDevice);
             deviceJson.ShouldNotBeNullOrEmpty();
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(GetDeviceUri, deviceJson, null, null, null, null, true);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(GetDeviceUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, GetDeviceUri, RequestContent, deviceJson);
             TraktResponse<TraktDevice> response = await client.Auth.GenerateDeviceAsync(TestContext.Current.CancellationToken);
 
             ValidateResponse(response, client);
@@ -24,7 +26,8 @@ namespace TraktNET.AuthModule
             string deviceJson = TestUtility.SerializeObject(TestConstants.MockDevice);
             deviceJson.ShouldNotBeNullOrEmpty();
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(GetDeviceUri, deviceJson, null, null, null, null, true);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(GetDeviceUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, GetDeviceUri, RequestContent, deviceJson);
             TraktResponse<TraktDevice> response = await client.Auth.GenerateDeviceAsync(TestConstants.ClientID, TestContext.Current.CancellationToken);
 
             ValidateResponse(response, client);

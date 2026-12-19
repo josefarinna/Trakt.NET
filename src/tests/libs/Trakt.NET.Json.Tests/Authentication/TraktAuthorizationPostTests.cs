@@ -169,5 +169,34 @@ namespace TraktNET.Json.Authentication
             post.ClientSecret = "validSecret";
             act.ShouldNotThrow();
         }
+
+        [Fact]
+        public async Task TestTraktAuthorizationPostSerialization()
+        {
+            var post = new TraktAuthorizationPost
+            {
+                Code = "mockAuthCode",
+                CodeVerifier = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
+                ClientID = TestConstants.ClientID,
+                ClientSecret = TestConstants.ClientSecret,
+                RedirectUri = TestConstants.RedirectURI
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication\\authorizationpost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktAuthorizationPostSerializationOmitsNullValues()
+        {
+            var post = new TraktAuthorizationPost
+            {
+                Code = "mockAuthCode",
+                ClientID = TestConstants.ClientID
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication\\authorizationpost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
     }
 }

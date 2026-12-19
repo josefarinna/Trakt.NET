@@ -1,0 +1,5 @@
+{
+  "refresh_token": "mockRefreshToken",
+  "client_id": "traktClientID",
+  "grant_type": "refresh_token"
+}

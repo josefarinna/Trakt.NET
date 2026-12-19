@@ -9,6 +9,8 @@ namespace TraktNET.AuthModule
     public sealed class PollForAuthorizationTests
     {
         private const string PollForAuthorizationUri = "oauth/device/token";
+        private const string RequestContent = """{"code":"mockDeviceCode","client_id":"traktClientID","client_secret":"traktClientSecret"}""";
+        private const string RequestContentWithoutClientSecret = """{"code":"mockDeviceCode","client_id":"traktClientID"}""";
 
         [Fact]
         public async Task TestPollForAuthorization()
@@ -16,7 +18,8 @@ namespace TraktNET.AuthModule
             string authorizationJson = TestUtility.SerializeObject(TestConstants.MockAuthorization);
             authorizationJson.ShouldNotBeNullOrEmpty();
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri, authorizationJson, null, null, null, null, true);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, RequestContent, authorizationJson);
             client.Authorization = null;
             client.Device = TestConstants.MockDevice;
 
@@ -35,16 +38,8 @@ namespace TraktNET.AuthModule
             string authorizationJson = TestUtility.SerializeObject(TestConstants.MockAuthorization);
             authorizationJson.ShouldNotBeNullOrEmpty();
 
-            string mockDeviceJson = TestUtility.SerializeObject(new TraktAuthorizationPollPost
-            {
-                Device = TestConstants.MockDevice,
-                ClientID = TestConstants.ClientID,
-                ClientSecret = TestConstants.ClientSecret
-            });
-
-            ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, mockDeviceJson, HttpStatusCode.BadRequest);
-
-            ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, mockDeviceJson, authorizationJson);
+            ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, RequestContent, HttpStatusCode.BadRequest);
+            ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, RequestContent, authorizationJson);
 
             TraktResponse<TraktAuthorization> response = await client.Auth.PollForAuthorizationAsync(TestContext.Current.CancellationToken);
 
@@ -57,7 +52,8 @@ namespace TraktNET.AuthModule
             string authorizationJson = TestUtility.SerializeObject(TestConstants.MockAuthorization);
             authorizationJson.ShouldNotBeNullOrEmpty();
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri, authorizationJson, null, null, null, null, true);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, RequestContent, authorizationJson);
             client.Authorization = null;
 
             TraktResponse<TraktAuthorization> response = await client.Auth.PollForAuthorizationAsync(
@@ -73,7 +69,8 @@ namespace TraktNET.AuthModule
             string authorizationJson = TestUtility.SerializeObject(TestConstants.MockAuthorization);
             authorizationJson.ShouldNotBeNullOrEmpty();
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri, authorizationJson, null, null, null, null, true);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, RequestContent, authorizationJson);
             client.Authorization = null;
 
             TraktResponse<TraktAuthorization> response = await client.Auth.PollForAuthorizationAsync(
@@ -90,7 +87,8 @@ namespace TraktNET.AuthModule
             string authorizationJson = TestUtility.SerializeObject(TestConstants.MockAuthorization);
             authorizationJson.ShouldNotBeNullOrEmpty();
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri, authorizationJson, null, null, null, null, true);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, RequestContent, authorizationJson);
             client.Authorization = null;
 
             TraktResponse<TraktAuthorization> response = await client.Auth.PollForAuthorizationAsync(
@@ -108,7 +106,8 @@ namespace TraktNET.AuthModule
             string authorizationJson = TestUtility.SerializeObject(TestConstants.MockAuthorization);
             authorizationJson.ShouldNotBeNullOrEmpty();
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri, authorizationJson, null, null, null, null, true);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, RequestContentWithoutClientSecret, authorizationJson);
             client.Authorization = null;
             client.ClientSecret = null;
             client.Device = TestConstants.MockDevice;
@@ -124,7 +123,8 @@ namespace TraktNET.AuthModule
             string authorizationJson = TestUtility.SerializeObject(TestConstants.MockAuthorization);
             authorizationJson.ShouldNotBeNullOrEmpty();
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri, authorizationJson, null, null, null, null, true);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, PollForAuthorizationUri, RequestContentWithoutClientSecret, authorizationJson);
             client.Authorization = null;
 
             TraktResponse<TraktAuthorization> response = await client.Auth.PollForAuthorizationAsync(

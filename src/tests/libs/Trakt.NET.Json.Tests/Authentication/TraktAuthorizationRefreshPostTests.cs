@@ -91,5 +91,33 @@ namespace TraktNET.Json.Authentication
             post.RedirectUri = "https://trakt.tv/callback";
             act.ShouldNotThrow();
         }
+
+        [Fact]
+        public async Task TestTraktAuthorizationRefreshPostSerialization()
+        {
+            var post = new TraktAuthorizationRefreshPost
+            {
+                RefreshToken = TestConstants.MockRefreshToken,
+                ClientID = TestConstants.ClientID,
+                ClientSecret = TestConstants.ClientSecret,
+                RedirectUri = TestConstants.RedirectURI
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication\\authorizationrefreshpost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktAuthorizationRefreshPostSerializationOmitsNullValues()
+        {
+            var post = new TraktAuthorizationRefreshPost
+            {
+                RefreshToken = TestConstants.MockRefreshToken,
+                ClientID = TestConstants.ClientID
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication\\authorizationrefreshpost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
     }
 }
