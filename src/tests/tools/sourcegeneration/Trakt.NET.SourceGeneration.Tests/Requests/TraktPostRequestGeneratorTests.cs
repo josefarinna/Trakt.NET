@@ -1157,5 +1157,69 @@ namespace TraktNET.SourceGeneration.Requests
             return TestHelper.Verify<TraktPostRequestSourceGenerator>("Requests", "SourceGeneration.PostRequestWithOptionalPayloadValidate",
                 source, RequestTestType.PostRequest, nameof(TestGeneratePostRequestWithOptionalPayloadValidate));
         }
+        [Fact]
+        public Task TestGeneratePostRequestWithOptionalPayloadWithoutValidateMethod()
+        {
+            string source = """
+                using TraktNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [TraktPostRequest("notes/{id:uint!!}")]
+                    public sealed partial class TestPostRequest
+                    {
+                        [TraktRequestPayload]
+                        public string? Payload { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<TraktPostRequestSourceGenerator>("Requests", "SourceGeneration.PostRequestOptionalPayloadWithoutValidateMethod",
+                source, RequestTestType.PostRequest, nameof(TestGeneratePostRequestWithOptionalPayloadWithoutValidateMethod));
+        }
+        [Fact]
+        public Task TestGeneratePostRequestWithPayloadAlreadyDeclaredDiagnostic()
+        {
+            string source = """
+                using TraktNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [TraktPostRequest("notes")]
+                    public sealed partial class TestPostRequest
+                    {
+                        [TraktRequestPayload]
+                        public string? Payload { get; set; }
+
+                        [TraktRequestPayload]
+                        public string? OtherPayload { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<TraktPostRequestSourceGenerator>("Requests", "SourceGeneration.PostRequestPayloadAlreadyDeclaredDiagnostic",
+                source, RequestTestType.PostRequest, nameof(TestGeneratePostRequestWithPayloadAlreadyDeclaredDiagnostic));
+        }
+        [Fact]
+        public Task TestGeneratePostRequestWithPayloadConflictDiagnostic()
+        {
+            string source = """
+                using TraktNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [TraktPostRequest("notes")]
+                    public sealed partial class TestPostRequest
+                    {
+                        [TraktRequestParameter]
+                        [TraktRequestPayload]
+                        public string? Payload { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<TraktPostRequestSourceGenerator>("Requests", "SourceGeneration.PostRequestPayloadConflictDiagnostic",
+                source, RequestTestType.PostRequest, nameof(TestGeneratePostRequestWithPayloadConflictDiagnostic));
+        }
     }
 }

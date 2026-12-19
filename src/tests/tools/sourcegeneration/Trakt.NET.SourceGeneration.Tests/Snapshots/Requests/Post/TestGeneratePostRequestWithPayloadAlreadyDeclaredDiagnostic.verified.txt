@@ -1,0 +1,23 @@
+﻿{
+  Diagnostics: [
+    {
+      Location: /*
+        [TraktRequestPayload]
+        public string? OtherPayload { get; set; }
+                       ^^^^^^^^^^^^
+    }
+*/
+ : (11,23)-(11,35),
+      Message: TraktRequestPayloadAttribute is declared more than once. Only one is allowed.,
+      Severity: Error,
+      Descriptor: {
+        Id: TRAKTNET1011,
+        Title: Multiple request payloads declared,
+        MessageFormat: TraktRequestPayloadAttribute is declared more than once. Only one is allowed.,
+        Category: Trakt.NET.SourceGeneration.Requests,
+        DefaultSeverity: Error,
+        IsEnabledByDefault: true
+      }
+    }
+  ]
+}

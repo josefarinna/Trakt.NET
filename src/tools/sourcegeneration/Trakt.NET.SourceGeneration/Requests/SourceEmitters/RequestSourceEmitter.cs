@@ -33,11 +33,6 @@ namespace TraktNET.SourceGeneration.Requests
 
         public override void Emit(RequestGenerationSpecification generationSpecification)
         {
-            if (generationSpecification == null)
-            {
-                return;
-            }
-
             Setup(generationSpecification);
 
             _sourceWriter.WriteLine(Constants.Header);
@@ -200,8 +195,8 @@ namespace TraktNET.SourceGeneration.Requests
 
         private bool NeedsValidateMethod()
             => _uriPlaceHolders.Any(x => x.NeedsVerification)
-            || _requestParameters.Any(x => x.IsRequired)
-            || _requestQueries.Any(x => x.IsRequired)
+            || _requestParameters.Any(x => x.IsRequired && NeedsMemberValidation(x.IsTraktEnum, x.SpecialType))
+            || _requestQueries.Any(x => x.IsRequired && NeedsMemberValidation(x.IsTraktEnum, x.SpecialType))
             || (_requestPayload != null && (_requestPayload.IsRequired || _requestPayload.HasValidateMethod));
 
         private void WriteExtendedInfoProperty()
@@ -306,24 +301,36 @@ namespace TraktNET.SourceGeneration.Requests
 
         private static UriValueEntry? GetQueryEntry(RequestQueryGenerationSpecification requestQuery)
         {
+            if (requestQuery.IsTraktEnum)
+                return GetTraktEnumQueryEntry(requestQuery);
+
             string name = requestQuery.Name;
             bool isRequired = requestQuery.IsRequired;
-
-            if (requestQuery.IsTraktEnum)
-            {
-                string? condition = isRequired ? null : $"{name}.HasValue && {name}.Value != {requestQuery.TraktEnumTypeName}.{requestQuery.TraktEnumDefaultValue}";
-                string value = isRequired ? name : $"{name}.Value";
-
-                // Without a query name, the enum provides the complete query, including its name.
-                return string.IsNullOrEmpty(requestQuery.QueryName)
-                    ? new UriValueEntry(condition, $"{value}.AsQuery()")
-                    : new UriValueEntry(condition, $"{value}.ToURI()", $"{requestQuery.QueryName}=");
-            }
 
             // Types without special type provide the complete query by their ToString() method.
             if (requestQuery.SpecialType == SpecialType.None)
                 return new UriValueEntry(isRequired ? null : $"{name} != null", $"{name}.ToString()");
 
+            return GetSpecialTypeQueryEntry(requestQuery);
+        }
+
+        private static UriValueEntry GetTraktEnumQueryEntry(RequestQueryGenerationSpecification requestQuery)
+        {
+            string name = requestQuery.Name;
+            bool isRequired = requestQuery.IsRequired;
+            string? condition = isRequired ? null : $"{name}.HasValue && {name}.Value != {requestQuery.TraktEnumTypeName}.{requestQuery.TraktEnumDefaultValue}";
+            string value = isRequired ? name : $"{name}.Value";
+
+            // Without a query name, the enum provides the complete query, including its name.
+            return string.IsNullOrEmpty(requestQuery.QueryName)
+                ? new UriValueEntry(condition, $"{value}.AsQuery()")
+                : new UriValueEntry(condition, $"{value}.ToURI()", $"{requestQuery.QueryName}=");
+        }
+
+        private static UriValueEntry? GetSpecialTypeQueryEntry(RequestQueryGenerationSpecification requestQuery)
+        {
+            string name = requestQuery.Name;
+            bool isRequired = requestQuery.IsRequired;
             string queryPrefix = $"{requestQuery.QueryName}=";
 
             return requestQuery.SpecialType switch
@@ -521,16 +528,13 @@ namespace TraktNET.SourceGeneration.Requests
                     validations.Add(placeholderValidation);
             }
 
-            foreach (RequestParameterGenerationSpecification requestParameter in _requestParameters.Where(x => x.IsRequired))
+            foreach (RequestParameterGenerationSpecification requestParameter in _requestParameters.Where(x => x.IsRequired && NeedsMemberValidation(x.IsTraktEnum, x.SpecialType)))
             {
-                // Skip extended info enum default check handled elsewhere
-                bool skipEnumDefault = requestParameter.Name == "TraktExtendedInfo";
-
                 validations.Add(() => WriteMemberValidation(requestParameter.Name, requestParameter.IsTraktEnum, requestParameter.TraktEnumTypeName,
-                    requestParameter.TraktEnumDefaultValue, requestParameter.SpecialType, skipEnumDefault));
+                    requestParameter.TraktEnumDefaultValue, requestParameter.SpecialType));
             }
 
-            foreach (RequestQueryGenerationSpecification requestQuery in _requestQueries.Where(x => x.IsRequired))
+            foreach (RequestQueryGenerationSpecification requestQuery in _requestQueries.Where(x => x.IsRequired && NeedsMemberValidation(x.IsTraktEnum, x.SpecialType)))
             {
                 validations.Add(() => WriteMemberValidation(requestQuery.Name, requestQuery.IsTraktEnum, requestQuery.TraktEnumTypeName,
                     requestQuery.TraktEnumDefaultValue, requestQuery.SpecialType));
@@ -648,10 +652,9 @@ namespace TraktNET.SourceGeneration.Requests
         }
 
         /// <summary>Writes the validation of a generated member (parameter, query or payload), depending on its type.</summary>
-        private void WriteMemberValidation(string name, bool isTraktEnum, string traktEnumTypeName, string traktEnumDefaultValue,
-            SpecialType specialType, bool skipEnumDefaultCheck = false)
+        private void WriteMemberValidation(string name, bool isTraktEnum, string traktEnumTypeName, string traktEnumDefaultValue, SpecialType specialType)
         {
-            if (isTraktEnum && !skipEnumDefaultCheck)
+            if (isTraktEnum)
             {
                 _sourceWriter.WriteLine($"if ({name} == {traktEnumTypeName}.{traktEnumDefaultValue})");
                 WriteValidationThrow(name, $"{name} must not be {traktEnumDefaultValue}");
@@ -672,6 +675,14 @@ namespace TraktNET.SourceGeneration.Requests
                 WriteValidationThrow(name, $"{name} must not be null");
             }
         }
+
+        /// <summary>
+        /// Whether a required parameter or query needs a validation: Trakt enums must not be their default value, strings not empty,
+        /// integers not zero and other types not null. Other special types (<see langword="bool" />, <see cref="DateTime" />, ...)
+        /// are value types, which always have a valid value.
+        /// </summary>
+        private static bool NeedsMemberValidation(bool isTraktEnum, SpecialType specialType)
+            => isTraktEnum || specialType is SpecialType.System_String or SpecialType.None || IsIntegerSpecialType(specialType);
 
         private static bool IsIntegerSpecialType(SpecialType specialType)
             => specialType is SpecialType.System_Int16 or SpecialType.System_Int32 or SpecialType.System_Int64

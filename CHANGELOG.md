@@ -75,8 +75,15 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - `null` notes are still sent in `UpdateFavoriteItemAsync`, `UpdateWatchlistItemAsync`, and `UpdatePersonalListItemAsync`, where they delete the current notes.
   - `TraktPerson.Age` is computed from the birthday and is no longer serialized, so person payloads no longer send `"age":0`.
 
+- **Source Generation**
+  - The hash code of the arrays cached by the incremental generators is computed from their values, instead of being the same for every array, and no longer throws for `null` values.
+  - Required `bool` and `DateTime` request members are no longer validated against `null`, which a value type never is.
+  - The diagnostics for conflicting request property attributes and an empty request URI path point to the property or the attribute usage, instead of having no location or pointing to the attribute declaration.
+  - Unused code and unreachable checks were removed.
+
 - **Tests**
   - Module tests now verify the request body sent to every write endpoint, and JSON tests verify the serialization of every request model against `_request.json` and `_request_minimal.json` fixtures.
+  - The source generator tests cover its models and the remaining request and enum cases, raising its coverage from 90.5% to 99.8%.
 
 ## [2.2.0] - 2026-11-09
 

@@ -358,5 +358,27 @@ namespace TraktNET.SourceGeneration.Enums
                 "SourceGeneration.EnumMemberPathQueryEnumMemberURIFlagsTests", source,
                 customFilename: nameof(TestGeneratesEnumExtensionsWithPathAndQueryAndCustomEnumMemberURIAndFlagsAttribute));
         }
+        [Fact]
+        public Task TestGeneratesEnumExtensionsWithPathAndQueryAndNoneMember()
+        {
+            string source = """
+                using TraktNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [TraktEnum(HasPathSupport = true, HasQuerySupport = true, QueryName = "testenum")]
+                    public enum TestEnum
+                    {
+                        None,
+                        ValueOne,
+                        ValueTwo
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<TraktEnumSourceGenerator>("Enums/Enum",
+                "SourceGeneration.EnumPathQueryNoneMemberTests", source,
+                customFilename: nameof(TestGeneratesEnumExtensionsWithPathAndQueryAndNoneMember));
+        }
     }
 }

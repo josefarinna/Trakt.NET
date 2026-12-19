@@ -1087,5 +1087,188 @@ namespace TraktNET.SourceGeneration.Requests
                 "SourceGeneration.GetRequestParameterMixedVerification",
                 source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithParameterMixedVerification));
         }
+        [Fact]
+        public Task TestGenerateGetRequestWithCustomIntegerParameters()
+        {
+            string source = """
+                using TraktNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [TraktGetRequest("shows")]
+                    public sealed partial class TestGetRequest
+                    {
+                        [TraktRequestParameter]
+                        internal uint Season { get; set; }
+
+                        [TraktRequestParameter]
+                        internal uint? Episode { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<TraktGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestCustomIntegerParameters",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithCustomIntegerParameters));
+        }
+        [Fact]
+        public Task TestGenerateGetRequestWithCustomBooleanParameters()
+        {
+            string source = """
+                using TraktNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [TraktGetRequest("shows")]
+                    public sealed partial class TestGetRequest
+                    {
+                        [TraktRequestParameter]
+                        internal bool Extended { get; set; }
+
+                        [TraktRequestParameter]
+                        internal bool? Specials { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<TraktGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestCustomBooleanParameters",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithCustomBooleanParameters));
+        }
+        [Fact]
+        public Task TestGenerateGetRequestWithCustomIntegerQueries()
+        {
+            string source = """
+                using TraktNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [TraktGetRequest("shows")]
+                    public sealed partial class TestGetRequest
+                    {
+                        [TraktRequestQuery("season")]
+                        internal uint Season { get; set; }
+
+                        [TraktRequestQuery("episode")]
+                        internal uint? Episode { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<TraktGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestCustomIntegerQueries",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithCustomIntegerQueries));
+        }
+        [Fact]
+        public Task TestGenerateGetRequestWithCustomBooleanQueries()
+        {
+            string source = """
+                using TraktNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [TraktGetRequest("shows")]
+                    public sealed partial class TestGetRequest
+                    {
+                        [TraktRequestQuery("extended")]
+                        internal bool Extended { get; set; }
+
+                        [TraktRequestQuery("specials")]
+                        internal bool? Specials { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<TraktGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestCustomBooleanQueries",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithCustomBooleanQueries));
+        }
+        [Fact]
+        public Task TestGenerateGetRequestWithCustomObjectQueries()
+        {
+            string source = """
+                using TraktNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [TraktGetRequest("shows")]
+                    public sealed partial class TestGetRequest
+                    {
+                        [TraktRequestQuery("filter")]
+                        internal TraktNotePost Filter { get; set; } = new();
+
+                        [TraktRequestQuery("optional_filter")]
+                        internal TraktNotePost? OptionalFilter { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<TraktGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestCustomObjectQueries",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithCustomObjectQueries));
+        }
+        [Fact]
+        public Task TestGenerateGetRequestWithUnsupportedPropertyTypes()
+        {
+            string source = """
+                using TraktNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [TraktGetRequest("shows")]
+                    public sealed partial class TestGetRequest
+                    {
+                        [TraktRequestParameter]
+                        internal double Score { get; set; }
+
+                        [TraktRequestParameter]
+                        internal int[]? IDs { get; set; }
+
+                        [TraktRequestParameter]
+                        internal System.DayOfWeek? Day { get; set; }
+
+                        [TraktRequestQuery("score")]
+                        internal double QueryScore { get; set; }
+
+                        [System.Obsolete]
+                        internal string? Other { get; set; }
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<TraktGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestUnsupportedPropertyTypes",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithUnsupportedPropertyTypes));
+        }
+        [Fact]
+        public Task TestGenerateGetRequestWithEnumAndDateTimePlaceHolders()
+        {
+            string source = """
+                using TraktNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [TraktGetRequest("lists/{type:TraktListType?!!}/{reaction:TraktReactionType?}/{date:DateTime}")]
+                    public sealed partial class TestGetRequest
+                    {
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<TraktGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestEnumAndDateTimePlaceHolders",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithEnumAndDateTimePlaceHolders));
+        }
+        [Fact]
+        public Task TestGenerateGetRequestWithEmptyUriPathDiagnostic()
+        {
+            string source = """
+                using TraktNET;
+                
+                namespace SourceGeneraterTestNamespace
+                {
+                    [TraktGetRequest("")]
+                    public sealed partial class TestGetRequest
+                    {
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<TraktGetRequestSourceGenerator>("Requests", "SourceGeneration.GetRequestEmptyUriPathDiagnostic",
+                source, RequestTestType.GetRequest, nameof(TestGenerateGetRequestWithEmptyUriPathDiagnostic));
+        }
     }
 }

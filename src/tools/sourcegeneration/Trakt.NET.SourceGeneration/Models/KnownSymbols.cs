@@ -64,18 +64,10 @@ namespace TraktNET.SourceGeneration.Models
                 _ => false
             };
 
+        /// <summary>Gets the visibility of a type, which is the most restrictive accessibility of the type and its containing types.</summary>
         private static SymbolVisibility GetVisibility(ISymbol symbol)
         {
             SymbolVisibility visibility = SymbolVisibility.Public;
-
-            switch (symbol.Kind)
-            {
-                case SymbolKind.Alias:
-                case SymbolKind.TypeParameter:
-                    return SymbolVisibility.Private;
-                case SymbolKind.Parameter:
-                    return GetVisibility(symbol.ContainingSymbol);
-            }
 
             while (symbol != null && symbol.Kind != SymbolKind.Namespace)
             {

@@ -24,7 +24,16 @@ namespace TraktNET
 
         /// <summary>Gets the media item type. See also <seealso cref="TraktSearchResultType" />.</summary>
         [JsonIgnore]
-        public TraktSearchResultType? Type => Movie != null ? TraktSearchResultType.Movie : (Show != null ? TraktSearchResultType.Show : null);
+        public TraktSearchResultType? Type
+        {
+            get
+            {
+                if (Movie != null)
+                    return TraktSearchResultType.Movie;
+
+                return Show != null ? TraktSearchResultType.Show : null;
+            }
+        }
 
         /// <summary>Gets a string representation of the media recommendation.</summary>
         /// <returns>A string representation of the media recommendation.</returns>

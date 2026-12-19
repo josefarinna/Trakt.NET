@@ -10,7 +10,6 @@ namespace TraktNET.SourceGeneration.Enums
     internal sealed class TraktEnumDeclarationParser
     {
         private readonly KnownEnumSymbols _knownEnumSymbols;
-        private readonly bool _compilationContainsTraktEnumTypes;
         private INamedTypeSymbol? _enumDeclarationSymbol;
         private Location? _enumDeclarationLocation;
         private bool _hasFlagsAttribute;
@@ -26,17 +25,12 @@ namespace TraktNET.SourceGeneration.Enums
         public TraktEnumDeclarationParser(KnownEnumSymbols knownEnumSymbols)
         {
             _knownEnumSymbols = knownEnumSymbols;
-            _compilationContainsTraktEnumTypes = _knownEnumSymbols.TraktEnumAttributeType != null;
         }
 
         public EnumGenerationSpecification? ParseTraktEnumDeclaration(EnumDeclarationSyntax enumDeclaration,
             SemanticModel semanticModel, CancellationToken cancellationToken)
         {
-            if (!_compilationContainsTraktEnumTypes)
-            {
-                return null;
-            }
-
+            // The generator only parses enums with the TraktEnum attribute, so the compilation contains the attribute type.
             cancellationToken.ThrowIfCancellationRequested();
 
             GetEnumSymbolAndLocation(enumDeclaration, semanticModel, cancellationToken);
