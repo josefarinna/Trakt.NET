@@ -117,11 +117,14 @@ namespace TraktNET
             client.HttpClientProvider = httpClientProvider;
         }
 
+        // Requests to the API host must also send the OAuth headers; requests to the authorization host send none.
+        private static bool HasOAuthHeaders(string requestUri) => !requestUri.StartsWith(OAuthRequestUriPrefix, StringComparison.OrdinalIgnoreCase);
+
         public static void AddMockExpectationResponse(TraktClient client, string requestUri, string requestContent, string responseContent)
         {
             if (client.HttpClientProvider is TestHttpClientProvider httpClientProvider)
             {
-                httpClientProvider.AddExpectationMockResponse(requestUri, requestContent, responseContent, HttpStatusCode.OK);
+                httpClientProvider.AddExpectationMockResponse(requestUri, requestContent, responseContent, HttpStatusCode.OK, HasOAuthHeaders(requestUri));
             }
         }
 
@@ -129,7 +132,7 @@ namespace TraktNET
         {
             if (client.HttpClientProvider is TestHttpClientProvider httpClientProvider)
             {
-                httpClientProvider.AddExpectationMockResponse(requestUri, requestContent, null, statusCode);
+                httpClientProvider.AddExpectationMockResponse(requestUri, requestContent, null, statusCode, HasOAuthHeaders(requestUri));
             }
         }
     }

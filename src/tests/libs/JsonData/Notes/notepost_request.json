@@ -1,0 +1,43 @@
+{
+  "attached_to": {
+    "type": "rating",
+    "id": 43453489,
+    "watched_at": "2024-06-01T12:30:00Z",
+    "collected_at": "2024-06-01T12:30:00Z",
+    "rated_at": "2024-06-01T12:30:00Z",
+    "rating": 8
+  },
+  "spoiler": true,
+  "privacy": "friends",
+  "notes": "Watch this in IMAX!",
+  "movie": {
+    "ids": {
+      "trakt": 1
+    }
+  },
+  "show": {
+    "ids": {
+      "trakt": 2
+    }
+  },
+  "season": {
+    "ids": {
+      "trakt": 3
+    }
+  },
+  "episode": {
+    "ids": {
+      "trakt": 4
+    }
+  },
+  "person": {
+    "ids": {
+      "trakt": 5
+    }
+  },
+  "list": {
+    "ids": {
+      "trakt": 6
+    }
+  }
+}

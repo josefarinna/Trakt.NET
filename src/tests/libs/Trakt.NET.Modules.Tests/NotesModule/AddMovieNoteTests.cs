@@ -5,13 +5,21 @@ namespace TraktNET.NotesModule
     public sealed class AddMovieNoteTests
     {
         private const string AddNoteUri = "notes";
+        private const string Notes = "Watch this in IMAX!";
+        private const bool Spoiler = true;
+        private const TraktListPrivacy Privacy = TraktListPrivacy.Friends;
 
-        [Fact]
-        public async Task TestAddMovieNote()
+        [Theory]
+        [InlineData(null, null, """{"notes":"Watch this in IMAX!","movie":{"title":"TRON: Legacy","year":2010,"ids":{"trakt":1,"slug":"tron-legacy-2010"}}}""")]
+        [InlineData(Spoiler, null, """{"spoiler":true,"notes":"Watch this in IMAX!","movie":{"title":"TRON: Legacy","year":2010,"ids":{"trakt":1,"slug":"tron-legacy-2010"}}}""")]
+        [InlineData(null, Privacy, """{"privacy":"friends","notes":"Watch this in IMAX!","movie":{"title":"TRON: Legacy","year":2010,"ids":{"trakt":1,"slug":"tron-legacy-2010"}}}""")]
+        [InlineData(Spoiler, Privacy, """{"spoiler":true,"privacy":"friends","notes":"Watch this in IMAX!","movie":{"title":"TRON: Legacy","year":2010,"ids":{"trakt":1,"slug":"tron-legacy-2010"}}}""")]
+        public async Task TestAddMovieNote(bool? spoiler, TraktListPrivacy? privacy, string requestContent)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Notes\\notepost.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(AddNoteUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(AddNoteUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, AddNoteUri, requestContent, responseContent);
 
             var movie = new TraktMovie
             {
@@ -23,9 +31,8 @@ namespace TraktNET.NotesModule
                     Slug = "tron-legacy-2010"
                 }
             };
-            string notes = "Watch this in IMAX!";
 
-            TraktResponse<TraktNote> response = await client.Notes.AddMovieNoteAsync(movie, notes, cancellationToken: TestContext.Current.CancellationToken);
+            TraktResponse<TraktNote> response = await client.Notes.AddMovieNoteAsync(movie, Notes, spoiler, privacy, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();
