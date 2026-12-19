@@ -1,0 +1,26 @@
+{
+  "movies": [
+    { "watched_at": "2014-09-01T09:10:11Z", "title": "Batman Begins", "year": 2005, "ids": { "trakt": 1 } }
+  ],
+  "shows": [
+    {
+      "watched_at": "released",
+      "seasons": [
+        {
+          "watched_at": "unknown",
+          "episodes": [ { "watched_at": "now", "number": 1 } ],
+          "number": 1
+        }
+      ],
+      "title": "Breaking Bad",
+      "year": 2008,
+      "ids": { "trakt": 1 }
+    }
+  ],
+  "seasons": [
+    { "watched_at": "2014-09-01T09:10:11Z", "number": 1, "ids": { "trakt": 61430 } }
+  ],
+  "episodes": [
+    { "watched_at": "2014-09-01T09:10:11Z", "ids": { "trakt": 73640 } }
+  ]
+}

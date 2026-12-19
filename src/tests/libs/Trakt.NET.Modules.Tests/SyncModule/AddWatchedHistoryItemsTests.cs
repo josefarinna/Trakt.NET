@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.SyncModule
 {
@@ -11,12 +11,14 @@ namespace TraktNET.SyncModule
         {
             var content = new TraktSyncHistoryPost
             {
-                Movies = [ new TraktSyncHistoryPostMovie() ]
+                Movies = [ new TraktSyncHistoryPostMovie { IDs = new TraktMovieIDs { Trakt = 1U } } ]
             };
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\History\\synchistorypostresponse.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(AddWatchedHistoryItemsUri, responseContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(AddWatchedHistoryItemsUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, AddWatchedHistoryItemsUri, """{"movies":[{"ids":{"trakt":1}}]}""", responseContent);
+
 
             TraktResponse<TraktSyncHistoryPostResponse> response = await client.Sync.AddWatchedHistoryItemsAsync(content, TestContext.Current.CancellationToken);
 

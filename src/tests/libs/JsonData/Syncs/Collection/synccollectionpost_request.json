@@ -1,0 +1,37 @@
+{
+  "movies": [
+    {
+      "collected_at": "2014-09-01T09:10:11Z",
+      "title": "Batman Begins",
+      "year": 2005,
+      "ids": { "trakt": 1 },
+      "media_type": "bluray",
+      "resolution": "uhd_4k",
+      "audio": "dolby_truehd",
+      "audio_channels": "7.1",
+      "hdr": "hdr10",
+      "3d": false
+    }
+  ],
+  "shows": [
+    {
+      "title": "Breaking Bad",
+      "year": 2008,
+      "ids": { "trakt": 1 },
+      "seasons": [
+        {
+          "number": 1,
+          "episodes": [
+            { "number": 1, "collected_at": "released", "media_type": "digital" }
+          ]
+        }
+      ]
+    }
+  ],
+  "seasons": [
+    { "collected_at": "unknown", "ids": { "trakt": 61430 } }
+  ],
+  "episodes": [
+    { "collected_at": "now", "ids": { "trakt": 73640 } }
+  ]
+}

@@ -1,4 +1,4 @@
-﻿namespace TraktNET.Json.Syncs
+namespace TraktNET.Json.Syncs
 {
     public sealed class TraktSyncCollectionPostTests
     {
@@ -45,6 +45,64 @@
             syncCollectionPost.Seasons.Clear();
             syncCollectionPost.Episodes.Add(new TraktSyncCollectionPostEpisode());
             act.ShouldNotThrow();
+        }
+
+        [Fact]
+        public async Task TestTraktSyncCollectionPostSerialization()
+        {
+            var post = new TraktSyncCollectionPost
+            {
+                Movies =
+                [
+                    new TraktSyncCollectionPostMovie
+                    {
+                        CollectedAt = new DateTime(2014, 9, 1, 9, 10, 11, DateTimeKind.Utc),
+                        Title = "Batman Begins",
+                        Year = 2005U,
+                        IDs = new TraktMovieIDs { Trakt = 1U },
+                        MediaType = TraktMediaType.Bluray,
+                        Resolution = TraktMediaResolution.UHD4k,
+                        Audio = TraktMediaAudio.DolbyTrueHD,
+                        AudioChannels = TraktMediaAudioChannel.Channels71,
+                        HDR = TraktMediaHDR.HDR10,
+                        ThreeDimensional = false
+                    }
+                ],
+                Shows =
+                [
+                    new TraktSyncCollectionPostShow
+                    {
+                        Title = "Breaking Bad",
+                        Year = 2008U,
+                        IDs = new TraktShowIDs { Trakt = 1U },
+                        Seasons =
+                        [
+                            new TraktSyncCollectionPostShowSeason
+                            {
+                                Number = 1,
+                                Episodes = [new TraktSyncCollectionPostShowEpisode { Number = 1, CollectedAt = TraktCollectedAt.Released, MediaType = TraktMediaType.Digital }]
+                            }
+                        ]
+                    }
+                ],
+                Seasons = [new TraktSyncCollectionPostSeason { CollectedAt = TraktCollectedAt.Unknown, IDs = new TraktSeasonIDs { Trakt = 61430U } }],
+                Episodes = [new TraktSyncCollectionPostEpisode { CollectedAt = TraktCollectedAt.Now, IDs = new TraktEpisodeIDs { Trakt = 73640U } }]
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Collection\\synccollectionpost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktSyncCollectionPostSerializationOmitsNullValues()
+        {
+            var post = new TraktSyncCollectionPost
+            {
+                Movies = [new TraktSyncCollectionPostMovie { IDs = new TraktMovieIDs { Trakt = 1U } }]
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Collection\\synccollectionpost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }
 }

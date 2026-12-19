@@ -1,4 +1,4 @@
-﻿namespace TraktNET.Json.Syncs
+namespace TraktNET.Json.Syncs
 {
     public sealed class TraktSyncFavoritesPostTests
     {
@@ -92,6 +92,31 @@
             syncFavoritesPost.Movies.Clear();
             syncFavoritesPost.Shows.Add(new TraktSyncFavoritesPostShow());
             act.ShouldNotThrow();
+        }
+
+        [Fact]
+        public async Task TestTraktSyncFavoritesPostSerialization()
+        {
+            var post = new TraktSyncFavoritesPost
+            {
+                Movies = [new TraktSyncFavoritesPostMovie { Notes = "One of the best Batman movies.", Title = "Batman Begins", Year = 2005U, IDs = new TraktMovieIDs { Trakt = 1U } }],
+                Shows = [new TraktSyncFavoritesPostShow { Notes = "I AM THE DANGER!", Title = "Breaking Bad", Year = 2008U, IDs = new TraktShowIDs { Trakt = 1U } }]
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Favorites\\syncfavoritespost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktSyncFavoritesPostSerializationOmitsNullValues()
+        {
+            var post = new TraktSyncFavoritesPost
+            {
+                Movies = [new TraktSyncFavoritesPostMovie { IDs = new TraktMovieIDs { Trakt = 1U } }]
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Favorites\\syncfavoritespost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }
 }

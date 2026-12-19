@@ -1,4 +1,4 @@
-﻿namespace TraktNET.Json.Syncs
+namespace TraktNET.Json.Syncs
 {
     public sealed class TraktUpdateListPostTests
     {
@@ -57,6 +57,32 @@
             // description = null, sortBy = null, sortHow = has value
             updateListPost.SortHow = TraktSortHow.Descending;
             act.ShouldNotThrow();
+        }
+
+        [Fact]
+        public async Task TestTraktUpdateListPostSerialization()
+        {
+            var post = new TraktUpdateListPost
+            {
+                Description = "Updated description",
+                SortBy = TraktSortBy.Rank,
+                SortHow = TraktSortHow.Descending
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Lists\\updatelistpost.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktUpdateListPostSerializationOmitsNullValues()
+        {
+            var post = new TraktUpdateListPost
+            {
+                Description = "Updated description"
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Lists\\updatelistpost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }
 }

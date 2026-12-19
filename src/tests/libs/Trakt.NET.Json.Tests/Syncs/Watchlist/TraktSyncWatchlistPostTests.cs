@@ -82,5 +82,50 @@ namespace TraktNET.Json.Syncs
             post.Seasons[0].Notes.ShouldBe("season");
             post.Episodes[0].Notes.ShouldBe("episode");
         }
+
+        [Fact]
+        public async Task TestTraktSyncWatchlistPostSerialization()
+        {
+            var post = new TraktSyncWatchlistPost
+            {
+                Movies = [new TraktSyncWatchlistPostMovie { Notes = "Movie notes", Title = "Batman Begins", Year = 2005U, IDs = new TraktMovieIDs { Trakt = 1U } }],
+                Shows =
+                [
+                    new TraktSyncWatchlistPostShow
+                    {
+                        Notes = "Show notes",
+                        Title = "Breaking Bad",
+                        Year = 2008U,
+                        IDs = new TraktShowIDs { Trakt = 1U },
+                        Seasons =
+                        [
+                            new TraktSyncWatchlistPostShowSeason
+                            {
+                                Number = 1U,
+                                Notes = "Show season notes",
+                                Episodes = [new TraktSyncWatchlistPostShowEpisode { Number = 1U, Notes = "Show episode notes" }]
+                            }
+                        ]
+                    }
+                ],
+                Seasons = [new TraktSyncWatchlistPostSeason { Notes = "Season notes", Number = 1, IDs = new TraktSeasonIDs { Trakt = 61430U } }],
+                Episodes = [new TraktSyncWatchlistPostEpisode { Notes = "Episode notes", IDs = new TraktEpisodeIDs { Trakt = 73640U } }]
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Watchlist\\syncwatchlistpost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktSyncWatchlistPostSerializationOmitsNullValues()
+        {
+            var post = new TraktSyncWatchlistPost
+            {
+                Movies = [new TraktSyncWatchlistPostMovie { IDs = new TraktMovieIDs { Trakt = 1U } }]
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Watchlist\\syncwatchlistpost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
     }
 }

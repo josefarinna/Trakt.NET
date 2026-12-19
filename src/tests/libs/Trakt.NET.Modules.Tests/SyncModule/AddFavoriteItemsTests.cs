@@ -16,7 +16,9 @@ namespace TraktNET.SyncModule
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Favorites\\syncfavoritespostresponse.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(AddFavoriteItemsUri, responseContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(AddFavoriteItemsUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, AddFavoriteItemsUri, """{"movies":[{"ids":{"trakt":1}}]}""", responseContent);
+
             TraktResponse<TraktSyncFavoritesPostResponse> response = await client.Sync.AddFavoriteItemsAsync(content, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();

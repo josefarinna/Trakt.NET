@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.SyncModule
 {
@@ -16,7 +16,9 @@ namespace TraktNET.SyncModule
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\synccollectionpostresponse.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(AddCollectionItemsUri, responseContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(AddCollectionItemsUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, AddCollectionItemsUri, """{"movies":[{"ids":{"trakt":1}}]}""", responseContent);
+
             TraktResponse<TraktSyncCollectionPostResponse> response = await client.Sync.AddCollectionItemsAsync(content, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
