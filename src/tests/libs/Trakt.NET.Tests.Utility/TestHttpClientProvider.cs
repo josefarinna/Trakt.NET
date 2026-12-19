@@ -212,7 +212,7 @@ namespace TraktNET
             }
 
             // A request whose content does not match fails with the sent content, instead of a generic "not found" error.
-            _mockHttpMessageHandler.Fallback.Respond((Func<HttpRequestMessage, HttpResponseMessage>)ThrowUnmatchedRequest);
+            _mockHttpMessageHandler.Fallback.Respond(request => ThrowUnmatchedRequest(request));
 
             if (responseContent == null)
             {
