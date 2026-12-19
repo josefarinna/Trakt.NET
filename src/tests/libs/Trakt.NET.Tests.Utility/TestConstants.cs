@@ -12,7 +12,11 @@ namespace TraktNET
         public const string DeviceVerificationURL = "https://trakt.tv/activate";
         public const uint DeviceExpiresIn = 600;
         public const uint DeviceInterval = 6;
+#if NET9_0_OR_GREATER
+        private static readonly Lock LockObject = new();
+#else
         private static readonly object LockObject = new();
+#endif
         private static TraktDevice? _mockDevice;
         private static DateTime _mockDeviceLastCreated;
         private static TraktAuthorization? _mockAuthorization;
