@@ -1,7 +1,13 @@
-{
+﻿{
   Diagnostics: [
     {
-      Location: ,
+      Location: /*
+        [TraktRequestQuery]
+        internal TraktListType? ListType { get; set; }
+                                ^^^^^^^^
+    }
+*/
+ : (9,32)-(9,40),
       Message: TraktRequestParameterAttribute and TraktRequestQueryAttribute are both declared. Only one of them is allowed.,
       Severity: Error,
       Descriptor: {

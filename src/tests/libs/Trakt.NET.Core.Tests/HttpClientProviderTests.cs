@@ -143,6 +143,16 @@ namespace TraktNET
             apiHttpClient.BaseAddress.ShouldBe(new Uri(Constants.Api.BaseURL));
             apiHttpClient.DefaultRequestHeaders.Accept.ShouldContain(h => h.MediaType == "application/json");
         }
+
+        [Fact]
+        public void TestAddTraktClientWithConfigurationWithoutClientIDThrowsArgumentException()
+        {
+            IConfiguration configuration = new ConfigurationBuilder().Build();
+
+            var services = new ServiceCollection();
+
+            Should.Throw<ArgumentException>(() => services.AddTraktClient(configuration));
+        }
 #endif
 
         [MethodImpl(MethodImplOptions.NoInlining)]

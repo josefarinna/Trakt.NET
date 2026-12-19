@@ -11,8 +11,6 @@ namespace TraktNET.SourceGeneration.Requests
     internal sealed class TraktRequestParser
     {
         private readonly KnownRequestSymbols _knownRequestSymbols;
-        private readonly bool _compilationContainsRequestType;
-        private readonly bool _compilationContainsRequestPropertyAttributeType;
         private INamedTypeSymbol? _requestClassDeclarationSymbol;
         private Location? _requestClassDeclarationLocation;
 
@@ -31,23 +29,11 @@ namespace TraktNET.SourceGeneration.Requests
         internal TraktRequestParser(KnownRequestSymbols knownRequestSymbols)
         {
             _knownRequestSymbols = knownRequestSymbols;
-
-            _compilationContainsRequestType = _knownRequestSymbols.TraktGetRequestAttributeType != null
-                || _knownRequestSymbols.TraktPostRequestAttributeType != null || _knownRequestSymbols.TraktPutRequestAttributeType != null
-                || _knownRequestSymbols.TraktDeleteRequestAttributeType != null;
-
-            _compilationContainsRequestPropertyAttributeType = _knownRequestSymbols.TraktRequestParameterAttributeType != null
-                || _knownRequestSymbols.TraktRequestQueryAttributeType != null
-                || _knownRequestSymbols.TraktRequestPayloadAttributeType != null;
         }
 
         internal RequestGenerationSpecification? Parse(ClassDeclarationSyntax classDeclaration, SemanticModel semanticModel, CancellationToken cancellationToken)
         {
-            if (!_compilationContainsRequestType)
-            {
-                return null;
-            }
-
+            // The generator only parses classes with a request attribute, so the compilation contains the request attribute types.
             cancellationToken.ThrowIfCancellationRequested();
             GetClassSymbolAndLocation(classDeclaration, semanticModel, cancellationToken);
 
@@ -74,12 +60,8 @@ namespace TraktNET.SourceGeneration.Requests
 
                 INamedTypeSymbol? attributeClass = attributeData.AttributeClass;
 
-                Location? attributeLocation = null;
-
-                if (attributeClass!.Locations.Length > 0)
-                {
-                    attributeLocation = attributeClass.Locations[0];
-                }
+                // The location where the attribute is applied to the request class.
+                Location? attributeLocation = attributeData.ApplicationSyntaxReference?.GetSyntax(cancellationToken).GetLocation();
 
                 bool isTraktRequestAttribute =
                     SymbolEqualityComparer.Default.Equals(attributeClass, _knownRequestSymbols.TraktGetRequestAttributeType)
@@ -98,11 +80,6 @@ namespace TraktNET.SourceGeneration.Requests
 
         private bool ParseProperties(CancellationToken cancellationToken)
         {
-            if (!_compilationContainsRequestPropertyAttributeType)
-            {
-                return true;
-            }
-
             Debug.Assert(_requestClassDeclarationSymbol != null);
             var classProperties = _requestClassDeclarationSymbol!.GetMembers().Where(s => s.Kind == SymbolKind.Property).ToImmutableArray();
 
@@ -134,12 +111,13 @@ namespace TraktNET.SourceGeneration.Requests
 
         private bool ParseRequestProperty(IPropertySymbol propertySymbol, ImmutableArray<AttributeData> attributes, CancellationToken cancellationToken)
         {
-            if (!TryParsePropertyAttributes(attributes, cancellationToken, out PropertyAttributeInfo attributeInfo))
+            Location? propertyLocation = GetFirstLocation(propertySymbol);
+
+            if (!TryParsePropertyAttributes(attributes, propertyLocation, cancellationToken, out PropertyAttributeInfo attributeInfo))
                 return false;
 
             bool isRequired = propertySymbol.Type.NullableAnnotation != NullableAnnotation.Annotated;
             PropertyTypeInfo typeInfo = isRequired ? ClassifyPropertyType(propertySymbol.Type) : ClassifyNullablePropertyType(propertySymbol.Type);
-            Location? propertyLocation = GetFirstLocation(propertySymbol);
 
             switch (attributeInfo.Kind)
             {
@@ -230,9 +208,10 @@ namespace TraktNET.SourceGeneration.Requests
 
         /// <summary>
         /// Determines whether a property is a request parameter, query or payload.
-        /// Returns <see langword="false" /> and reports a diagnostic, if the property has conflicting attributes.
+        /// Returns <see langword="false" /> and reports a diagnostic at the property, if the property has conflicting attributes.
         /// </summary>
-        private bool TryParsePropertyAttributes(ImmutableArray<AttributeData> attributes, CancellationToken cancellationToken, out PropertyAttributeInfo attributeInfo)
+        private bool TryParsePropertyAttributes(ImmutableArray<AttributeData> attributes, Location? propertyLocation,
+            CancellationToken cancellationToken, out PropertyAttributeInfo attributeInfo)
         {
             attributeInfo = new PropertyAttributeInfo();
 
@@ -249,7 +228,7 @@ namespace TraktNET.SourceGeneration.Requests
 
                 if (conflict != null)
                 {
-                    ReportDiagnostic(conflict, GetFirstLocation(attributeData.AttributeClass!));
+                    ReportDiagnostic(conflict, propertyLocation);
                     return false;
                 }
 
@@ -408,7 +387,8 @@ namespace TraktNET.SourceGeneration.Requests
         {
             Debug.Assert(_requestClassDeclarationLocation != null);
 
-            if (location == null || (location.SourceTree != null && !_knownRequestSymbols.Compilation.ContainsSyntaxTree(location.SourceTree)))
+            // A location in metadata or in another compilation cannot be shown, so use the location of the request class.
+            if (location?.SourceTree == null || !_knownRequestSymbols.Compilation.ContainsSyntaxTree(location.SourceTree))
             {
                 location = _requestClassDeclarationLocation;
             }

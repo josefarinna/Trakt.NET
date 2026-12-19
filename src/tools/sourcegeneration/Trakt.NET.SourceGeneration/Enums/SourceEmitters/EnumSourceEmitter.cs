@@ -33,11 +33,6 @@ namespace TraktNET.SourceGeneration.Enums
 
         public override void Emit(EnumGenerationSpecification generationSpecification)
         {
-            if (generationSpecification == null)
-            {
-                return;
-            }
-
             Setup(generationSpecification);
 
             WriteHeaderAndUsings();
