@@ -11,7 +11,8 @@ namespace TraktNET.YounifyModule
         [Fact]
         public async Task TestRefreshService()
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(RefreshServiceUri, HttpStatusCode.Created);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(RefreshServiceUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RefreshServiceUri, """{"service_id":"netflix","skip_sync":true}""", HttpStatusCode.Created);
 
             var post = new TraktYounifyRefreshServicePost
             {

@@ -13,7 +13,8 @@ namespace TraktNET.YounifyModule
         [Fact]
         public async Task TestRefreshAll()
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(RefreshAllTrueUri, HttpStatusCode.Created);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(RefreshAllTrueUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RefreshAllTrueUri, null, HttpStatusCode.Created);
             TraktResponse response = await client.Younify.RefreshAllAsync(ServiceID, cancellationToken: TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
@@ -23,7 +24,8 @@ namespace TraktNET.YounifyModule
         [Fact]
         public async Task TestRefreshAllWithIncrementalAndPost()
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(RefreshAllFalseUri, HttpStatusCode.Created);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(RefreshAllFalseUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RefreshAllFalseUri, """{"skip_sync":true}""", HttpStatusCode.Created);
             var post = new TraktYounifyRefreshPost { SkipSync = true };
             TraktResponse response = await client.Younify.RefreshAllAsync(ServiceID, false, post, TestContext.Current.CancellationToken);
 

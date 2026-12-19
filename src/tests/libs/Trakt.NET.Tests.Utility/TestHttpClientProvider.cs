@@ -190,11 +190,16 @@ namespace TraktNET
                 .Respond(statusCode);
         }
 
-        public void AddExpectationMockResponse(string requestUri, string requestContent, string? responseContent, HttpStatusCode httpStatusCode,
+        // A null request content means that the request must not have any content.
+        public void AddExpectationMockResponse(string requestUri, string? requestContent, string? responseContent, HttpStatusCode httpStatusCode,
             bool withOAuthHeaders = false)
         {
-            MockedRequest expectation = _mockHttpMessageHandler.Expect(_baseUrl + requestUri)
-                .WithContent(requestContent);
+            MockedRequest expectation = _mockHttpMessageHandler.Expect(_baseUrl + requestUri);
+
+            if (requestContent != null)
+                expectation.WithContent(requestContent);
+            else
+                expectation.With(request => request.Content == null);
 
             if (withOAuthHeaders)
             {

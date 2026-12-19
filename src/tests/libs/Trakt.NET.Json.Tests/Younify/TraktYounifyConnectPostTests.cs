@@ -52,5 +52,18 @@ namespace TraktNET.Json.Younify
             post.ReturnUrl = "https://trakt.tv/return";
             act.ShouldNotThrow();
         }
+
+        [Fact]
+        public async Task TestTraktYounifyConnectPostSerialization()
+        {
+            var post = new TraktYounifyConnectPost
+            {
+                ServiceID = "netflix",
+                ReturnUrl = "https://trakt.tv/return"
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Younify\\connectpost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
     }
 }

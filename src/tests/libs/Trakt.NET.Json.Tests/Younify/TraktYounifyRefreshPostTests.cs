@@ -12,5 +12,17 @@ namespace TraktNET.Json.Younify
 
             post.SkipSync.ShouldBeNull();
         }
+
+        [Fact]
+        public async Task TestTraktYounifyRefreshPostSerialization()
+        {
+            var post = new TraktYounifyRefreshPost
+            {
+                SkipSync = true
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Younify\\refreshpost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
     }
 }
