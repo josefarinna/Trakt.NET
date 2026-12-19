@@ -190,10 +190,29 @@ namespace TraktNET
                 .Respond(statusCode);
         }
 
-        public void AddExpectationMockResponse(string requestUri, string requestContent, string? responseContent, HttpStatusCode httpStatusCode)
+        // A null request content means that the request must not have any content.
+        public void AddExpectationMockResponse(string requestUri, string? requestContent, string? responseContent, HttpStatusCode httpStatusCode,
+            bool withOAuthHeaders = false)
         {
-            MockedRequest expectation = _mockHttpMessageHandler.Expect(_baseUrl + requestUri)
-                .WithContent(requestContent);
+            MockedRequest expectation = _mockHttpMessageHandler.Expect(_baseUrl + requestUri);
+
+            if (requestContent != null)
+                expectation.WithContent(requestContent);
+            else
+                expectation.With(request => request.Content == null);
+
+            if (withOAuthHeaders)
+            {
+                expectation.WithHeaders(new Dictionary<string, string>
+                {
+                    { TraktApiHeaderKey, TestConstants.ClientID },
+                    { TraktApiVersionHeaderKey, "2" },
+                    { TraktApiAuthorizationHeaderKey, $"Bearer {TestConstants.MockAuthorization.AccessToken}" }
+                });
+            }
+
+            // A request whose content does not match fails with the sent content, instead of a generic "not found" error.
+            _mockHttpMessageHandler.Fallback.Respond((Func<HttpRequestMessage, HttpResponseMessage>)ThrowUnmatchedRequest);
 
             if (responseContent == null)
             {
@@ -203,6 +222,12 @@ namespace TraktNET
             {
                 expectation.Respond(httpStatusCode, "application/json", responseContent);
             }
+        }
+
+        private static HttpResponseMessage ThrowUnmatchedRequest(HttpRequestMessage request)
+        {
+            string content = request.Content?.ReadAsStringAsync().GetAwaiter().GetResult() ?? string.Empty;
+            throw new InvalidOperationException($"No mock matches the request {request.Method} {request.RequestUri} with content: {content}");
         }
 
         internal override HttpClient GetHttpClient(TraktContext context, bool baseAuthRequest)

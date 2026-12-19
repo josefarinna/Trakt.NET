@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.UsersModule
 {
@@ -16,16 +16,21 @@ namespace TraktNET.UsersModule
         private const bool NewAllowComments = false;
 
         [Fact]
-        public async Task TestUpdatePersonalListWithName()
+        public async Task TestUpdatePersonalListWithID()
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
 
             var content = new TraktUserPersonalListPost
             {
-                Name = NewListName
+                Name = NewListName,
+                Description = NewDescription,
+                Privacy = NewPrivacy,
+                DisplayNumbers = NewDisplayNumbers,
+                AllowComments = NewAllowComments
             };
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, UpdatePersonalListUri, """{"name":"new list name","description":"new list description","privacy":"private","display_numbers":false,"allow_comments":false}""", responseContent);
             
             TraktResponse<TraktList> response = await client.Users.UpdatePersonalListAsync(Username, TraktListID, content, TestContext.Current.CancellationToken);
 
@@ -64,7 +69,7 @@ namespace TraktNET.UsersModule
                 Name = NewListName
             };
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}", responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}", responseContent);
             
             TraktResponse<TraktList> response = await client.Users.UpdatePersonalListAsync(Username, ListSlug, content, TestContext.Current.CancellationToken);
 
@@ -90,7 +95,7 @@ namespace TraktNET.UsersModule
                 Slug = ListSlug
             };
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}", responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}", responseContent);
             
             TraktResponse<TraktList> response = await client.Users.UpdatePersonalListAsync(Username, listIds, content, TestContext.Current.CancellationToken);
 
@@ -119,7 +124,7 @@ namespace TraktNET.UsersModule
                 }
             };
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}", responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}", responseContent);
             
             TraktResponse<TraktList> response = await client.Users.UpdatePersonalListAsync(Username, list, content, TestContext.Current.CancellationToken);
 
@@ -127,205 +132,6 @@ namespace TraktNET.UsersModule
             response.IsSuccess.ShouldBeTrue();
             response.HasValue.ShouldBeTrue();
             response.Content.ShouldNotBeNull();
-        }
-
-        [Fact]
-        public async Task TestUpdatePersonalListWithDescription()
-        {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
-
-            var content = new TraktUserPersonalListPost
-            {
-                Description = NewDescription
-            };
-
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri, responseContent, null, null, null, null);
-            
-            TraktResponse<TraktList> response = await client.Users.UpdatePersonalListAsync(Username, TraktListID, content, TestContext.Current.CancellationToken);
-
-            response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBeTrue();
-            response.HasValue.ShouldBeTrue();
-            response.Content.ShouldNotBeNull();
-
-            TraktList responseValue = response.Content;
-
-            responseValue.Name.ShouldBe("Star Wars in machete order");
-            responseValue.Description.ShouldBe("Next time you want to introduce someone to Star Wars for the first time, watch the films with them in this order: IV, V, II, III, VI.");
-            responseValue.Privacy.ShouldBe(TraktListPrivacy.Public);
-            responseValue.DisplayNumbers.ShouldBe(true);
-            responseValue.AllowComments.ShouldBe(false);
-            responseValue.SortBy.ShouldBe(TraktSortBy.Rank);
-            responseValue.SortHow.ShouldBe(TraktSortHow.Ascending);
-            responseValue.CreatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-10-11T17:00:54.000Z"));
-            responseValue.UpdatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-11-09T17:00:54.000Z"));
-            responseValue.ItemCount.ShouldBe(5U);
-            responseValue.CommentCount.ShouldBe(1U);
-            responseValue.Likes.ShouldBe(2U);
-            responseValue.IDs.ShouldNotBeNull();
-            responseValue.IDs.Trakt.ShouldBe(55U);
-            responseValue.IDs.Slug.ShouldBe("star-wars-in-machete-order");
-            responseValue.User.ShouldNotBeNull();
-        }
-
-        [Fact]
-        public async Task TestUpdatePersonalListWithPrivacy()
-        {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
-
-            var content = new TraktUserPersonalListPost
-            {
-                Privacy = NewPrivacy
-            };
-
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri, responseContent, null, null, null, null);
-            
-            TraktResponse<TraktList> response = await client.Users.UpdatePersonalListAsync(Username, TraktListID, content, TestContext.Current.CancellationToken);
-
-            response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBeTrue();
-            response.HasValue.ShouldBeTrue();
-            response.Content.ShouldNotBeNull();
-
-            TraktList responseValue = response.Content;
-
-            responseValue.Name.ShouldBe("Star Wars in machete order");
-            responseValue.Description.ShouldBe("Next time you want to introduce someone to Star Wars for the first time, watch the films with them in this order: IV, V, II, III, VI.");
-            responseValue.Privacy.ShouldBe(TraktListPrivacy.Public);
-            responseValue.DisplayNumbers.ShouldBe(true);
-            responseValue.AllowComments.ShouldBe(false);
-            responseValue.SortBy.ShouldBe(TraktSortBy.Rank);
-            responseValue.SortHow.ShouldBe(TraktSortHow.Ascending);
-            responseValue.CreatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-10-11T17:00:54.000Z"));
-            responseValue.UpdatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-11-09T17:00:54.000Z"));
-            responseValue.ItemCount.ShouldBe(5U);
-            responseValue.CommentCount.ShouldBe(1U);
-            responseValue.Likes.ShouldBe(2U);
-            responseValue.IDs.ShouldNotBeNull();
-            responseValue.IDs.Trakt.ShouldBe(55U);
-            responseValue.IDs.Slug.ShouldBe("star-wars-in-machete-order");
-            responseValue.User.ShouldNotBeNull();
-        }
-
-        [Fact]
-        public async Task TestUpdatePersonalListWithDisplayNumbers()
-        {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
-
-            var content = new TraktUserPersonalListPost
-            {
-                DisplayNumbers = NewDisplayNumbers
-            };
-
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri, responseContent, null, null, null, null);
-            
-            TraktResponse<TraktList> response = await client.Users.UpdatePersonalListAsync(Username, TraktListID, content, TestContext.Current.CancellationToken);
-
-            response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBeTrue();
-            response.HasValue.ShouldBeTrue();
-            response.Content.ShouldNotBeNull();
-
-            TraktList responseValue = response.Content;
-
-            responseValue.Name.ShouldBe("Star Wars in machete order");
-            responseValue.Description.ShouldBe("Next time you want to introduce someone to Star Wars for the first time, watch the films with them in this order: IV, V, II, III, VI.");
-            responseValue.Privacy.ShouldBe(TraktListPrivacy.Public);
-            responseValue.DisplayNumbers.ShouldBe(true);
-            responseValue.AllowComments.ShouldBe(false);
-            responseValue.SortBy.ShouldBe(TraktSortBy.Rank);
-            responseValue.SortHow.ShouldBe(TraktSortHow.Ascending);
-            responseValue.CreatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-10-11T17:00:54.000Z"));
-            responseValue.UpdatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-11-09T17:00:54.000Z"));
-            responseValue.ItemCount.ShouldBe(5U);
-            responseValue.CommentCount.ShouldBe(1U);
-            responseValue.Likes.ShouldBe(2U);
-            responseValue.IDs.ShouldNotBeNull();
-            responseValue.IDs.Trakt.ShouldBe(55U);
-            responseValue.IDs.Slug.ShouldBe("star-wars-in-machete-order");
-            responseValue.User.ShouldNotBeNull();
-        }
-
-        [Fact]
-        public async Task TestUpdatePersonalListWithAllowComments()
-        {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
-
-            var content = new TraktUserPersonalListPost
-            {
-                AllowComments = NewAllowComments
-            };
-
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri, responseContent, null, null, null, null);
-            
-            TraktResponse<TraktList> response = await client.Users.UpdatePersonalListAsync(Username, TraktListID, content, TestContext.Current.CancellationToken);
-
-            response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBeTrue();
-            response.HasValue.ShouldBeTrue();
-            response.Content.ShouldNotBeNull();
-
-            TraktList responseValue = response.Content;
-
-            responseValue.Name.ShouldBe("Star Wars in machete order");
-            responseValue.Description.ShouldBe("Next time you want to introduce someone to Star Wars for the first time, watch the films with them in this order: IV, V, II, III, VI.");
-            responseValue.Privacy.ShouldBe(TraktListPrivacy.Public);
-            responseValue.DisplayNumbers.ShouldBe(true);
-            responseValue.AllowComments.ShouldBe(false);
-            responseValue.SortBy.ShouldBe(TraktSortBy.Rank);
-            responseValue.SortHow.ShouldBe(TraktSortHow.Ascending);
-            responseValue.CreatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-10-11T17:00:54.000Z"));
-            responseValue.UpdatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-11-09T17:00:54.000Z"));
-            responseValue.ItemCount.ShouldBe(5U);
-            responseValue.CommentCount.ShouldBe(1U);
-            responseValue.Likes.ShouldBe(2U);
-            responseValue.IDs.ShouldNotBeNull();
-            responseValue.IDs.Trakt.ShouldBe(55U);
-            responseValue.IDs.Slug.ShouldBe("star-wars-in-machete-order");
-            responseValue.User.ShouldNotBeNull();
-        }
-
-        [Fact]
-        public async Task TestUpdatePersonalListComplete()
-        {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
-
-            var content = new TraktUserPersonalListPost
-            {
-                Name = NewListName,
-                Description = NewDescription,
-                Privacy = NewPrivacy,
-                DisplayNumbers = NewDisplayNumbers,
-                AllowComments = NewAllowComments
-            };
-
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri, responseContent, null, null, null, null);
-            
-            TraktResponse<TraktList> response = await client.Users.UpdatePersonalListAsync(Username, TraktListID, content, TestContext.Current.CancellationToken);
-
-            response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBeTrue();
-            response.HasValue.ShouldBeTrue();
-            response.Content.ShouldNotBeNull();
-
-            TraktList responseValue = response.Content;
-
-            responseValue.Name.ShouldBe("Star Wars in machete order");
-            responseValue.Description.ShouldBe("Next time you want to introduce someone to Star Wars for the first time, watch the films with them in this order: IV, V, II, III, VI.");
-            responseValue.Privacy.ShouldBe(TraktListPrivacy.Public);
-            responseValue.DisplayNumbers.ShouldBe(true);
-            responseValue.AllowComments.ShouldBe(false);
-            responseValue.SortBy.ShouldBe(TraktSortBy.Rank);
-            responseValue.SortHow.ShouldBe(TraktSortHow.Ascending);
-            responseValue.CreatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-10-11T17:00:54.000Z"));
-            responseValue.UpdatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-11-09T17:00:54.000Z"));
-            responseValue.ItemCount.ShouldBe(5U);
-            responseValue.CommentCount.ShouldBe(1U);
-            responseValue.Likes.ShouldBe(2U);
-            responseValue.IDs.ShouldNotBeNull();
-            responseValue.IDs.Trakt.ShouldBe(55U);
-            responseValue.IDs.Slug.ShouldBe("star-wars-in-machete-order");
-            responseValue.User.ShouldNotBeNull();
         }
 
         [Theory]

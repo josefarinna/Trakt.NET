@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.SyncModule
 {
@@ -16,7 +16,9 @@ namespace TraktNET.SyncModule
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Favorites\\syncfavoritesremovepostresponse.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(RemoveFavoritesUri, responseContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(RemoveFavoritesUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RemoveFavoritesUri, """{"movies":[{"ids":{"trakt":1}}]}""", responseContent);
+
             TraktResponse<TraktSyncFavoritesRemovePostResponse> response = await client.Sync.RemoveFavoriteItemsAsync(content, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();

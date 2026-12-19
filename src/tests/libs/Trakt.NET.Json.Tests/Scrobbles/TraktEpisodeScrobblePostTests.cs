@@ -87,5 +87,39 @@
             episodeScrobblePost.Progress = 100;
             act.ShouldNotThrow();
         }
+
+        [Fact]
+        public async Task TestTraktEpisodeScrobblePostSerialization()
+        {
+            var episodeScrobblePost = new TraktEpisodeScrobblePost
+            {
+                Episode = new TraktEpisode { Season = 1U, Number = 1U },
+                Show = new TraktShow
+                {
+                    Title = "Breaking Bad",
+                    Year = 2008U,
+                    IDs = new TraktShowIDs { Trakt = 1U, TVDB = 81189U }
+                },
+                Progress = 10.5f,
+                AppVersion = "1.0",
+                AppDate = "2014-09-22"
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Scrobbles\\episodescrobblepost_request.json");
+            TestUtility.SerializeObject(episodeScrobblePost).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktEpisodeScrobblePostSerializationOmitsNullValues()
+        {
+            var episodeScrobblePost = new TraktEpisodeScrobblePost
+            {
+                Episode = new TraktEpisode { IDs = new TraktEpisodeIDs { Trakt = 16U } },
+                Progress = 10.5f
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Scrobbles\\episodescrobblepost_request_minimal.json");
+            TestUtility.SerializeObject(episodeScrobblePost).ShouldBe(expectedJson);
+        }
     }
 }

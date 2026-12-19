@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.UsersModule
 {
@@ -85,7 +85,7 @@ namespace TraktNET.UsersModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
             
-            TraktClient client = ModuleTestUtility.GetOAuthClient(GetPersonalListUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(GetPersonalListUri, responseContent);
             client.IgnoreOAuthIfOptional = false;
 
             TraktResponse<TraktList> response = await client.Users.GetPersonalListAsync(Username, TraktListID, TestContext.Current.CancellationToken);
@@ -120,7 +120,7 @@ namespace TraktNET.UsersModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
             
-            TraktClient client = ModuleTestUtility.GetOAuthClient($"users/me/lists/{ListID}", responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient($"users/me/lists/{ListID}", responseContent);
             
             TraktResponse<TraktList> response = await client.Users.GetPersonalListAsync("me", TraktListID, TestContext.Current.CancellationToken);
 

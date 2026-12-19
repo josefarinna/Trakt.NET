@@ -39,5 +39,44 @@
             movieScrobblePost.Progress = 100;
             act.ShouldNotThrow();
         }
+
+        [Fact]
+        public async Task TestTraktMovieScrobblePostSerialization()
+        {
+            var movieScrobblePost = new TraktMovieScrobblePost
+            {
+                Movie = new TraktMovie
+                {
+                    Title = "Guardians of the Galaxy",
+                    Year = 2014U,
+                    IDs = new TraktMovieIDs
+                    {
+                        Trakt = 28U,
+                        Slug = "guardians-of-the-galaxy-2014",
+                        IMDB = "tt2015381",
+                        TMDB = 118340U
+                    }
+                },
+                Progress = 1.25f,
+                AppVersion = "1.0",
+                AppDate = "2014-09-22"
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Scrobbles\\moviescrobblepost_request.json");
+            TestUtility.SerializeObject(movieScrobblePost).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktMovieScrobblePostSerializationOmitsNullValues()
+        {
+            var movieScrobblePost = new TraktMovieScrobblePost
+            {
+                Movie = new TraktMovie { IDs = new TraktMovieIDs { Trakt = 28U } },
+                Progress = 1.25f
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Scrobbles\\moviescrobblepost_request_minimal.json");
+            TestUtility.SerializeObject(movieScrobblePost).ShouldBe(expectedJson);
+        }
     }
 }

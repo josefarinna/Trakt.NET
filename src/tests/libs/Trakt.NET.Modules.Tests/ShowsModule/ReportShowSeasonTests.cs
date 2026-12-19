@@ -8,12 +8,17 @@ namespace TraktNET.ShowsModule
         private const string ReportSeasonUriWithSlug = $"shows/{TestConstants.Shows.ShowSlug}/seasons/1/report";
         private const uint SeasonNr = 1U;
 
-        [Fact]
-        public async Task TestReportShowSeasonWithID()
+        [Theory]
+        [InlineData(null, "General\\reportpost_request_minimal.json")]
+        [InlineData("This is spam.", "General\\reportpost.json")]
+        public async Task TestReportShowSeasonWithID(string? message, string requestContentFile)
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportSeasonUri, HttpStatusCode.Created);
+            string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync(requestContentFile);
 
-            TraktResponse response = await client.Shows.ReportShowSeasonAsync(TestConstants.Shows.TraktShowID, SeasonNr, TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportSeasonUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, ReportSeasonUri, requestContent, HttpStatusCode.Created);
+
+            TraktResponse response = await client.Shows.ReportShowSeasonAsync(TestConstants.Shows.TraktShowID, SeasonNr, TraktReason.Spam, message, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();
@@ -79,14 +84,8 @@ namespace TraktNET.ShowsModule
 
             act = () => client.Shows.ReportShowSeasonAsync("show id", SeasonNr, TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
             await act.ShouldThrowAsync<TraktRequestValidationException>();
-        }
 
-        [Fact]
-        public async Task TestReportShowSeasonThrowsPostValidationExceptions()
-        {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportSeasonUriWithSlug, HttpStatusCode.Created);
-
-            Func<Task<TraktResponse>> act = () => client.Shows.ReportShowSeasonAsync(TestConstants.Shows.ShowSlug, SeasonNr, TraktReason.Unspecified, cancellationToken: TestContext.Current.CancellationToken);
+            act = () => client.Shows.ReportShowSeasonAsync(TestConstants.Shows.ShowSlug, SeasonNr, TraktReason.Unspecified, cancellationToken: TestContext.Current.CancellationToken);
             await act.ShouldThrowAsync<TraktPostValidationException>();
 
             act = () => client.Shows.ReportShowSeasonAsync(TestConstants.Shows.ShowSlug, SeasonNr, TraktReason.Other, cancellationToken: TestContext.Current.CancellationToken);

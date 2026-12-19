@@ -9,7 +9,8 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestUpdateCover()
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateCoverUri, HttpStatusCode.NoContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateCoverUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, UpdateCoverUri, """{"cover_type":"movie","cover_id":123}""", HttpStatusCode.NoContent);
 
             TraktResponse response = await client.Users.UpdateCoverImageAsync(TraktCoverType.Movie, 123U, TestContext.Current.CancellationToken);
 
@@ -28,7 +29,7 @@ namespace TraktNET.UsersModule
         }
 
         [Fact]
-        public async Task TestUpdateCoverArgumentExceptions()
+        public async Task TestUpdateCoverThrowsArgumentException()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateCoverUri, HttpStatusCode.NoContent);
 

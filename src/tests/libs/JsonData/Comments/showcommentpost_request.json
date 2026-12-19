@@ -1,0 +1,25 @@
+{
+  "show": {
+    "ids": {
+      "trakt": 73640
+    }
+  },
+  "comment": "one two three four five comment",
+  "spoiler": true,
+  "gif": {
+    "url": "https://static.klipy.com/test.gif",
+    "slug": "test-gif"
+  },
+  "sharing": {
+    "facebook": true,
+    "twitter": false,
+    "mastodon": true,
+    "google": false,
+    "tumblr": true,
+    "medium": false,
+    "slack": true,
+    "apple": false,
+    "dropbox": true,
+    "microsoft": false
+  }
+}

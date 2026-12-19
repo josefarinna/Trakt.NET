@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.UsersModule
 {
@@ -21,7 +21,8 @@ namespace TraktNET.UsersModule
                 Rank = ReorderedCustomListItems
             };
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReorderPersonalListItemsUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ReorderPersonalListItemsUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, ReorderPersonalListItemsUri, """{"rank":[923,324,98768,456456,345,12,990]}""", responseContent);
             TraktResponse<TraktListItemsReorderPostResponse> response = await client.Users.ReorderPersonalListItemsAsync(Username, TraktListID, ReorderedCustomListItems, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
@@ -48,7 +49,7 @@ namespace TraktNET.UsersModule
             };
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/items/reorder",
-                responseContent, null, null, null, null);
+                responseContent);
 
             TraktResponse<TraktListItemsReorderPostResponse> response =
                 await client.Users.ReorderPersonalListItemsAsync(Username, ListSlug, ReorderedCustomListItems, TestContext.Current.CancellationToken);
@@ -76,7 +77,7 @@ namespace TraktNET.UsersModule
             };
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/items/reorder",
-                responseContent, null, null, null, null);
+                responseContent);
 
             TraktResponse<TraktListItemsReorderPostResponse> response =
                 await client.Users.ReorderPersonalListItemsAsync(Username, listIds, ReorderedCustomListItems, TestContext.Current.CancellationToken);
@@ -107,7 +108,7 @@ namespace TraktNET.UsersModule
             };
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/items/reorder",
-                responseContent, null, null, null, null);
+                responseContent);
 
             TraktResponse<TraktListItemsReorderPostResponse> response =
                 await client.Users.ReorderPersonalListItemsAsync(Username, list, ReorderedCustomListItems, TestContext.Current.CancellationToken);
@@ -129,7 +130,7 @@ namespace TraktNET.UsersModule
         }
 
         [Fact]
-        public async Task TestReorderPersonalListItemsExceptions()
+        public async Task TestReorderPersonalListItemsThrowsArgumentException()
         {
             var content = new TraktListItemsReorderPost
             {

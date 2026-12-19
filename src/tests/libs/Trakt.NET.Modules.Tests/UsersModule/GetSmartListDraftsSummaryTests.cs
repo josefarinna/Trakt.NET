@@ -56,7 +56,7 @@ namespace TraktNET.UsersModule
         }
 
         [Fact]
-        public async Task TestGetSmartListDraftsSummaryArgumentExceptions()
+        public async Task TestGetSmartListDraftsSummaryThrowsArgumentException()
         {
             var client = TraktClient.Create(TestConstants.ClientID, TestConstants.ClientSecret);
 

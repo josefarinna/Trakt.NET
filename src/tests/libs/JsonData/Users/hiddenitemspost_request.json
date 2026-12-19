@@ -1,0 +1,20 @@
+{
+  "movies": [
+    { "hidden_at": "2014-09-01T09:10:11Z", "title": "Batman Begins", "year": 2005, "ids": { "trakt": 1 } }
+  ],
+  "shows": [
+    {
+      "hidden_at": "2014-09-01T09:10:11Z",
+      "seasons": [ { "hidden_at": "2014-09-01T09:10:11Z", "number": 1 } ],
+      "title": "Breaking Bad",
+      "year": 2008,
+      "ids": { "trakt": 1 }
+    }
+  ],
+  "seasons": [
+    { "hidden_at": "2014-09-01T09:10:11Z", "number": 1, "ids": { "trakt": 61430 } }
+  ],
+  "users": [
+    { "username": "sean", "ids": { "slug": "sean" } }
+  ]
+}

@@ -38,6 +38,17 @@ namespace TraktNET.Json.Authentication
             post.ClientID = "clientId";
             act.ShouldNotThrow();
         }
+
+        [Fact]
+        public async Task TestTraktDevicePostSerialization()
+        {
+            var post = new TraktDevicePost
+            {
+                ClientID = TestConstants.ClientID
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication\\devicepost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
     }
 }
-

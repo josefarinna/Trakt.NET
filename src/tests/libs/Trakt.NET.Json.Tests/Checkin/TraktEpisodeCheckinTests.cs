@@ -59,5 +59,81 @@
 
             episodeCheckin.Message.ShouldBe("I'm the one who knocks!");
         }
+
+        [Fact]
+        public async Task TestTraktEpisodeCheckinSerialization()
+        {
+            var episodeCheckin = new TraktEpisodeCheckin
+            {
+                Episode = new TraktEpisode { Season = 1U, Number = 1U },
+                Show = new TraktShow
+                {
+                    Title = "Breaking Bad",
+                    Year = 2008U,
+                    IDs = new TraktShowIDs { Trakt = 1U, TVDB = 81189U }
+                },
+                Sharing = new TraktConnections { Twitter = true, Tumblr = false },
+                Message = "I'm the one who knocks!"
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Checkin\\checkinepisode.json");
+            TestUtility.SerializeObject(episodeCheckin).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktEpisodeCheckinSerializationOmitsNullValues()
+        {
+            var episodeCheckin = new TraktEpisodeCheckin
+            {
+                Episode = new TraktEpisode { IDs = new TraktEpisodeIDs { Trakt = 16U } }
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Checkin\\checkinepisode_request_minimal.json");
+            TestUtility.SerializeObject(episodeCheckin).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public void TestTraktEpisodeCheckinValidate()
+        {
+            var episodeCheckin = new TraktEpisodeCheckin { Episode = null! };
+            Action act = () => episodeCheckin.Validate();
+            act.ShouldThrow<ArgumentException>();
+
+            // episode without IDs, season and number
+            episodeCheckin.Episode = new TraktEpisode();
+            act.ShouldThrow<TraktPostValidationException>();
+
+            // episode with empty IDs
+            episodeCheckin.Episode = new TraktEpisode { IDs = new TraktEpisodeIDs() };
+            act.ShouldThrow<TraktPostValidationException>();
+
+            // episode with IDs
+            episodeCheckin.Episode = new TraktEpisode { IDs = new TraktEpisodeIDs { Trakt = 16U } };
+            act.ShouldNotThrow();
+
+            // episode with season and number, without show
+            episodeCheckin.Episode = new TraktEpisode { Season = 1U, Number = 1U };
+            act.ShouldThrow<TraktPostValidationException>();
+
+            // episode with season and number, show without IDs
+            episodeCheckin.Show = new TraktShow { Title = "Breaking Bad" };
+            act.ShouldThrow<TraktPostValidationException>();
+
+            // episode with season and number, show with empty IDs
+            episodeCheckin.Show = new TraktShow { IDs = new TraktShowIDs() };
+            act.ShouldThrow<TraktPostValidationException>();
+
+            // episode with season and number, show with IDs
+            episodeCheckin.Show = new TraktShow { IDs = new TraktShowIDs { Trakt = 1U } };
+            act.ShouldNotThrow();
+
+            // episode with season, without number, show with IDs
+            episodeCheckin.Episode = new TraktEpisode { Season = 1U };
+            act.ShouldThrow<TraktPostValidationException>();
+
+            // episode with number, without season, show with IDs
+            episodeCheckin.Episode = new TraktEpisode { Number = 1U };
+            act.ShouldThrow<TraktPostValidationException>();
+        }
     }
 }

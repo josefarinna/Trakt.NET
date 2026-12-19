@@ -1,4 +1,4 @@
-﻿namespace TraktNET.Json.Lists
+namespace TraktNET.Json.Lists
 {
     public sealed partial class TraktListItemsReorderPostTests
     {
@@ -18,6 +18,18 @@
             listItemsReorderPost.Rank.ShouldNotBeNull();
             listItemsReorderPost.Rank.Count.ShouldBe(7);
             listItemsReorderPost.Rank.ShouldBe([823, 224, 88768, 356456, 245, 2, 890]);
+        }
+
+        [Fact]
+        public async Task TestListItemsReorderPostSerialization()
+        {
+            var listItemsReorderPost = new TraktListItemsReorderPost
+            {
+                Rank = [823, 224, 88768, 356456, 245, 2, 890]
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Lists\\listitemsreorder.json");
+            TestUtility.SerializeObject(listItemsReorderPost).ShouldBe(expectedJson);
         }
     }
 }

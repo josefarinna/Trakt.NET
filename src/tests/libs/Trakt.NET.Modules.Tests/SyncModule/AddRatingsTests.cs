@@ -11,12 +11,14 @@ namespace TraktNET.SyncModule
         {
             var content = new TraktSyncRatingsPost
             {
-                Movies = [new TraktSyncRatingsPostMovie { Rating = 1 }]
+                Movies = [new TraktSyncRatingsPostMovie { Rating = 8, IDs = new TraktMovieIDs { Trakt = 1U } }]
             };
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Ratings\\syncratingspostresponse.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(AddRatingsUri, responseContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(AddRatingsUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, AddRatingsUri, """{"movies":[{"rating":8,"ids":{"trakt":1}}]}""", responseContent);
+
             TraktResponse<TraktSyncRatingsPostResponse> response = await client.Sync.AddRatingsAsync(content, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
@@ -110,7 +112,7 @@ namespace TraktNET.SyncModule
 
             var content = new TraktSyncRatingsPost
             {
-                Movies = [new TraktSyncRatingsPostMovie { Rating = 1 }]
+                Movies = [new TraktSyncRatingsPostMovie { Rating = 8, IDs = new TraktMovieIDs { Trakt = 1U } }]
             };
 
             Func<Task<TraktResponse<TraktSyncRatingsPostResponse>>> act = () => client.Sync.AddRatingsAsync(content, TestContext.Current.CancellationToken);

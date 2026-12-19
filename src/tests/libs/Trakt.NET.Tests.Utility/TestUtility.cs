@@ -20,6 +20,24 @@ namespace TraktNET
             return await reader.ReadToEndAsync();
         }
 
+        /// <summary>
+        /// Gets the content of a JSON file without indentation and white space, as the library serializes it,
+        /// so that a readable fixture can be compared with a serialized object or a request content.
+        /// </summary>
+        public static async Task<string> GetMinifiedJsonFileContentAsync(string jsonFilename)
+        {
+            string content = await GetJsonFileContentAsync(jsonFilename);
+            using JsonDocument document = JsonDocument.Parse(content);
+            using var stream = new MemoryStream();
+
+            using (var writer = new Utf8JsonWriter(stream))
+            {
+                document.WriteTo(writer);
+            }
+
+            return System.Text.Encoding.UTF8.GetString(stream.ToArray());
+        }
+
         public static async Task<T?> DeserializeJsonAsync<T>(string jsonFilename) where T : class
         {
             string filepath = GetJsonFilepath(jsonFilename);

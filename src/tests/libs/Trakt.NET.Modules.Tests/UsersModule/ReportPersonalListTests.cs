@@ -11,12 +11,17 @@ namespace TraktNET.UsersModule
         private const uint TraktListID = 55;
         private const string ListSlug = "incredible-thoughts";
 
-        [Fact]
-        public async Task TestReportPersonalListWithID()
+        [Theory]
+        [InlineData(null, "General\\reportpost_request_minimal.json")]
+        [InlineData("This is spam.", "General\\reportpost.json")]
+        public async Task TestReportPersonalListWithID(string? message, string requestContentFile)
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportPersonalListUri, HttpStatusCode.Created);
+            string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync(requestContentFile);
 
-            TraktResponse response = await client.Users.ReportPersonalListAsync(Username, TraktListID, TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportPersonalListUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, ReportPersonalListUri, requestContent, HttpStatusCode.Created);
+
+            TraktResponse response = await client.Users.ReportPersonalListAsync(Username, TraktListID, TraktReason.Spam, message, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();
@@ -119,7 +124,7 @@ namespace TraktNET.UsersModule
         }
 
         [Fact]
-        public async Task TestReportPersonalListThrowsPostValidationExceptions()
+        public async Task TestReportPersonalListThrowsArgumentException()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(ReportPersonalListUriWithSlug, HttpStatusCode.Created);
 

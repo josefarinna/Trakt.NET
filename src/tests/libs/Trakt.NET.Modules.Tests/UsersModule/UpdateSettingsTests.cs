@@ -11,7 +11,8 @@ namespace TraktNET.UsersModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usersettings.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateSettingsUri, responseContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateSettingsUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, UpdateSettingsUri, """{"browsing":{"watch_only_once":true,"watchnow":{"country":"us","favorites":["1"],"only_favorites":true}}}""", responseContent);
 
             var post = new TraktUserSettingsPost
             {
@@ -82,7 +83,7 @@ namespace TraktNET.UsersModule
         }
 
         [Fact]
-        public async Task TestUpdateSettingsArgumentExceptions()
+        public async Task TestUpdateSettingsThrowsArgumentException()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateSettingsUri, HttpStatusCode.NoContent);
 

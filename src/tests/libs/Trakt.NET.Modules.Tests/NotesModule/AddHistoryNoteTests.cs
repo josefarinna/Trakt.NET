@@ -6,17 +6,23 @@ namespace TraktNET.NotesModule
     {
         private const string AddNoteUri = "notes";
         private const ulong HistoryId = 43453489ul;
+        private const string Notes = "Saw this in Dolby Cinema!";
+        private const bool Spoiler = true;
+        private const TraktListPrivacy Privacy = TraktListPrivacy.Friends;
 
-        [Fact]
-        public async Task TestAddHistoryNote()
+        [Theory]
+        [InlineData(null, null, """{"attached_to":{"type":"history","id":43453489},"notes":"Saw this in Dolby Cinema!"}""")]
+        [InlineData(Spoiler, null, """{"attached_to":{"type":"history","id":43453489},"spoiler":true,"notes":"Saw this in Dolby Cinema!"}""")]
+        [InlineData(null, Privacy, """{"attached_to":{"type":"history","id":43453489},"privacy":"friends","notes":"Saw this in Dolby Cinema!"}""")]
+        [InlineData(Spoiler, Privacy, """{"attached_to":{"type":"history","id":43453489},"spoiler":true,"privacy":"friends","notes":"Saw this in Dolby Cinema!"}""")]
+        public async Task TestAddHistoryNote(bool? spoiler, TraktListPrivacy? privacy, string requestContent)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Notes\\notepost.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(AddNoteUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(AddNoteUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, AddNoteUri, requestContent, responseContent);
 
-            string notes = "Saw this in Dolby Cinema!";
-
-            TraktResponse<TraktNote> response = await client.Notes.AddHistoryNoteAsync(HistoryId, notes, cancellationToken: TestContext.Current.CancellationToken);
+            TraktResponse<TraktNote> response = await client.Notes.AddHistoryNoteAsync(HistoryId, Notes, spoiler, privacy, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

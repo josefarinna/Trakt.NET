@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.UsersModule
 {
@@ -70,7 +70,7 @@ namespace TraktNET.UsersModule
         }
 
         [Fact]
-        public async Task TestGetYearInReviewRangeArgumentExceptions()
+        public async Task TestGetYearInReviewRangeThrowsArgumentException()
         {
             TraktClient client = ModuleTestUtility.GetClient(URIPath, HttpStatusCode.OK);
 

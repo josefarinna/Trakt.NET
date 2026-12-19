@@ -67,6 +67,17 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 - **Sync (`client.Sync`)**
   - Added optional `extendedInfo` parameter support (`extended=images`) and made `description` optional/nullable in `UpdateWatchlistAsync` (`PUT /sync/watchlist`).
 
+- **Checkin (`client.Checkins`)**
+  - `CheckIntoEpisodeAsync` now accepts an episode identified by the show IDs and the episode's season and number, as the Trakt API does, and no longer requires the episode IDs. An episode without IDs and without this alternative now throws `TraktPostValidationException` instead of `ArgumentException`.
+
+- **Request Bodies**
+  - Properties with a `null` value are no longer sent in request bodies (e.g. `"spoiler":null` or `"privacy":null`), so the Trakt API applies its own defaults.
+  - `null` notes are still sent in `UpdateFavoriteItemAsync`, `UpdateWatchlistItemAsync`, and `UpdatePersonalListItemAsync`, where they delete the current notes.
+  - `TraktPerson.Age` is computed from the birthday and is no longer serialized, so person payloads no longer send `"age":0`.
+
+- **Tests**
+  - Module tests now verify the request body sent to every write endpoint, and JSON tests verify the serialization of every request model against `_request.json` and `_request_minimal.json` fixtures.
+
 ## [2.2.0] - 2026-11-09
 
 ### New Features & API Endpoints

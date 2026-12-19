@@ -6,13 +6,17 @@ namespace TraktNET.AuthModule
     {
         private const string RefreshAuthorizationUri = "oauth/token";
 
+        private const string RequestContent =
+            """{"refresh_token":"mockRefreshToken","client_id":"traktClientID","client_secret":"traktClientSecret","redirect_uri":"urn:ietf:wg:oauth:2.0:oob","grant_type":"refresh_token"}""";
+
         [Fact]
         public async Task TestRefreshAuthorization()
         {
             string authorizationJson = TestUtility.SerializeObject(TestConstants.MockAuthorization);
             authorizationJson.ShouldNotBeNullOrEmpty();
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(RefreshAuthorizationUri, authorizationJson, null, null, null, null, true);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(RefreshAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RefreshAuthorizationUri, RequestContent, authorizationJson);
 
             TraktResponse<TraktAuthorization> response = await client.Auth.RefreshAuthorizationAsync(TestContext.Current.CancellationToken);
 
@@ -23,7 +27,8 @@ namespace TraktNET.AuthModule
         public async Task TestRefreshAuthorizationWithToken()
         {
             string authorizationJson = TestUtility.SerializeObject(TestConstants.MockAuthorization);
-            TraktClient client = ModuleTestUtility.GetOAuthClient(RefreshAuthorizationUri, authorizationJson, null, null, null, null, true);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(RefreshAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RefreshAuthorizationUri, RequestContent, authorizationJson);
 
             TraktResponse<TraktAuthorization> response = await client.Auth.RefreshAuthorizationAsync(
                 TestConstants.MockAuthorization.RefreshToken!,
@@ -36,7 +41,8 @@ namespace TraktNET.AuthModule
         public async Task TestRefreshAuthorizationWithTokenAndClientID()
         {
             string authorizationJson = TestUtility.SerializeObject(TestConstants.MockAuthorization);
-            TraktClient client = ModuleTestUtility.GetOAuthClient(RefreshAuthorizationUri, authorizationJson, null, null, null, null, true);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(RefreshAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RefreshAuthorizationUri, RequestContent, authorizationJson);
 
             TraktResponse<TraktAuthorization> response = await client.Auth.RefreshAuthorizationAsync(
                 TestConstants.MockAuthorization.RefreshToken!,
@@ -50,7 +56,8 @@ namespace TraktNET.AuthModule
         public async Task TestRefreshAuthorizationWithAllParameters()
         {
             string authorizationJson = TestUtility.SerializeObject(TestConstants.MockAuthorization);
-            TraktClient client = ModuleTestUtility.GetOAuthClient(RefreshAuthorizationUri, authorizationJson, null, null, null, null, true);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(RefreshAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RefreshAuthorizationUri, RequestContent, authorizationJson);
 
             TraktResponse<TraktAuthorization> response = await client.Auth.RefreshAuthorizationAsync(
                 TestConstants.MockAuthorization.RefreshToken!,

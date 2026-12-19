@@ -22,6 +22,31 @@ namespace TraktNET.Json.General
         }
 
         [Fact]
+        public async Task TestTraktReportPostSerialization()
+        {
+            var reportPost = new TraktReportPost
+            {
+                Reason = TraktReason.Spam,
+                Message = "This is spam."
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("General\\reportpost.json");
+            TestUtility.SerializeObject(reportPost).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktReportPostSerializationOmitsNullValues()
+        {
+            var reportPost = new TraktReportPost
+            {
+                Reason = TraktReason.Spam
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("General\\reportpost_request_minimal.json");
+            TestUtility.SerializeObject(reportPost).ShouldBe(expectedJson);
+        }
+
+        [Fact]
         public void TestTraktReportPostValidate()
         {
             var reportPost = new TraktReportPost();

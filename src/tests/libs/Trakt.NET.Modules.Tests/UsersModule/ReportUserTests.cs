@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.UsersModule
 {
@@ -7,25 +7,19 @@ namespace TraktNET.UsersModule
         private const string ReportUserUri = $"users/{Username}/report";
         private const string Username = "sean";
         private const TraktReason Reason = TraktReason.Spam;
-        private const string Message = "Inappropriate behavior";
 
-        [Fact]
-        public async Task TestReportUser()
+        [Theory]
+        [InlineData(null, "General\\reportpost_request_minimal.json")]
+        [InlineData("This is spam.", "General\\reportpost.json")]
+        public async Task TestReportUser(string? message, string requestContentFile)
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportUserUri, HttpStatusCode.NoContent);
-            
-            TraktResponse response = await client.Users.ReportUserAsync(Username, Reason, cancellationToken: TestContext.Current.CancellationToken);
+            string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync(requestContentFile);
 
-            response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBeTrue();
-        }
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportUserUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, ReportUserUri, requestContent, HttpStatusCode.NoContent);
 
-        [Fact]
-        public async Task TestReportUserWithMessage()
-        {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportUserUri, HttpStatusCode.NoContent);
+            TraktResponse response = await client.Users.ReportUserAsync(Username, Reason, message, TestContext.Current.CancellationToken);
 
-            TraktResponse response = await client.Users.ReportUserAsync(Username, Reason, Message, TestContext.Current.CancellationToken);
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();
         }

@@ -58,5 +58,49 @@ namespace TraktNET.Json.Notes
             notePost.IgnoreCompleteValidation = true;
             act.ShouldNotThrow();
         }
+
+        [Fact]
+        public async Task TestTraktNotePostSerialization()
+        {
+            DateTime dateTime = TestUtility.ParseUTCDateTime("2024-06-01T12:30:00.000Z");
+
+            var notePost = new TraktNotePost
+            {
+                AttachedTo = new TraktNoteAttachedTo
+                {
+                    Type = TraktNotesObjectType.Rating,
+                    ID = 43453489UL,
+                    WatchedAt = dateTime,
+                    CollectedAt = dateTime,
+                    RatedAt = dateTime,
+                    Rating = 8
+                },
+                Spoiler = true,
+                Privacy = TraktListPrivacy.Friends,
+                Notes = "Watch this in IMAX!",
+                Movie = new TraktMovie { IDs = new TraktMovieIDs { Trakt = 1U } },
+                Show = new TraktShow { IDs = new TraktShowIDs { Trakt = 2U } },
+                Season = new TraktSeason { IDs = new TraktSeasonIDs { Trakt = 3U } },
+                Episode = new TraktEpisode { IDs = new TraktEpisodeIDs { Trakt = 4U } },
+                Person = new TraktPerson { IDs = new TraktPersonIDs { Trakt = 5U } },
+                List = new TraktList { IDs = new TraktListIDs { Trakt = 6U } }
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Notes\\notepost_request.json");
+            TestUtility.SerializeObject(notePost).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktNotePostSerializationOmitsNullValues()
+        {
+            var notePost = new TraktNotePost
+            {
+                Notes = "Watch this in IMAX!",
+                Movie = new TraktMovie { IDs = new TraktMovieIDs { Trakt = 1U } }
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Notes\\notepost_request_minimal.json");
+            TestUtility.SerializeObject(notePost).ShouldBe(expectedJson);
+        }
     }
 }

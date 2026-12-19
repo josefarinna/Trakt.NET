@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.UsersModule
 {
@@ -12,11 +12,14 @@ namespace TraktNET.UsersModule
         private const string Notes = "This is a great movie!";
         private const uint ListItemID = 1U;
 
-        [Fact]
-        public async Task TestUpdatePersonalListItemWithID()
+        [Theory]
+        [InlineData(Notes, """{"notes":"This is a great movie!"}""")]
+        [InlineData(null, """{"notes":null}""")]
+        public async Task TestUpdatePersonalListItemWithID(string? notes, string requestContent)
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListItemUri, HttpStatusCode.NoContent);
-            TraktResponse response = await client.Users.UpdatePersonalListItemAsync(Username, TraktListID, ListItemID, Notes, TestContext.Current.CancellationToken);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListItemUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, UpdatePersonalListItemUri, requestContent, HttpStatusCode.NoContent);
+            TraktResponse response = await client.Users.UpdatePersonalListItemAsync(Username, TraktListID, ListItemID, notes, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

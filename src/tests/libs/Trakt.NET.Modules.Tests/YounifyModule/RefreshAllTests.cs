@@ -10,22 +10,22 @@ namespace TraktNET.YounifyModule
         private static readonly string RefreshAllTrueUri = $"younify/users/refresh/{ServiceID}/true";
         private static readonly string RefreshAllFalseUri = $"younify/users/refresh/{ServiceID}/false";
 
-        [Fact]
-        public async Task TestRefreshAll()
+        [Theory]
+        [InlineData(null, null, null)]
+        [InlineData(false, null, null)]
+        [InlineData(null, true, """{"skip_sync":true}""")]
+        [InlineData(false, true, """{"skip_sync":true}""")]
+        public async Task TestRefreshAll(bool? allData, bool? skipSync, string? requestContent)
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(RefreshAllTrueUri, HttpStatusCode.Created);
-            TraktResponse response = await client.Younify.RefreshAllAsync(ServiceID, cancellationToken: TestContext.Current.CancellationToken);
+            string requestUri = allData == false ? RefreshAllFalseUri : RefreshAllTrueUri;
+            TraktYounifyRefreshPost? post = skipSync.HasValue ? new TraktYounifyRefreshPost { SkipSync = skipSync } : null;
 
-            response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBeTrue();
-        }
+            TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, requestUri, requestContent, HttpStatusCode.Created);
 
-        [Fact]
-        public async Task TestRefreshAllWithIncrementalAndPost()
-        {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(RefreshAllFalseUri, HttpStatusCode.Created);
-            var post = new TraktYounifyRefreshPost { SkipSync = true };
-            TraktResponse response = await client.Younify.RefreshAllAsync(ServiceID, false, post, TestContext.Current.CancellationToken);
+            TraktResponse response = allData.HasValue
+                ? await client.Younify.RefreshAllAsync(ServiceID, allData.Value, post, TestContext.Current.CancellationToken)
+                : await client.Younify.RefreshAllAsync(ServiceID, post: post, cancellationToken: TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

@@ -38,6 +38,7 @@ namespace TraktNET
 #endif
 
         /// <summary>Returns the age of the person, if <see cref="Birthday" /> is set, otherwise zero.</summary>
+        [JsonIgnore]
         public int Age
         {
             get

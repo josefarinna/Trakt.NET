@@ -55,5 +55,34 @@ namespace TraktNET.Json.Comments
             MovieCommentPost.Comment = "nice";
             act.ShouldNotThrow();
         }
+
+        [Fact]
+        public async Task TestTraktMovieCommentPostSerialization()
+        {
+            var commentPost = new TraktMovieCommentPost
+            {
+                Movie = new TraktMovie { IDs = new TraktMovieIDs { Trakt = 73640U } },
+                Comment = "one two three four five comment",
+                Spoiler = true,
+                Gif = new TraktCommentGif { Url = "https://static.klipy.com/test.gif", Slug = "test-gif" },
+                Sharing = new TraktConnections { Facebook = true, Twitter = false, Mastodon = true, Google = false, Tumblr = true, Medium = false, Slack = true, Apple = false, Dropbox = true, Microsoft = false }
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Comments\\moviecommentpost_request.json");
+            TestUtility.SerializeObject(commentPost).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktMovieCommentPostSerializationOmitsNullValues()
+        {
+            var commentPost = new TraktMovieCommentPost
+            {
+                Movie = new TraktMovie { IDs = new TraktMovieIDs { Trakt = 73640U } },
+                Comment = "one two three four five comment"
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Comments\\moviecommentpost_request_minimal.json");
+            TestUtility.SerializeObject(commentPost).ShouldBe(expectedJson);
+        }
     }
 }

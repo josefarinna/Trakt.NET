@@ -48,39 +48,48 @@ namespace TraktNET.Json.Syncs
         }
 
         [Fact]
-        public void TestTraktSyncWatchlistPostNotesAtEveryLevel()
+        public async Task TestTraktSyncWatchlistPostSerialization()
         {
             var post = new TraktSyncWatchlistPost
             {
-                Movies = [new TraktSyncWatchlistPostMovie { IDs = new TraktMovieIDs { Trakt = 1 }, Notes = "movie" }],
+                Movies = [new TraktSyncWatchlistPostMovie { Notes = "Movie notes", Title = "Batman Begins", Year = 2005U, IDs = new TraktMovieIDs { Trakt = 1U } }],
                 Shows =
                 [
                     new TraktSyncWatchlistPostShow
                     {
-                        IDs = new TraktShowIDs { Trakt = 2 },
-                        Notes = "show",
+                        Notes = "Show notes",
+                        Title = "Breaking Bad",
+                        Year = 2008U,
+                        IDs = new TraktShowIDs { Trakt = 1U },
                         Seasons =
                         [
                             new TraktSyncWatchlistPostShowSeason
                             {
-                                Number = 1,
-                                Notes = "season",
-                                Episodes = [new TraktSyncWatchlistPostShowEpisode { Number = 1, Notes = "episode" }]
+                                Number = 1U,
+                                Notes = "Show season notes",
+                                Episodes = [new TraktSyncWatchlistPostShowEpisode { Number = 1U, Notes = "Show episode notes" }]
                             }
                         ]
                     }
                 ],
-                Seasons = [new TraktSyncWatchlistPostSeason { IDs = new TraktSeasonIDs { Trakt = 3 }, Notes = "season" }],
-                Episodes = [new TraktSyncWatchlistPostEpisode { IDs = new TraktEpisodeIDs { Trakt = 4 }, Notes = "episode" }]
+                Seasons = [new TraktSyncWatchlistPostSeason { Notes = "Season notes", Number = 1, IDs = new TraktSeasonIDs { Trakt = 61430U } }],
+                Episodes = [new TraktSyncWatchlistPostEpisode { Notes = "Episode notes", IDs = new TraktEpisodeIDs { Trakt = 73640U } }]
             };
 
-            post.Movies[0].Notes.ShouldBe("movie");
-            post.Shows[0].Notes.ShouldBe("show");
-            post.Shows[0].Seasons![0].Notes.ShouldBe("season");
-            post.Shows[0].Seasons![0].Episodes![0].Notes.ShouldBe("episode");
-            post.Seasons[0].IDs!.Trakt.ShouldBe(3u);
-            post.Seasons[0].Notes.ShouldBe("season");
-            post.Episodes[0].Notes.ShouldBe("episode");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Watchlist\\syncwatchlistpost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktSyncWatchlistPostSerializationOmitsNullValues()
+        {
+            var post = new TraktSyncWatchlistPost
+            {
+                Movies = [new TraktSyncWatchlistPostMovie { IDs = new TraktMovieIDs { Trakt = 1U } }]
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Watchlist\\syncwatchlistpost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }
 }

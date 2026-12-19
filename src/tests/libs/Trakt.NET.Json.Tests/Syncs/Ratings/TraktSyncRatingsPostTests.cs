@@ -1,4 +1,4 @@
-﻿namespace TraktNET.Json.Syncs
+namespace TraktNET.Json.Syncs
 {
     public sealed class TraktSyncRatingsPostTests
     {
@@ -110,6 +110,51 @@
 
             syncRatingsPost.Episodes[0].Rating = 1;
             act.ShouldNotThrow();
+        }
+
+        [Fact]
+        public async Task TestTraktSyncRatingsPostSerialization()
+        {
+            var post = new TraktSyncRatingsPost
+            {
+                Movies = [new TraktSyncRatingsPostMovie { Rating = 8, RatedAt = new DateTime(2014, 9, 1, 9, 10, 11, DateTimeKind.Utc), Title = "Batman Begins", Year = 2005U, IDs = new TraktMovieIDs { Trakt = 1U } }],
+                Shows =
+                [
+                    new TraktSyncRatingsPostShow
+                    {
+                        Rating = 9,
+                        Title = "Breaking Bad",
+                        Year = 2008U,
+                        IDs = new TraktShowIDs { Trakt = 1U },
+                        Seasons =
+                        [
+                            new TraktSyncRatingsPostShowSeason
+                            {
+                                Number = 1U,
+                                Rating = 7,
+                                Episodes = [new TraktSyncRatingsPostShowEpisode { Number = 1U, Rating = 10 }]
+                            }
+                        ]
+                    }
+                ],
+                Seasons = [new TraktSyncRatingsPostSeason { Rating = 6, Number = 1, IDs = new TraktSeasonIDs { Trakt = 61430U } }],
+                Episodes = [new TraktSyncRatingsPostEpisode { Rating = 5, IDs = new TraktEpisodeIDs { Trakt = 73640U } }]
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Ratings\\syncratingspost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktSyncRatingsPostSerializationOmitsNullValues()
+        {
+            var post = new TraktSyncRatingsPost
+            {
+                Movies = [new TraktSyncRatingsPostMovie { Rating = 8, IDs = new TraktMovieIDs { Trakt = 1U } }]
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Ratings\\syncratingspost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }
 }

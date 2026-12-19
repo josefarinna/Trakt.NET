@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.SyncModule
 {
@@ -16,7 +16,9 @@ namespace TraktNET.SyncModule
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Watchlist\\syncwatchlistremovepostresponse.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(RemoveWatchlistItemsUri, responseContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(RemoveWatchlistItemsUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RemoveWatchlistItemsUri, """{"movies":[{"ids":{"trakt":1}}]}""", responseContent);
+
             TraktResponse<TraktSyncWatchlistRemovePostResponse> response = await client.Sync.RemoveWatchlistItemsAsync(content, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();

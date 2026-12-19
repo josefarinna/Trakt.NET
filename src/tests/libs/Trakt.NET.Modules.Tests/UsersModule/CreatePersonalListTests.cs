@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.UsersModule
 {
@@ -12,27 +12,24 @@ namespace TraktNET.UsersModule
         private const bool DisplayNumbers = true;
         private const bool AllowComments = true;
 
-        [Theory]
-        [InlineData(null, null, null, null)]
-        [InlineData(Description, null, null, null)]
-        [InlineData(null, Privacy, null, null)]
-        [InlineData(null, null, DisplayNumbers, null)]
-        [InlineData(null, null, null, AllowComments)]
-        [InlineData(Description, Privacy, DisplayNumbers, AllowComments)]
-        public async Task TestCreatePersonalList(string? description, TraktListPrivacy? privacy, bool? displayNumbers, bool? allowComments)
+        [Fact]
+        public async Task TestCreatePersonalList()
         {
+            const string requestContent = """{"name":"new list","description":"list description","privacy":"public","display_numbers":true,"allow_comments":true}""";
+
             var createListPost = new TraktUserPersonalListPost
             {
                 Name = ListName,
-                Description = description,
-                Privacy = privacy,
-                DisplayNumbers = displayNumbers,
-                AllowComments = allowComments
+                Description = Description,
+                Privacy = Privacy,
+                DisplayNumbers = DisplayNumbers,
+                AllowComments = AllowComments
             };
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(CreatePersonalListUri, responseContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(CreatePersonalListUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, CreatePersonalListUri, requestContent, responseContent);
             
             TraktResponse<TraktList> response = await client.Users.CreatePersonalListAsync(Username, createListPost, TestContext.Current.CancellationToken);
 

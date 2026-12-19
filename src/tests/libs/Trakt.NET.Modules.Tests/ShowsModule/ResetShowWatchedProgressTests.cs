@@ -11,12 +11,13 @@ namespace TraktNET.ShowsModule
         private static readonly DateTime ResetAt = TestUtility.ParseUTCDateTime(ResetAtValue);
 
         [Theory]
-        [InlineData(null)]
-        [InlineData(ResetAtValue)]
-        public async Task TestResetShowWatchedProgressWithID(string? resetAt)
+        [InlineData(null, null)]
+        [InlineData(ResetAtValue, """{"reset_at":"2024-09-23T19:08:15Z"}""")]
+        public async Task TestResetShowWatchedProgressWithID(string? resetAt, string? requestContent)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showresetwatchedprogress.json");
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ResetShowWatchedProgressUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ResetShowWatchedProgressUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, ResetShowWatchedProgressUri, requestContent, responseContent);
 
             TraktResponse<TraktShowResetWatchedProgress> response = await client.Shows.ResetShowWatchedProgressAsync(TestConstants.Shows.TraktShowID,
                 resetAt is not null ? TestUtility.ParseUTCDateTime(resetAt) : null, TestContext.Current.CancellationToken);
@@ -32,7 +33,7 @@ namespace TraktNET.ShowsModule
         public async Task TestResetShowWatchedProgressWithSlug()
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showresetwatchedprogress.json");
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ResetShowWatchedProgressUriWithSlug, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ResetShowWatchedProgressUriWithSlug, responseContent);
 
             TraktResponse<TraktShowResetWatchedProgress> response = await client.Shows.ResetShowWatchedProgressAsync(
                 TestConstants.Shows.ShowSlug, cancellationToken: TestContext.Current.CancellationToken);
@@ -48,7 +49,7 @@ namespace TraktNET.ShowsModule
         public async Task TestResetShowWatchedProgressWithIDs()
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showresetwatchedprogress.json");
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ResetShowWatchedProgressUriWithSlug, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ResetShowWatchedProgressUriWithSlug, responseContent);
 
             TraktResponse<TraktShowResetWatchedProgress> response = await client.Shows.ResetShowWatchedProgressAsync(
                 TestConstants.Shows.ShowIDs, cancellationToken: TestContext.Current.CancellationToken);

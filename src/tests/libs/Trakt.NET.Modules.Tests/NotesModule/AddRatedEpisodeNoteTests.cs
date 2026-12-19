@@ -1,17 +1,24 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.NotesModule
 {
     public sealed class AddRatedEpisodeNoteTests
     {
         private const string AddNoteUri = "notes";
+        private const bool Spoiler = true;
+        private const TraktListPrivacy Privacy = TraktListPrivacy.Friends;
 
-        [Fact]
-        public async Task TestAddRatedEpisodeNote()
+        [Theory]
+        [InlineData(null, null, """{"attached_to":{"type":"rating"},"notes":"I am the danger!","episode":{"ids":{"trakt":16}}}""")]
+        [InlineData(Spoiler, null, """{"attached_to":{"type":"rating"},"spoiler":true,"notes":"I am the danger!","episode":{"ids":{"trakt":16}}}""")]
+        [InlineData(null, Privacy, """{"attached_to":{"type":"rating"},"privacy":"friends","notes":"I am the danger!","episode":{"ids":{"trakt":16}}}""")]
+        [InlineData(Spoiler, Privacy, """{"attached_to":{"type":"rating"},"spoiler":true,"privacy":"friends","notes":"I am the danger!","episode":{"ids":{"trakt":16}}}""")]
+        public async Task TestAddRatedEpisodeNote(bool? spoiler, TraktListPrivacy? privacy, string requestContent)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Notes\\notepost.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(AddNoteUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(AddNoteUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, AddNoteUri, requestContent, responseContent);
 
             var episode = new TraktEpisode
             {
@@ -22,7 +29,7 @@ namespace TraktNET.NotesModule
             };
             string notes = "I am the danger!";
 
-            TraktResponse<TraktNote> response = await client.Notes.AddRatedEpisodeNoteAsync(episode, notes, cancellationToken: TestContext.Current.CancellationToken);
+            TraktResponse<TraktNote> response = await client.Notes.AddRatedEpisodeNoteAsync(episode, notes, spoiler, privacy, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

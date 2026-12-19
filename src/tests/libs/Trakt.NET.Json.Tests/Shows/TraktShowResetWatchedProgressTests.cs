@@ -20,16 +20,15 @@ namespace TraktNET.Json.Shows
         }
 
         [Fact]
-        public void TestTraktShowResetWatchedProgressToJson()
+        public async Task TestTraktShowResetWatchedProgressSerialization()
         {
             var resetWatchedProgress = new TraktShowResetWatchedProgress
             {
                 ResetAt = new DateTime(2024, 9, 23, 19, 8, 15, DateTimeKind.Utc)
             };
 
-            string json = TestUtility.SerializeObject(resetWatchedProgress);
-            json.ShouldNotBeNullOrEmpty();
-            json.ShouldContain("\"reset_at\":\"2024-09-23T19:08:15Z\"");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Shows\\showresetwatchedprogress_request.json");
+            TestUtility.SerializeObject(resetWatchedProgress).ShouldBe(expectedJson);
         }
     }
 }

@@ -21,5 +21,17 @@ namespace TraktNET.Json.Users
             traktUserAvatarPost.User = new TraktUserAvatarPostUser();
             act.ShouldThrow<ArgumentException>();
         }
+
+        [Fact]
+        public async Task TestTraktUserAvatarPostSerialization()
+        {
+            var post = new TraktUserAvatarPost
+            {
+                User = new TraktUserAvatarPostUser { Avatar = "base64imagecontent" }
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users\\useravatarpost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
     }
 }

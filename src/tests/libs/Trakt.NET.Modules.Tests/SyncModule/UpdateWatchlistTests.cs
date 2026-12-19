@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.SyncModule
 {
@@ -8,16 +8,18 @@ namespace TraktNET.SyncModule
         private const string NewDescription = "new description";
 
         [Theory]
-        [InlineData(NewDescription, null, null, null, "sync/watchlist")]
-        [InlineData(null, TraktSortBy.Rank, null, null, "sync/watchlist")]
-        [InlineData(null, null, TraktSortHow.Descending, null, "sync/watchlist")]
-        [InlineData(NewDescription, null, null, TraktExtendedInfo.Images, "sync/watchlist?extended=images")]
-        [InlineData(NewDescription, TraktSortBy.Rank, TraktSortHow.Descending, TraktExtendedInfo.Images, "sync/watchlist?extended=images")]
-        public async Task TestUpdateWatchlist(string? description, TraktSortBy? sortBy, TraktSortHow? sortHow, TraktExtendedInfo? extendedInfo, string expectedUri)
+        [InlineData(NewDescription, null, null, null, "sync/watchlist", """{"description":"new description"}""")]
+        [InlineData(null, TraktSortBy.Rank, null, null, "sync/watchlist", """{"sort_by":"rank"}""")]
+        [InlineData(null, null, TraktSortHow.Descending, null, "sync/watchlist", """{"sort_how":"desc"}""")]
+        [InlineData(NewDescription, null, null, TraktExtendedInfo.Images, "sync/watchlist?extended=images", """{"description":"new description"}""")]
+        [InlineData(NewDescription, TraktSortBy.Rank, TraktSortHow.Descending, TraktExtendedInfo.Images, "sync/watchlist?extended=images", """{"description":"new description","sort_by":"rank","sort_how":"desc"}""")]
+        public async Task TestUpdateWatchlist(string? description, TraktSortBy? sortBy, TraktSortHow? sortHow, TraktExtendedInfo? extendedInfo, string expectedUri, string requestContent)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\list.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(expectedUri, responseContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(expectedUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, expectedUri, requestContent, responseContent);
+
             TraktResponse<TraktList> response = await client.Sync.UpdateWatchlistAsync(description, sortBy, sortHow, extendedInfo, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();

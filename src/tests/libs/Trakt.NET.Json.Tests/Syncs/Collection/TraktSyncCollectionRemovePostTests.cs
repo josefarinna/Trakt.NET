@@ -1,4 +1,4 @@
-﻿namespace TraktNET.Json.Syncs
+namespace TraktNET.Json.Syncs
 {
     public sealed class TraktSyncCollectionRemovePostTests
     {
@@ -45,6 +45,42 @@
             syncCollectionRemovePost.Seasons.Clear();
             syncCollectionRemovePost.Episodes.Add(new TraktSyncRemovePostEpisode());
             act.ShouldNotThrow();
+        }
+
+        [Fact]
+        public async Task TestTraktSyncCollectionRemovePostSerialization()
+        {
+            var post = new TraktSyncCollectionRemovePost
+            {
+                Movies = [new TraktSyncRemovePostMovie { Title = "Batman Begins", Year = 2005U, IDs = new TraktMovieIDs { Trakt = 1U } }],
+                Shows =
+                [
+                    new TraktSyncRemovePostShow
+                    {
+                        Title = "Breaking Bad",
+                        Year = 2008U,
+                        IDs = new TraktShowIDs { Trakt = 1U },
+                        Seasons = [new TraktSyncRemovePostShowSeason { Number = 1U, Episodes = [new TraktSyncRemovePostShowEpisode { Number = 1U }] }]
+                    }
+                ],
+                Seasons = [new TraktSyncRemovePostSeason { Number = 1, IDs = new TraktSeasonIDs { Trakt = 61430U } }],
+                Episodes = [new TraktSyncRemovePostEpisode { IDs = new TraktEpisodeIDs { Trakt = 73640U } }]
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\syncremovepost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktSyncCollectionRemovePostSerializationOmitsNullValues()
+        {
+            var post = new TraktSyncCollectionRemovePost
+            {
+                Movies = [new TraktSyncRemovePostMovie { IDs = new TraktMovieIDs { Trakt = 1U } }]
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\syncremovepost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }
 }

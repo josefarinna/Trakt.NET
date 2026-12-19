@@ -15,8 +15,11 @@ namespace TraktNET.CheckinModule
         [Fact]
         public async Task TestCheckIntoMovie()
         {
+            string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync("Checkin\\checkinmovie.json");
             string responseContent = await TestUtility.GetJsonFileContentAsync("Checkin\\checkinmovie_response.json");
-            TraktClient client = ModuleTestUtility.GetClient(CheckinUri, responseContent);
+
+            TraktClient client = ModuleTestUtility.GetOAuthClient(CheckinUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, CheckinUri, requestContent, responseContent);
 
             var movieCheckin = new TraktMovieCheckin
             {

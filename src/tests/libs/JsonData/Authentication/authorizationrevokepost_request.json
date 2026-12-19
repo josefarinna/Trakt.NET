@@ -1,0 +1,5 @@
+{
+  "token": "mockAccessToken",
+  "client_id": "traktClientID",
+  "client_secret": "traktClientSecret"
+}

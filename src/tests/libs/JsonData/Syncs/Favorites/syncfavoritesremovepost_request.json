@@ -1,0 +1,8 @@
+{
+  "movies": [
+    { "title": "Batman Begins", "year": 2005, "ids": { "trakt": 1 } }
+  ],
+  "shows": [
+    { "title": "Breaking Bad", "year": 2008, "ids": { "trakt": 1 } }
+  ]
+}

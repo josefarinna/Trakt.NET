@@ -12,10 +12,13 @@ namespace TraktNET.AuthModule
     {
         private const string RevokeAuthorizationUri = "oauth/revoke";
 
+        private const string RequestContent = """{"token":"mockAccessToken","client_id":"traktClientID","client_secret":"traktClientSecret"}""";
+
         [Fact]
         public async Task TestRevokeAuthorization()
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri, HttpStatusCode.NoContent, true);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RevokeAuthorizationUri, RequestContent, HttpStatusCode.NoContent);
             client.Authorization = TestConstants.MockAuthorization;
 
             TraktResponse response = await client.Auth.RevokeAuthorizationAsync(TestContext.Current.CancellationToken);
@@ -28,7 +31,8 @@ namespace TraktNET.AuthModule
         [Fact]
         public async Task TestRevokeAuthorizationDoesNotSendEmptyBearerHeaderOnSubsequentRequest()
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri, HttpStatusCode.NoContent, true);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RevokeAuthorizationUri, RequestContent, HttpStatusCode.NoContent);
             client.Authorization = TestConstants.MockAuthorization;
 
             TraktResponse revokeResponse = await client.Auth.RevokeAuthorizationAsync(TestContext.Current.CancellationToken);
@@ -56,7 +60,8 @@ namespace TraktNET.AuthModule
         [Fact]
         public async Task TestRevokeAuthorizationWithToken()
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri, HttpStatusCode.NoContent, true);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RevokeAuthorizationUri, RequestContent, HttpStatusCode.NoContent);
             client.Authorization = TestConstants.MockAuthorization;
 
             TraktResponse response = await client.Auth.RevokeAuthorizationAsync(
@@ -71,7 +76,8 @@ namespace TraktNET.AuthModule
         [Fact]
         public async Task TestRevokeAuthorizationWithTokenAndClientID()
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri, HttpStatusCode.NoContent, true);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RevokeAuthorizationUri, RequestContent, HttpStatusCode.NoContent);
             client.Authorization = TestConstants.MockAuthorization;
 
             TraktResponse response = await client.Auth.RevokeAuthorizationAsync(
@@ -87,7 +93,8 @@ namespace TraktNET.AuthModule
         [Fact]
         public async Task TestRevokeAuthorizationWithAllParameters()
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri, HttpStatusCode.NoContent, true);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(RevokeAuthorizationUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, RevokeAuthorizationUri, RequestContent, HttpStatusCode.NoContent);
             client.Authorization = TestConstants.MockAuthorization;
 
             TraktResponse response = await client.Auth.RevokeAuthorizationAsync(

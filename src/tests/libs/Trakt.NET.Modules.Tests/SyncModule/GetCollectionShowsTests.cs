@@ -17,7 +17,7 @@ namespace TraktNET.SyncModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\synccollectionshows.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
 
             TraktListResponse<TraktSyncCollectionShow> response = await client.Sync.GetCollectionShowsAsync(extendedInfo, availableOn, TestContext.Current.CancellationToken);
 

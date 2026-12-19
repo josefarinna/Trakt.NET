@@ -37,5 +37,31 @@ namespace TraktNET.Json.Comments
             commentReplyPost.Comment = "nice";
             act.ShouldNotThrow();
         }
+
+        [Fact]
+        public async Task TestTraktCommentReplyPostSerialization()
+        {
+            var commentPost = new TraktCommentReplyPost
+            {
+                Comment = "one two three four five comment",
+                Spoiler = true,
+                Gif = new TraktCommentGif { Url = "https://static.klipy.com/test.gif", Slug = "test-gif" }
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Comments\\commentreplypost_request.json");
+            TestUtility.SerializeObject(commentPost).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktCommentReplyPostSerializationOmitsNullValues()
+        {
+            var commentPost = new TraktCommentReplyPost
+            {
+                Comment = "one two three four five comment"
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Comments\\commentreplypost_request_minimal.json");
+            TestUtility.SerializeObject(commentPost).ShouldBe(expectedJson);
+        }
     }
 }

@@ -7,15 +7,22 @@ namespace TraktNET.NotesModule
         private const ulong NoteID = 190UL;
         private readonly string UpdateNoteUri = $"notes/{NoteID}";
         private const string Notes = "Watch this in IMAX!";
+        private const bool Spoiler = true;
+        private const TraktListPrivacy Privacy = TraktListPrivacy.Friends;
 
-        [Fact]
-        public async Task TestUpdateNote()
+        [Theory]
+        [InlineData(null, null, """{"notes":"Watch this in IMAX!"}""")]
+        [InlineData(Spoiler, null, """{"spoiler":true,"notes":"Watch this in IMAX!"}""")]
+        [InlineData(null, Privacy, """{"privacy":"friends","notes":"Watch this in IMAX!"}""")]
+        [InlineData(Spoiler, Privacy, """{"spoiler":true,"privacy":"friends","notes":"Watch this in IMAX!"}""")]
+        public async Task TestUpdateNote(bool? spoiler, TraktListPrivacy? privacy, string requestContent)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Notes\\notepost.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateNoteUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateNoteUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, UpdateNoteUri, requestContent, responseContent);
 
-            TraktResponse<TraktNote> response = await client.Notes.UpdateNoteAsync(NoteID, Notes, cancellationToken: TestContext.Current.CancellationToken);
+            TraktResponse<TraktNote> response = await client.Notes.UpdateNoteAsync(NoteID, Notes, spoiler, privacy, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

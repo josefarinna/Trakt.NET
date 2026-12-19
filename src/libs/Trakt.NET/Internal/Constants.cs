@@ -109,6 +109,7 @@ namespace TraktNET
             internal static readonly JsonSerializerOptions JsonOptions = new()
             {
                 PropertyNamingPolicy = NamingPolicy,
+                DefaultIgnoreCondition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull,
                 Converters =
                 {
 #if NET6_0_OR_GREATER

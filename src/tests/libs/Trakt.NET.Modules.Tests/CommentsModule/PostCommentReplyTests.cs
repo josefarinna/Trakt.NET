@@ -7,18 +7,23 @@ namespace TraktNET.CommentsModule
         private static readonly string PostCommentReplyUri = $"comments/{CommentID}/replies";
         private const uint CommentID = 190U;
         private const string CommentText = "one two three four five reply";
-        private const bool Spoiler = false;
+        private const bool Spoiler = true;
 
         [Theory]
-        [InlineData(null)]
-        [InlineData(Spoiler)]
-        public async Task TestPostCommentReply(bool? containsSpoiler)
+        [InlineData(null, false, """{"comment":"one two three four five reply"}""")]
+        [InlineData(Spoiler, false, """{"comment":"one two three four five reply","spoiler":true}""")]
+        [InlineData(null, true, """{"comment":"one two three four five reply","gif":{"url":"https://static.klipy.com/test.gif","slug":"test-gif"}}""")]
+        [InlineData(Spoiler, true, """{"comment":"one two three four five reply","spoiler":true,"gif":{"url":"https://static.klipy.com/test.gif","slug":"test-gif"}}""")]
+        public async Task TestPostCommentReply(bool? containsSpoiler, bool withGif, string requestContent)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentpostresponse.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(PostCommentReplyUri, responseContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(PostCommentReplyUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, PostCommentReplyUri, requestContent, responseContent);
 
-            TraktResponse<TraktCommentPostResponse> response = await client.Comments.PostCommentReplyAsync(CommentID, CommentText, containsSpoiler, TestContext.Current.CancellationToken);
+            TraktCommentGif? gif = withGif ? new TraktCommentGif { Url = "https://static.klipy.com/test.gif", Slug = "test-gif" } : null;
+
+            TraktResponse<TraktCommentPostResponse> response = await client.Comments.PostCommentReplyAsync(CommentID, CommentText, containsSpoiler, gif, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();
@@ -54,33 +59,12 @@ namespace TraktNET.CommentsModule
         }
 
         [Fact]
-        public async Task TestPostCommentReplyWithGif()
-        {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentpostresponse.json");
-
-            TraktClient client = ModuleTestUtility.GetOAuthClient(PostCommentReplyUri, responseContent);
-
-            var gif = new TraktCommentGif
-            {
-                Url = "https://example.com/test.gif",
-                Slug = "test-gif"
-            };
-
-            TraktResponse<TraktCommentPostResponse> response = await client.Comments.PostCommentReplyAsync(CommentID, CommentText, Spoiler,
-                gif, cancellationToken: TestContext.Current.CancellationToken);
-
-            response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBeTrue();
-            response.HasValue.ShouldBeTrue();
-            response.Content.ShouldNotBeNull();
-        }
-
-        [Fact]
         public async Task TestPostCommentReplyWithPostModel()
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentpostresponse.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(PostCommentReplyUri, responseContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(PostCommentReplyUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, PostCommentReplyUri, """{"comment":"one two three four five reply","spoiler":true,"gif":{"url":"https://static.klipy.com/test.gif","slug":"test-gif"}}""", responseContent);
 
             var postModel = new TraktCommentReplyPost
             {
@@ -88,7 +72,7 @@ namespace TraktNET.CommentsModule
                 Spoiler = Spoiler,
                 Gif = new TraktCommentGif
                 {
-                    Url = "https://example.com/test.gif",
+                    Url = "https://static.klipy.com/test.gif",
                     Slug = "test-gif"
                 }
             };

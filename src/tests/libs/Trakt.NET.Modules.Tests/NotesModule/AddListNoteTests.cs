@@ -5,13 +5,20 @@ namespace TraktNET.NotesModule
     public sealed class AddListNoteTests
     {
         private const string AddNoteUri = "notes";
+        private const bool Spoiler = true;
+        private const TraktListPrivacy Privacy = TraktListPrivacy.Friends;
 
-        [Fact]
-        public async Task TestAddListNote()
+        [Theory]
+        [InlineData(null, null, """{"notes":"My favorite Star Wars list!","list":{"name":"Star Wars Movies","ids":{"trakt":55,"slug":"star-wars-movies"}}}""")]
+        [InlineData(Spoiler, null, """{"spoiler":true,"notes":"My favorite Star Wars list!","list":{"name":"Star Wars Movies","ids":{"trakt":55,"slug":"star-wars-movies"}}}""")]
+        [InlineData(null, Privacy, """{"privacy":"friends","notes":"My favorite Star Wars list!","list":{"name":"Star Wars Movies","ids":{"trakt":55,"slug":"star-wars-movies"}}}""")]
+        [InlineData(Spoiler, Privacy, """{"spoiler":true,"privacy":"friends","notes":"My favorite Star Wars list!","list":{"name":"Star Wars Movies","ids":{"trakt":55,"slug":"star-wars-movies"}}}""")]
+        public async Task TestAddListNote(bool? spoiler, TraktListPrivacy? privacy, string requestContent)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Notes\\notepost.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(AddNoteUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(AddNoteUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, AddNoteUri, requestContent, responseContent);
 
             var list = new TraktList
             {
@@ -24,7 +31,7 @@ namespace TraktNET.NotesModule
             };
             string notes = "My favorite Star Wars list!";
 
-            TraktResponse<TraktNote> response = await client.Notes.AddListNoteAsync(list, notes, cancellationToken: TestContext.Current.CancellationToken);
+            TraktResponse<TraktNote> response = await client.Notes.AddListNoteAsync(list, notes, spoiler, privacy, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

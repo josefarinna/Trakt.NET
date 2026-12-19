@@ -12,7 +12,9 @@ namespace TraktNET.SyncModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listitemsreorderpostresponse.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReorderWatchlistItemsUri, responseContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ReorderWatchlistItemsUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, ReorderWatchlistItemsUri, """{"rank":[923,324,98768,456456,345,2,990]}""", responseContent);
+
             TraktResponse<TraktListItemsReorderPostResponse> response = await client.Sync.ReorderWatchlistItemsAsync(ReorderedItems, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
@@ -39,7 +41,7 @@ namespace TraktNET.SyncModule
         }
 
         [Fact]
-        public async Task TestReorderWatchlistItemsArgumentExceptions()
+        public async Task TestReorderWatchlistItemsThrowsArgumentException()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(ReorderWatchlistItemsUri, HttpStatusCode.OK);
 

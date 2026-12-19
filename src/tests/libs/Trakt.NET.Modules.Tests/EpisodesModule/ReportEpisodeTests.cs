@@ -6,12 +6,17 @@ namespace TraktNET.EpisodesModule
     {
         private const string ReportEpisodeUri = $"episodes/{TestConstants.Episodes.EpisodeID}/report";
 
-        [Fact]
-        public async Task TestReportEpisodeWithID()
+        [Theory]
+        [InlineData(null, "General\\reportpost_request_minimal.json")]
+        [InlineData("This is spam.", "General\\reportpost.json")]
+        public async Task TestReportEpisodeWithID(string? message, string requestContentFile)
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportEpisodeUri, HttpStatusCode.Created);
+            string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync(requestContentFile);
 
-            TraktResponse response = await client.Episodes.ReportEpisodeAsync(TestConstants.Episodes.TraktEpisodeID, TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportEpisodeUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, ReportEpisodeUri, requestContent, HttpStatusCode.Created);
+
+            TraktResponse response = await client.Episodes.ReportEpisodeAsync(TestConstants.Episodes.TraktEpisodeID, TraktReason.Spam, message, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();
@@ -77,14 +82,8 @@ namespace TraktNET.EpisodesModule
 
             act = () => client.Episodes.ReportEpisodeAsync("episode id", TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
             await act.ShouldThrowAsync<TraktRequestValidationException>();
-        }
 
-        [Fact]
-        public async Task TestReportEpisodeThrowsPostValidationExceptions()
-        {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportEpisodeUri, HttpStatusCode.Created);
-
-            Func<Task<TraktResponse>> act = () => client.Episodes.ReportEpisodeAsync(TestConstants.Episodes.EpisodeID, TraktReason.Unspecified, cancellationToken: TestContext.Current.CancellationToken);
+            act = () => client.Episodes.ReportEpisodeAsync(TestConstants.Episodes.EpisodeID, TraktReason.Unspecified, cancellationToken: TestContext.Current.CancellationToken);
             await act.ShouldThrowAsync<TraktPostValidationException>();
 
             act = () => client.Episodes.ReportEpisodeAsync(TestConstants.Episodes.EpisodeID, TraktReason.Other, cancellationToken: TestContext.Current.CancellationToken);
