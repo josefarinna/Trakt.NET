@@ -10,12 +10,17 @@ namespace TraktNET.ListsModule
         private const uint TraktListID = 1248149U;
         private const string ListSlug = "incredible-thoughts";
 
-        [Fact]
-        public async Task TestReportListWithID()
+        [Theory]
+        [InlineData(null, "General\\reportpost_minimal.json")]
+        [InlineData("This is spam.", "General\\reportpost.json")]
+        public async Task TestReportListWithID(string? message, string requestContentFile)
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportListUri, HttpStatusCode.Created);
+            string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync(requestContentFile);
 
-            TraktResponse response = await client.Lists.ReportListAsync(TraktListID, TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportListUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, ReportListUri, requestContent, HttpStatusCode.Created);
+
+            TraktResponse response = await client.Lists.ReportListAsync(TraktListID, TraktReason.Spam, message, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

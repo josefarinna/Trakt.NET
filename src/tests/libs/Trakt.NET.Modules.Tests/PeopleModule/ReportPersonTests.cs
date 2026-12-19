@@ -9,12 +9,17 @@ namespace TraktNET.PeopleModule
         private const string PersonSlug = "bryan-cranston";
         private const uint PersonID = 297737U;
 
-        [Fact]
-        public async Task TestReportPersonWithID()
+        [Theory]
+        [InlineData(null, "General\\reportpost_minimal.json")]
+        [InlineData("This is spam.", "General\\reportpost.json")]
+        public async Task TestReportPersonWithID(string? message, string requestContentFile)
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportPersonUri, HttpStatusCode.Created);
+            string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync(requestContentFile);
 
-            TraktResponse response = await client.People.ReportPersonAsync(PersonID, TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportPersonUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, ReportPersonUri, requestContent, HttpStatusCode.Created);
+
+            TraktResponse response = await client.People.ReportPersonAsync(PersonID, TraktReason.Spam, message, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

@@ -6,12 +6,17 @@ namespace TraktNET.EpisodesModule
     {
         private const string ReportEpisodeUri = $"episodes/{TestConstants.Episodes.EpisodeID}/report";
 
-        [Fact]
-        public async Task TestReportEpisodeWithID()
+        [Theory]
+        [InlineData(null, "General\\reportpost_minimal.json")]
+        [InlineData("This is spam.", "General\\reportpost.json")]
+        public async Task TestReportEpisodeWithID(string? message, string requestContentFile)
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportEpisodeUri, HttpStatusCode.Created);
+            string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync(requestContentFile);
 
-            TraktResponse response = await client.Episodes.ReportEpisodeAsync(TestConstants.Episodes.TraktEpisodeID, TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportEpisodeUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, ReportEpisodeUri, requestContent, HttpStatusCode.Created);
+
+            TraktResponse response = await client.Episodes.ReportEpisodeAsync(TestConstants.Episodes.TraktEpisodeID, TraktReason.Spam, message, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

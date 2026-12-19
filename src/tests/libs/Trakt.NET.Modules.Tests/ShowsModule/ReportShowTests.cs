@@ -7,12 +7,17 @@ namespace TraktNET.ShowsModule
         private const string ReportShowUri = $"shows/{TestConstants.Shows.ShowID}/report";
         private const string ReportShowUriWithSlug = $"shows/{TestConstants.Shows.ShowSlug}/report";
 
-        [Fact]
-        public async Task TestReportShowWithID()
+        [Theory]
+        [InlineData(null, "General\\reportpost_minimal.json")]
+        [InlineData("This is spam.", "General\\reportpost.json")]
+        public async Task TestReportShowWithID(string? message, string requestContentFile)
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportShowUri, HttpStatusCode.Created);
+            string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync(requestContentFile);
 
-            TraktResponse response = await client.Shows.ReportShowAsync(TestConstants.Shows.TraktShowID, TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportShowUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, ReportShowUri, requestContent, HttpStatusCode.Created);
+
+            TraktResponse response = await client.Shows.ReportShowAsync(TestConstants.Shows.TraktShowID, TraktReason.Spam, message, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

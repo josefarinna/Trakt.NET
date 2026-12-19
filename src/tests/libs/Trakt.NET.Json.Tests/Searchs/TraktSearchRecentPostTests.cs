@@ -24,7 +24,7 @@ namespace TraktNET.Json.Searchs
         }
 
         [Fact]
-        public void TestTraktSearchRecentPostSerialization()
+        public async Task TestTraktSearchRecentPostSerialization()
         {
             var post = new TraktSearchRecentPost
             {
@@ -33,11 +33,8 @@ namespace TraktNET.Json.Searchs
                 Type = TraktSearchRecentType.Movie
             };
 
-            string json = TestUtility.SerializeObject(post);
-
-            json.ShouldContain("\"query\":\"batman\"");
-            json.ShouldContain("\"id\":99");
-            json.ShouldContain("\"type\":\"movies\"");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Searchs\\searchrecentpost.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
         [Fact]

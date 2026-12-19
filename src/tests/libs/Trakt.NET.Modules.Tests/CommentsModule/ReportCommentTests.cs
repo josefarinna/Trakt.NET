@@ -7,12 +7,17 @@ namespace TraktNET.CommentsModule
         private const uint CommentID = 190U;
         private static readonly string ReportCommentUri = $"comments/{CommentID}/report";
 
-        [Fact]
-        public async Task TestReportComment()
+        [Theory]
+        [InlineData(null, "General\\reportpost_minimal.json")]
+        [InlineData("This is spam.", "General\\reportpost.json")]
+        public async Task TestReportComment(string? message, string requestContentFile)
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportCommentUri, HttpStatusCode.Created);
+            string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync(requestContentFile);
 
-            TraktResponse response = await client.Comments.ReportCommentAsync(CommentID, TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportCommentUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, ReportCommentUri, requestContent, HttpStatusCode.Created);
+
+            TraktResponse response = await client.Comments.ReportCommentAsync(CommentID, TraktReason.Spam, message, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

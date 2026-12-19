@@ -7,12 +7,17 @@ namespace TraktNET.MoviesModule
         private const string ReportMovieUri = $"movies/{TestConstants.Movies.MovieID}/report";
         private const string ReportMovieUriWithSlug = $"movies/{TestConstants.Movies.MovieSlug}/report";
 
-        [Fact]
-        public async Task TestReportMovieWithID()
+        [Theory]
+        [InlineData(null, "General\\reportpost_minimal.json")]
+        [InlineData("This is spam.", "General\\reportpost.json")]
+        public async Task TestReportMovieWithID(string? message, string requestContentFile)
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportMovieUri, HttpStatusCode.Created);
+            string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync(requestContentFile);
 
-            TraktResponse response = await client.Movies.ReportMovieAsync(TestConstants.Movies.TraktMovieID, TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportMovieUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, ReportMovieUri, requestContent, HttpStatusCode.Created);
+
+            TraktResponse response = await client.Movies.ReportMovieAsync(TestConstants.Movies.TraktMovieID, TraktReason.Spam, message, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();
