@@ -20,13 +20,21 @@ namespace TraktNET
         /// </summary>
         public TraktShow? Show { get; set; }
 
+        /// <summary>
+        /// Validates the checkin. The episode must be identified either by its IDs or,
+        /// as the Trakt API also accepts, by the show IDs and the episode's season and number.
+        /// </summary>
         public override void Validate()
         {
             ArgumentValidator.ThrowIfNull(Episode);
-            ArgumentValidator.ThrowIfNull(Episode.IDs);
-            if (!Episode.IDs!.HasAnyID)
+
+            bool hasEpisodeIDs = Episode.IDs is { HasAnyID: true };
+            bool hasShowSeasonAndNumber = Show?.IDs is { HasAnyID: true } && Episode.Season.HasValue && Episode.Number.HasValue;
+
+            if (!hasEpisodeIDs && !hasShowSeasonAndNumber)
             {
-                throw new TraktPostValidationException(nameof(Episode), $"{nameof(Episode)} has not any IDs set");
+                throw new TraktPostValidationException(nameof(Episode),
+                    $"{nameof(Episode)} has not any IDs set, nor a {nameof(Show)} with IDs and the episode's season and number");
             }
         }
     }

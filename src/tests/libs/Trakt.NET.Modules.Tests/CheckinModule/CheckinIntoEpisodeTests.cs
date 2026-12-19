@@ -15,7 +15,7 @@ namespace TraktNET.CheckinModule
         [Fact]
         public async Task TestCheckIntoEpisode()
         {
-            const string requestContent = """{"episode":{"ids":{"trakt":16}},"show":{"title":"Breaking Bad","year":2008,"ids":{"trakt":1,"tvdb":81189}},"sharing":{"twitter":true,"tumblr":false},"message":"I\u0027m the one who knocks!"}""";
+            string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync("Checkin\\checkinepisode.json");
             string responseContent = await TestUtility.GetJsonFileContentAsync("Checkin\\checkinepisode_response.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(CheckinUri);
@@ -23,18 +23,15 @@ namespace TraktNET.CheckinModule
 
             var episodeCheckin = new TraktEpisodeCheckin
             {
-                Episode = new TraktEpisode
-                {
-                    IDs = new TraktEpisodeIDs { Trakt = 16U }
-                },
+                Episode = new TraktEpisode { Season = 1U, Number = 1U },
                 Show = new TraktShow
                 {
                     Title = "Breaking Bad",
                     Year = 2008U,
                     IDs = new TraktShowIDs { Trakt = 1U, TVDB = 81189U }
                 },
-                Message = "I'm the one who knocks!",
-                Sharing = new TraktConnections { Twitter = true, Tumblr = false }
+                Sharing = new TraktConnections { Twitter = true, Tumblr = false },
+                Message = "I'm the one who knocks!"
             };
 
             TraktResponse<TraktEpisodeCheckinResponse> response = await client.Checkins.CheckIntoEpisodeAsync(episodeCheckin, TestContext.Current.CancellationToken);
@@ -138,7 +135,7 @@ namespace TraktNET.CheckinModule
 
             episodeCheckin = new TraktEpisodeCheckin { Episode = new TraktEpisode { IDs = null! } };
             act = () => client.Checkins.CheckIntoEpisodeAsync(episodeCheckin);
-            await act.ShouldThrowAsync<ArgumentException>();
+            await act.ShouldThrowAsync<TraktPostValidationException>();
 
             episodeCheckin = new TraktEpisodeCheckin { Episode = new TraktEpisode { IDs = new TraktEpisodeIDs() } };
             act = () => client.Checkins.CheckIntoEpisodeAsync(episodeCheckin);
