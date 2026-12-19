@@ -2,6 +2,10 @@
 # The releases created by the CI take their notes from CHANGELOG.md instead (see the release job of build.yml).
 changelog:
   categories:
+    # A pull request goes to the first category that matches its labels.
+    - title: Breaking Changes
+      labels:
+        - breaking change
     - title: Fixed
       labels:
         - bug
