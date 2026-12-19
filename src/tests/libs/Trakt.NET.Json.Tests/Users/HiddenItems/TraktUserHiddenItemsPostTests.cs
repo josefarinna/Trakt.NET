@@ -1,7 +1,9 @@
-﻿namespace TraktNET.Json.Users
+namespace TraktNET.Json.Users
 {
     public sealed class TraktUserHiddenItemsPostTests
     {
+        private static readonly DateTime HiddenAt = new(2014, 9, 1, 9, 10, 11, DateTimeKind.Utc);
+
         [Fact]
         public void TestTraktHiddenItemsPostValidate()
         {
@@ -95,6 +97,43 @@
             post.Shows[0].HiddenAt.ShouldBe(hiddenAt);
             post.Shows[0].Seasons![0].HiddenAt.ShouldBe(hiddenAt);
             post.Seasons[0].HiddenAt.ShouldBe(hiddenAt);
+        }
+
+        [Fact]
+        public async Task TestTraktUserHiddenItemsPostSerialization()
+        {
+            var post = new TraktUserHiddenItemsPost
+            {
+                Movies = [new TraktUserHiddenItemsPostMovie { HiddenAt = HiddenAt, Title = "Batman Begins", Year = 2005U, IDs = new TraktMovieIDs { Trakt = 1U } }],
+                Shows =
+                [
+                    new TraktUserHiddenItemsPostShow
+                    {
+                        HiddenAt = HiddenAt,
+                        Title = "Breaking Bad",
+                        Year = 2008U,
+                        IDs = new TraktShowIDs { Trakt = 1U },
+                        Seasons = [new TraktUserHiddenItemsPostShowSeason { HiddenAt = HiddenAt, Number = 1U }]
+                    }
+                ],
+                Seasons = [new TraktUserHiddenItemsPostSeason { HiddenAt = HiddenAt, Number = 1, IDs = new TraktSeasonIDs { Trakt = 61430U } }],
+                Users = [new TraktUser { Username = "sean", IDs = new TraktUserIDs { Slug = "sean" } }]
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users\\hiddenitemspost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktUserHiddenItemsPostSerializationOmitsNullValues()
+        {
+            var post = new TraktUserHiddenItemsPost
+            {
+                Movies = [new TraktUserHiddenItemsPostMovie { IDs = new TraktMovieIDs { Trakt = 1U } }]
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users\\hiddenitemspost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }
 }

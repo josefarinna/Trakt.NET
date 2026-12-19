@@ -92,5 +92,51 @@ namespace TraktNET.Json.Users
             post.Episodes[0].Notes.ShouldBe("episode");
             post.People[0].Notes.ShouldBe("person");
         }
+
+        [Fact]
+        public async Task TestTraktUserPersonalListItemsPostSerialization()
+        {
+            var post = new TraktUserPersonalListItemsPost
+            {
+                Movies = [new TraktUserPersonalListItemsPostMovie { Notes = "Movie notes", Title = "Batman Begins", Year = 2005U, IDs = new TraktMovieIDs { Trakt = 1U } }],
+                Shows =
+                [
+                    new TraktUserPersonalListItemsPostShow
+                    {
+                        Notes = "Show notes",
+                        Title = "Breaking Bad",
+                        Year = 2008U,
+                        IDs = new TraktShowIDs { Trakt = 1U },
+                        Seasons =
+                        [
+                            new TraktUserPersonalListItemsPostShowSeason
+                            {
+                                Number = 1U,
+                                Notes = "Show season notes",
+                                Episodes = [new TraktUserPersonalListItemsPostShowEpisode { Number = 1U, Notes = "Show episode notes" }]
+                            }
+                        ]
+                    }
+                ],
+                Seasons = [new TraktUserPersonalListItemsPostSeason { Notes = "Season notes", Number = 1, IDs = new TraktSeasonIDs { Trakt = 61430U } }],
+                Episodes = [new TraktUserPersonalListItemsPostEpisode { Notes = "Episode notes", IDs = new TraktEpisodeIDs { Trakt = 73640U } }],
+                People = [new TraktUserPersonalListItemsPostPerson { IDs = new TraktPersonIDs { Trakt = 2U }, Notes = "Person notes" }]
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users\\personallistitemspost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktUserPersonalListItemsPostSerializationOmitsNullValues()
+        {
+            var post = new TraktUserPersonalListItemsPost
+            {
+                Movies = [new TraktUserPersonalListItemsPostMovie { IDs = new TraktMovieIDs { Trakt = 1U } }]
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users\\personallistitemspost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
     }
 }

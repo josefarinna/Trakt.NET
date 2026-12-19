@@ -1,0 +1,14 @@
+{
+  "movies": [
+    { "title": "Batman Begins", "year": 2005, "ids": { "trakt": 1 } }
+  ],
+  "shows": [
+    { "title": "Breaking Bad", "year": 2008, "ids": { "trakt": 1 }, "seasons": [ { "number": 1 } ] }
+  ],
+  "seasons": [
+    { "number": 1, "ids": { "trakt": 61430 } }
+  ],
+  "users": [
+    { "username": "sean", "ids": { "slug": "sean" } }
+  ]
+}

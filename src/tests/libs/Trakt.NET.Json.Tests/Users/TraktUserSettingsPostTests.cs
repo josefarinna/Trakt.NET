@@ -48,5 +48,48 @@ namespace TraktNET.Json.Users
             post.Browsing.Watchnow.Favorites.ShouldBe([ "netflix" ]);
             post.Browsing.Watchnow.OnlyFavorites.ShouldBe(true);
         }
+
+        [Fact]
+        public async Task TestTraktUserSettingsPostSerialization()
+        {
+            var post = new TraktUserSettingsPost
+            {
+                User = new TraktUserSettingsUserPost
+                {
+                    Name = "Sean New Name",
+                    About = "New about section text",
+                    Location = "Paris, France",
+                    Private = true,
+                    Dob = "1990-05-15"
+                },
+                Browsing = new TraktUserSettingsBrowsingPost
+                {
+                    ShowRatingPrompt = true,
+                    WatchOnlyOnce = true,
+                    Locale = "fr-FR",
+                    Watchnow = new TraktUserWatchnowSettings
+                    {
+                        Country = "fr",
+                        Favorites = ["netflix"],
+                        OnlyFavorites = true
+                    }
+                }
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users\\usersettingspost.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktUserSettingsPostSerializationOmitsNullValues()
+        {
+            var post = new TraktUserSettingsPost
+            {
+                Browsing = new TraktUserSettingsBrowsingPost { WatchOnlyOnce = true }
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users\\usersettingspost_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
     }
 }

@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.UsersModule
 {
@@ -20,7 +20,8 @@ namespace TraktNET.UsersModule
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistitempostresponse.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(AddPersonalListItemsUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(AddPersonalListItemsUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, AddPersonalListItemsUri, """{"episodes":[{"ids":{"trakt":16}}]}""", responseContent);
 
             TraktResponse<TraktUserPersonalListItemsPostResponse> response = await client.Users.AddPersonalListItemsAsync(Username, TraktListID, content, TestContext.Current.CancellationToken);
 

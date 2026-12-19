@@ -1,0 +1,9 @@
+{
+  "name": "Star Wars in machete order",
+  "description": "Next time you want to introduce someone to Star Wars for the first time, watch the films with them in this order.",
+  "privacy": "friends",
+  "display_numbers": true,
+  "allow_comments": false,
+  "sort_by": "rank",
+  "sort_how": "asc"
+}

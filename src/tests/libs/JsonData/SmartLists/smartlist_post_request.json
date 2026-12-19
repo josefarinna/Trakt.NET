@@ -1,0 +1,15 @@
+{
+  "name": "Sci-fi movies",
+  "source": "popular",
+  "media_type": "movies",
+  "filters": {
+    "genres": [ "science-fiction", "action" ],
+    "genres_operator": "and",
+    "years": [ 2000, 2020 ],
+    "imdb_ratings": [ 7.5, 10 ],
+    "rt_meters": [ 80, 100 ],
+    "ignore_watched": true,
+    "people_role": "cast"
+  },
+  "privacy": "private"
+}

@@ -22,5 +22,18 @@ namespace TraktNET.Json.Users
             traktUserCoverPost.CoverID = 0;
             act.ShouldThrow<TraktPostValidationException>();
         }
+
+        [Fact]
+        public async Task TestTraktUserCoverPostSerialization()
+        {
+            var post = new TraktUserCoverPost
+            {
+                CoverType = TraktCoverType.Movie,
+                CoverID = 123U
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users\\usercoverpost_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
     }
 }

@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.UsersModule
 {
@@ -25,7 +25,8 @@ namespace TraktNET.UsersModule
                 Name = NewListName
             };
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, UpdatePersonalListUri, """{"name":"new list name"}""", responseContent);
             
             TraktResponse<TraktList> response = await client.Users.UpdatePersonalListAsync(Username, TraktListID, content, TestContext.Current.CancellationToken);
 
@@ -139,7 +140,8 @@ namespace TraktNET.UsersModule
                 Description = NewDescription
             };
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, UpdatePersonalListUri, """{"description":"new list description"}""", responseContent);
             
             TraktResponse<TraktList> response = await client.Users.UpdatePersonalListAsync(Username, TraktListID, content, TestContext.Current.CancellationToken);
 
@@ -178,7 +180,8 @@ namespace TraktNET.UsersModule
                 Privacy = NewPrivacy
             };
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, UpdatePersonalListUri, """{"privacy":"private"}""", responseContent);
             
             TraktResponse<TraktList> response = await client.Users.UpdatePersonalListAsync(Username, TraktListID, content, TestContext.Current.CancellationToken);
 
@@ -217,7 +220,8 @@ namespace TraktNET.UsersModule
                 DisplayNumbers = NewDisplayNumbers
             };
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, UpdatePersonalListUri, """{"display_numbers":false}""", responseContent);
             
             TraktResponse<TraktList> response = await client.Users.UpdatePersonalListAsync(Username, TraktListID, content, TestContext.Current.CancellationToken);
 
@@ -256,7 +260,8 @@ namespace TraktNET.UsersModule
                 AllowComments = NewAllowComments
             };
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, UpdatePersonalListUri, """{"allow_comments":false}""", responseContent);
             
             TraktResponse<TraktList> response = await client.Users.UpdatePersonalListAsync(Username, TraktListID, content, TestContext.Current.CancellationToken);
 
@@ -299,7 +304,8 @@ namespace TraktNET.UsersModule
                 AllowComments = NewAllowComments
             };
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdatePersonalListUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, UpdatePersonalListUri, """{"name":"new list name","description":"new list description","privacy":"private","display_numbers":false,"allow_comments":false}""", responseContent);
             
             TraktResponse<TraktList> response = await client.Users.UpdatePersonalListAsync(Username, TraktListID, content, TestContext.Current.CancellationToken);
 

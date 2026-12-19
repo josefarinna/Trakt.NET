@@ -23,7 +23,8 @@ namespace TraktNET.UsersModule
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist_post_response.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ConvertListToSmartListUri, responseContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ConvertListToSmartListUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, ConvertListToSmartListUri, """{"name":"converted smart list","source":"popular","media_type":"movies"}""", responseContent);
 
             TraktResponse<TraktSmartListPostResponse> response = await client.Users.ConvertListToSmartListAsync(Username, TraktListID, smartListPost, TestContext.Current.CancellationToken);
 

@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.UsersModule
 {
@@ -13,7 +13,8 @@ namespace TraktNET.UsersModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistsreorderpostresponse.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReorderPersonalListsUri, responseContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ReorderPersonalListsUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, ReorderPersonalListsUri, """{"rank":[823,224,88768,356456,245,2,890]}""", responseContent);
             
             TraktResponse<TraktListItemsReorderPostResponse> response = await client.Users.ReorderPersonalListsAsync(Username, ReorderedCustomLists, TestContext.Current.CancellationToken);
 

@@ -9,7 +9,8 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestUpdateAvatar()
         {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateAvatarUri, HttpStatusCode.NoContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateAvatarUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, UpdateAvatarUri, """{"user":{"avatar":"base64imagecontent"}}""", HttpStatusCode.NoContent);
 
             TraktResponse response = await client.Users.UpdateAvatarAsync("base64imagecontent", TestContext.Current.CancellationToken);
 

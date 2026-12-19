@@ -68,5 +68,44 @@ namespace TraktNET.Json.SmartLists
             post.Privacy = TraktListPrivacy.Private;
             act.ShouldNotThrow();
         }
+
+        [Fact]
+        public async Task TestTraktSmartListPostSerialization()
+        {
+            var post = new TraktSmartListPost
+            {
+                Name = "Sci-fi movies",
+                Source = TraktSmartListSource.Popular,
+                MediaType = TraktSmartListMediaType.Movies,
+                Filters = new TraktSmartListFilters
+                {
+                    Genres = ["science-fiction", "action"],
+                    GenresOperator = TraktFilterOperator.And,
+                    Years = [2000U, 2020U],
+                    IMDBRatings = [7.5f, 10f],
+                    RottenTomatoesMeters = [80U, 100U],
+                    IgnoreWatched = true,
+                    PeopleRole = TraktPeopleRole.Cast
+                },
+                Privacy = TraktListPrivacy.Private
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("SmartLists\\smartlist_post_request.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
+
+        [Fact]
+        public async Task TestTraktSmartListPostSerializationOmitsNullValues()
+        {
+            var post = new TraktSmartListPost
+            {
+                Name = "Sci-fi movies",
+                Source = TraktSmartListSource.Popular,
+                MediaType = TraktSmartListMediaType.Movies
+            };
+
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("SmartLists\\smartlist_post_request_minimal.json");
+            TestUtility.SerializeObject(post).ShouldBe(expectedJson);
+        }
     }
 }

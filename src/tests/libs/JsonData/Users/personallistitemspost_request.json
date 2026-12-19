@@ -1,0 +1,29 @@
+{
+  "movies": [
+    { "notes": "Movie notes", "title": "Batman Begins", "year": 2005, "ids": { "trakt": 1 } }
+  ],
+  "shows": [
+    {
+      "seasons": [
+        {
+          "episodes": [ { "notes": "Show episode notes", "number": 1 } ],
+          "notes": "Show season notes",
+          "number": 1
+        }
+      ],
+      "notes": "Show notes",
+      "title": "Breaking Bad",
+      "year": 2008,
+      "ids": { "trakt": 1 }
+    }
+  ],
+  "seasons": [
+    { "notes": "Season notes", "number": 1, "ids": { "trakt": 61430 } }
+  ],
+  "episodes": [
+    { "notes": "Episode notes", "ids": { "trakt": 73640 } }
+  ],
+  "people": [
+    { "ids": { "trakt": 2 }, "notes": "Person notes" }
+  ]
+}
