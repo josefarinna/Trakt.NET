@@ -1,17 +1,24 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.NotesModule
 {
     public sealed class AddPersonNoteTests
     {
         private const string AddNoteUri = "notes";
+        private const bool Spoiler = true;
+        private const TraktListPrivacy Privacy = TraktListPrivacy.Friends;
 
-        [Fact]
-        public async Task TestAddPersonNote()
+        [Theory]
+        [InlineData(null, null, """{"notes":"Every movie they direct is a masterpiece.","person":{"ids":{"trakt":16}}}""")]
+        [InlineData(Spoiler, null, """{"spoiler":true,"notes":"Every movie they direct is a masterpiece.","person":{"ids":{"trakt":16}}}""")]
+        [InlineData(null, Privacy, """{"privacy":"friends","notes":"Every movie they direct is a masterpiece.","person":{"ids":{"trakt":16}}}""")]
+        [InlineData(Spoiler, Privacy, """{"spoiler":true,"privacy":"friends","notes":"Every movie they direct is a masterpiece.","person":{"ids":{"trakt":16}}}""")]
+        public async Task TestAddPersonNote(bool? spoiler, TraktListPrivacy? privacy, string requestContent)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Notes\\notepost.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(AddNoteUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(AddNoteUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, AddNoteUri, requestContent, responseContent);
 
             var person = new TraktPerson
             {
@@ -22,7 +29,7 @@ namespace TraktNET.NotesModule
             };
             string notes = "Every movie they direct is a masterpiece.";
 
-            TraktResponse<TraktNote> response = await client.Notes.AddPersonNoteAsync(person, notes, cancellationToken: TestContext.Current.CancellationToken);
+            TraktResponse<TraktNote> response = await client.Notes.AddPersonNoteAsync(person, notes, spoiler, privacy, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

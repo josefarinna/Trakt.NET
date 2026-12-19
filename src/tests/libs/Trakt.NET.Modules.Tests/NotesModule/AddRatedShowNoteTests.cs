@@ -1,17 +1,24 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.NotesModule
 {
     public sealed class AddRatedShowNoteTests
     {
         private const string AddNoteUri = "notes";
+        private const bool Spoiler = true;
+        private const TraktListPrivacy Privacy = TraktListPrivacy.Friends;
 
-        [Fact]
-        public async Task TestAddRatedShowNote()
+        [Theory]
+        [InlineData(null, null, """{"attached_to":{"type":"rating"},"notes":"Welcome to Pollos Hermanos!","show":{"title":"Breaking Bad","ids":{"trakt":1,"slug":"breaking-bad"}}}""")]
+        [InlineData(Spoiler, null, """{"attached_to":{"type":"rating"},"spoiler":true,"notes":"Welcome to Pollos Hermanos!","show":{"title":"Breaking Bad","ids":{"trakt":1,"slug":"breaking-bad"}}}""")]
+        [InlineData(null, Privacy, """{"attached_to":{"type":"rating"},"privacy":"friends","notes":"Welcome to Pollos Hermanos!","show":{"title":"Breaking Bad","ids":{"trakt":1,"slug":"breaking-bad"}}}""")]
+        [InlineData(Spoiler, Privacy, """{"attached_to":{"type":"rating"},"spoiler":true,"privacy":"friends","notes":"Welcome to Pollos Hermanos!","show":{"title":"Breaking Bad","ids":{"trakt":1,"slug":"breaking-bad"}}}""")]
+        public async Task TestAddRatedShowNote(bool? spoiler, TraktListPrivacy? privacy, string requestContent)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Notes\\notepost.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(AddNoteUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(AddNoteUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, AddNoteUri, requestContent, responseContent);
 
             var show = new TraktShow
             {
@@ -24,7 +31,7 @@ namespace TraktNET.NotesModule
             };
             string notes = "Welcome to Pollos Hermanos!";
 
-            TraktResponse<TraktNote> response = await client.Notes.AddRatedShowNoteAsync(show, notes, cancellationToken: TestContext.Current.CancellationToken);
+            TraktResponse<TraktNote> response = await client.Notes.AddRatedShowNoteAsync(show, notes, spoiler, privacy, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

@@ -1,17 +1,24 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.NotesModule
 {
     public sealed class AddShowNoteTests
     {
         private const string AddNoteUri = "notes";
+        private const bool Spoiler = true;
+        private const TraktListPrivacy Privacy = TraktListPrivacy.Friends;
 
-        [Fact]
-        public async Task TestAddShowNote()
+        [Theory]
+        [InlineData(null, null, """{"notes":"Welcome to Pollos Hermanos!","show":{"title":"Breaking Bad","ids":{"trakt":1,"slug":"breaking-bad"}}}""")]
+        [InlineData(Spoiler, null, """{"spoiler":true,"notes":"Welcome to Pollos Hermanos!","show":{"title":"Breaking Bad","ids":{"trakt":1,"slug":"breaking-bad"}}}""")]
+        [InlineData(null, Privacy, """{"privacy":"friends","notes":"Welcome to Pollos Hermanos!","show":{"title":"Breaking Bad","ids":{"trakt":1,"slug":"breaking-bad"}}}""")]
+        [InlineData(Spoiler, Privacy, """{"spoiler":true,"privacy":"friends","notes":"Welcome to Pollos Hermanos!","show":{"title":"Breaking Bad","ids":{"trakt":1,"slug":"breaking-bad"}}}""")]
+        public async Task TestAddShowNote(bool? spoiler, TraktListPrivacy? privacy, string requestContent)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Notes\\notepost.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(AddNoteUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(AddNoteUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, AddNoteUri, requestContent, responseContent);
 
             var show = new TraktShow
             {
@@ -24,7 +31,7 @@ namespace TraktNET.NotesModule
             };
             string notes = "Welcome to Pollos Hermanos!";
 
-            TraktResponse<TraktNote> response = await client.Notes.AddShowNoteAsync(show, notes, cancellationToken: TestContext.Current.CancellationToken);
+            TraktResponse<TraktNote> response = await client.Notes.AddShowNoteAsync(show, notes, spoiler, privacy, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();
