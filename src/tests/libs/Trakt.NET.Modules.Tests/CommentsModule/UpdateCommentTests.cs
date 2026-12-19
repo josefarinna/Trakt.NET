@@ -7,16 +7,23 @@ namespace TraktNET.CommentsModule
         private readonly string UpdateCommentUri = $"comments/{CommentID}";
         private const uint CommentID = 190U;
         private const string CommentText = "one two three four five reply";
-        private const bool Spoiler = false;
+        private const bool Spoiler = true;
 
-        [Fact]
-        public async Task TesteUpdateComment()
+        [Theory]
+        [InlineData(null, false, """{"comment":"one two three four five reply"}""")]
+        [InlineData(Spoiler, false, """{"comment":"one two three four five reply","spoiler":true}""")]
+        [InlineData(null, true, """{"comment":"one two three four five reply","gif":{"url":"https://static.klipy.com/test.gif","slug":"test-gif"}}""")]
+        [InlineData(Spoiler, true, """{"comment":"one two three four five reply","spoiler":true,"gif":{"url":"https://static.klipy.com/test.gif","slug":"test-gif"}}""")]
+        public async Task TestUpdateComment(bool? containsSpoiler, bool withGif, string requestContent)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentpostresponse.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateCommentUri, responseContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateCommentUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, UpdateCommentUri, requestContent, responseContent);
 
-            TraktResponse<TraktCommentPostResponse> response = await client.Comments.UpdateCommentAsync(CommentID, CommentText, cancellationToken: TestContext.Current.CancellationToken);
+            TraktCommentGif? gif = withGif ? new TraktCommentGif { Url = "https://static.klipy.com/test.gif", Slug = "test-gif" } : null;
+
+            TraktResponse<TraktCommentPostResponse> response = await client.Comments.UpdateCommentAsync(CommentID, CommentText, containsSpoiler, gif, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();
@@ -49,70 +56,6 @@ namespace TraktNET.CommentsModule
             responseValue.Sharing.ShouldNotBeNull();
             responseValue.Sharing.Twitter.ShouldBe(true);
             responseValue.Sharing.Tumblr.ShouldBe(true);
-        }
-
-        [Fact]
-        public async Task TestUpdateCommentWithSpoiler()
-        {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentpostresponse.json");
-
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateCommentUri, responseContent);
-            
-            TraktResponse<TraktCommentPostResponse> response = await client.Comments.UpdateCommentAsync(CommentID, CommentText, Spoiler, TestContext.Current.CancellationToken);
-
-            response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBeTrue();
-            response.HasValue.ShouldBeTrue();
-            response.Content.ShouldNotBeNull();
-
-            TraktCommentPostResponse responseValue = response.Content;
-
-            responseValue.ID.ShouldBe(76957U);
-            responseValue.ParentID.ShouldBe(1234U);
-            responseValue.CreatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2016-04-01T12:44:40Z"));
-            responseValue.Comment.ShouldBe("I hate they made The flash a kids show. Could else be much better. And with a better flash offcourse.");
-            responseValue.Spoiler.ShouldBe(false);
-            responseValue.Review.ShouldBe(false);
-            responseValue.Replies.ShouldBe(1U);
-            responseValue.Likes.ShouldBe(2U);
-
-            responseValue.UserStats.ShouldNotBeNull();
-            responseValue.UserStats.Rating.ShouldBe(8U);
-            responseValue.UserStats.PlayCount.ShouldBe(1U);
-            responseValue.UserStats.CompletedCount.ShouldBe(1U);
-
-            responseValue.User.ShouldNotBeNull();
-            responseValue.User.Username.ShouldBe("sean");
-            responseValue.User.Private.ShouldBe(false);
-            responseValue.User.Name.ShouldBe("Sean Rudford");
-            responseValue.User.VIP.ShouldBe(true);
-            responseValue.User.VIPEP.ShouldBe(true);
-
-            responseValue.Sharing.ShouldNotBeNull();
-            responseValue.Sharing.Twitter.ShouldBe(true);
-            responseValue.Sharing.Tumblr.ShouldBe(true);
-        }
-
-        [Fact]
-        public async Task TestUpdateCommentWithGif()
-        {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentpostresponse.json");
-
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateCommentUri, responseContent);
-
-            var gif = new TraktCommentGif
-            {
-                Url = "https://example.com/test.gif",
-                Slug = "test-gif"
-            };
-
-            TraktResponse<TraktCommentPostResponse> response = await client.Comments.UpdateCommentAsync(CommentID, CommentText, Spoiler,
-                gif, cancellationToken: TestContext.Current.CancellationToken);
-
-            response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBeTrue();
-            response.HasValue.ShouldBeTrue();
-            response.Content.ShouldNotBeNull();
         }
 
         [Fact]
@@ -120,7 +63,8 @@ namespace TraktNET.CommentsModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentpostresponse.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateCommentUri, responseContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateCommentUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, UpdateCommentUri, """{"comment":"one two three four five reply","spoiler":true,"gif":{"url":"https://static.klipy.com/test.gif","slug":"test-gif"}}""", responseContent);
 
             var postModel = new TraktCommentUpdatePost
             {
@@ -128,7 +72,7 @@ namespace TraktNET.CommentsModule
                 Spoiler = Spoiler,
                 Gif = new TraktCommentGif
                 {
-                    Url = "https://example.com/test.gif",
+                    Url = "https://static.klipy.com/test.gif",
                     Slug = "test-gif"
                 }
             };

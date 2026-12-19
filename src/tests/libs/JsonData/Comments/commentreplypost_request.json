@@ -1,0 +1,8 @@
+{
+  "comment": "one two three four five comment",
+  "spoiler": true,
+  "gif": {
+    "url": "https://static.klipy.com/test.gif",
+    "slug": "test-gif"
+  }
+}
