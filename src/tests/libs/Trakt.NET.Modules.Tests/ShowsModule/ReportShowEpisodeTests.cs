@@ -10,7 +10,7 @@ namespace TraktNET.ShowsModule
         private const uint EpisodeNr = 1U;
 
         [Theory]
-        [InlineData(null, "General\\reportpost_minimal.json")]
+        [InlineData(null, "General\\reportpost_request_minimal.json")]
         [InlineData("This is spam.", "General\\reportpost.json")]
         public async Task TestReportShowEpisodeWithID(string? message, string requestContentFile)
         {
@@ -85,14 +85,8 @@ namespace TraktNET.ShowsModule
 
             act = () => client.Shows.ReportShowEpisodeAsync("show id", SeasonNr, EpisodeNr, TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
             await act.ShouldThrowAsync<TraktRequestValidationException>();
-        }
 
-        [Fact]
-        public async Task TestReportShowEpisodeThrowsPostValidationExceptions()
-        {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportEpisodeUriWithSlug, HttpStatusCode.Created);
-
-            Func<Task<TraktResponse>> act = () => client.Shows.ReportShowEpisodeAsync(TestConstants.Shows.ShowSlug, SeasonNr, EpisodeNr, TraktReason.Unspecified, cancellationToken: TestContext.Current.CancellationToken);
+            act = () => client.Shows.ReportShowEpisodeAsync(TestConstants.Shows.ShowSlug, SeasonNr, EpisodeNr, TraktReason.Unspecified, cancellationToken: TestContext.Current.CancellationToken);
             await act.ShouldThrowAsync<TraktPostValidationException>();
 
             act = () => client.Shows.ReportShowEpisodeAsync(TestConstants.Shows.ShowSlug, SeasonNr, EpisodeNr, TraktReason.Other, cancellationToken: TestContext.Current.CancellationToken);

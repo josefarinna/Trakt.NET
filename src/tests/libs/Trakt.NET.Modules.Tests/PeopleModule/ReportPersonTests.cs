@@ -10,7 +10,7 @@ namespace TraktNET.PeopleModule
         private const uint PersonID = 297737U;
 
         [Theory]
-        [InlineData(null, "General\\reportpost_minimal.json")]
+        [InlineData(null, "General\\reportpost_request_minimal.json")]
         [InlineData("This is spam.", "General\\reportpost.json")]
         public async Task TestReportPersonWithID(string? message, string requestContentFile)
         {
@@ -91,14 +91,8 @@ namespace TraktNET.PeopleModule
 
             act = () => client.People.ReportPersonAsync("person id", TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
             await act.ShouldThrowAsync<TraktRequestValidationException>();
-        }
 
-        [Fact]
-        public async Task TestReportPersonThrowsPostValidationExceptions()
-        {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportPersonUriWithSlug, HttpStatusCode.Created);
-
-            Func<Task<TraktResponse>> act = () => client.People.ReportPersonAsync(PersonSlug, TraktReason.Unspecified, cancellationToken: TestContext.Current.CancellationToken);
+            act = () => client.People.ReportPersonAsync(PersonSlug, TraktReason.Unspecified, cancellationToken: TestContext.Current.CancellationToken);
             await act.ShouldThrowAsync<TraktPostValidationException>();
 
             act = () => client.People.ReportPersonAsync(PersonSlug, TraktReason.Other, cancellationToken: TestContext.Current.CancellationToken);

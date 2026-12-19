@@ -29,7 +29,7 @@ namespace TraktNET.UsersModule
         }
 
         [Fact]
-        public async Task TestUpdateCoverArgumentExceptions()
+        public async Task TestUpdateCoverThrowsArgumentException()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateCoverUri, HttpStatusCode.NoContent);
 

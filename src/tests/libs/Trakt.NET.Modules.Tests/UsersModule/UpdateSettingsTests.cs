@@ -83,7 +83,7 @@ namespace TraktNET.UsersModule
         }
 
         [Fact]
-        public async Task TestUpdateSettingsArgumentExceptions()
+        public async Task TestUpdateSettingsThrowsArgumentException()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateSettingsUri, HttpStatusCode.NoContent);
 

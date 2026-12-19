@@ -8,7 +8,7 @@ namespace TraktNET.MoviesModule
         private const string ReportMovieUriWithSlug = $"movies/{TestConstants.Movies.MovieSlug}/report";
 
         [Theory]
-        [InlineData(null, "General\\reportpost_minimal.json")]
+        [InlineData(null, "General\\reportpost_request_minimal.json")]
         [InlineData("This is spam.", "General\\reportpost.json")]
         public async Task TestReportMovieWithID(string? message, string requestContentFile)
         {
@@ -83,14 +83,8 @@ namespace TraktNET.MoviesModule
 
             act = () => client.Movies.ReportMovieAsync("movie id", TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
             await act.ShouldThrowAsync<TraktRequestValidationException>();
-        }
 
-        [Fact]
-        public async Task TestReportMovieThrowsPostValidationExceptions()
-        {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportMovieUriWithSlug, HttpStatusCode.Created);
-
-            Func<Task<TraktResponse>> act = () => client.Movies.ReportMovieAsync(TestConstants.Movies.MovieSlug, TraktReason.Unspecified, cancellationToken: TestContext.Current.CancellationToken);
+            act = () => client.Movies.ReportMovieAsync(TestConstants.Movies.MovieSlug, TraktReason.Unspecified, cancellationToken: TestContext.Current.CancellationToken);
             await act.ShouldThrowAsync<TraktPostValidationException>();
 
             act = () => client.Movies.ReportMovieAsync(TestConstants.Movies.MovieSlug, TraktReason.Other, cancellationToken: TestContext.Current.CancellationToken);

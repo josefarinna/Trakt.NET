@@ -27,7 +27,7 @@ namespace TraktNET.UsersModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlists.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(GetSmartListsUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(GetSmartListsUri, responseContent);
             client.IgnoreOAuthIfOptional = false;
 
             TraktListResponse<TraktSmartList> response = await client.Users.GetSmartListsAsync(Username, TestContext.Current.CancellationToken);
@@ -48,7 +48,7 @@ namespace TraktNET.UsersModule
         }
 
         [Fact]
-        public async Task TestGetSmartListsArgumentExceptions()
+        public async Task TestGetSmartListsThrowsArgumentException()
         {
             var client = TraktClient.Create(TestConstants.ClientID, TestConstants.ClientSecret);
 

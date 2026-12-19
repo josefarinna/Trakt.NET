@@ -63,7 +63,7 @@ namespace TraktNET.UsersModule
             string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistitemsremovepostresponse.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/items/remove",
-                responseContent, null, null, null, null);
+                responseContent);
 
             TraktResponse<TraktUserPersonalListItemsRemovePostResponse> response =
                 await client.Users.RemovePersonalListItemsAsync(Username, ListSlug, RemovePersonalListItemsPost, TestContext.Current.CancellationToken);
@@ -86,7 +86,7 @@ namespace TraktNET.UsersModule
             };
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/items/remove",
-                responseContent, null, null, null, null);
+                responseContent);
 
             TraktResponse<TraktUserPersonalListItemsRemovePostResponse> response =
                 await client.Users.RemovePersonalListItemsAsync(Username, listIds, RemovePersonalListItemsPost, TestContext.Current.CancellationToken);
@@ -112,7 +112,7 @@ namespace TraktNET.UsersModule
             };
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/items/remove",
-                responseContent, null, null, null, null);
+                responseContent);
 
             TraktResponse<TraktUserPersonalListItemsRemovePostResponse> response =
                 await client.Users.RemovePersonalListItemsAsync(Username, list, RemovePersonalListItemsPost, TestContext.Current.CancellationToken);

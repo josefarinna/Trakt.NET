@@ -77,7 +77,7 @@ namespace TraktNET.UsersModule
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistitempostresponse.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/items", responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/items", responseContent);
 
             TraktResponse<TraktUserPersonalListItemsPostResponse> response =
                 await client.Users.AddPersonalListItemsAsync(Username, ListSlug, content, TestContext.Current.CancellationToken);
@@ -104,7 +104,7 @@ namespace TraktNET.UsersModule
                 Slug = ListSlug
             };
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/items", responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/items", responseContent);
 
             TraktResponse<TraktUserPersonalListItemsPostResponse> response =
                 await client.Users.AddPersonalListItemsAsync(Username, listIds, content, TestContext.Current.CancellationToken);
@@ -134,7 +134,7 @@ namespace TraktNET.UsersModule
                 }
             };
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/items", responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/items", responseContent);
 
             TraktResponse<TraktUserPersonalListItemsPostResponse> response =
                 await client.Users.AddPersonalListItemsAsync(Username, list, content, TestContext.Current.CancellationToken);

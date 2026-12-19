@@ -15,29 +15,6 @@ namespace TraktNET.UsersModule
             {
                 Name = ListName,
                 Source = TraktSmartListSource.Popular,
-                MediaType = TraktSmartListMediaType.Movies
-            };
-
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist_post_response.json");
-
-            TraktClient client = ModuleTestUtility.GetOAuthClient(CreateSmartListUri);
-            ModuleTestUtility.AddMockExpectationResponse(client, CreateSmartListUri, """{"name":"new smart list","source":"popular","media_type":"movies"}""", responseContent);
-
-            TraktResponse<TraktSmartListPostResponse> response = await client.Users.CreateSmartListAsync(Username, smartListPost, TestContext.Current.CancellationToken);
-
-            response.ShouldNotBeNull();
-            response.IsSuccess.ShouldBeTrue();
-            response.HasValue.ShouldBeTrue();
-            response.Content.ShouldNotBeNull();
-        }
-
-        [Fact]
-        public async Task TestCreateSmartListWithFiltersAndPrivacy()
-        {
-            var smartListPost = new TraktSmartListPost
-            {
-                Name = ListName,
-                Source = TraktSmartListSource.Popular,
                 MediaType = TraktSmartListMediaType.Movies,
                 Privacy = TraktListPrivacy.Public,
                 Filters = new TraktSmartListFilters
@@ -48,7 +25,9 @@ namespace TraktNET.UsersModule
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist_post_response.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(CreateSmartListUri, responseContent);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(CreateSmartListUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, CreateSmartListUri,
+                """{"name":"new smart list","source":"popular","media_type":"movies","filters":{"genres":["action"]},"privacy":"public"}""", responseContent);
 
             TraktResponse<TraktSmartListPostResponse> response = await client.Users.CreateSmartListAsync(Username, smartListPost, TestContext.Current.CancellationToken);
 
@@ -75,7 +54,7 @@ namespace TraktNET.UsersModule
         }
 
         [Fact]
-        public async Task TestCreateSmartListArgumentExceptions()
+        public async Task TestCreateSmartListThrowsArgumentException()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(CreateSmartListUri, HttpStatusCode.Created);
 

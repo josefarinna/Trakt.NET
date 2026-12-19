@@ -8,7 +8,7 @@ namespace TraktNET.ShowsModule
         private const string ReportShowUriWithSlug = $"shows/{TestConstants.Shows.ShowSlug}/report";
 
         [Theory]
-        [InlineData(null, "General\\reportpost_minimal.json")]
+        [InlineData(null, "General\\reportpost_request_minimal.json")]
         [InlineData("This is spam.", "General\\reportpost.json")]
         public async Task TestReportShowWithID(string? message, string requestContentFile)
         {
@@ -83,14 +83,8 @@ namespace TraktNET.ShowsModule
 
             act = () => client.Shows.ReportShowAsync("show id", TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
             await act.ShouldThrowAsync<TraktRequestValidationException>();
-        }
 
-        [Fact]
-        public async Task TestReportShowThrowsPostValidationExceptions()
-        {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportShowUriWithSlug, HttpStatusCode.Created);
-
-            Func<Task<TraktResponse>> act = () => client.Shows.ReportShowAsync(TestConstants.Shows.ShowSlug, TraktReason.Unspecified, cancellationToken: TestContext.Current.CancellationToken);
+            act = () => client.Shows.ReportShowAsync(TestConstants.Shows.ShowSlug, TraktReason.Unspecified, cancellationToken: TestContext.Current.CancellationToken);
             await act.ShouldThrowAsync<TraktPostValidationException>();
 
             act = () => client.Shows.ReportShowAsync(TestConstants.Shows.ShowSlug, TraktReason.Other, cancellationToken: TestContext.Current.CancellationToken);

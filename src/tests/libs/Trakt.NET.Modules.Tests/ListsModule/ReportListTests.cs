@@ -11,7 +11,7 @@ namespace TraktNET.ListsModule
         private const string ListSlug = "incredible-thoughts";
 
         [Theory]
-        [InlineData(null, "General\\reportpost_minimal.json")]
+        [InlineData(null, "General\\reportpost_request_minimal.json")]
         [InlineData("This is spam.", "General\\reportpost.json")]
         public async Task TestReportListWithID(string? message, string requestContentFile)
         {
@@ -117,7 +117,7 @@ namespace TraktNET.ListsModule
         }
 
         [Fact]
-        public async Task TestReportListThrowsPostValidationExceptions()
+        public async Task TestReportListThrowsArgumentException()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(ReportListUriWithSlug, HttpStatusCode.Created);
 

@@ -8,7 +8,7 @@ namespace TraktNET.CommentsModule
         private static readonly string ReportCommentUri = $"comments/{CommentID}/report";
 
         [Theory]
-        [InlineData(null, "General\\reportpost_minimal.json")]
+        [InlineData(null, "General\\reportpost_request_minimal.json")]
         [InlineData("This is spam.", "General\\reportpost.json")]
         public async Task TestReportComment(string? message, string requestContentFile)
         {
@@ -42,14 +42,8 @@ namespace TraktNET.CommentsModule
 
             Func<Task<TraktResponse>> act = () => client.Comments.ReportCommentAsync(0, TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
             await act.ShouldThrowAsync<ArgumentException>();
-        }
 
-        [Fact]
-        public async Task TestReportCommentThrowsPostValidationExceptions()
-        {
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ReportCommentUri, HttpStatusCode.Created);
-
-            Func<Task<TraktResponse>> act = () => client.Comments.ReportCommentAsync(CommentID, TraktReason.Unspecified, cancellationToken: TestContext.Current.CancellationToken);
+            act = () => client.Comments.ReportCommentAsync(CommentID, TraktReason.Unspecified, cancellationToken: TestContext.Current.CancellationToken);
             await act.ShouldThrowAsync<TraktPostValidationException>();
 
             act = () => client.Comments.ReportCommentAsync(CommentID, TraktReason.Other, cancellationToken: TestContext.Current.CancellationToken);

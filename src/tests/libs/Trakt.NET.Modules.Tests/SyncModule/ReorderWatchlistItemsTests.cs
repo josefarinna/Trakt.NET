@@ -41,7 +41,7 @@ namespace TraktNET.SyncModule
         }
 
         [Fact]
-        public async Task TestReorderWatchlistItemsArgumentExceptions()
+        public async Task TestReorderWatchlistItemsThrowsArgumentException()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(ReorderWatchlistItemsUri, HttpStatusCode.OK);
 

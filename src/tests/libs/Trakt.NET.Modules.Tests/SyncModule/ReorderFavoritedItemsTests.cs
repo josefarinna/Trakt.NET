@@ -41,7 +41,7 @@ namespace TraktNET.SyncModule
         }
 
         [Fact]
-        public async Task TestReorderFavoritedItemsArgumentExceptions()
+        public async Task TestReorderFavoritedItemsThrowsArgumentException()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(ReorderFavoritedItemsUri, HttpStatusCode.OK);
 

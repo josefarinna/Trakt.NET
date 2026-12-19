@@ -42,7 +42,7 @@ namespace TraktNET.UsersModule
         }
 
         [Fact]
-        public async Task TestReorderPersonalListsExceptions()
+        public async Task TestReorderPersonalListsThrowsArgumentException()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(ReorderPersonalListsUri, HttpStatusCode.OK);
 

@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.NotesModule
 {
@@ -12,7 +12,7 @@ namespace TraktNET.NotesModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Notes\\noteitempost.json");
 
-            TraktClient client = ModuleTestUtility.GetClient(GetNoteItemUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetClient(GetNoteItemUri, responseContent);
 
             TraktResponse<TraktNoteItem> response = await client.Notes.GetNoteItemAsync(NoteID, cancellationToken: TestContext.Current.CancellationToken);
 

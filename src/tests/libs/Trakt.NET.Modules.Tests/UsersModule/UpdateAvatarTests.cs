@@ -29,7 +29,7 @@ namespace TraktNET.UsersModule
         }
 
         [Fact]
-        public async Task TestUpdateAvatarArgumentExceptions()
+        public async Task TestUpdateAvatarThrowsArgumentException()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateAvatarUri, HttpStatusCode.NoContent);
 

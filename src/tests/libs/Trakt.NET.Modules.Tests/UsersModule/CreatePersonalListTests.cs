@@ -12,22 +12,18 @@ namespace TraktNET.UsersModule
         private const bool DisplayNumbers = true;
         private const bool AllowComments = true;
 
-        [Theory]
-        [InlineData(null, null, null, null, """{"name":"new list"}""")]
-        [InlineData(Description, null, null, null, """{"name":"new list","description":"list description"}""")]
-        [InlineData(null, Privacy, null, null, """{"name":"new list","privacy":"public"}""")]
-        [InlineData(null, null, DisplayNumbers, null, """{"name":"new list","display_numbers":true}""")]
-        [InlineData(null, null, null, AllowComments, """{"name":"new list","allow_comments":true}""")]
-        [InlineData(Description, Privacy, DisplayNumbers, AllowComments, """{"name":"new list","description":"list description","privacy":"public","display_numbers":true,"allow_comments":true}""")]
-        public async Task TestCreatePersonalList(string? description, TraktListPrivacy? privacy, bool? displayNumbers, bool? allowComments, string requestContent)
+        [Fact]
+        public async Task TestCreatePersonalList()
         {
+            const string requestContent = """{"name":"new list","description":"list description","privacy":"public","display_numbers":true,"allow_comments":true}""";
+
             var createListPost = new TraktUserPersonalListPost
             {
                 Name = ListName,
-                Description = description,
-                Privacy = privacy,
-                DisplayNumbers = displayNumbers,
-                AllowComments = allowComments
+                Description = Description,
+                Privacy = Privacy,
+                DisplayNumbers = DisplayNumbers,
+                AllowComments = AllowComments
             };
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");

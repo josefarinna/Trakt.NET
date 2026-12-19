@@ -42,7 +42,7 @@ namespace TraktNET.Json.General
                 Reason = TraktReason.Spam
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("General\\reportpost_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("General\\reportpost_request_minimal.json");
             TestUtility.SerializeObject(reportPost).ShouldBe(expectedJson);
         }
 

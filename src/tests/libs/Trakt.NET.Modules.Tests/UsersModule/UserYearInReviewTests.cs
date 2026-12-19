@@ -69,7 +69,7 @@ namespace TraktNET.UsersModule
         }
 
         [Fact]
-        public async Task TestGetYearInReviewArgumentExceptions()
+        public async Task TestGetYearInReviewThrowsArgumentException()
         {
             TraktClient client = ModuleTestUtility.GetClient(URIPath, HttpStatusCode.OK);
 
