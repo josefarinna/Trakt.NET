@@ -15,8 +15,11 @@ namespace TraktNET.CheckinModule
         [Fact]
         public async Task TestCheckIntoEpisode()
         {
+            const string requestContent = """{"episode":{"ids":{"trakt":16}},"show":{"title":"Breaking Bad","year":2008,"ids":{"trakt":1,"tvdb":81189}},"sharing":{"twitter":true,"tumblr":false},"message":"I\u0027m the one who knocks!"}""";
             string responseContent = await TestUtility.GetJsonFileContentAsync("Checkin\\checkinepisode_response.json");
-            TraktClient client = ModuleTestUtility.GetClient(CheckinUri, responseContent);
+
+            TraktClient client = ModuleTestUtility.GetOAuthClient(CheckinUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, CheckinUri, requestContent, responseContent);
 
             var episodeCheckin = new TraktEpisodeCheckin
             {

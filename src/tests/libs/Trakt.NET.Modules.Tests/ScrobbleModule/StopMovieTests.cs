@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 
 namespace TraktNET.ScrobbleModule
 {
@@ -18,7 +18,8 @@ namespace TraktNET.ScrobbleModule
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("Scrobbles\\moviestopscrobbleresponse.json");
 
-            TraktClient client = ModuleTestUtility.GetOAuthClient(ScrobbleStopUri, responseContent, null, null, null, null);
+            TraktClient client = ModuleTestUtility.GetOAuthClient(ScrobbleStopUri);
+            ModuleTestUtility.AddMockExpectationResponse(client, ScrobbleStopUri, """{"movie":{"ids":{"trakt":1}},"progress":85}""", responseContent);
             TraktResponse<TraktMovieScrobblePostResponse> response = await client.Scrobble.StopMovieAsync(content, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
