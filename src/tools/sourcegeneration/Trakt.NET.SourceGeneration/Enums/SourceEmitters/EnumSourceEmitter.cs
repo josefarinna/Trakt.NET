@@ -31,6 +31,19 @@ namespace TraktNET.SourceGeneration.Enums
 
         private List<EnumMemberGenerationSpecification> _enumMembers = [];
 
+        // The members of a flags enum, which are flags: not the member with the value 0 (e.g. "Unspecified").
+        private List<EnumMemberGenerationSpecification> _flagMembers = [];
+
+        // The flags of a flags enum, which are a single bit: not a combination of other flags (e.g. Both = ValueOne | ValueTwo),
+        // whose values would be added after those of its flags.
+        private List<EnumMemberGenerationSpecification> _singleFlagMembers = [];
+
+        // The combinations of flags, which have their own value, display name and URI value when the value is exactly that combination.
+        private List<EnumMemberGenerationSpecification> _combinedFlagMembers = [];
+
+        /// <summary>The value for an unknown value: the member "Unspecified" or "None", if the enum has one, otherwise 0.</summary>
+        private string InvalidValueExpression => _invalidValueMember.Length > 0 ? $"{_enumName}.{_invalidValueMember}" : "default";
+
         public override void Emit(EnumGenerationSpecification generationSpecification)
         {
             Setup(generationSpecification);
@@ -59,6 +72,9 @@ namespace TraktNET.SourceGeneration.Enums
             _supportNumberDeserialization = enumGenerationSpecification.SupportNumberDeserialization;
             _enumMembers = [.. enumGenerationSpecification.Members];
 
+            _flagMembers = _hasFlagsAttribute ? [.. _enumMembers.Where(m => m.NumericValue != "0")] : [];
+            _singleFlagMembers = [.. _flagMembers.Where(m => m.IsSingleBit)];
+            _combinedFlagMembers = [.. _flagMembers.Where(m => !m.IsSingleBit)];
             _hasUnspecifiedMember = _enumMembers.Any(m => m.Name == UnspecifiedValue);
             _hasNoneMember = _enumMembers.Any(m => m.Name == NoneValue);
             _invalidValueMember = string.Empty;
@@ -125,6 +141,12 @@ namespace TraktNET.SourceGeneration.Enums
             {
                 _sourceWriter.WriteEmptyLine();
                 WriteHasFlagSetMethod();
+
+                _sourceWriter.WriteEmptyLine();
+                WriteJoinFlagValuesMethod();
+
+                _sourceWriter.WriteEmptyLine();
+                WriteParseFlagValuesMethod();
             }
 
             if (_hasPathSupport || _hasQuerySupport)
@@ -169,7 +191,8 @@ namespace TraktNET.SourceGeneration.Enums
                 }
             }
 
-            _sourceWriter.WriteLine("_ => string.Empty,");
+            // A combination of flags has the values of its flags.
+            _sourceWriter.WriteLine(_hasFlagsAttribute ? "_ => JoinFlagValues(value, json: false) ?? string.Empty," : "_ => string.Empty,");
             _sourceWriter.DecrementIndent();
             _sourceWriter.WriteLine("};");
             _sourceWriter.DecrementIndent();
@@ -204,7 +227,7 @@ namespace TraktNET.SourceGeneration.Enums
                 }
             }
 
-            _sourceWriter.WriteLine("_ => null,");
+            _sourceWriter.WriteLine(_hasFlagsAttribute ? "_ => JoinFlagValues(value, json: true)," : "_ => null,");
             _sourceWriter.DecrementIndent();
             _sourceWriter.WriteLine("};");
             _sourceWriter.DecrementIndent();
@@ -230,7 +253,7 @@ namespace TraktNET.SourceGeneration.Enums
                 WriteFromJsonSwitchCase(enumMember.Name, enumMember.JsonValue);
             }
 
-            _sourceWriter.WriteLine($"_ => {_enumName}.{_invalidValueMember},");
+            _sourceWriter.WriteLine(_hasFlagsAttribute ? "_ => ParseFlagValues(value)," : $"_ => {InvalidValueExpression},");
 
             _sourceWriter.DecrementIndent();
             _sourceWriter.WriteLine("};");
@@ -275,9 +298,22 @@ namespace TraktNET.SourceGeneration.Enums
         {
             _sourceWriter.WriteLine('{');
             _sourceWriter.Indent();
+
+            // A combination of flags with its own member has its display name, instead of those of its flags.
+            foreach (EnumMemberGenerationSpecification enumMember in _combinedFlagMembers)
+            {
+                _sourceWriter.WriteLine($"if (value == {_enumName}.{enumMember.Name})");
+                _sourceWriter.WriteLine('{');
+                _sourceWriter.Indent();
+                _sourceWriter.WriteLine($"return \"{enumMember.DisplayName}\";");
+                _sourceWriter.DecrementIndent();
+                _sourceWriter.WriteLine('}');
+                _sourceWriter.WriteEmptyLine();
+            }
+
             _sourceWriter.WriteLine("var values = new List<string>();");
 
-            foreach (EnumMemberGenerationSpecification enumMember in _enumMembers)
+            foreach (EnumMemberGenerationSpecification enumMember in _enumMembers.Where(m => !_combinedFlagMembers.Contains(m)))
             {
                 _sourceWriter.WriteEmptyLine();
 
@@ -328,6 +364,83 @@ namespace TraktNET.SourceGeneration.Enums
             _sourceWriter.DecrementIndent();
         }
 
+        /// <summary>
+        /// Writes the method, which joins the JSON or URI values of the flags of a value, or returns <see langword="null" />, if the value
+        /// has other bits than the flags of the enum.
+        /// </summary>
+        private void WriteJoinFlagValuesMethod()
+        {
+            _sourceWriter.WriteLine($"private static string? JoinFlagValues({_enumName} value, bool json)");
+            _sourceWriter.WriteLine('{');
+            _sourceWriter.Indent();
+            _sourceWriter.WriteLine("var values = new List<string>();");
+            _sourceWriter.WriteLine($"{_enumName} knownFlags = default;");
+
+            foreach (EnumMemberGenerationSpecification enumMember in _singleFlagMembers)
+            {
+                _sourceWriter.WriteEmptyLine();
+                _sourceWriter.WriteLine($"if (value.HasFlagSet({_enumName}.{enumMember.Name}))");
+                _sourceWriter.WriteLine('{');
+                _sourceWriter.Indent();
+                _sourceWriter.WriteLine($"values.Add(json ? \"{enumMember.JsonValue}\" : \"{enumMember.UriValue}\");");
+                _sourceWriter.WriteLine($"knownFlags |= {_enumName}.{enumMember.Name};");
+                _sourceWriter.DecrementIndent();
+                _sourceWriter.WriteLine('}');
+            }
+
+            _sourceWriter.WriteEmptyLine();
+            _sourceWriter.WriteLine("return values.Count > 0 && knownFlags == value ? string.Join(\",\", values) : null;");
+            _sourceWriter.DecrementIndent();
+            _sourceWriter.WriteLine('}');
+        }
+
+        /// <summary>Writes the method, which reads a combination of flags from their comma-separated JSON values.</summary>
+        private void WriteParseFlagValuesMethod()
+        {
+            _sourceWriter.WriteLine($"private static {_enumName} ParseFlagValues(string? value)");
+            _sourceWriter.WriteLine('{');
+            _sourceWriter.Indent();
+            _sourceWriter.WriteLine("if (value == null || value.IndexOf(',') < 0)");
+            _sourceWriter.WriteLine('{');
+            _sourceWriter.Indent();
+            _sourceWriter.WriteLine($"return {InvalidValueExpression};");
+            _sourceWriter.DecrementIndent();
+            _sourceWriter.WriteLine('}');
+            _sourceWriter.WriteEmptyLine();
+            _sourceWriter.WriteLine($"{_enumName} result = default;");
+            _sourceWriter.WriteEmptyLine();
+            _sourceWriter.WriteLine("foreach (string part in value.Split(','))");
+            _sourceWriter.WriteLine('{');
+            _sourceWriter.Indent();
+            _sourceWriter.WriteLine($"{_enumName}? flag = part switch");
+            _sourceWriter.WriteLine('{');
+            _sourceWriter.Indent();
+
+            foreach (EnumMemberGenerationSpecification enumMember in _flagMembers)
+            {
+                _sourceWriter.WriteLine($"\"{enumMember.JsonValue}\" => {_enumName}.{enumMember.Name},");
+            }
+
+            _sourceWriter.WriteLine("_ => null,");
+            _sourceWriter.DecrementIndent();
+            _sourceWriter.WriteLine("};");
+            _sourceWriter.WriteEmptyLine();
+            _sourceWriter.WriteLine("if (!flag.HasValue)");
+            _sourceWriter.WriteLine('{');
+            _sourceWriter.Indent();
+            _sourceWriter.WriteLine($"return {InvalidValueExpression};");
+            _sourceWriter.DecrementIndent();
+            _sourceWriter.WriteLine('}');
+            _sourceWriter.WriteEmptyLine();
+            _sourceWriter.WriteLine("result |= flag.Value;");
+            _sourceWriter.DecrementIndent();
+            _sourceWriter.WriteLine('}');
+            _sourceWriter.WriteEmptyLine();
+            _sourceWriter.WriteLine("return result;");
+            _sourceWriter.DecrementIndent();
+            _sourceWriter.WriteLine('}');
+        }
+
         private void WriteAsPathParameterMethod()
         {
             _sourceWriter.WriteLine($"/// <summary>Converts a <see cref=\"{_enumName}\" /> to a valid URI path parameter.</summary>");
@@ -346,28 +459,8 @@ namespace TraktNET.SourceGeneration.Enums
                 _sourceWriter.WriteEmptyLine();
             }
 
-            if (_hasFlagsAttribute)
-            {
-                _sourceWriter.WriteLine("var values = new List<string>();");
-
-                foreach (EnumMemberGenerationSpecification enumMember in _enumMembers)
-                {
-                    if (enumMember.Name == _invalidValueMember)
-                    {
-                        continue;
-                    }
-
-                    _sourceWriter.WriteEmptyLine();
-                    WriteAsPathParameterOrQueryValueAdd(enumMember);
-                }
-
-                _sourceWriter.WriteEmptyLine();
-                _sourceWriter.WriteLine(@"return string.Join("","", values);");
-            }
-            else
-            {
-                _sourceWriter.WriteLine("return value.ToURI();");
-            }
+            // A combination of flags has the values of its flags, and the value of a combination with its own member is that of the member.
+            _sourceWriter.WriteLine("return value.ToURI();");
 
             _sourceWriter.DecrementIndent();
             _sourceWriter.WriteLine('}');
@@ -391,45 +484,13 @@ namespace TraktNET.SourceGeneration.Enums
                 _sourceWriter.WriteEmptyLine();
             }
 
-            if (_hasFlagsAttribute)
-            {
-                _sourceWriter.WriteLine("var values = new List<string>();");
-
-                foreach (EnumMemberGenerationSpecification enumMember in _enumMembers)
-                {
-                    if (enumMember.Name == _invalidValueMember)
-                    {
-                        continue;
-                    }
-
-                    _sourceWriter.WriteEmptyLine();
-                    WriteAsPathParameterOrQueryValueAdd(enumMember);
-                }
-
-                _sourceWriter.WriteEmptyLine();
-                WriteAsQueryReturn(@"string.Join("","", values);");
-            }
-            else
-            {
-                WriteAsQueryReturn("value.ToURI();");
-            }
+            // A value without a URI value (a value of no member, or flags with other bits) has no query, instead of an empty one.
+            _sourceWriter.WriteLine("string uriValue = value.ToURI();");
+            _sourceWriter.WriteLine($"return uriValue.Length > 0 ? \"{_queryName}=\" + uriValue : string.Empty;");
 
             _sourceWriter.DecrementIndent();
             _sourceWriter.WriteLine('}');
         }
-
-        private void WriteAsPathParameterOrQueryValueAdd(EnumMemberGenerationSpecification enumMember)
-        {
-            _sourceWriter.WriteLine($"if (value.HasFlagSet({_enumName}.{enumMember.Name}))");
-            _sourceWriter.WriteLine('{');
-            _sourceWriter.Indent();
-            _sourceWriter.WriteLine($"values.Add(\"{enumMember.UriValue}\");");
-            _sourceWriter.DecrementIndent();
-            _sourceWriter.WriteLine('}');
-        }
-
-        private void WriteAsQueryReturn(string joinValues)
-            => _sourceWriter.WriteLine($"return \"{_queryName}=\" + {joinValues}");
 
         private void WriteJsonConverterClass()
         {
@@ -454,13 +515,28 @@ namespace TraktNET.SourceGeneration.Enums
                 _sourceWriter.DecrementIndent();
                 _sourceWriter.WriteLine('}');
                 _sourceWriter.WriteEmptyLine();
-                _sourceWriter.WriteLine("if (reader.TokenType == JsonTokenType.Number && reader.TryGetInt32(out int intValue))");
+                // The numbers of the members, without reflection (Enum.IsDefined), and for any underlying type.
+                _sourceWriter.WriteLine("if (reader.TokenType == JsonTokenType.Number && reader.TryGetInt64(out long number))");
                 _sourceWriter.WriteLine('{');
                 _sourceWriter.Indent();
-                _sourceWriter.WriteLine($"return System.Enum.IsDefined(typeof({_enumName}), intValue) ? ({_enumName})intValue : default;");
+                _sourceWriter.WriteLine("return number switch");
+                _sourceWriter.WriteLine('{');
+                _sourceWriter.Indent();
+
+                // A value of several members (an alias) is read as the first of them.
+                foreach (EnumMemberGenerationSpecification enumMember in _enumMembers.Where(m => m.NumericValue != null).GroupBy(m => m.NumericValue).Select(group => group.First()))
+                {
+                    _sourceWriter.WriteLine($"{enumMember.NumericValue} => {_enumName}.{enumMember.Name},");
+                }
+
+                _sourceWriter.WriteLine("_ => default,");
+                _sourceWriter.DecrementIndent();
+                _sourceWriter.WriteLine("};");
                 _sourceWriter.DecrementIndent();
                 _sourceWriter.WriteLine('}');
                 _sourceWriter.WriteEmptyLine();
+                _sourceWriter.WriteLine("// Another value (e.g. an object or an array) is skipped, so that the reader continues after it.");
+                _sourceWriter.WriteLine("reader.Skip();");
                 _sourceWriter.WriteLine("return default;");
             }
             else

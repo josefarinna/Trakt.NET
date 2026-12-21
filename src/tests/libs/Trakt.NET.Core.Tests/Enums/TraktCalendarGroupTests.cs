@@ -45,7 +45,7 @@ namespace TraktNET.Enums
         {
             TraktCalendarGroup.Unspecified.AsQuery().ShouldBe(string.Empty);
             TraktCalendarGroup.Day.AsQuery().ShouldBe("group=day");
-            ((TraktCalendarGroup)99).AsQuery().ShouldBe("group=");
+            ((TraktCalendarGroup)99).AsQuery().ShouldBe(string.Empty);
         }
 
         [Fact]

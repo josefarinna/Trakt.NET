@@ -55,7 +55,7 @@ namespace TraktNET.Enums
             TraktLastActivity.Collected.AsQuery().ShouldBe("last_activity=collected");
             TraktLastActivity.Aired.AsQuery().ShouldBe("last_activity=aired");
             TraktLastActivity.Watched.AsQuery().ShouldBe("last_activity=watched");
-            ((TraktLastActivity)99).AsQuery().ShouldBe("last_activity=");
+            ((TraktLastActivity)99).AsQuery().ShouldBe(string.Empty);
         }
 
         [Fact]

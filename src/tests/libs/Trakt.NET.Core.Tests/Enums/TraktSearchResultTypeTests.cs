@@ -14,7 +14,7 @@ namespace TraktNET.Enums
             TraktSearchResultType.Person.ToJson().ShouldBe("person");
             TraktSearchResultType.List.ToJson().ShouldBe("list");
             TraktSearchResultType movieAndShow = TraktSearchResultType.Movie | TraktSearchResultType.Show;
-            movieAndShow.ToJson().ShouldBeNull();
+            movieAndShow.ToJson().ShouldBe("movie,show");
             ((TraktSearchResultType)99).ToJson().ShouldBeNull();
         }
 
@@ -31,6 +31,11 @@ namespace TraktNET.Enums
             string? nullValue = null;
             nullValue.ToTraktSearchResultType().ShouldBe(TraktSearchResultType.Unspecified);
             "invalid".ToTraktSearchResultType().ShouldBe(TraktSearchResultType.Unspecified);
+
+            // A combination of flags is read from their comma-separated values, and a list with an unknown value is not valid.
+            "movie,show".ToTraktSearchResultType().ShouldBe(TraktSearchResultType.Movie | TraktSearchResultType.Show);
+            "movie,invalid".ToTraktSearchResultType().ShouldBe(TraktSearchResultType.Unspecified);
+            "movie,".ToTraktSearchResultType().ShouldBe(TraktSearchResultType.Unspecified);
             "".ToTraktSearchResultType().ShouldBe(TraktSearchResultType.Unspecified);
         }
 
@@ -44,7 +49,7 @@ namespace TraktNET.Enums
             TraktSearchResultType.Person.ToURI().ShouldBe("person");
             TraktSearchResultType.List.ToURI().ShouldBe("list");
             TraktSearchResultType movieAndShow = TraktSearchResultType.Movie | TraktSearchResultType.Show;
-            movieAndShow.ToURI().ShouldBe(string.Empty);
+            movieAndShow.ToURI().ShouldBe("movie,show");
             ((TraktSearchResultType)99).ToURI().ShouldBe(string.Empty);
         }
 
@@ -117,6 +122,19 @@ namespace TraktNET.Enums
         }
 
         [Fact]
+        public void TestTraktSearchResultTypeWithUnknownFlagsHasNoValue()
+        {
+            // A value with other bits than the flags of the enum has no value, instead of the values of its known flags.
+            TraktSearchResultType withUnknownFlag = TraktSearchResultType.Movie | (TraktSearchResultType)(1 << 30);
+
+            withUnknownFlag.ToJson().ShouldBeNull();
+            withUnknownFlag.ToURI().ShouldBe(string.Empty);
+            withUnknownFlag.AsQuery().ShouldBe(string.Empty);
+            withUnknownFlag.AsPathParameter().ShouldBe(string.Empty);
+            (TraktSearchResultType.Movie | TraktSearchResultType.Show).AsQuery().ShouldBe("type=movie,show");
+        }
+
+        [Fact]
         public void TestTraktSearchResultTypeJsonConverter()
         {
             var converter = new TraktSearchResultTypeJsonConverter();
@@ -126,7 +144,7 @@ namespace TraktNET.Enums
             var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktSearchResultType.Movie, options).ShouldBe("\"movie\"");
-            JsonSerializer.Serialize(TraktSearchResultType.Movie | TraktSearchResultType.Show, options).ShouldBe("null");
+            JsonSerializer.Serialize(TraktSearchResultType.Movie | TraktSearchResultType.Show, options).ShouldBe("\"movie,show\"");
             JsonSerializer.Deserialize<TraktSearchResultType>("\"movie\"", options).ShouldBe(TraktSearchResultType.Movie);
             JsonSerializer.Deserialize<TraktSearchResultType>("\"\"", options).ShouldBe(TraktSearchResultType.Unspecified);
             JsonSerializer.Deserialize<TraktSearchResultType>("\"invalid\"", options).ShouldBe(TraktSearchResultType.Unspecified);

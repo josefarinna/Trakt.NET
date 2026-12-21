@@ -105,7 +105,7 @@ namespace TraktNET.Enums
             TraktFilterHide.Listed.AsQuery().ShouldBe("hide=listed");
             TraktFilterHide.Notes.AsQuery().ShouldBe("hide=notes");
             TraktFilterHide.NoNotes.AsQuery().ShouldBe("hide=nonotes");
-            ((TraktFilterHide)99).AsQuery().ShouldBe("hide=");
+            ((TraktFilterHide)99).AsQuery().ShouldBe(string.Empty);
         }
 
         [Fact]

@@ -27,8 +27,8 @@ namespace TraktNET.Enums
             TraktExtendedInfo.StreamingIDs.ToJson().ShouldBe("streaming_ids");
             TraktExtendedInfo.Rating.ToJson().ShouldBe("rating");
             TraktExtendedInfo fullAndVIP = TraktExtendedInfo.Full | TraktExtendedInfo.VIP;
-            fullAndVIP.ToJson().ShouldBeNull();
-            ((TraktExtendedInfo)99).ToJson().ShouldBeNull();
+            fullAndVIP.ToJson().ShouldBe("full,vip");
+            ((TraktExtendedInfo)(1 << 30)).ToJson().ShouldBeNull();
         }
 
         [Fact]
@@ -57,6 +57,11 @@ namespace TraktNET.Enums
             string? nullValue = null;
             nullValue.ToTraktExtendedInfo().ShouldBe(TraktExtendedInfo.None);
             "invalid".ToTraktExtendedInfo().ShouldBe(TraktExtendedInfo.None);
+
+            // A combination of flags is read from their comma-separated values, and a list with an unknown value is not valid.
+            "full,images".ToTraktExtendedInfo().ShouldBe(TraktExtendedInfo.Full | TraktExtendedInfo.Images);
+            "full,invalid".ToTraktExtendedInfo().ShouldBe(TraktExtendedInfo.None);
+            "full,".ToTraktExtendedInfo().ShouldBe(TraktExtendedInfo.None);
             "".ToTraktExtendedInfo().ShouldBe(TraktExtendedInfo.None);
         }
 
@@ -83,7 +88,7 @@ namespace TraktNET.Enums
             TraktExtendedInfo.StreamingIDs.ToURI().ShouldBe("streaming_ids");
             TraktExtendedInfo.Rating.ToURI().ShouldBe("rating");
             TraktExtendedInfo fullAndVIP = TraktExtendedInfo.Full | TraktExtendedInfo.VIP;
-            fullAndVIP.ToURI().ShouldBe(string.Empty);
+            fullAndVIP.ToURI().ShouldBe("full,vip");
             ((TraktExtendedInfo)262144).ToURI().ShouldBe(string.Empty);
         }
 
@@ -206,6 +211,18 @@ namespace TraktNET.Enums
         }
 
         [Fact]
+        public void TestTraktExtendedInfoWithUnknownFlagsHasNoValue()
+        {
+            // A value with other bits than the flags of the enum has no value, instead of the values of its known flags.
+            TraktExtendedInfo withUnknownFlag = TraktExtendedInfo.Full | (TraktExtendedInfo)(1 << 30);
+
+            withUnknownFlag.ToJson().ShouldBeNull();
+            withUnknownFlag.ToURI().ShouldBe(string.Empty);
+            withUnknownFlag.AsQuery().ShouldBe(string.Empty);
+            (TraktExtendedInfo.Full | TraktExtendedInfo.Images).AsQuery().ShouldBe("extended=full,images");
+        }
+
+        [Fact]
         public void TestTraktExtendedInfoJsonConverter()
         {
             var converter = new TraktExtendedInfoJsonConverter();
@@ -215,10 +232,11 @@ namespace TraktNET.Enums
             var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktExtendedInfo.Metadata, options).ShouldBe("\"metadata\"");
-            JsonSerializer.Serialize(TraktExtendedInfo.Full | TraktExtendedInfo.VIP, options).ShouldBe("null");
+            JsonSerializer.Serialize(TraktExtendedInfo.Full | TraktExtendedInfo.VIP, options).ShouldBe("\"full,vip\"");
             JsonSerializer.Deserialize<TraktExtendedInfo>("\"metadata\"", options).ShouldBe(TraktExtendedInfo.Metadata);
             JsonSerializer.Deserialize<TraktExtendedInfo>("\"\"", options).ShouldBe(TraktExtendedInfo.None);
             JsonSerializer.Deserialize<TraktExtendedInfo>("\"invalid\"", options).ShouldBe(TraktExtendedInfo.None);
+            JsonSerializer.Deserialize<TraktExtendedInfo>("\"full,images\"", options).ShouldBe(TraktExtendedInfo.Full | TraktExtendedInfo.Images);
         }
     }
 }

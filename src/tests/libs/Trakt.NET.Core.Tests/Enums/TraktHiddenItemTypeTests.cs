@@ -60,7 +60,7 @@ namespace TraktNET.Enums
             TraktHiddenItemType.Show.AsQuery().ShouldBe("type=show");
             TraktHiddenItemType.Season.AsQuery().ShouldBe("type=season");
             TraktHiddenItemType.User.AsQuery().ShouldBe("type=user");
-            ((TraktHiddenItemType)99).AsQuery().ShouldBe("type=");
+            ((TraktHiddenItemType)99).AsQuery().ShouldBe(string.Empty);
         }
 
         [Fact]

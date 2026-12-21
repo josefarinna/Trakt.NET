@@ -50,7 +50,7 @@ namespace TraktNET.Enums
             TraktCalendarMediaType.Unspecified.AsQuery().ShouldBe(string.Empty);
             TraktCalendarMediaType.Movie.AsQuery().ShouldBe("type=movie");
             TraktCalendarMediaType.Show.AsQuery().ShouldBe("type=show");
-            ((TraktCalendarMediaType)99).AsQuery().ShouldBe("type=");
+            ((TraktCalendarMediaType)99).AsQuery().ShouldBe(string.Empty);
         }
 
         [Fact]
