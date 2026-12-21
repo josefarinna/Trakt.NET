@@ -42,6 +42,8 @@ namespace TraktNET
         private const string ReleasedWithinDaysName = "released_within_days";
         private const string ThemeName = "theme";
 
+        /// <summary>Gets the query string of the filter, with its parameters separated by <c>&amp;</c> and their values escaped.</summary>
+        /// <returns>The query string of the filter, without the leading <c>?</c>, or an empty string if no value is set.</returns>
         public override string ToString()
         {
             var values = new List<string>();

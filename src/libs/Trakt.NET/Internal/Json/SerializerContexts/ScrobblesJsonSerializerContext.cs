@@ -11,7 +11,7 @@ namespace TraktNET
     [JsonSerializable(typeof(TraktMovieScrobblePostResponse))]
     [JsonSerializable(typeof(TraktScrobblePost))]
     [JsonSerializable(typeof(TraktScrobblePostResponse))]
-    public sealed partial class ScrobblesJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class ScrobblesJsonSerializerContext : JsonSerializerContext
     {
     }
 }

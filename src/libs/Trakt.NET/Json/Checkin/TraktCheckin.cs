@@ -1,5 +1,6 @@
 ﻿namespace TraktNET
 {
+    /// <summary>Base class of the checkin posts. See also <seealso cref="TraktMovieCheckin" /> and <seealso cref="TraktEpisodeCheckin" />.</summary>
     public abstract record class TraktCheckin
     {
         /// <summary>
@@ -11,6 +12,8 @@
         /// <summary>Gets or sets the message for the checkin post.</summary>
         public string? Message { get; set; }
 
+        /// <summary>Validates this instance, before it is sent to the Trakt API.</summary>
+        /// <exception cref="TraktPostValidationException">Thrown, if this instance is not valid.</exception>
         public abstract void Validate();
     }
 }

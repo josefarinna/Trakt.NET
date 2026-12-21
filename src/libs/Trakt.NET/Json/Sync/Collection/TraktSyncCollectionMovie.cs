@@ -1,5 +1,6 @@
 namespace TraktNET
 {
+    /// <summary>A movie in the collection of the user, with the dates when it was collected and updated.</summary>
     public record class TraktSyncCollectionMovie : TraktCollectionMovie
     {
         /// <summary>The object type.</summary>

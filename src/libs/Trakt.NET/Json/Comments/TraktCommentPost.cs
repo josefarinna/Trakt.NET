@@ -20,6 +20,8 @@ namespace TraktNET
         /// </summary>
         public TraktConnections? Sharing { get; set; }
 
+        /// <summary>Validates this instance, before it is sent to the Trakt API.</summary>
+        /// <exception cref="TraktPostValidationException">Thrown, if this instance is not valid.</exception>
         public virtual void Validate()
         {
             if (Gif == null || string.IsNullOrWhiteSpace(Gif.Url))

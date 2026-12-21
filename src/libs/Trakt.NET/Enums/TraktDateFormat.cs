@@ -1,5 +1,6 @@
 ﻿namespace TraktNET
 {
+    /// <summary>Determines the date format of a user.</summary>
     [TraktEnum]
     public enum TraktDateFormat
     {

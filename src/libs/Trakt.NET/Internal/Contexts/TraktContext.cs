@@ -1,6 +1,6 @@
 namespace TraktNET
 {
-    public abstract class TraktContext
+    internal abstract class TraktContext
     {
         private string _clientID = string.Empty;
         private string? _clientSecret;

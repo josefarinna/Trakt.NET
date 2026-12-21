@@ -28,7 +28,7 @@ namespace TraktNET
     [JsonSerializable(typeof(IReadOnlyList<TraktVideo>))]
     [JsonSerializable(typeof(TraktVideo))]
     [JsonSerializable(typeof(TraktReportPost))]
-    public sealed partial class GeneralJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class GeneralJsonSerializerContext : JsonSerializerContext
     {
     }
 }

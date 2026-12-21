@@ -23,7 +23,7 @@ namespace TraktNET
     [JsonSerializable(typeof(IReadOnlyList<TraktSeasonTranslation>))]
     [JsonSerializable(typeof(TraktSeasonTranslation))]
     [JsonSerializable(typeof(IReadOnlyList<TraktSeasonWatchedProgress>))]
-    public sealed partial class SeasonsJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class SeasonsJsonSerializerContext : JsonSerializerContext
     {
     }
 }

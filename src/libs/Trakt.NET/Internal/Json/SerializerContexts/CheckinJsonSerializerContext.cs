@@ -10,7 +10,7 @@ namespace TraktNET
     [JsonSerializable(typeof(TraktEpisodeCheckinResponse))]
     [JsonSerializable(typeof(TraktMovieCheckin))]
     [JsonSerializable(typeof(TraktMovieCheckinResponse))]
-    public sealed partial class CheckinJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class CheckinJsonSerializerContext : JsonSerializerContext
     {
     }
 }

@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace TraktNET
 {
+    /// <summary>A show in the collection of a user. Its properties give access to those of the <see cref="Show" />.</summary>
     public record class TraktCollectionShow
     {
         /// <summary>The Trakt show. See also <seealso cref="TraktShow" />.</summary>

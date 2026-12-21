@@ -30,7 +30,7 @@ namespace TraktNET
     [JsonSerializable(typeof(TraktSeasonCommentPost))]
     [JsonSerializable(typeof(TraktEpisodeCommentPost))]
     [JsonSerializable(typeof(TraktListCommentPost))]
-    public sealed partial class CommentsJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class CommentsJsonSerializerContext : JsonSerializerContext
     {
     }
 }

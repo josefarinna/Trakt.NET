@@ -17,7 +17,7 @@ namespace TraktNET
     [JsonSerializable(typeof(IReadOnlyList<TraktRecommendedMovie>))]
     [JsonSerializable(typeof(TraktRecommendedShow))]
     [JsonSerializable(typeof(IReadOnlyList<TraktRecommendedShow>))]
-    public sealed partial class RecommendationsJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class RecommendationsJsonSerializerContext : JsonSerializerContext
     {
     }
 }

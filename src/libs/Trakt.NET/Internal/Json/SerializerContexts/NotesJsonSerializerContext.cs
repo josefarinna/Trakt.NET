@@ -10,7 +10,7 @@ namespace TraktNET
     [JsonSerializable(typeof(TraktNoteItem))]
     [JsonSerializable(typeof(IReadOnlyList<TraktNoteItem>))]
     [JsonSerializable(typeof(TraktNotePost))]
-    public sealed partial class NotesJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class NotesJsonSerializerContext : JsonSerializerContext
     {
     }
 }

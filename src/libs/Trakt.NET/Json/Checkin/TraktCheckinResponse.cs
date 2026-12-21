@@ -2,6 +2,7 @@
 
 namespace TraktNET
 {
+    /// <summary>The response of a checkin post.</summary>
     public record class TraktCheckinResponse
     {
         /// <summary>Gets or sets the history id for the checkin response.</summary>

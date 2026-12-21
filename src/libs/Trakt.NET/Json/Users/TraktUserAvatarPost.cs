@@ -6,6 +6,8 @@ namespace TraktNET
         /// <summary>Gets or sets the user object containing the avatar.</summary>
         public TraktUserAvatarPostUser? User { get; set; }
 
+        /// <summary>Validates this instance, before it is sent to the Trakt API.</summary>
+        /// <exception cref="TraktPostValidationException">Thrown, if this instance is not valid.</exception>
         public void Validate()
         {
             ArgumentValidator.ThrowIfNull(User);

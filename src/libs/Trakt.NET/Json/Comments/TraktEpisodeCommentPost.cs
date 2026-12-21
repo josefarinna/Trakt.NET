@@ -9,6 +9,7 @@
         /// </summary>
         public TraktEpisode? Episode { get; set; }
 
+        /// <inheritdoc />
         public override void Validate()
         {
             base.Validate();

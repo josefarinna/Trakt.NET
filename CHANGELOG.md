@@ -59,6 +59,9 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 - `BestID` of `TraktShowIDs`, `TraktMovieIDs`, `TraktPersonIDs`, `TraktSeasonIDs`, `TraktEpisodeIDs`, `TraktNetworkIDs`, and `TraktStudioIDs` no longer falls back to the TMDB or TVDB ID, because the Trakt API does not accept them in request URLs and interpreted them as Trakt IDs, returning a different item. Methods that take an IDs object now throw an `ArgumentException` if only TMDB or TVDB IDs are set; use `client.Search.GetIDLookupResultsAsync` to resolve them first.
 - The string representations no longer contain secrets, so that they can be logged: `TraktAuthorization.ToString()` returns `valid access token (valid until ...)` instead of the access token, and `TraktDevice.ToString()` returns the user code instead of the device code. The records derived from them, the OAuth posts (`TraktAuthorizationPost`, `TraktAuthorizationPollPost`, `TraktAuthorizationRefreshPost`, `TraktAuthorizationRevokePost`) and `TraktPkceChallenge` print their tokens, codes, code verifiers and client secrets as `***`. Use `AccessToken` or `AsBearerToken()` to read the access token.
 - `TraktListItem`, `TraktListLike`, `TraktNoteItem` and `TraktNotePost` are `record class` types, like every other model: they are compared by value instead of by reference (`Equals`, `==`, `GetHashCode`, e.g. in a `HashSet` or as dictionary keys), `ToString()` prints their properties, and they support `with` expressions.
+- Removed from the public API the members and types that were public only by mistake, so they are no longer part of the package: the `Get*ImplAsync` methods of `TraktCalendarModule` and `CreateAuthorizationUrlCore`/`CreateAuthorizationUrlWithDefaultStateCore` of `TraktAuthModule` (use their public `Get*Async` and `CreateAuthorizationUrl*` methods), the `*JsonSerializerContext` classes, and the `CreateExceptionMessage` and `CreateReasonPhrase` methods of `TraktApiException`.
+- `TraktContext` and `TraktDefaultContext` are internal, the constructors of the modules (e.g. `TraktMoviesModule`) are internal and `BaseModule` was removed, so the modules are only created by `TraktClient` (`client.Movies`, `client.Sync`…), like the context, which `TraktClient.Context` already kept internal. Use `TraktClient.Create` or `new TraktClient(...)` to create a client.
+- `RequiredMemberAttribute` and `CompilerFeatureRequiredAttribute` (namespace `System.Runtime.CompilerServices`) are internal and only compiled for the targets before .NET 7, which lack them, so they no longer conflict with those of the runtime or of other libraries.
 
 ### Improvements & Fixes
 
@@ -120,6 +123,13 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - Required `bool` and `DateTime` request members are no longer validated against `null`, which a value type never is.
   - The diagnostics for conflicting request property attributes and an empty request URI path point to the property or the attribute usage, instead of having no location or pointing to the attribute declaration.
   - Unused code and unreachable checks were removed.
+  - The members of the generated enum JSON converters (`CanConvert`, `Read`, `Write`) inherit their XML documentation (`<inheritdoc />`).
+
+- **NuGet Packages & Documentation**
+  - Every public type and member of the libraries has XML documentation, and a missing one is reported again (`CS1591`) in their build, which suppressed it. Fixed the comments that were not XML documentation (e.g. `TraktCalendarMovie.Released`, `TraktListSortOrder.Added`).
+  - The NuGet package analysis runs on `dotnet pack` (`NoPackageAnalysis` removed) and reports no warnings.
+  - The packages no longer require accepting the MIT license when they are installed (`PackageRequireLicenseAcceptance` is `false`).
+  - Updated the package copyright of José Fariña and Contributors to 2025 - 2026.
 
 - **Tests**
   - Module tests now verify the request body sent to every write endpoint, and JSON tests verify the serialization of every request model against `_request.json` and `_request_minimal.json` fixtures.

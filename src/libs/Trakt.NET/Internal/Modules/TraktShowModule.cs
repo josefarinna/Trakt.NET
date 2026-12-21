@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to shows.
     /// <para>This module contains all methods of the "Trakt API Documentation - Shows" section.</para>
     /// </summary>
-    public sealed partial class TraktShowsModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktShowsModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktShowsModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<TraktResponse<TraktShow>> GetShowImplAsync(string showIDOrSlug, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
         {

@@ -9,6 +9,7 @@
         /// </summary>
         public TraktList? List { get; set; }
 
+        /// <inheritdoc />
         public override void Validate()
         {
             base.Validate();

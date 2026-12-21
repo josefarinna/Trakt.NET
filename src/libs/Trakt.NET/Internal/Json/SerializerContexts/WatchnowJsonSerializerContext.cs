@@ -19,7 +19,7 @@ namespace TraktNET
     [JsonSerializable(typeof(TraktWatchnowPrices))]
     [JsonSerializable(typeof(TraktWatchnowWebos))]
     [JsonSerializable(typeof(TraktWatchnowWebosParams))]
-    public sealed partial class WatchnowJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class WatchnowJsonSerializerContext : JsonSerializerContext
     {
     }
 }

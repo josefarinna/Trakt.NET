@@ -1,5 +1,6 @@
 ﻿namespace TraktNET
 {
+    /// <summary>A season, with its collected episodes, of a show in the collection of the user.</summary>
     public record class TraktSyncCollectionShowSeason
     {
         /// <summary>The number count for the season.</summary>

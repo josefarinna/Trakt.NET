@@ -7,7 +7,7 @@ namespace TraktNET
     [ExcludeFromCodeCoverage]
     [JsonSerializable(typeof(TraktCountry))]
     [JsonSerializable(typeof(IReadOnlyList<TraktCountry>))]
-    public sealed partial class CountriesJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class CountriesJsonSerializerContext : JsonSerializerContext
     {
     }
 }

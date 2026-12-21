@@ -48,7 +48,7 @@ namespace TraktNET
     [JsonSerializable(typeof(IReadOnlyList<TraktTrendingShow>))]
     [JsonSerializable(typeof(TraktUpdatedShow))]
     [JsonSerializable(typeof(IReadOnlyList<TraktUpdatedShow>))]
-    public sealed partial class ShowsJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class ShowsJsonSerializerContext : JsonSerializerContext
     {
     }
 }

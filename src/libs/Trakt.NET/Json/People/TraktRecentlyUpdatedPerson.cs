@@ -12,6 +12,7 @@ namespace TraktNET
         /// <summary>Gets or sets the Trakt person. See also <seealso cref="TraktPerson" />.<para>Nullable</para></summary>
         public TraktPerson? Person { get; set; }
 
+        /// <inheritdoc cref="TraktPersonMinimal.Name" />
         [JsonIgnore]
         public string? Name
         {
@@ -19,6 +20,7 @@ namespace TraktNET
             set => Person?.Name = value;
         }
 
+        /// <inheritdoc cref="TraktPersonMinimal.IDs" />
         [JsonIgnore]
         public TraktPersonIDs? IDs
         {
@@ -26,6 +28,7 @@ namespace TraktNET
             set => Person?.IDs = value;
         }
 
+        /// <inheritdoc cref="TraktPerson.Biography" />
         [JsonIgnore]
         public string? Biography
         {
@@ -34,6 +37,7 @@ namespace TraktNET
         }
 
 #if NET7_0_OR_GREATER
+        /// <inheritdoc cref="TraktPerson.Birthday" />
         [JsonIgnore]
         public DateOnly? Birthday
         {
@@ -41,6 +45,7 @@ namespace TraktNET
             set => Person?.Birthday = value;
         }
 #else
+        /// <inheritdoc cref="TraktPerson.Birthday" />
         [JsonIgnore]
         public DateTime? Birthday
         {
@@ -50,6 +55,7 @@ namespace TraktNET
 #endif
 
 #if NET7_0_OR_GREATER
+        /// <inheritdoc cref="TraktPerson.Death" />
         [JsonIgnore]
         public DateOnly? Death
         {
@@ -57,6 +63,7 @@ namespace TraktNET
             set => Person?.Death = value;
         }
 #else
+        /// <inheritdoc cref="TraktPerson.Death" />
         [JsonIgnore]
         public DateTime? Death
         {
@@ -65,9 +72,11 @@ namespace TraktNET
         }
 #endif
 
+        /// <inheritdoc cref="TraktPerson.Age" />
         [JsonIgnore]
         public int Age => Person != null ? Person.Age : 0;
 
+        /// <inheritdoc cref="TraktPerson.Birthplace" />
         [JsonIgnore]
         public string? Birthplace
         {
@@ -75,6 +84,7 @@ namespace TraktNET
             set => Person?.Birthplace = value;
         }
 
+        /// <inheritdoc cref="TraktPerson.Homepage" />
         [JsonIgnore]
         public string? Homepage
         {
@@ -82,6 +92,7 @@ namespace TraktNET
             set => Person?.Homepage = value;
         }
 
+        /// <inheritdoc cref="TraktPerson.Gender" />
         [JsonIgnore]
         public TraktGender? Gender
         {
@@ -89,6 +100,7 @@ namespace TraktNET
             set => Person?.Gender = value;
         }
 
+        /// <inheritdoc cref="TraktPerson.KnownForDepartment" />
         [JsonIgnore]
         public TraktKnownForDepartment? KnownForDepartment
         {
@@ -96,6 +108,7 @@ namespace TraktNET
             set => Person?.KnownForDepartment = value;
         }
 
+        /// <inheritdoc cref="TraktPerson.SocialIDs" />
         [JsonIgnore]
         public TraktPersonSocialIDs? SocialIDs
         {
@@ -103,6 +116,7 @@ namespace TraktNET
             set => Person?.SocialIDs = value;
         }
 
+        /// <inheritdoc cref="TraktPerson.UpdatedAt" />
         [JsonIgnore]
         public DateTime? UpdatedAt
         {
@@ -110,6 +124,7 @@ namespace TraktNET
             set => Person?.UpdatedAt = value;
         }
 
+        /// <inheritdoc cref="TraktPersonMinimal.Images" />
         [JsonIgnore]
         public TraktPersonImages? Images
         {

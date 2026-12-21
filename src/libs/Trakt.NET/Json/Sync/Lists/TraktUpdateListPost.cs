@@ -12,6 +12,8 @@
         /// <summary>The sort how value for the list.</summary>
         public TraktSortHow? SortHow { get; set; }
 
+        /// <summary>Validates this instance, before it is sent to the Trakt API.</summary>
+        /// <exception cref="TraktPostValidationException">Thrown, if this instance is not valid.</exception>
         public void Validate()
         {
             bool hasNoDescription = string.IsNullOrEmpty(Description);

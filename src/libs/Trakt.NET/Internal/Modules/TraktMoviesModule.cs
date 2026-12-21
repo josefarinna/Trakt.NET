@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to movies.
     /// <para>This module contains all methods of the "Trakt API Documentation - Movies" section.</para>
     /// </summary>
-    public sealed partial class TraktMoviesModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktMoviesModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktMoviesModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<TraktResponse<TraktMovie>> GetMovieImplAsync(string movieIDOrSlug, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
         {

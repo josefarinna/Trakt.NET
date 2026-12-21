@@ -4,6 +4,7 @@ namespace TraktNET
     public record class TraktEpisodeCheckin : TraktCheckin
     {
 #if NET5_0 || NET6_0 || NET7_0
+        /// <summary>Initializes a new <see cref="TraktEpisodeCheckin" />.</summary>
         [System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
         public TraktEpisodeCheckin() => Episode = default!;
 #endif

@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to awards.
     /// <para>This module contains all methods of the "Trakt API Documentation - Awards" section.</para>
     /// </summary>
-    public sealed partial class TraktAwardsModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktAwardsModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktAwardsModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<TraktListResponse<TraktAwardCatalogCeremony>> GetAwardCatalogImplAsync(CancellationToken cancellationToken = default)
         {
             var request = new AwardsCatalogGetRequest();

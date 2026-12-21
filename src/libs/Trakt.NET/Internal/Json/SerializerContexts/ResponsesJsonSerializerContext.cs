@@ -16,7 +16,7 @@ namespace TraktNET
     [JsonSerializable(typeof(TraktPostResponseNotFoundShowEpisode))]
     [JsonSerializable(typeof(IReadOnlyList<TraktPostResponseNotFoundShowEpisode>))]
     [JsonSerializable(typeof(TraktPostResponseNotFoundUser))]
-    public sealed partial class ResponsesJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class ResponsesJsonSerializerContext : JsonSerializerContext
     {
     }
 }

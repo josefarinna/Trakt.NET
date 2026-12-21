@@ -33,6 +33,8 @@
         /// </summary>
         public TraktSortHow? SortHow { get; set; }
 
+        /// <summary>Validates this instance, before it is sent to the Trakt API.</summary>
+        /// <exception cref="TraktPostValidationException">Thrown, if this instance is not valid.</exception>
         public void Validate()
         {
             ArgumentValidator.ThrowIfNullOrWhiteSpace(Name, "list name must not be null or empty");

@@ -4,6 +4,7 @@ namespace TraktNET
     public record class TraktEpisodeScrobblePost : TraktScrobblePost
     {
 #if NET5_0 || NET6_0 || NET7_0
+        /// <summary>Initializes a new <see cref="TraktEpisodeScrobblePost" />.</summary>
         [System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
         public TraktEpisodeScrobblePost()
         {
@@ -22,6 +23,7 @@ namespace TraktNET
         /// </summary>
         public TraktShow? Show { get; set; }
 
+        /// <inheritdoc />
         public override void Validate()
         {
             base.Validate();

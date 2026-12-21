@@ -11,7 +11,7 @@ namespace TraktNET
     [JsonSerializable(typeof(IReadOnlyList<TraktAnticipatedMedia>))]
     [JsonSerializable(typeof(TraktPopularMedia))]
     [JsonSerializable(typeof(IReadOnlyList<TraktPopularMedia>))]
-    public sealed partial class MediaJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class MediaJsonSerializerContext : JsonSerializerContext
     {
     }
 }

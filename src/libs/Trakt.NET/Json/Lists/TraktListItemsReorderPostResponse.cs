@@ -2,6 +2,7 @@
 
 namespace TraktNET
 {
+    /// <summary>The response of a post for reordering the items of a list.</summary>
     public record class TraktListItemsReorderPostResponse
     {
         /// <summary>The number of updated list items.</summary>

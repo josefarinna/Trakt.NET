@@ -21,7 +21,7 @@ namespace TraktNET
     [JsonSerializable(typeof(IReadOnlyList<TraktEpisodeTranslation>))]
     [JsonSerializable(typeof(TraktEpisodeWatchedProgress))]
     [JsonSerializable(typeof(IReadOnlyList<TraktEpisodeWatchedProgress>))]
-    public sealed partial class EpisodesJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class EpisodesJsonSerializerContext : JsonSerializerContext
     {
     }
 }

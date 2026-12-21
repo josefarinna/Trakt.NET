@@ -50,6 +50,7 @@ namespace TraktNET
         public bool IsValid => !string.IsNullOrWhiteSpace(DeviceCode) && !string.IsNullOrWhiteSpace(UserCode)
             && !string.IsNullOrWhiteSpace(VerificationUrl) && !IsExpiredUnused && IntervalInSeconds > 0;
 
+        /// <summary>Initializes a new <see cref="TraktDevice" />, created now (UTC).</summary>
         public TraktDevice() => CreatedAt = DateTime.UtcNow;
 
         /// <summary>

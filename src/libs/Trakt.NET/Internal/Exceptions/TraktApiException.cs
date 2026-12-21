@@ -54,11 +54,11 @@ namespace TraktNET
             ContentHeaders = parameters.ContentHeaders;
         }
 
-        protected static string CreateExceptionMessage(string message) => $"Trakt API request failed. {message}";
+        private static string CreateExceptionMessage(string message) => $"Trakt API request failed. {message}";
 
-        protected static string CreateExceptionMessage(HttpStatusCode httpStatusCode) => $"Trakt API request failed. {CreateReasonPhrase(httpStatusCode)}";
+        private static string CreateExceptionMessage(HttpStatusCode httpStatusCode) => $"Trakt API request failed. {CreateReasonPhrase(httpStatusCode)}";
 
-        protected static string CreateReasonPhrase(HttpStatusCode httpStatusCode)
+        private static string CreateReasonPhrase(HttpStatusCode httpStatusCode)
             => httpStatusCode switch
             {
                 Constants.StatusCodes.BadRequest => "Bad Request - request couldn't be parsed",

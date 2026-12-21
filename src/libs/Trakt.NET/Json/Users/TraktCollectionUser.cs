@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace TraktNET
 {
+    /// <summary>Base class of the followers, friends and blocked users of a user. Its properties give access to those of the <see cref="User" />.</summary>
     public record class TraktCollectionUser
     {
         /// <summary>Gets or sets the following / followed Trakt user. See also <seealso cref="TraktUser" />.</summary>

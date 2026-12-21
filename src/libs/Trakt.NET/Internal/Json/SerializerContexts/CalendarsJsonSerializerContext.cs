@@ -11,7 +11,7 @@ namespace TraktNET
     [JsonSerializable(typeof(IReadOnlyList<TraktCalendarMovie>))]
     [JsonSerializable(typeof(TraktCalendarMedia))]
     [JsonSerializable(typeof(IReadOnlyList<TraktCalendarMedia>))]
-    public sealed partial class CalendarsJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class CalendarsJsonSerializerContext : JsonSerializerContext
     {
     }
 }

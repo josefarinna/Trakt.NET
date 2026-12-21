@@ -15,6 +15,8 @@ namespace TraktNET
         /// <summary>Gets or sets the search recent type. See also <seealso cref="TraktSearchRecentType" />.</summary>
         public TraktSearchRecentType? Type { get; set; }
 
+        /// <summary>Validates this instance, before it is sent to the Trakt API.</summary>
+        /// <exception cref="TraktRequestValidationException">Thrown, if this instance is not valid.</exception>
         public void Validate()
         {
             ArgumentValidator.ThrowIfNullOrWhiteSpace(Query, "search query is not valid");
