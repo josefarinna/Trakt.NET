@@ -25,7 +25,7 @@ namespace TraktNET
                 ItemID = GetUIntHeaderValue(responseHeaders, Constants.ResponseHeaders.HEADER_ITEM_ID),
                 ItemType = GetHeaderValue(responseHeaders, Constants.ResponseHeaders.HEADER_ITEM_TYPE),
                 RateLimit = await GetRateLimitHeaderValueAsync(responseHeaders, cancellationToken).ConfigureAwait(false),
-                RetryAfter = GetUIntHeaderValue(responseHeaders, Constants.ResponseHeaders.HEADER_RETRY_AFTER),
+                RetryAfter = GetRetryAfterSeconds(responseHeaders),
                 UpgradeURL = GetHeaderValue(responseHeaders, Constants.ResponseHeaders.HEADER_UPGRADE_URL),
                 IsVIPUser = GetBoolHeaderValue(responseHeaders, Constants.ResponseHeaders.HEADER_VIP_USER),
                 AccountLimit = GetUIntHeaderValue(responseHeaders, Constants.ResponseHeaders.HEADER_ACCOUNT_LIMIT),
@@ -38,7 +38,7 @@ namespace TraktNET
         }
 
         private static string? GetHeaderValue(HttpResponseHeaders responseHeaders, string headerName)
-            => responseHeaders.TryGetValues(headerName, out IEnumerable<string>? values) ? values.First() : null;
+            => responseHeaders.TryGetValues(headerName, out IEnumerable<string>? values) ? values.FirstOrDefault() : null;
 
         private static uint? GetUIntHeaderValue(HttpResponseHeaders responseHeaders, string headerName)
             => uint.TryParse(GetHeaderValue(responseHeaders, headerName), NumberStyles.None, CultureInfo.InvariantCulture, out uint value) ? value : null;
@@ -46,10 +46,32 @@ namespace TraktNET
         private static bool? GetBoolHeaderValue(HttpResponseHeaders responseHeaders, string headerName)
             => bool.TryParse(GetHeaderValue(responseHeaders, headerName), out bool value) ? value : null;
 
+        /// <summary>
+        /// Gets the UTC date of a header: a date with an offset is converted to UTC, and one without an offset is already UTC, as
+        /// every date of the Trakt API, instead of a date of the time zone of the machine.
+        /// </summary>
         private static DateTime? GetUtcDateTimeHeaderValue(HttpResponseHeaders responseHeaders, string headerName)
-            => DateTime.TryParse(GetHeaderValue(responseHeaders, headerName), CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime value)
-                ? value.ToUniversalTime()
+            => DateTime.TryParse(GetHeaderValue(responseHeaders, headerName), CultureInfo.InvariantCulture,
+                DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out DateTime value)
+                ? value
                 : null;
+
+        /// <summary>
+        /// Gets the seconds to wait of the <c>Retry-After</c> header, which is a number of seconds or an HTTP date (the time to wait
+        /// until, rounded up to seconds; a date in the past is no time to wait, and one beyond the range of the seconds is the
+        /// longest wait).
+        /// </summary>
+        private static uint? GetRetryAfterSeconds(HttpResponseHeaders responseHeaders)
+        {
+            TimeSpan? delay = responseHeaders.RetryAfter switch
+            {
+                { Delta: TimeSpan delta } => delta,
+                { Date: DateTimeOffset date } => date - DateTimeOffset.UtcNow,
+                _ => null
+            };
+
+            return delay is TimeSpan value ? (uint)Math.Min(uint.MaxValue, Math.Ceiling(Math.Max(0, value.TotalSeconds))) : null;
+        }
 
         private static Task<TraktRateLimitInfo?> GetRateLimitHeaderValueAsync(HttpResponseHeaders responseHeaders, CancellationToken cancellationToken)
             => TryReadJsonAsync<TraktRateLimitInfo>(GetHeaderValue(responseHeaders, Constants.ResponseHeaders.HEADER_RATE_LIMIT), cancellationToken);

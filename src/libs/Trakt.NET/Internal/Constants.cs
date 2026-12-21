@@ -219,8 +219,6 @@ namespace TraktNET
 
             internal const string HEADER_RATE_LIMIT = "X-RateLimit";
 
-            internal const string HEADER_RETRY_AFTER = "Retry-After";
-
             internal const string HEADER_UPGRADE_URL = "X-Upgrade-URL";
 
             internal const string HEADER_VIP_USER = "X-VIP-User";

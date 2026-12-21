@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net;
 using System.Text;
 
@@ -14,6 +15,7 @@ namespace TraktNET
         private const string MovieGenresUri = "genres/movies";
         private const string Username = "sean";
         private const string RateLimitHeader = "X-Ratelimit";
+        private const string RetryAfterHeader = "Retry-After";
         private const string RateLimitJson = """{"name":"UNAUTHED_API_GET_LIMIT","period":300,"limit":1000,"remaining":0,"until":"2026-01-01T12:00:00Z"}""";
         private const string InvalidJson = "not valid json";
         private const uint SmartListID = 123456U;
@@ -50,7 +52,7 @@ namespace TraktNET
             TraktClient client = ModuleTestUtility.GetClient(GetFriendsUri, _ =>
             {
                 HttpResponseMessage response = CreateResponse((HttpStatusCode)429, RateLimitJson);
-                response.Headers.Add("Retry-After", "30");
+                response.Headers.Add(RetryAfterHeader, "30");
                 return response;
             });
 
@@ -219,6 +221,7 @@ namespace TraktNET
                 response.Headers.TryAddWithoutValidation("X-Private-User", InvalidJson);
                 response.Headers.TryAddWithoutValidation("X-Pagination-Page", InvalidJson);
                 response.Headers.TryAddWithoutValidation("X-List-Total-Runtime", InvalidJson);
+                response.Headers.TryAddWithoutValidation(RetryAfterHeader, InvalidJson);
                 return response;
             });
 
@@ -228,6 +231,87 @@ namespace TraktNET
             response.IsPrivateUser.ShouldBeNull();
             response.Page.ShouldBeNull();
             response.ListTotalRuntime.ShouldBeNull();
+            response.RetryAfter.ShouldBeNull();
+        }
+
+        // The dates of the Trakt API are UTC: a date without an offset is not a date of the time zone of the machine.
+        [Theory]
+        [InlineData("2026-01-01T00:00:00Z")]
+        [InlineData("2026-01-01T00:00:00")]
+        [InlineData("2026-01-01T02:00:00+02:00")]
+        [InlineData("2025-12-31T19:00:00-05:00")]
+        public async Task TestResponseContainsUTCDateHeaders(string value)
+        {
+            TraktClient client = ModuleTestUtility.GetClient(GetFriendsUri, _ =>
+            {
+                HttpResponseMessage response = CreateResponse(HttpStatusCode.OK, "[]");
+                response.Headers.TryAddWithoutValidation("X-Start-Date", value);
+                response.Headers.TryAddWithoutValidation("X-End-Date", value);
+                return response;
+            });
+
+            TraktListResponse<TraktUserFriend> response = await client.Users.GetFriendsAsync(Username, cancellationToken: TestContext.Current.CancellationToken);
+
+            var expected = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            response.StartDate.ShouldBe(expected);
+            response.StartDate.ShouldNotBeNull().Kind.ShouldBe(DateTimeKind.Utc);
+            response.EndDate.ShouldBe(expected);
+            response.EndDate.ShouldNotBeNull().Kind.ShouldBe(DateTimeKind.Utc);
+        }
+
+        // Retry-After can also be an HTTP date: the seconds until then, rounded up, or zero for a date in the past.
+        [Theory]
+        [InlineData(3600, 3590U, 3600U)]
+        [InlineData(-60, 0U, 0U)]
+        public async Task TestRetryAfterWithDate(int secondsFromNow, uint minimumSeconds, uint maximumSeconds)
+        {
+            string retryAfterDate = DateTimeOffset.UtcNow.AddSeconds(secondsFromNow).ToString("r", CultureInfo.InvariantCulture);
+
+            TraktClient client = ModuleTestUtility.GetClient(GetFriendsUri, _ =>
+            {
+                HttpResponseMessage response = CreateResponse((HttpStatusCode)429, RateLimitJson);
+                response.Headers.TryAddWithoutValidation(RetryAfterHeader, retryAfterDate);
+                return response;
+            });
+
+            Func<Task<TraktListResponse<TraktUserFriend>>> act = () => client.Users.GetFriendsAsync(Username, cancellationToken: TestContext.Current.CancellationToken);
+            TraktApiRateLimitException exception = await act.ShouldThrowAsync<TraktApiRateLimitException>();
+
+            exception.RetryAfter.ShouldBeInRange(minimumSeconds, maximumSeconds);
+        }
+
+        // A date beyond the range of the seconds (about 136 years) is the longest wait, instead of overflowing.
+        [Fact]
+        public async Task TestRetryAfterWithDistantDate()
+        {
+            TraktClient client = ModuleTestUtility.GetClient(GetFriendsUri, _ =>
+            {
+                HttpResponseMessage response = CreateResponse((HttpStatusCode)429, RateLimitJson);
+                response.Headers.TryAddWithoutValidation(RetryAfterHeader, "Fri, 31 Dec 9999 23:59:59 GMT");
+                return response;
+            });
+
+            Func<Task<TraktListResponse<TraktUserFriend>>> act = () => client.Users.GetFriendsAsync(Username, cancellationToken: TestContext.Current.CancellationToken);
+            TraktApiRateLimitException exception = await act.ShouldThrowAsync<TraktApiRateLimitException>();
+
+            exception.RetryAfter.ShouldBe(uint.MaxValue);
+        }
+
+        [Fact]
+        public async Task TestResponseIgnoresHeadersWithoutValues()
+        {
+            TraktClient client = ModuleTestUtility.GetClient(GetFriendsUri, _ =>
+            {
+                HttpResponseMessage response = CreateResponse(HttpStatusCode.OK, "[]");
+                response.Headers.TryAddWithoutValidation("X-List-Total-Runtime", Array.Empty<string>());
+                response.Headers.TryAddWithoutValidation("X-Item-Type", Array.Empty<string>());
+                return response;
+            });
+
+            TraktListResponse<TraktUserFriend> response = await client.Users.GetFriendsAsync(Username, cancellationToken: TestContext.Current.CancellationToken);
+
+            response.ListTotalRuntime.ShouldBeNull();
+            response.ItemType.ShouldBeNull();
         }
 
         // The numbers of the headers are only digits: no sign, thousands separator or other format of a culture.
