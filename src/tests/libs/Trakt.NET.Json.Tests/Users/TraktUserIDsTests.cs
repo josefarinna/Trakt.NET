@@ -64,7 +64,7 @@
         [Fact]
         public async Task TestTraktUserIDsFromJson()
         {
-            TraktUserIDs? userIDs = await TestUtility.DeserializeJsonAsync<TraktUserIDs>("Users\\userids.json");
+            TraktUserIDs? userIDs = await TestUtility.DeserializeJsonAsync<TraktUserIDs>("Users/userids.json");
 
             userIDs.ShouldNotBeNull();
 

@@ -7,8 +7,8 @@ namespace TraktNET.GenresModule
         private const string MovieGenresUri = "genres/movies";
 
         [Theory]
-        [InlineData(TraktExtendedInfo.Subgenres, $"{MovieGenresUri}?extended=subgenres", "Genres\\genresmovies_extended.json")]
-        [InlineData(null, MovieGenresUri, "Genres\\genresmovies.json")]
+        [InlineData(TraktExtendedInfo.Subgenres, $"{MovieGenresUri}?extended=subgenres", "Genres/genresmovies_extended.json")]
+        [InlineData(null, MovieGenresUri, "Genres/genresmovies.json")]
         public async Task TestGetMovieGenres(TraktExtendedInfo? extendedInfo, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);

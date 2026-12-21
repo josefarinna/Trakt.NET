@@ -22,7 +22,7 @@ namespace TraktNET.SeasonsModule
         [InlineData(ListType, ListSortOrder, TraktExtendedInfo.Full, Page, Limit, $"{GetSeasonListsUri}/official/comments?extended=full&page=2&limit=4")]
         public async Task TestGetSeasonListsWithID(TraktListType? listType, TraktListSortOrder? listSortOrder, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonlists.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ListItemCount);
 
@@ -42,7 +42,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonListsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonlists.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/lists", responseContent, 1, 1, 10, ListItemCount);
 
@@ -62,7 +62,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonListsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonlists.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/lists", responseContent, 1, 1, 10, ListItemCount);
 
@@ -87,7 +87,7 @@ namespace TraktNET.SeasonsModule
                 IDs = TestConstants.Shows.ShowIDs
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonlists.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/lists", responseContent, 1, 1, 10, ListItemCount);
 
@@ -107,7 +107,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonListsWithIDPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonlists.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetSeasonListsUri}/{ListType.ToURI()}/{ListSortOrder.ToURI()}?page=2&limit={Limit}", responseContent, 2, 5, Limit, ListItemCount);
 
@@ -129,7 +129,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonListsWithIDPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonlists.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetSeasonListsUri}/{ListType.ToURI()}/{ListSortOrder.ToURI()}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ListItemCount);
 
@@ -151,7 +151,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonListsWithIDPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonlists.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetSeasonListsUri}/{ListType.ToURI()}/{ListSortOrder.ToURI()}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ListItemCount);
 
@@ -173,7 +173,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonListsWithIDPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonlists.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetSeasonListsUri}/{ListType.ToURI()}/{ListSortOrder.ToURI()}?page=1&limit={Limit}", responseContent, 1, 1, Limit, ListItemCount);
 
@@ -195,7 +195,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonListsWithIDPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonlists.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetSeasonListsUri}/{ListType.ToURI()}/{ListSortOrder.ToURI()}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ListItemCount);
 
@@ -233,7 +233,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonListsWithIDPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonlists.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetSeasonListsUri}/{ListType.ToURI()}/{ListSortOrder.ToURI()}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ListItemCount);
 

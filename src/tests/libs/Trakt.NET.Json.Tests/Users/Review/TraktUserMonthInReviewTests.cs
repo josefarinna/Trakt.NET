@@ -20,7 +20,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktUserMonthInReviewFromJson()
         {
-            TraktUserMonthInReview? monthInReview = await TestUtility.DeserializeJsonAsync<TraktUserMonthInReview>("Users\\month_in_review.json");
+            TraktUserMonthInReview? monthInReview = await TestUtility.DeserializeJsonAsync<TraktUserMonthInReview>("Users/month_in_review.json");
 
             monthInReview.ShouldNotBeNull();
 

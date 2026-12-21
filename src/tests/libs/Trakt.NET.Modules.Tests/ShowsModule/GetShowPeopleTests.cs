@@ -13,7 +13,7 @@ namespace TraktNET.ShowsModule
         [InlineData(ExtendedInfo, $"{GetShowPeopleUri}?extended=full")]
         public async Task TestGetShowPeopleWithID(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showpeople.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showpeople.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -28,7 +28,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowPeopleWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showpeople.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showpeople.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowPeopleUriWithSlug, responseContent);
 
             TraktResponse<TraktCastAndCrew> response = await client.Shows.GetShowPeopleAsync(TestConstants.Shows.ShowSlug, cancellationToken: TestContext.Current.CancellationToken);
@@ -42,7 +42,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowPeopleWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showpeople.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showpeople.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowPeopleUriWithSlug, responseContent);
 
             TraktResponse<TraktCastAndCrew> response = await client.Shows.GetShowPeopleAsync(TestConstants.Shows.ShowIDs, cancellationToken: TestContext.Current.CancellationToken);

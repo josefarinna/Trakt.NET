@@ -14,7 +14,7 @@ namespace TraktNET.EpisodesModule
         [InlineData(TraktExtendedInfo.All, $"shows/{TestConstants.Shows.ShowID}/seasons/1/episodes/1/ratings?extended=all")]
         public async Task TestGetEpisodeRatingsWithID(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episoderatings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episoderatings.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -45,7 +45,7 @@ namespace TraktNET.EpisodesModule
         [InlineData(null, $"shows/{TestConstants.Shows.ShowSlug}/seasons/1/episodes/1/ratings")]
         public async Task TestGetEpisodeRatingsWithSlug(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episoderatings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episoderatings.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -61,7 +61,7 @@ namespace TraktNET.EpisodesModule
         [InlineData(null, $"shows/{TestConstants.Shows.ShowSlug}/seasons/1/episodes/1/ratings")]
         public async Task TestGetEpisodeRatingsWithIDs(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episoderatings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episoderatings.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -82,7 +82,7 @@ namespace TraktNET.EpisodesModule
                 IDs = TestConstants.Shows.ShowIDs
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episoderatings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episoderatings.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 

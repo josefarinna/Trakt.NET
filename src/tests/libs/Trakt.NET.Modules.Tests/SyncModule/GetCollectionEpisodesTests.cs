@@ -14,7 +14,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetCollectionEpisodesWithoutParameters()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\synccollectionepisodes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Collection/synccollectionepisodes.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetCollectionEpisodesUri, responseContent, 1, 1, 10, ItemCount);
 
@@ -34,7 +34,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetCollectionEpisodesWithPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\synccollectionepisodes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Collection/synccollectionepisodes.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetCollectionEpisodesUri}?page={Page}", responseContent, Page, 1, 10, ItemCount);
 
@@ -54,7 +54,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetCollectionEpisodesWithLimit()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\synccollectionepisodes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Collection/synccollectionepisodes.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetCollectionEpisodesUri}?limit={Limit}", responseContent, 1, 1, Limit, ItemCount);
 
@@ -74,7 +74,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetCollectionEpisodesWithPageAndLimit()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\synccollectionepisodes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Collection/synccollectionepisodes.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetCollectionEpisodesUri}?page={Page}&limit={Limit}", responseContent, Page, 1, Limit, ItemCount);
 
@@ -94,7 +94,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetCollectionEpisodesWithAvailableOn()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\synccollectionepisodes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Collection/synccollectionepisodes.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetCollectionEpisodesUri}?available_on={AvailableOn.ToURI()}&page={Page}&limit={Limit}", responseContent, Page, 1, Limit, ItemCount);
 
@@ -114,7 +114,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetCollectionEpisodesWithExtendedInfo()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\synccollectionepisodes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Collection/synccollectionepisodes.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetCollectionEpisodesUri}?extended={ExtendedInfo.ToURI()}&page={Page}&limit={Limit}", responseContent, Page, 1, Limit, ItemCount);
 
@@ -134,7 +134,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetCollectionEpisodesWithAvailableOnAndExtendedInfo()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\synccollectionepisodes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Collection/synccollectionepisodes.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetCollectionEpisodesUri}?available_on={AvailableOn.ToURI()}&extended={ExtendedInfo.ToURI()}&page={Page}&limit={Limit}", responseContent, Page, 1, Limit, ItemCount);
 
@@ -154,7 +154,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetCollectionEpisodesWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\synccollectionepisodes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Collection/synccollectionepisodes.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetCollectionEpisodesUri}?page={Page}&limit={Limit}", responseContent, Page, 1, Limit, ItemCount);
             client.IgnoreOAuthIfOptional = false;
@@ -175,7 +175,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetCollectionEpisodesPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\synccollectionepisodes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Collection/synccollectionepisodes.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetCollectionEpisodesUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -213,7 +213,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetCollectionEpisodesPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\synccollectionepisodes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Collection/synccollectionepisodes.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetCollectionEpisodesUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 

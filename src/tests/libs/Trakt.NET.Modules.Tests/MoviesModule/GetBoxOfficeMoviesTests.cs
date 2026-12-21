@@ -7,9 +7,9 @@ namespace TraktNET.MoviesModule
         private const string GetBoxOfficeMoviesUri = "movies/boxoffice";
 
         [Theory]
-        [InlineData(null, GetBoxOfficeMoviesUri, "Movies\\boxofficemovies_minimal.json")]
-        [InlineData(TraktExtendedInfo.None, GetBoxOfficeMoviesUri, "Movies\\boxofficemovies_minimal.json")]
-        [InlineData(TraktExtendedInfo.Full, $"{GetBoxOfficeMoviesUri}?extended=full", "Movies\\boxofficemovies.json")]
+        [InlineData(null, GetBoxOfficeMoviesUri, "Movies/boxofficemovies_minimal.json")]
+        [InlineData(TraktExtendedInfo.None, GetBoxOfficeMoviesUri, "Movies/boxofficemovies_minimal.json")]
+        [InlineData(TraktExtendedInfo.Full, $"{GetBoxOfficeMoviesUri}?extended=full", "Movies/boxofficemovies.json")]
         public async Task TestGetBoxOfficeMovies(TraktExtendedInfo? extendedInfo, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);

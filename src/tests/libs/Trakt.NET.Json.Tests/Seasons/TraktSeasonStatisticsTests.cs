@@ -19,7 +19,7 @@
         [Fact]
         public async Task TestTraktSeasonStatisticsFromJson()
         {
-            TraktSeasonStatistics? seasonStatistics = await TestUtility.DeserializeJsonAsync<TraktSeasonStatistics>("Seasons\\seasonstatistics.json");
+            TraktSeasonStatistics? seasonStatistics = await TestUtility.DeserializeJsonAsync<TraktSeasonStatistics>("Seasons/seasonstatistics.json");
 
             seasonStatistics.ShouldNotBeNull();
 

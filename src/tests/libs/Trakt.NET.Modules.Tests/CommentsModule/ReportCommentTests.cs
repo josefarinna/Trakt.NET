@@ -8,8 +8,8 @@ namespace TraktNET.CommentsModule
         private static readonly string ReportCommentUri = $"comments/{CommentID}/report";
 
         [Theory]
-        [InlineData(null, "General\\reportpost_request_minimal.json")]
-        [InlineData("This is spam.", "General\\reportpost.json")]
+        [InlineData(null, "General/reportpost_request_minimal.json")]
+        [InlineData("This is spam.", "General/reportpost.json")]
         public async Task TestReportComment(string? message, string requestContentFile)
         {
             string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync(requestContentFile);

@@ -14,7 +14,7 @@
         [Fact]
         public async Task TestTraktShowCertificationFromJson()
         {
-            TraktShowCertification? showCertification = await TestUtility.DeserializeJsonAsync<TraktShowCertification>("Shows\\showcertification.json");
+            TraktShowCertification? showCertification = await TestUtility.DeserializeJsonAsync<TraktShowCertification>("Shows/showcertification.json");
 
             showCertification.ShouldNotBeNull();
             showCertification.Certification.ShouldBe("18");
@@ -24,7 +24,7 @@
         [Fact]
         public async Task TestTraktShowCertificationsFromJson()
         {
-            IReadOnlyList<TraktShowCertification>? showCertifications = await TestUtility.DeserializeJsonListAsync<TraktShowCertification>("Shows\\showcertifications.json");
+            IReadOnlyList<TraktShowCertification>? showCertifications = await TestUtility.DeserializeJsonListAsync<TraktShowCertification>("Shows/showcertifications.json");
 
             showCertifications.ShouldNotBeNull();
             showCertifications.Count.ShouldBe(31);

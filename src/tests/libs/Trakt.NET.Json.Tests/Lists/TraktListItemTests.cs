@@ -5,7 +5,7 @@
         [Fact]
         public async Task TestListItemMovieMinimalFromJson()
         {
-            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists\\listtypemovie_minimal.json");
+            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists/listtypemovie_minimal.json");
 
             item.ShouldNotBeNull();
             item.ID.ShouldBe(101U);
@@ -27,7 +27,7 @@
         [Fact]
         public async Task TestListItemMovieFromJson()
         {
-            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists\\listtypemovie.json");
+            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists/listtypemovie.json");
 
             item.ShouldNotBeNull();
             item.Type.ShouldBe(TraktListItemType.Movie);
@@ -57,7 +57,7 @@
         [Fact]
         public async Task TestListItemShowMinimalFromJson()
         {
-            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists\\listtypeshow_minimal.json");
+            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists/listtypeshow_minimal.json");
 
             item.ShouldNotBeNull();
             item.ID.ShouldBe(101U);
@@ -73,7 +73,7 @@
         [Fact]
         public async Task TestListItemShowFromJson()
         {
-            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists\\listtypeshow.json");
+            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists/listtypeshow.json");
 
             item.ShouldNotBeNull();
             item.Type.ShouldBe(TraktListItemType.Show);
@@ -101,7 +101,7 @@
         [Fact]
         public async Task TestListItemSeasonMinimalFromJson()
         {
-            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists\\listtypeseason_minimal.json");
+            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists/listtypeseason_minimal.json");
 
             item.ShouldNotBeNull();
             item.ID.ShouldBe(101U);
@@ -118,7 +118,7 @@
         [Fact]
         public async Task TestListItemSeasonFromJson()
         {
-            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists\\listtypeseason.json");
+            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists/listtypeseason.json");
 
             item.ShouldNotBeNull();
             item.Type.ShouldBe(TraktListItemType.Season);
@@ -140,7 +140,7 @@
         [Fact]
         public async Task TestListItemEpisodeMinimalFromJson()
         {
-            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists\\listtypeepisode_minimal.json");
+            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists/listtypeepisode_minimal.json");
 
             item.ShouldNotBeNull();
             item.ID.ShouldBe(101U);
@@ -161,7 +161,7 @@
         [Fact]
         public async Task TestListItemEpisodeFromJson()
         {
-            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists\\listtypeepisode.json");
+            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists/listtypeepisode.json");
 
             item.ShouldNotBeNull();
             item.Type.ShouldBe(TraktListItemType.Episode);
@@ -184,7 +184,7 @@
         [Fact]
         public async Task TestListItemPersonMinimalFromJson()
         {
-            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists\\listtypeperson_minimal.json");
+            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists/listtypeperson_minimal.json");
 
             item.ShouldNotBeNull();
             item.ID.ShouldBe(101U);
@@ -200,7 +200,7 @@
         [Fact]
         public async Task TestListItemPersonFromJson()
         {
-            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists\\listtypeperson.json");
+            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Lists/listtypeperson.json");
 
             item.ShouldNotBeNull();
             item.Type.ShouldBe(TraktListItemType.Person);
@@ -221,7 +221,7 @@
         [Fact]
         public async Task TestListItemWithCleanupReasonsFromJson()
         {
-            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Watchlist\\watchlistitemmovie_cleanup.json");
+            TraktListItem? item = await TestUtility.DeserializeJsonAsync<TraktListItem>("Watchlist/watchlistitemmovie_cleanup.json");
 
             item.ShouldNotBeNull();
             item.ID.ShouldBe(101U);

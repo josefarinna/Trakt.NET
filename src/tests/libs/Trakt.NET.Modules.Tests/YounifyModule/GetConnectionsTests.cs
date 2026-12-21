@@ -11,7 +11,7 @@ namespace TraktNET.YounifyModule
         [Fact]
         public async Task TestGetConnections()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Younify\\connections.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Younify/connections.json");
             TraktClient client = ModuleTestUtility.GetOAuthClient(ConnectionsUri, responseContent);
 
             TraktListResponse<TraktYounifyConnection> response =

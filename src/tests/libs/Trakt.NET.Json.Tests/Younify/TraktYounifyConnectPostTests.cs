@@ -62,7 +62,7 @@ namespace TraktNET.Json.Younify
                 ReturnUrl = "https://trakt.tv/return"
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Younify\\connectpost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Younify/connectpost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }

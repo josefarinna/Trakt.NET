@@ -23,7 +23,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktUserStatisticsFromJson()
         {
-            TraktUserStatistics? userStatistics = await TestUtility.DeserializeJsonAsync<TraktUserStatistics>("Users\\userstatistics.json");
+            TraktUserStatistics? userStatistics = await TestUtility.DeserializeJsonAsync<TraktUserStatistics>("Users/userstatistics.json");
 
             userStatistics.ShouldNotBeNull();
 
@@ -91,7 +91,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktUserStatisticsFromJsonWithNullishFields()
         {
-            TraktUserStatistics? userStatistics = await TestUtility.DeserializeJsonAsync<TraktUserStatistics>("Users\\userstatistics_nullish.json");
+            TraktUserStatistics? userStatistics = await TestUtility.DeserializeJsonAsync<TraktUserStatistics>("Users/userstatistics_nullish.json");
 
             userStatistics.ShouldNotBeNull();
             userStatistics.Movies.ShouldNotBeNull();
@@ -111,7 +111,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktUserStatisticsFromJsonWithOmittedFields()
         {
-            TraktUserStatistics? userStatistics = await TestUtility.DeserializeJsonAsync<TraktUserStatistics>("Users\\userstatistics_omitted.json");
+            TraktUserStatistics? userStatistics = await TestUtility.DeserializeJsonAsync<TraktUserStatistics>("Users/userstatistics_omitted.json");
 
             userStatistics.ShouldNotBeNull();
             userStatistics.Movies.ShouldNotBeNull();

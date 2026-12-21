@@ -10,7 +10,7 @@ namespace TraktNET.NotesModule
         [Fact]
         public async Task TestGetNote()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Notes\\notepost.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Notes/notepost.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetNoteUri, responseContent);
 

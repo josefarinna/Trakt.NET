@@ -23,7 +23,7 @@ namespace TraktNET.CommentsModule
         [InlineData(CommentType, ObjectType, true, ExtendedInfo, Page, Limit, $"{GetCommentsTrendingUri}/shouts/episodes" + $"?include_replies=true&extended=full&page=2&limit=4")]
         public async Task TestGetTrendingComments(TraktCommentType? commentType, TraktCommentObjectType? type, bool? includeReplies, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, CommentsItemCount);
 
@@ -43,7 +43,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetTrendingCommentsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCommentsTrendingUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +
@@ -69,7 +69,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetTrendingCommentsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCommentsTrendingUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +
@@ -95,7 +95,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetTrendingCommentsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCommentsTrendingUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +
@@ -121,7 +121,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetTrendingCommentsPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCommentsTrendingUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +
@@ -147,7 +147,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetTrendingCommentsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCommentsTrendingUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +
@@ -192,7 +192,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetTrendingCommentsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCommentsTrendingUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +
@@ -238,7 +238,7 @@ namespace TraktNET.CommentsModule
         [InlineData(HttpStatusCode.NotFound, typeof(TraktApiCommentNotFoundException))]
         public async Task TestGetTrendingCommentsThrowsApiException(HttpStatusCode statusCode, Type exceptionType)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetCommentsTrendingUri, statusCode);
 

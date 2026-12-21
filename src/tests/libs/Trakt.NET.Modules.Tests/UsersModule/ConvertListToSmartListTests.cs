@@ -21,7 +21,7 @@ namespace TraktNET.UsersModule
                 MediaType = TraktSmartListMediaType.Movies
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist_post_response.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist_post_response.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(ConvertListToSmartListUri);
             ModuleTestUtility.AddMockExpectationResponse(client, ConvertListToSmartListUri, """{"name":"converted smart list","source":"popular","media_type":"movies"}""", responseContent);
@@ -47,7 +47,7 @@ namespace TraktNET.UsersModule
                 MediaType = TraktSmartListMediaType.Movies
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist_post_response.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist_post_response.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/smart-list-draft/convert", responseContent);
 
@@ -75,7 +75,7 @@ namespace TraktNET.UsersModule
                 Slug = ListSlug
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist_post_response.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist_post_response.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/smart-list-draft/convert", responseContent);
 
@@ -106,7 +106,7 @@ namespace TraktNET.UsersModule
                 }
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist_post_response.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist_post_response.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/smart-list-draft/convert", responseContent);
 

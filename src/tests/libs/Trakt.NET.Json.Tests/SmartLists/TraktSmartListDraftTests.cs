@@ -37,7 +37,7 @@ namespace TraktNET.Json.SmartLists
         [Fact]
         public async Task TestTraktSmartListDraftFromJson()
         {
-            TraktSmartListDraft? draft = await TestUtility.DeserializeJsonAsync<TraktSmartListDraft>("SmartLists\\smartlist_draft.json");
+            TraktSmartListDraft? draft = await TestUtility.DeserializeJsonAsync<TraktSmartListDraft>("SmartLists/smartlist_draft.json");
 
             draft.ShouldNotBeNull();
 

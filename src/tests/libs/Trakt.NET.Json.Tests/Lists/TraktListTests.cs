@@ -32,7 +32,7 @@ namespace TraktNET.Json.Lists
         [Fact]
         public async Task TestTraktListFromJson()
         {
-            TraktList? list = await TestUtility.DeserializeJsonAsync<TraktList>("Lists\\list.json");
+            TraktList? list = await TestUtility.DeserializeJsonAsync<TraktList>("Lists/list.json");
 
             list.ShouldNotBeNull();
 

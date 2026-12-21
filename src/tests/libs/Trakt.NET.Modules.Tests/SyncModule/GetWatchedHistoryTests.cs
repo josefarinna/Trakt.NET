@@ -25,7 +25,7 @@ namespace TraktNET.SyncModule
         [InlineData(TraktSyncItemType.Episode, 251U, StartAtString, EndAtString, ExtendedInfo, 2U, 10U, null, $"{GetWatchedHistoryUri}/episodes/251?start_at={StartAtString}&end_at={EndAtString}&extended=full&page=2&limit=10")]
         public async Task TestGetWatchedHistory(TraktSyncItemType? historyItemType, uint? itemID, string? startAt, string? endAt, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string? query, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\History\\syncwatchedhistory.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/History/syncwatchedhistory.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent, page, 1, limit, 10);
 
@@ -53,7 +53,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchedHistoryPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\History\\syncwatchedhistory.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/History/syncwatchedhistory.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetWatchedHistoryUri}?page=2&limit={Limit}", responseContent, 2, 5, Limit, 10);
 
@@ -74,7 +74,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchedHistoryPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\History\\syncwatchedhistory.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/History/syncwatchedhistory.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetWatchedHistoryUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, 10);
 
@@ -95,7 +95,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchedHistoryPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\History\\syncwatchedhistory.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/History/syncwatchedhistory.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetWatchedHistoryUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, 10);
 
@@ -116,7 +116,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchedHistoryPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\History\\syncwatchedhistory.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/History/syncwatchedhistory.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetWatchedHistoryUri}?page=1&limit={Limit}", responseContent, 1, 1, Limit, 10);
 
@@ -137,7 +137,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchedHistoryPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\History\\syncwatchedhistory.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/History/syncwatchedhistory.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetWatchedHistoryUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, 10);
 
@@ -173,7 +173,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchedHistoryPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\History\\syncwatchedhistory.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/History/syncwatchedhistory.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetWatchedHistoryUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, 10);
 

@@ -18,7 +18,7 @@ namespace TraktNET.MediaModule
         [InlineData(ExtendedInfo, Page, Limit, $"{GetAnticipatedMediaUri}?extended=full&page=2&limit=4")]
         public async Task TestGetAnticipatedMedia(TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Media\\anticipatedmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Media/anticipatedmedia.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ItemCount);
 
@@ -38,7 +38,7 @@ namespace TraktNET.MediaModule
         [Fact]
         public async Task TestGetAnticipatedMediaPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Media\\anticipatedmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Media/anticipatedmedia.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetAnticipatedMediaUri}?page=2&limit={Limit}", responseContent, 2, 5, Limit, ItemCount);
 
@@ -60,7 +60,7 @@ namespace TraktNET.MediaModule
         [Fact]
         public async Task TestGetAnticipatedMediaPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Media\\anticipatedmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Media/anticipatedmedia.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetAnticipatedMediaUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -82,7 +82,7 @@ namespace TraktNET.MediaModule
         [Fact]
         public async Task TestGetAnticipatedMediaPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Media\\anticipatedmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Media/anticipatedmedia.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetAnticipatedMediaUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 
@@ -104,7 +104,7 @@ namespace TraktNET.MediaModule
         [Fact]
         public async Task TestGetAnticipatedMediaPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Media\\anticipatedmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Media/anticipatedmedia.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetAnticipatedMediaUri}?page=1&limit={Limit}", responseContent, 1, 1, Limit, ItemCount);
 
@@ -126,7 +126,7 @@ namespace TraktNET.MediaModule
         [Fact]
         public async Task TestGetAnticipatedMediaPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Media\\anticipatedmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Media/anticipatedmedia.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetAnticipatedMediaUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -164,7 +164,7 @@ namespace TraktNET.MediaModule
         [Fact]
         public async Task TestGetAnticipatedMediaPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Media\\anticipatedmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Media/anticipatedmedia.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetAnticipatedMediaUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 

@@ -13,7 +13,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncPausedItems()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\sync_paused.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/sync_paused.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetSyncPausedItemsUri, responseContent, 1, 1, 10, ItemCount);
 
@@ -37,7 +37,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncPausedItemsWithPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\sync_paused.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/sync_paused.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncPausedItemsUri}?page={Page}",
@@ -54,7 +54,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncPausedItemsWithLimit()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\sync_paused.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/sync_paused.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncPausedItemsUri}?limit={Limit}",
@@ -71,7 +71,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncPausedItemsWithPageAndLimit()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\sync_paused.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/sync_paused.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncPausedItemsUri}?page={Page}&limit={Limit}",
@@ -89,7 +89,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncPausedItemsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\sync_paused.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/sync_paused.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncPausedItemsUri}?page=2&limit={Limit}",
@@ -107,7 +107,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncPausedItemsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\sync_paused.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/sync_paused.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncPausedItemsUri}?page=2&limit={Limit}",
@@ -125,7 +125,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncPausedItemsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\sync_paused.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/sync_paused.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncPausedItemsUri}?page=1&limit={Limit}",
@@ -143,7 +143,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncPausedItemsPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\sync_paused.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/sync_paused.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncPausedItemsUri}?page=1&limit={Limit}",
@@ -161,7 +161,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncPausedItemsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\sync_paused.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/sync_paused.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncPausedItemsUri}?page=2&limit={Limit}",
@@ -189,7 +189,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncPausedItemsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\sync_paused.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/sync_paused.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncPausedItemsUri}?page=1&limit={Limit}",

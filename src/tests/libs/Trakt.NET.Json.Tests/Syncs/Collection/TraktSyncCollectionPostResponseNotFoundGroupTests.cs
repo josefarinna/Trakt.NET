@@ -16,7 +16,7 @@ namespace TraktNET.Json.Syncs
         [Fact]
         public async Task TestTraktSyncCollectionPostResponseNotFoundGroupFromJson()
         {
-            TraktSyncCollectionPostResponseNotFoundGroup? notFoundGroup = await TestUtility.DeserializeJsonAsync<TraktSyncCollectionPostResponseNotFoundGroup>("Syncs\\Collection\\synccollectionpostresponsenotfoundgroup.json");
+            TraktSyncCollectionPostResponseNotFoundGroup? notFoundGroup = await TestUtility.DeserializeJsonAsync<TraktSyncCollectionPostResponseNotFoundGroup>("Syncs/Collection/synccollectionpostresponsenotfoundgroup.json");
 
             notFoundGroup.ShouldNotBeNull();
 

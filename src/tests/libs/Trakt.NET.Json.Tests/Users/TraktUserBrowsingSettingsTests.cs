@@ -37,7 +37,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktUserBrowsingSettingsFromJson()
         {
-            TraktUserBrowsingSettings? settings = await TestUtility.DeserializeJsonAsync<TraktUserBrowsingSettings>("Users\\userbrowsingsettings.json");
+            TraktUserBrowsingSettings? settings = await TestUtility.DeserializeJsonAsync<TraktUserBrowsingSettings>("Users/userbrowsingsettings.json");
 
             settings.ShouldNotBeNull();
             settings.WatchPopupAction.ShouldBe("checkin");

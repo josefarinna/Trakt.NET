@@ -33,7 +33,7 @@ namespace TraktNET.UsersModule
         public async Task TestGetWatchedHistory(TraktSyncItemType? historyItemType, uint? itemID, string? startAt, string? endAt, string? query,
                                                 TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\history.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/history.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page ?? 1U, 1, limit ?? 10U, HistoryItemCount);
 
@@ -57,7 +57,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchedHistoryWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\history.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/history.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetWatchedHistoryUri, responseContent, 1, 1, 10, HistoryItemCount);
             client.IgnoreOAuthIfOptional = false;
@@ -78,7 +78,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchedHistoryWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\history.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/history.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient("users/me/history", responseContent, 1, 1, 10, HistoryItemCount);
 
@@ -98,7 +98,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchedHistoryPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\history.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/history.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetWatchedHistoryUri}/{HistoryItemType.ToURI()}/{HistoryItemID}" +
@@ -126,7 +126,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchedHistoryPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\history.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/history.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetWatchedHistoryUri}/{HistoryItemType.ToURI()}/{HistoryItemID}" +
@@ -154,7 +154,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchedHistoryPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\history.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/history.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetWatchedHistoryUri}/{HistoryItemType.ToURI()}/{HistoryItemID}" +
@@ -182,7 +182,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchedHistoryPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\history.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/history.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetWatchedHistoryUri}/{HistoryItemType.ToURI()}/{HistoryItemID}" +
@@ -210,7 +210,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchedHistoryPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\history.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/history.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetWatchedHistoryUri}/{HistoryItemType.ToURI()}/{HistoryItemID}" +
@@ -258,7 +258,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchedHistoryPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\history.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/history.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetWatchedHistoryUri}/{HistoryItemType.ToURI()}/{HistoryItemID}" +

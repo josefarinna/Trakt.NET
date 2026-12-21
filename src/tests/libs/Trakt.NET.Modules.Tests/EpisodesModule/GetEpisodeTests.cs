@@ -14,7 +14,7 @@ namespace TraktNET.EpisodesModule
         [InlineData(ExtendedInfo, $"shows/{TestConstants.Shows.ShowID}/seasons/1/episodes/1?extended=full")]
         public async Task TestGetEpisodeWithID(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episode_full.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episode_full.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -49,7 +49,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episode_full.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episode_full.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}",
                 responseContent);
@@ -65,7 +65,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episode_full.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episode_full.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}", responseContent);
 
@@ -80,7 +80,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeWithShow()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episode_full.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episode_full.json");
 
             var show = new TraktShow
             {

@@ -12,7 +12,7 @@ namespace TraktNET.Json.Lists
         [Fact]
         public async Task TestListItemUpdatePostFromJson()
         {
-            TraktListItemUpdatePost? listItemUpdatePost = await TestUtility.DeserializeJsonAsync<TraktListItemUpdatePost>("Lists\\listitemupdate.json");
+            TraktListItemUpdatePost? listItemUpdatePost = await TestUtility.DeserializeJsonAsync<TraktListItemUpdatePost>("Lists/listitemupdate.json");
 
             listItemUpdatePost.ShouldNotBeNull();
             listItemUpdatePost.Notes.ShouldBe("This is a great movie!");
@@ -26,7 +26,7 @@ namespace TraktNET.Json.Lists
                 Notes = "This is a great movie!"
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Lists\\listitemupdate.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Lists/listitemupdate.json");
             TestUtility.SerializeObject(listItemUpdatePost).ShouldBe(expectedJson);
         }
 

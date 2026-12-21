@@ -19,7 +19,7 @@
         [Fact]
         public async Task TestTraktSearchResultFromJson()
         {
-            IReadOnlyList<TraktSearchResult>? results = await TestUtility.DeserializeJsonListAsync<TraktSearchResult>("Searchs\\searchresult.json");
+            IReadOnlyList<TraktSearchResult>? results = await TestUtility.DeserializeJsonListAsync<TraktSearchResult>("Searchs/searchresult.json");
 
             results.ShouldNotBeNull();
             results.Count.ShouldBe(10);

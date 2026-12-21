@@ -19,7 +19,7 @@
         [Fact]
         public async Task TestTraktFavoriteFromJsonWithMovie()
         {
-            TraktFavorite? favorite = await TestUtility.DeserializeJsonAsync<TraktFavorite>("Users\\favoritemovie.json");
+            TraktFavorite? favorite = await TestUtility.DeserializeJsonAsync<TraktFavorite>("Users/favoritemovie.json");
 
             favorite.ShouldNotBeNull();
             favorite.ID.ShouldBe(101U);
@@ -41,7 +41,7 @@
         [Fact]
         public async Task TestTraktFavoriteFromJsonWithShow()
         {
-            TraktFavorite? favorite = await TestUtility.DeserializeJsonAsync<TraktFavorite>("Users\\favoriteshow.json");
+            TraktFavorite? favorite = await TestUtility.DeserializeJsonAsync<TraktFavorite>("Users/favoriteshow.json");
 
             favorite.ShouldNotBeNull();
             favorite.ID.ShouldBe(102U);

@@ -21,7 +21,7 @@ namespace TraktNET.ShowsModule
         [InlineData(ExtendedInfo, "2026-02-22T00:00:00.000Z", Page, Limit, $"{GetRecentlyUpdatedShowsUri}/{StartDateValue}?extended=full&page=2&limit=4")]
         public async Task TestGetRecentlyUpdatedShows(TraktExtendedInfo? extendedInfo, string? startDate, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\updatedshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/updatedshows_minimal.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ListItemCount);
 
@@ -41,7 +41,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetRecentlyUpdatedShowsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\updatedshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/updatedshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedShowsUri}?page=2&limit={Limit}", responseContent, 2, 5, Limit, ListItemCount);
 
@@ -63,7 +63,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetRecentlyUpdatedShowsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\updatedshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/updatedshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedShowsUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ListItemCount);
 
@@ -85,7 +85,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetRecentlyUpdatedShowsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\updatedshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/updatedshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedShowsUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ListItemCount);
 
@@ -107,7 +107,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetRecentlyUpdatedShowsPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\updatedshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/updatedshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedShowsUri}?page=1&limit={Limit}", responseContent, 1, 1, Limit, ListItemCount);
 
@@ -129,7 +129,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetRecentlyUpdatedShowsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\updatedshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/updatedshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedShowsUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ListItemCount);
 
@@ -167,7 +167,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetRecentlyUpdatedShowsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\updatedshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/updatedshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedShowsUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ListItemCount);
 

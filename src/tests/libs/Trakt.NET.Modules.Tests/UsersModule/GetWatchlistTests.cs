@@ -24,7 +24,7 @@ namespace TraktNET.UsersModule
         [InlineData(null, null, null, ExtendedInfo, null, $"{GetWatchlistUri}?extended=full&page=2&limit=4")]
         public async Task TestGetWatchlist(TraktSyncItemType? watchlistItemType, TraktSortBy? sortBy, TraktSortHow? sortHow, TraktExtendedInfo? extendedInfo, TraktFilterHide? hide, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watchlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watchlist.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, Page, 1, Limit, WatchlistItemCount);
 
@@ -48,7 +48,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchlistWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watchlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watchlist.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetWatchlistUri}?page={Page}&limit={Limit}", responseContent, Page, 1, Limit, WatchlistItemCount);
             client.IgnoreOAuthIfOptional = false;
@@ -71,7 +71,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchlistWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watchlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watchlist.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/me/watchlist?page={Page}&limit={Limit}", responseContent, Page, 1, Limit, WatchlistItemCount);
 
@@ -93,7 +93,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchlistPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watchlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watchlist.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetWatchlistUri}?page=2&limit={Limit}", responseContent, 2, 5, Limit, WatchlistItemCount);
 
@@ -117,7 +117,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchlistPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watchlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watchlist.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetWatchlistUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, WatchlistItemCount);
 
@@ -141,7 +141,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchlistPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watchlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watchlist.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetWatchlistUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, WatchlistItemCount);
 
@@ -165,7 +165,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchlistPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watchlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watchlist.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetWatchlistUri}?page=1&limit={Limit}", responseContent, 1, 1, Limit, WatchlistItemCount);
 
@@ -189,7 +189,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchlistPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watchlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watchlist.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetWatchlistUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, WatchlistItemCount);
 
@@ -231,7 +231,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchlistPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watchlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watchlist.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetWatchlistUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, WatchlistItemCount);
 

@@ -7,13 +7,13 @@ namespace TraktNET.MoviesModule
         private const string GetPopularMoviesUri = "movies/popular";
 
         [Theory]
-        [InlineData(null, null, null, GetPopularMoviesUri, "Movies\\movies_minimal.json")]
-        [InlineData(TraktExtendedInfo.None, null, null, GetPopularMoviesUri, "Movies\\movies_minimal.json")]
-        [InlineData(TraktExtendedInfo.Full, null, null, $"{GetPopularMoviesUri}?extended=full", "Movies\\movies.json")]
-        [InlineData(null, 4U, null, $"{GetPopularMoviesUri}?page=4", "Movies\\movies_minimal.json")]
-        [InlineData(null, null, 20U, $"{GetPopularMoviesUri}?limit=20", "Movies\\movies_minimal.json")]
-        [InlineData(TraktExtendedInfo.None, 4U, 20U, $"{GetPopularMoviesUri}?page=4&limit=20", "Movies\\movies_minimal.json")]
-        [InlineData(TraktExtendedInfo.Full, 4U, 20U, $"{GetPopularMoviesUri}?extended=full&page=4&limit=20", "Movies\\movies.json")]
+        [InlineData(null, null, null, GetPopularMoviesUri, "Movies/movies_minimal.json")]
+        [InlineData(TraktExtendedInfo.None, null, null, GetPopularMoviesUri, "Movies/movies_minimal.json")]
+        [InlineData(TraktExtendedInfo.Full, null, null, $"{GetPopularMoviesUri}?extended=full", "Movies/movies.json")]
+        [InlineData(null, 4U, null, $"{GetPopularMoviesUri}?page=4", "Movies/movies_minimal.json")]
+        [InlineData(null, null, 20U, $"{GetPopularMoviesUri}?limit=20", "Movies/movies_minimal.json")]
+        [InlineData(TraktExtendedInfo.None, 4U, 20U, $"{GetPopularMoviesUri}?page=4&limit=20", "Movies/movies_minimal.json")]
+        [InlineData(TraktExtendedInfo.Full, 4U, 20U, $"{GetPopularMoviesUri}?extended=full&page=4&limit=20", "Movies/movies.json")]
         public async Task TestGetPopularMovies(TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -50,13 +50,13 @@ namespace TraktNET.MoviesModule
         }
 
         [Theory]
-        [InlineData(null, null, null, $"{GetPopularMoviesUri}?genres=action,drama&years=2024", "Movies\\movies_minimal.json")]
-        [InlineData(TraktExtendedInfo.None, null, null, $"{GetPopularMoviesUri}?genres=action,drama&years=2024", "Movies\\movies_minimal.json")]
-        [InlineData(TraktExtendedInfo.Full, null, null, $"{GetPopularMoviesUri}?genres=action,drama&years=2024&extended=full", "Movies\\movies.json")]
-        [InlineData(null, 4U, null, $"{GetPopularMoviesUri}?genres=action,drama&years=2024&page=4", "Movies\\movies_minimal.json")]
-        [InlineData(null, null, 20U, $"{GetPopularMoviesUri}?genres=action,drama&years=2024&limit=20", "Movies\\movies_minimal.json")]
-        [InlineData(TraktExtendedInfo.None, 4U, 20U, $"{GetPopularMoviesUri}?genres=action,drama&years=2024&page=4&limit=20", "Movies\\movies_minimal.json")]
-        [InlineData(TraktExtendedInfo.Full, 4U, 20U, $"{GetPopularMoviesUri}?genres=action,drama&years=2024&extended=full&page=4&limit=20", "Movies\\movies.json")]
+        [InlineData(null, null, null, $"{GetPopularMoviesUri}?genres=action,drama&years=2024", "Movies/movies_minimal.json")]
+        [InlineData(TraktExtendedInfo.None, null, null, $"{GetPopularMoviesUri}?genres=action,drama&years=2024", "Movies/movies_minimal.json")]
+        [InlineData(TraktExtendedInfo.Full, null, null, $"{GetPopularMoviesUri}?genres=action,drama&years=2024&extended=full", "Movies/movies.json")]
+        [InlineData(null, 4U, null, $"{GetPopularMoviesUri}?genres=action,drama&years=2024&page=4", "Movies/movies_minimal.json")]
+        [InlineData(null, null, 20U, $"{GetPopularMoviesUri}?genres=action,drama&years=2024&limit=20", "Movies/movies_minimal.json")]
+        [InlineData(TraktExtendedInfo.None, 4U, 20U, $"{GetPopularMoviesUri}?genres=action,drama&years=2024&page=4&limit=20", "Movies/movies_minimal.json")]
+        [InlineData(TraktExtendedInfo.Full, 4U, 20U, $"{GetPopularMoviesUri}?genres=action,drama&years=2024&extended=full&page=4&limit=20", "Movies/movies.json")]
         public async Task TestGetPopularMoviesWithFilter(TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -95,7 +95,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetPopularMoviesPagingHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\movies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/movies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularMoviesUri}?page=2", responseContent, 2, 2, 10, 2);
 
             TraktPagedResponse<TraktMovie> response = await client.Movies.GetPopularMoviesAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -119,7 +119,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetPopularMoviesPagingHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\movies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/movies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularMoviesUri}?page=1", responseContent, 1, 2, 10, 2);
 
             TraktPagedResponse<TraktMovie> response = await client.Movies.GetPopularMoviesAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);
@@ -143,7 +143,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetPopularMoviesPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\movies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/movies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularMoviesUri}?page=2", responseContent, 2, 3, 10, 2);
 
             TraktPagedResponse<TraktMovie> response = await client.Movies.GetPopularMoviesAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -167,7 +167,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetPopularMoviesPagingHasNotPreviousPageAndHasNotNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\movies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/movies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularMoviesUri}?page=1", responseContent, 1, 1, 10, 2);
 
             TraktPagedResponse<TraktMovie> response = await client.Movies.GetPopularMoviesAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);
@@ -191,7 +191,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetPopularMoviesPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\movies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/movies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularMoviesUri}?page=2", responseContent, 2, 2, 10, 2);
 
             TraktPagedResponse<TraktMovie> response = await client.Movies.GetPopularMoviesAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -234,7 +234,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetPopularMoviesPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\movies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/movies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularMoviesUri}?page=1", responseContent, 1, 2, 10, 2);
 
             TraktPagedResponse<TraktMovie> response = await client.Movies.GetPopularMoviesAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);

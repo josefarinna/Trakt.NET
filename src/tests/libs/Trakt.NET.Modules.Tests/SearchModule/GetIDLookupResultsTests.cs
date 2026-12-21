@@ -23,7 +23,7 @@ namespace TraktNET.SearchModule
         [InlineData(TraktSearchResultType.Unspecified, null, null, null, $"search/imdb/{LookupID}")]
         public async Task TestGetIDLookupResults(TraktSearchResultType? searchResultTypes, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\searchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/searchresult.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, IDLookupItemCount);
 
@@ -43,7 +43,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetIDLookupResultsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\searchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/searchresult.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetIDLookupUri}?type={IDLookupResultType.ToURI()}&extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -68,7 +68,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetIDLookupResultsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\searchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/searchresult.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetIDLookupUri}?type={IDLookupResultType.ToURI()}&extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}", responseContent, 2, 2, Limit, IDLookupItemCount);
@@ -92,7 +92,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetIDLookupResultsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\searchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/searchresult.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetIDLookupUri}?type={IDLookupResultType.ToURI()}&extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}", responseContent, 1, 2, Limit, IDLookupItemCount);
@@ -116,7 +116,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetIDLookupResultsPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\searchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/searchresult.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetIDLookupUri}?type={IDLookupResultType.ToURI()}&extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}", responseContent, 1, 1, Limit, IDLookupItemCount);
@@ -140,7 +140,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetIDLookupResultsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\searchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/searchresult.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetIDLookupUri}?type={IDLookupResultType.ToURI()}&extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}", responseContent, 2, 2, Limit, IDLookupItemCount);
@@ -181,7 +181,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetIDLookupResultsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\searchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/searchresult.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetIDLookupUri}?type={IDLookupResultType.ToURI()}&extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}", responseContent, 1, 2, Limit, IDLookupItemCount);
@@ -223,7 +223,7 @@ namespace TraktNET.SearchModule
         [InlineData(HttpStatusCode.NotFound, typeof(TraktApiNotFoundException))]
         public async Task TestGetIDLookupResultsThrowsApiException(HttpStatusCode statusCode, Type exceptionType)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\searchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/searchresult.json");
 			
             TraktClient client = ModuleTestUtility.GetClient("search/trakt/123", statusCode);
 

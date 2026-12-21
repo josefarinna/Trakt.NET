@@ -14,7 +14,7 @@ namespace TraktNET.Json.Recommendations
         [Fact]
         public async Task TestTraktFavoritedByFromJson()
         {
-            TraktFavoritedBy? favoritedBy = await TestUtility.DeserializeJsonAsync<TraktFavoritedBy>("Recommendations\\favoritedby.json");
+            TraktFavoritedBy? favoritedBy = await TestUtility.DeserializeJsonAsync<TraktFavoritedBy>("Recommendations/favoritedby.json");
 
             favoritedBy.ShouldNotBeNull();
             favoritedBy.User.ShouldNotBeNull();

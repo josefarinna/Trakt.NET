@@ -15,7 +15,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktUserProgressStatisticsFromJson()
         {
-            TraktUserProgressStatistics? userProgressStatistics = await TestUtility.DeserializeJsonAsync<TraktUserProgressStatistics>("Users\\userprogressstatistics.json");
+            TraktUserProgressStatistics? userProgressStatistics = await TestUtility.DeserializeJsonAsync<TraktUserProgressStatistics>("Users/userprogressstatistics.json");
 
             userProgressStatistics.ShouldNotBeNull();
             userProgressStatistics.Started.ShouldBe(388U);

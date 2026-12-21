@@ -16,7 +16,7 @@
         [Fact]
         public async Task TestTraktSyncFavoritesPostMovieFromJson()
         {
-            TraktSyncFavoritesPostMovie? syncFavoritesPostMovie = await TestUtility.DeserializeJsonAsync<TraktSyncFavoritesPostMovie>("Syncs\\Favorites\\syncfavoritespostmovie.json");
+            TraktSyncFavoritesPostMovie? syncFavoritesPostMovie = await TestUtility.DeserializeJsonAsync<TraktSyncFavoritesPostMovie>("Syncs/Favorites/syncfavoritespostmovie.json");
 
             syncFavoritesPostMovie.ShouldNotBeNull();
 

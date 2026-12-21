@@ -15,7 +15,7 @@
         [Fact]
         public async Task TestPopularListFromJson()
         {
-            TraktPopularList? popularList = await TestUtility.DeserializeJsonAsync<TraktPopularList>("Lists\\listpopular.json");
+            TraktPopularList? popularList = await TestUtility.DeserializeJsonAsync<TraktPopularList>("Lists/listpopular.json");
 
             popularList.ShouldNotBeNull();
             popularList.LikeCount.ShouldBe(5);

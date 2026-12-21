@@ -19,7 +19,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktUserSettingsFromJson()
         {
-            TraktUserSettings? userSettings = await TestUtility.DeserializeJsonAsync<TraktUserSettings>("Users\\usersettings.json");
+            TraktUserSettings? userSettings = await TestUtility.DeserializeJsonAsync<TraktUserSettings>("Users/usersettings.json");
 
             userSettings.ShouldNotBeNull();
 

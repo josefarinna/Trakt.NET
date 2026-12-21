@@ -12,12 +12,12 @@ namespace TraktNET.ShowsModule
         private const TraktExtendedInfo ExtendedInfo = TraktExtendedInfo.Full;
 
         [Theory]
-        [InlineData(null, null, null, null, GetMostPlayedShowsUri, "Shows\\mostpwcshows_minimal.json")]
-        [InlineData(Period, null, null, null, $"{GetMostPlayedShowsUri}/monthly", "Shows\\mostpwcshows_minimal.json")]
-        [InlineData(null, ExtendedInfo, null, null, $"{GetMostPlayedShowsUri}?extended=full", "Shows\\mostpwcshows.json")]
-        [InlineData(null, null, Page, null, $"{GetMostPlayedShowsUri}?page=4", "Shows\\mostpwcshows_minimal.json")]
-        [InlineData(null, null, null, Limit, $"{GetMostPlayedShowsUri}?limit=20", "Shows\\mostpwcshows_minimal.json")]
-        [InlineData(null, ExtendedInfo, Page, Limit, $"{GetMostPlayedShowsUri}?extended=full&page=4&limit=20", "Shows\\mostpwcshows.json")]
+        [InlineData(null, null, null, null, GetMostPlayedShowsUri, "Shows/mostpwcshows_minimal.json")]
+        [InlineData(Period, null, null, null, $"{GetMostPlayedShowsUri}/monthly", "Shows/mostpwcshows_minimal.json")]
+        [InlineData(null, ExtendedInfo, null, null, $"{GetMostPlayedShowsUri}?extended=full", "Shows/mostpwcshows.json")]
+        [InlineData(null, null, Page, null, $"{GetMostPlayedShowsUri}?page=4", "Shows/mostpwcshows_minimal.json")]
+        [InlineData(null, null, null, Limit, $"{GetMostPlayedShowsUri}?limit=20", "Shows/mostpwcshows_minimal.json")]
+        [InlineData(null, ExtendedInfo, Page, Limit, $"{GetMostPlayedShowsUri}?extended=full&page=4&limit=20", "Shows/mostpwcshows.json")]
         public async Task TestGetMostPlayedShows(TraktTimePeriod? timePeriod, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -38,9 +38,9 @@ namespace TraktNET.ShowsModule
         }
 
         [Theory]
-        [InlineData(null, null, null, null, $"{GetMostPlayedShowsUri}?genres=fantasy,drama&years=2011", "Shows\\mostpwcshows_minimal.json")]
-        [InlineData(Period, null, null, null, $"{GetMostPlayedShowsUri}/monthly?genres=fantasy,drama&years=2011", "Shows\\mostpwcshows_minimal.json")]
-        [InlineData(Period, ExtendedInfo, Page, Limit, $"{GetMostPlayedShowsUri}/monthly?genres=fantasy,drama&years=2011&extended=full&page=4&limit=20", "Shows\\mostpwcshows.json")]
+        [InlineData(null, null, null, null, $"{GetMostPlayedShowsUri}?genres=fantasy,drama&years=2011", "Shows/mostpwcshows_minimal.json")]
+        [InlineData(Period, null, null, null, $"{GetMostPlayedShowsUri}/monthly?genres=fantasy,drama&years=2011", "Shows/mostpwcshows_minimal.json")]
+        [InlineData(Period, ExtendedInfo, Page, Limit, $"{GetMostPlayedShowsUri}/monthly?genres=fantasy,drama&years=2011&extended=full&page=4&limit=20", "Shows/mostpwcshows.json")]
         public async Task TestGetMostPlayedShowsWithFilter(TraktTimePeriod? timePeriod, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -63,7 +63,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetMostPlayedShowsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\mostpwcshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/mostpwcshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostPlayedShowsUri}?page=2&limit={Limit}", responseContent, 2, 5, Limit, ListItemCount);
 
@@ -85,7 +85,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetMostPlayedShowsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\mostpwcshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/mostpwcshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostPlayedShowsUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ListItemCount);
 
@@ -107,7 +107,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetMostPlayedShowsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\mostpwcshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/mostpwcshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostPlayedShowsUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ListItemCount);
 
@@ -129,7 +129,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetMostPlayedShowsPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\mostpwcshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/mostpwcshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostPlayedShowsUri}?page=1&limit={Limit}", responseContent, 1, 1, Limit, ListItemCount);
 
@@ -151,7 +151,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetMostPlayedShowsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\mostpwcshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/mostpwcshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostPlayedShowsUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ListItemCount);
 
@@ -189,7 +189,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetMostPlayedShowsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\mostpwcshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/mostpwcshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostPlayedShowsUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ListItemCount);
 

@@ -18,7 +18,7 @@ namespace TraktNET.Json.Awards
         [Fact]
         public async Task TestTraktUpcomingCeremonyFromJson()
         {
-            TraktUpcomingCeremony? ceremony = await TestUtility.DeserializeJsonAsync<TraktUpcomingCeremony>("Awards\\upcoming_ceremony.json");
+            TraktUpcomingCeremony? ceremony = await TestUtility.DeserializeJsonAsync<TraktUpcomingCeremony>("Awards/upcoming_ceremony.json");
 
             ceremony.ShouldNotBeNull();
             ceremony.Slug.ShouldBe("oscars");
@@ -38,7 +38,7 @@ namespace TraktNET.Json.Awards
         [Fact]
         public async Task TestTraktUpcomingCeremoniesFromJson()
         {
-            IReadOnlyList<TraktUpcomingCeremony>? ceremonies = await TestUtility.DeserializeJsonListAsync<TraktUpcomingCeremony>("Awards\\ceremonies.json");
+            IReadOnlyList<TraktUpcomingCeremony>? ceremonies = await TestUtility.DeserializeJsonListAsync<TraktUpcomingCeremony>("Awards/ceremonies.json");
 
             ceremonies.ShouldNotBeNull();
             ceremonies.Count.ShouldBe(2);

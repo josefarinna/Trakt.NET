@@ -6,7 +6,7 @@ namespace TraktNET.Json.Users
         public async Task TestDeserializeMinimalWatchedMovies()
         {
             Dictionary<string, List<string>>? movies =
-                await TestUtility.DeserializeJsonAsync<Dictionary<string, List<string>>>("Users\\getwatchedmoviesminimal.json");
+                await TestUtility.DeserializeJsonAsync<Dictionary<string, List<string>>>("Users/getwatchedmoviesminimal.json");
 
             movies.ShouldNotBeNull();
             movies.Count.ShouldBe(1);
@@ -20,7 +20,7 @@ namespace TraktNET.Json.Users
         public async Task TestDeserializeMinimalWatchedShows()
         {
             Dictionary<string, Dictionary<string, Dictionary<string, List<string>>>>? shows =
-                await TestUtility.DeserializeJsonAsync<Dictionary<string, Dictionary<string, Dictionary<string, List<string>>>>>("Users\\getwatchedshowsminimal.json");
+                await TestUtility.DeserializeJsonAsync<Dictionary<string, Dictionary<string, Dictionary<string, List<string>>>>>("Users/getwatchedshowsminimal.json");
 
             shows.ShouldNotBeNull();
             shows.Count.ShouldBe(1);

@@ -35,7 +35,7 @@
         [Fact]
         public async Task TestTraktBoxOfficeMovieFromJsonMinimal()
         {
-            TraktBoxOfficeMovie? boxOfficeMovie = await TestUtility.DeserializeJsonAsync<TraktBoxOfficeMovie>("Movies\\boxofficemovie_minimal.json");
+            TraktBoxOfficeMovie? boxOfficeMovie = await TestUtility.DeserializeJsonAsync<TraktBoxOfficeMovie>("Movies/boxofficemovie_minimal.json");
 
             boxOfficeMovie.ShouldNotBeNull();
 
@@ -57,7 +57,7 @@
         [Fact]
         public async Task TestTraktBoxOfficeMovieFromJson()
         {
-            TraktBoxOfficeMovie? boxOfficeMovie = await TestUtility.DeserializeJsonAsync<TraktBoxOfficeMovie>("Movies\\boxofficemovie.json");
+            TraktBoxOfficeMovie? boxOfficeMovie = await TestUtility.DeserializeJsonAsync<TraktBoxOfficeMovie>("Movies/boxofficemovie.json");
 
             boxOfficeMovie.ShouldNotBeNull();
 

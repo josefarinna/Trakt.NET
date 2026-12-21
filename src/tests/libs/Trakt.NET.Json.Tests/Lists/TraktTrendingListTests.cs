@@ -15,7 +15,7 @@
         [Fact]
         public async Task TestTrendingListFromJson()
         {
-            TraktTrendingList? trendingList = await TestUtility.DeserializeJsonAsync<TraktTrendingList>("Lists\\listtrending.json");
+            TraktTrendingList? trendingList = await TestUtility.DeserializeJsonAsync<TraktTrendingList>("Lists/listtrending.json");
 
             trendingList.ShouldNotBeNull();
             trendingList.LikeCount.ShouldBe(5);

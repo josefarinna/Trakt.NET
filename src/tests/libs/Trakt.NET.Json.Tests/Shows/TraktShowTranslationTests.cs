@@ -19,7 +19,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktShowTranslationFromJson()
         {
-            TraktShowTranslation? showTranslation = await TestUtility.DeserializeJsonAsync<TraktShowTranslation>("Shows\\showtranslation.json");
+            TraktShowTranslation? showTranslation = await TestUtility.DeserializeJsonAsync<TraktShowTranslation>("Shows/showtranslation.json");
 
             showTranslation.ShouldNotBeNull();
 

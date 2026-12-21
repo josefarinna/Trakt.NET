@@ -19,7 +19,7 @@ namespace TraktNET.ShowsModule
         [InlineData("2026-02-22T17:00:00.000Z", Page, Limit, $"{GetRecentlyUpdatedShowTraktIDsUri}/{StartDateValue}?page=2&limit=4")]
         public async Task TestGetRecentlyUpdatedShowTraktIDs(string? startDate, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\updatedshowids.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/updatedshowids.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ListItemCount);
 
@@ -39,7 +39,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetRecentlyUpdatedShowTraktIDsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\updatedshowids.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/updatedshowids.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedShowTraktIDsUri}?page=2&limit={Limit}", responseContent, 2, 5, Limit, ListItemCount);
 
@@ -61,7 +61,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetRecentlyUpdatedShowTraktIDsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\updatedshowids.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/updatedshowids.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedShowTraktIDsUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ListItemCount);
 
@@ -83,7 +83,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetRecentlyUpdatedShowTraktIDsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\updatedshowids.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/updatedshowids.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedShowTraktIDsUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ListItemCount);
 
@@ -105,7 +105,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetRecentlyUpdatedShowTraktIDsPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\updatedshowids.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/updatedshowids.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedShowTraktIDsUri}?page=1&limit={Limit}", responseContent, 1, 1, Limit, ListItemCount);
 
@@ -127,7 +127,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetRecentlyUpdatedShowTraktIDsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\updatedshowids.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/updatedshowids.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedShowTraktIDsUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ListItemCount);
 
@@ -165,7 +165,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetRecentlyUpdatedShowTraktIDsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\updatedshowids.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/updatedshowids.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedShowTraktIDsUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ListItemCount);
 

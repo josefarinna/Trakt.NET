@@ -14,7 +14,7 @@
         [Fact]
         public async Task TestTraktShowAliasFromJson()
         {
-            TraktShowAlias? showAlias = await TestUtility.DeserializeJsonAsync<TraktShowAlias>("Shows\\showalias.json");
+            TraktShowAlias? showAlias = await TestUtility.DeserializeJsonAsync<TraktShowAlias>("Shows/showalias.json");
 
             showAlias.ShouldNotBeNull();
 
@@ -25,7 +25,7 @@
         [Fact]
         public async Task TestTraktShowAliasesFromJson()
         {
-            IReadOnlyList<TraktShowAlias>? showAliases = await TestUtility.DeserializeJsonListAsync<TraktShowAlias>("Shows\\showaliases.json");
+            IReadOnlyList<TraktShowAlias>? showAliases = await TestUtility.DeserializeJsonListAsync<TraktShowAlias>("Shows/showaliases.json");
 
             showAliases.ShouldNotBeNull();
             showAliases.Count.ShouldBe(3);

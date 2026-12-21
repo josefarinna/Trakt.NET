@@ -11,7 +11,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowAliasesWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showaliases.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showaliases.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowAliasesUri, responseContent);
 
             TraktListResponse<TraktShowAlias> response = await client.Shows.GetShowAliasesAsync(TestConstants.Shows.TraktShowID, TestContext.Current.CancellationToken);
@@ -26,7 +26,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowAliasesWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showaliases.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showaliases.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowAliasesUriWithSlug, responseContent);
 
             TraktListResponse<TraktShowAlias> response = await client.Shows.GetShowAliasesAsync(TestConstants.Shows.ShowSlug, TestContext.Current.CancellationToken);
@@ -41,7 +41,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowAliasesWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showaliases.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showaliases.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowAliasesUriWithSlug, responseContent);
 
             TraktListResponse<TraktShowAlias> response = await client.Shows.GetShowAliasesAsync(TestConstants.Shows.ShowIDs, TestContext.Current.CancellationToken);

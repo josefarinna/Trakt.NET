@@ -46,7 +46,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktMostCollectedShowFromJsonMinimal()
         {
-            TraktMostCollectedShow? mostCollectedShow = await TestUtility.DeserializeJsonAsync<TraktMostCollectedShow>("Shows\\mostpwcshow_minimal.json");
+            TraktMostCollectedShow? mostCollectedShow = await TestUtility.DeserializeJsonAsync<TraktMostCollectedShow>("Shows/mostpwcshow_minimal.json");
 
             mostCollectedShow.ShouldNotBeNull();
             mostCollectedShow.WatcherCount.ShouldBe(3910U);
@@ -71,14 +71,14 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktMostCollectedShowFromJson()
         {
-            TraktMostCollectedShow? mostCollectedShow = await TestUtility.DeserializeJsonAsync<TraktMostCollectedShow>("Shows\\mostpwcshow.json");
+            TraktMostCollectedShow? mostCollectedShow = await TestUtility.DeserializeJsonAsync<TraktMostCollectedShow>("Shows/mostpwcshow.json");
             ValidateMostCollectedShow(mostCollectedShow);
         }
 
         [Fact]
         public async Task TestTraktMostCollectedShowsFromJsonMinimal()
         {
-            IReadOnlyList<TraktMostCollectedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostCollectedShow>("Shows\\mostpwcshows_minimal.json");
+            IReadOnlyList<TraktMostCollectedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostCollectedShow>("Shows/mostpwcshows_minimal.json");
 
             shows.ShouldNotBeNull();
             shows.Count.ShouldBe(2);
@@ -98,7 +98,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktMostCollectedShowsFromJson()
         {
-            IReadOnlyList<TraktMostCollectedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostCollectedShow>("Shows\\mostpwcshows.json");
+            IReadOnlyList<TraktMostCollectedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostCollectedShow>("Shows/mostpwcshows.json");
 
             shows.ShouldNotBeNull();
             shows.Count.ShouldBe(2);

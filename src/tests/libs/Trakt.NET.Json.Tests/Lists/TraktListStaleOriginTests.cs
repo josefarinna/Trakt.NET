@@ -14,7 +14,7 @@ namespace TraktNET.Json.Lists
         [Fact]
         public async Task TestTraktListStaleOriginFromJson()
         {
-            TraktListStaleOrigin? staleOrigin = await TestUtility.DeserializeJsonAsync<TraktListStaleOrigin>("Lists\\list_stale_origin.json");
+            TraktListStaleOrigin? staleOrigin = await TestUtility.DeserializeJsonAsync<TraktListStaleOrigin>("Lists/list_stale_origin.json");
 
             staleOrigin.ShouldNotBeNull();
             staleOrigin.Name.ShouldBe("mdblist");

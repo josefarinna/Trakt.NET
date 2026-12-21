@@ -8,8 +8,8 @@ namespace TraktNET.MoviesModule
         private const string ReportMovieUriWithSlug = $"movies/{TestConstants.Movies.MovieSlug}/report";
 
         [Theory]
-        [InlineData(null, "General\\reportpost_request_minimal.json")]
-        [InlineData("This is spam.", "General\\reportpost.json")]
+        [InlineData(null, "General/reportpost_request_minimal.json")]
+        [InlineData("This is spam.", "General/reportpost.json")]
         public async Task TestReportMovieWithID(string? message, string requestContentFile)
         {
             string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync(requestContentFile);

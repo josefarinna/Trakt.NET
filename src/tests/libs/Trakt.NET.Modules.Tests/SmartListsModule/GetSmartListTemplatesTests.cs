@@ -10,7 +10,7 @@ namespace TraktNET.SmartListsModule
         [Fact]
         public async Task TestGetSmartListTemplatesWithoutExtendedInfo()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist_templates.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist_templates.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetSmartListTemplatesUri, responseContent);
 
@@ -47,7 +47,7 @@ namespace TraktNET.SmartListsModule
         [Fact]
         public async Task TestGetSmartListTemplatesWithExtendedInfo()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist_templates.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist_templates.json");
 
             string expectedUri = $"{GetSmartListTemplatesUri}?extended={ExtendedInfo.ToURI()}";
 

@@ -10,7 +10,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestFollowUser()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\userfollowuserpostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/userfollowuserpostresponse.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(FollowUserUri, responseContent);
             

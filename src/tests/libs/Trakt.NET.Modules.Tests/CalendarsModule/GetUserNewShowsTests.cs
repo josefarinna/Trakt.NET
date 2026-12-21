@@ -8,8 +8,8 @@ namespace TraktNET.CalendarsModule
         private const string GetUserNewShowsUri = "calendars/my/shows/new";
 
         [Theory]
-        [InlineData("2011-04-18T00:00:00.000Z", 7U, null, "calendars/my/shows/new/2011-04-18/7", "Calendars\\calendarshows_minimal.json")]
-        [InlineData("2011-04-18T00:00:00.000Z", 7U, TraktExtendedInfo.Full, "calendars/my/shows/new/2011-04-18/7?extended=full", "Calendars\\calendarshows.json")]
+        [InlineData("2011-04-18T00:00:00.000Z", 7U, null, "calendars/my/shows/new/2011-04-18/7", "Calendars/calendarshows_minimal.json")]
+        [InlineData("2011-04-18T00:00:00.000Z", 7U, TraktExtendedInfo.Full, "calendars/my/shows/new/2011-04-18/7?extended=full", "Calendars/calendarshows.json")]
         public async Task TestGetUserNewShows(string startDate, uint days, TraktExtendedInfo? extendedInfo, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -41,7 +41,7 @@ namespace TraktNET.CalendarsModule
         [Fact]
         public async Task TestGetUserNewShowsWithFilter()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Calendars\\calendarshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Calendars/calendarshows_minimal.json");
             DateTime date = TestUtility.ParseUTCDateTime("2011-04-18T00:00:00.000Z");
 
             var filter = new TraktFilter

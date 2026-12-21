@@ -14,7 +14,7 @@ namespace TraktNET.Json.Watchnow
         [Fact]
         public async Task TestTraktWatchnowSourceImagesFromJson()
         {
-            TraktWatchnowSourceImages? watchnowSourceImages = await TestUtility.DeserializeJsonAsync<TraktWatchnowSourceImages>("Watchnow\\watchnowsourceimages.json");
+            TraktWatchnowSourceImages? watchnowSourceImages = await TestUtility.DeserializeJsonAsync<TraktWatchnowSourceImages>("Watchnow/watchnowsourceimages.json");
 
             watchnowSourceImages.ShouldNotBeNull();
             watchnowSourceImages.Logo.ShouldBe("https://images.trakt.tv/logo.png");

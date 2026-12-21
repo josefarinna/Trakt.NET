@@ -15,7 +15,7 @@ namespace TraktNET.Json.Searchs
         [Fact]
         public async Task TestTraktSearchRecentPostFromJson()
         {
-            TraktSearchRecentPost? post = await TestUtility.DeserializeJsonAsync<TraktSearchRecentPost>("Searchs\\searchrecentpost.json");
+            TraktSearchRecentPost? post = await TestUtility.DeserializeJsonAsync<TraktSearchRecentPost>("Searchs/searchrecentpost.json");
 
             post.ShouldNotBeNull();
             post.Query.ShouldBe("batman");
@@ -33,7 +33,7 @@ namespace TraktNET.Json.Searchs
                 Type = TraktSearchRecentType.Movie
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Searchs\\searchrecentpost.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Searchs/searchrecentpost.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 

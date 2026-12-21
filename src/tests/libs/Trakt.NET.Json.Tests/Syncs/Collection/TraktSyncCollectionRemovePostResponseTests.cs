@@ -14,7 +14,7 @@ namespace TraktNET.Json.Syncs
         [Fact]
         public async Task TestTraktSyncCollectionRemovePostResponseFromJson()
         {
-            TraktSyncCollectionRemovePostResponse? response = await TestUtility.DeserializeJsonAsync<TraktSyncCollectionRemovePostResponse>("Syncs\\Collection\\synccollectionremove.json");
+            TraktSyncCollectionRemovePostResponse? response = await TestUtility.DeserializeJsonAsync<TraktSyncCollectionRemovePostResponse>("Syncs/Collection/synccollectionremove.json");
 
             response.ShouldNotBeNull();
 

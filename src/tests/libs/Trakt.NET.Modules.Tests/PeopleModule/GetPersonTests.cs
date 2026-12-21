@@ -11,7 +11,7 @@ namespace TraktNET.PeopleModule
         [Fact]
         public async Task TestGetPersonWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\person_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/person_minimal.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetPersonUri, responseContent);
             TraktResponse<TraktPerson> response = await client.People.GetPersonAsync(PersonID, cancellationToken: TestContext.Current.CancellationToken);
@@ -34,7 +34,7 @@ namespace TraktNET.PeopleModule
         [Fact]
         public async Task TestGetPersonWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\person_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/person_minimal.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"people/{PersonSlug}", responseContent);
             TraktResponse<TraktPerson> response = await client.People.GetPersonAsync(PersonSlug, cancellationToken: TestContext.Current.CancellationToken);
@@ -54,7 +54,7 @@ namespace TraktNET.PeopleModule
                 Slug = PersonSlug
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\person_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/person_minimal.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"people/{PersonSlug}", responseContent);
             TraktResponse<TraktPerson> response = await client.People.GetPersonAsync(personIDs, cancellationToken: TestContext.Current.CancellationToken);
@@ -68,7 +68,7 @@ namespace TraktNET.PeopleModule
         [Fact]
         public async Task TestGetPersonWithExtendedInfo()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\person_full.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/person_full.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetPersonUri}?extended=full", responseContent);
             TraktResponse<TraktPerson> response = await client.People.GetPersonAsync(PersonID, extendedInfo: TraktExtendedInfo.Full, cancellationToken: TestContext.Current.CancellationToken);
@@ -107,7 +107,7 @@ namespace TraktNET.PeopleModule
         [Fact]
         public async Task TestGetPersonWithExtendedInfoMarkdown()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\person_full.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/person_full.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetPersonUri}?extended=full,markdown", responseContent);
             TraktResponse<TraktPerson> response = await client.People.GetPersonAsync(PersonID, extendedInfo: TraktExtendedInfo.Full | TraktExtendedInfo.Markdown, cancellationToken: TestContext.Current.CancellationToken);
@@ -131,7 +131,7 @@ namespace TraktNET.PeopleModule
         [Fact]
         public async Task TestGetPersonWithLanguage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\person_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/person_minimal.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetPersonUri}?language=pt", responseContent);
             TraktResponse<TraktPerson> response = await client.People.GetPersonAsync(PersonID, language: "pt", cancellationToken: TestContext.Current.CancellationToken);
@@ -145,7 +145,7 @@ namespace TraktNET.PeopleModule
         [Fact]
         public async Task TestGetPersonWithExtendedInfoAndLanguage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\person_full.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/person_full.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetPersonUri}?language=pt-br&extended=full", responseContent);
             TraktResponse<TraktPerson> response = await client.People.GetPersonAsync(PersonID, "pt-br", TraktExtendedInfo.Full, TestContext.Current.CancellationToken);

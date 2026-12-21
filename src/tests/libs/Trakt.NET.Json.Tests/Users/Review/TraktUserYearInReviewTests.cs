@@ -24,7 +24,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktUserYearInReviewFromJson()
         {
-            TraktUserYearInReview? yearInReview = await TestUtility.DeserializeJsonAsync<TraktUserYearInReview>("Users\\year_in_review.json");
+            TraktUserYearInReview? yearInReview = await TestUtility.DeserializeJsonAsync<TraktUserYearInReview>("Users/year_in_review.json");
 
             yearInReview.ShouldNotBeNull();
 
@@ -225,7 +225,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktUserYearInReviewToJson()
         {
-            TraktUserYearInReview? yearInReview = await TestUtility.DeserializeJsonAsync<TraktUserYearInReview>("Users\\year_in_review.json");
+            TraktUserYearInReview? yearInReview = await TestUtility.DeserializeJsonAsync<TraktUserYearInReview>("Users/year_in_review.json");
             yearInReview.ShouldNotBeNull();
 
             string json = TestUtility.SerializeObject(yearInReview);

@@ -22,7 +22,7 @@ namespace TraktNET.EpisodesModule
         [InlineData(CommentSortOrder, ExtendedInfo, Page, Limit, $"{GetEpisodeCommentsUri}/likes?extended=full&page=2&limit=4")]
         public async Task TestGetEpisodeCommentsWithID(TraktCommentSortOrder? commentSortOrder, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodecomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, CommentsItemCount);
 
@@ -42,7 +42,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeCommentsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodecomments.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/comments",
                 responseContent, 1, 1, 10, CommentsItemCount);
@@ -63,7 +63,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeCommentsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodecomments.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/comments",
                 responseContent, 1, 1, 10, CommentsItemCount);
@@ -89,7 +89,7 @@ namespace TraktNET.EpisodesModule
                 IDs = TestConstants.Shows.ShowIDs
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodecomments.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/comments",
                 responseContent, 1, 1, 10, CommentsItemCount);
@@ -110,7 +110,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeCommentsWithIDPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodecomments.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetEpisodeCommentsUri}/{CommentSortOrder.ToURI()}?page=2&limit={Limit}", responseContent, 2, 5, Limit, CommentsItemCount);
 
@@ -132,7 +132,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeCommentsWithIDPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodecomments.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetEpisodeCommentsUri}/{CommentSortOrder.ToURI()}?page=2&limit={Limit}", responseContent, 2, 2, Limit, CommentsItemCount);
 
@@ -154,7 +154,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeCommentsWithIDPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodecomments.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetEpisodeCommentsUri}/{CommentSortOrder.ToURI()}?page=1&limit={Limit}", responseContent, 1, 2, Limit, CommentsItemCount);
 
@@ -176,7 +176,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeCommentsWithIDPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodecomments.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetEpisodeCommentsUri}/{CommentSortOrder.ToURI()}?page=1&limit={Limit}", responseContent, 1, 1, Limit, CommentsItemCount);
 
@@ -198,7 +198,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeCommentsWithIDPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodecomments.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetEpisodeCommentsUri}/{CommentSortOrder.ToURI()}?page=2&limit={Limit}", responseContent, 2, 2, Limit, CommentsItemCount);
 
@@ -236,7 +236,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeCommentsWithIDPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodecomments.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetEpisodeCommentsUri}/{CommentSortOrder.ToURI()}?page=1&limit={Limit}", responseContent, 1, 2, Limit, CommentsItemCount);
 
@@ -272,8 +272,8 @@ namespace TraktNET.EpisodesModule
         }
 
         [Theory]
-        [InlineData("es", $"{GetEpisodeCommentsUri}?language=es", "Episodes\\episodecomments.json")]
-        [InlineData("en", $"{GetEpisodeCommentsUri}?language=en", "Episodes\\episodecomments.json")]
+        [InlineData("es", $"{GetEpisodeCommentsUri}?language=es", "Episodes/episodecomments.json")]
+        [InlineData("en", $"{GetEpisodeCommentsUri}?language=en", "Episodes/episodecomments.json")]
         public async Task TestGetEpisodeCommentsWithLanguage(string language, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -292,7 +292,7 @@ namespace TraktNET.EpisodesModule
         [InlineData(HttpStatusCode.NotFound, typeof(TraktApiEpisodeNotFoundException))]
         public async Task TestGetEpisodeCommentsWithIDThrowsApiException(HttpStatusCode statusCode, Type exceptionType)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodecomments.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(GetEpisodeCommentsUri, statusCode);
 

@@ -13,7 +13,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSmartListWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetSmartListUri, responseContent);
 
@@ -28,7 +28,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSmartListWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"users/{Username}/smart-lists/{ListSlug}", responseContent);
 
@@ -43,7 +43,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSmartListWithList()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist.json");
 
             var smartList = new TraktSmartList
             {
@@ -67,7 +67,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSmartListWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetSmartListUri, responseContent);
             client.IgnoreOAuthIfOptional = false;

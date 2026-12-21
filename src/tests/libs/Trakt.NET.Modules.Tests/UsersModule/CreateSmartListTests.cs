@@ -23,7 +23,7 @@ namespace TraktNET.UsersModule
                 }
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist_post_response.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist_post_response.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(CreateSmartListUri);
             ModuleTestUtility.AddMockExpectationResponse(client, CreateSmartListUri,

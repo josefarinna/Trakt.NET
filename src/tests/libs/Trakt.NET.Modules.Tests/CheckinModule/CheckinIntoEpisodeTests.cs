@@ -15,8 +15,8 @@ namespace TraktNET.CheckinModule
         [Fact]
         public async Task TestCheckIntoEpisode()
         {
-            string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync("Checkin\\checkinepisode.json");
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Checkin\\checkinepisode_response.json");
+            string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync("Checkin/checkinepisode.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Checkin/checkinepisode_response.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(CheckinUri);
             ModuleTestUtility.AddMockExpectationResponse(client, CheckinUri, requestContent, responseContent);
@@ -61,7 +61,7 @@ namespace TraktNET.CheckinModule
         [Fact]
         public async Task TestCheckIntoEpisodeCreated()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Checkin\\checkinepisode_response.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Checkin/checkinepisode_response.json");
             TraktClient client = ModuleTestUtility.GetClient(CheckinUri, _ => new HttpResponseMessage
             {
                 StatusCode = HttpStatusCode.Created,

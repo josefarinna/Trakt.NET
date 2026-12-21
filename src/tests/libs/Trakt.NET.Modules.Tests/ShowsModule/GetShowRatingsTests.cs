@@ -13,7 +13,7 @@ namespace TraktNET.ShowsModule
         [InlineData(TraktExtendedInfo.All, $"{GetShowRatingsUri}?extended=all")]
         public async Task TestGetShowRatingsWithID(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showratings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showratings.json");
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
             TraktResponse<TraktRating> response = await client.Shows.GetShowRatingsAsync(TestConstants.Shows.TraktShowID, extendedInfo, TestContext.Current.CancellationToken);
@@ -28,7 +28,7 @@ namespace TraktNET.ShowsModule
         [InlineData(null, GetShowRatingsUriWithSlug)]
         public async Task TestGetShowRatingsWithSlug(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showratings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showratings.json");
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
             TraktResponse<TraktRating> response = await client.Shows.GetShowRatingsAsync(TestConstants.Shows.ShowSlug, extendedInfo, TestContext.Current.CancellationToken);
@@ -43,7 +43,7 @@ namespace TraktNET.ShowsModule
         [InlineData(null, GetShowRatingsUriWithSlug)]
         public async Task TestGetShowRatingsWithIDs(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showratings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showratings.json");
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
             TraktResponse<TraktRating> response = await client.Shows.GetShowRatingsAsync(TestConstants.Shows.ShowIDs, extendedInfo, TestContext.Current.CancellationToken);

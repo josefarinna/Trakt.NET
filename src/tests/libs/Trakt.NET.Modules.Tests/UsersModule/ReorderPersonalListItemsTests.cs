@@ -14,7 +14,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestReorderPersonalListItemsWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistimtesreorderpostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/customlistimtesreorderpostresponse.json");
 
             var content = new TraktListItemsReorderPost
             {
@@ -41,7 +41,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestReorderPersonalListItemsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistimtesreorderpostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/customlistimtesreorderpostresponse.json");
 
             var content = new TraktListItemsReorderPost
             {
@@ -63,7 +63,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestReorderPersonalListItemsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistimtesreorderpostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/customlistimtesreorderpostresponse.json");
 
             var content = new TraktListItemsReorderPost
             {
@@ -91,7 +91,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestReorderPersonalListItemsWithList()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistimtesreorderpostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/customlistimtesreorderpostresponse.json");
 
             var content = new TraktListItemsReorderPost
             {

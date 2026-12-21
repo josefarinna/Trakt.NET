@@ -16,7 +16,7 @@ namespace TraktNET.Json.Users
                 SortHow = TraktSortHow.Ascending
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users\\personallistpost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users/personallistpost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
@@ -28,7 +28,7 @@ namespace TraktNET.Json.Users
                 Name = "Star Wars in machete order"
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users\\personallistpost_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users/personallistpost_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }

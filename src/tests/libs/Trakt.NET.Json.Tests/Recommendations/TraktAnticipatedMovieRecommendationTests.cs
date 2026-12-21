@@ -16,7 +16,7 @@ namespace TraktNET.Json.Recommendations
         [Fact]
         public async Task TestTraktAnticipatedMovieRecommendationFromJson()
         {
-            TraktAnticipatedMovieRecommendation? item = await TestUtility.DeserializeJsonAsync<TraktAnticipatedMovieRecommendation>("Recommendations\\anticipatedmovierecommendation.json");
+            TraktAnticipatedMovieRecommendation? item = await TestUtility.DeserializeJsonAsync<TraktAnticipatedMovieRecommendation>("Recommendations/anticipatedmovierecommendation.json");
 
             item.ShouldNotBeNull();
             item.Movie.ShouldNotBeNull();
@@ -63,7 +63,7 @@ namespace TraktNET.Json.Recommendations
         [Fact]
         public async Task TestTraktAnticipatedMovieRecommendationListFromJson()
         {
-            IReadOnlyList<TraktAnticipatedMovieRecommendation>? items = await TestUtility.DeserializeJsonListAsync<TraktAnticipatedMovieRecommendation>("Recommendations\\anticipatedmovierecommendations.json");
+            IReadOnlyList<TraktAnticipatedMovieRecommendation>? items = await TestUtility.DeserializeJsonListAsync<TraktAnticipatedMovieRecommendation>("Recommendations/anticipatedmovierecommendations.json");
 
             items.ShouldNotBeNull();
             items.Count.ShouldBe(2);

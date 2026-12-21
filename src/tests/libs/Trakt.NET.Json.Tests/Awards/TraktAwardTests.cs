@@ -14,7 +14,7 @@ namespace TraktNET.Json.Awards
         [Fact]
         public async Task TestTraktAwardFromJson()
         {
-            TraktAward? award = await TestUtility.DeserializeJsonAsync<TraktAward>("Awards\\award.json");
+            TraktAward? award = await TestUtility.DeserializeJsonAsync<TraktAward>("Awards/award.json");
 
             award.ShouldNotBeNull();
             award.Slug.ShouldBe("best-motion-picture-of-the-year");

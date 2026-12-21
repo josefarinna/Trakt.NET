@@ -10,7 +10,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetStatistics()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\userstatistics.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/userstatistics.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetStatisticsUri, responseContent);
             
@@ -81,7 +81,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetStatisticsWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\userstatistics.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/userstatistics.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetStatisticsUri, responseContent);
             client.IgnoreOAuthIfOptional = false;
@@ -153,7 +153,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetStatisticsWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\userstatistics.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/userstatistics.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient("users/me/stats", responseContent);
             

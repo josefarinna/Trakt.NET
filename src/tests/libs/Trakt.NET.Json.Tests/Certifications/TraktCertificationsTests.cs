@@ -13,7 +13,7 @@
         [Fact]
         public async Task TestTraktCertificationsFromJson()
         {
-            TraktCertifications? certifications = await TestUtility.DeserializeJsonAsync<TraktCertifications>("Certifications\\certifications.json");
+            TraktCertifications? certifications = await TestUtility.DeserializeJsonAsync<TraktCertifications>("Certifications/certifications.json");
 
             certifications.ShouldNotBeNull();
 

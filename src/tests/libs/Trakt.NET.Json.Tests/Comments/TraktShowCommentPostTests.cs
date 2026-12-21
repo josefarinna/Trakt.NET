@@ -68,7 +68,7 @@ namespace TraktNET.Json.Comments
                 Sharing = new TraktConnections { Facebook = true, Twitter = false, Mastodon = true, Google = false, Tumblr = true, Medium = false, Slack = true, Apple = false, Dropbox = true, Microsoft = false }
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Comments\\showcommentpost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Comments/showcommentpost_request.json");
             TestUtility.SerializeObject(commentPost).ShouldBe(expectedJson);
         }
 
@@ -81,7 +81,7 @@ namespace TraktNET.Json.Comments
                 Comment = "one two three four five comment"
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Comments\\showcommentpost_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Comments/showcommentpost_request_minimal.json");
             TestUtility.SerializeObject(commentPost).ShouldBe(expectedJson);
         }
     }

@@ -27,7 +27,7 @@
         [Fact]
         public async Task TestTraktUserAllTimeYearInReviewFromJson()
         {
-            TraktUserAllTimeYearInReview? allTimeReview = await TestUtility.DeserializeJsonAsync<TraktUserAllTimeYearInReview>("Users\\year_in_review_all.json");
+            TraktUserAllTimeYearInReview? allTimeReview = await TestUtility.DeserializeJsonAsync<TraktUserAllTimeYearInReview>("Users/year_in_review_all.json");
 
             allTimeReview.ShouldNotBeNull();
 
@@ -114,7 +114,7 @@
         [Fact]
         public async Task TestTraktUserAllTimeYearInReviewToJson()
         {
-            TraktUserAllTimeYearInReview? allTimeReview = await TestUtility.DeserializeJsonAsync<TraktUserAllTimeYearInReview>("Users\\year_in_review_all.json");
+            TraktUserAllTimeYearInReview? allTimeReview = await TestUtility.DeserializeJsonAsync<TraktUserAllTimeYearInReview>("Users/year_in_review_all.json");
             allTimeReview.ShouldNotBeNull();
 
             string json = TestUtility.SerializeObject(allTimeReview);

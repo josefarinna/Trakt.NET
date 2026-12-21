@@ -8,10 +8,10 @@ namespace TraktNET.CalendarsModule
         private const string GetUserShowsUri = "calendars/my/shows";
 
         [Theory]
-        [InlineData("2011-04-18T00:00:00.000Z", 7U, null, null, "calendars/my/shows/2011-04-18/7", "Calendars\\calendarshows_minimal.json")]
-        [InlineData("2011-04-18T00:00:00.000Z", 7U, null, TraktExtendedInfo.Full, "calendars/my/shows/2011-04-18/7?extended=full", "Calendars\\calendarshows.json")]
-        [InlineData("2011-04-18T00:00:00.000Z", 7U, TraktCalendarGroup.Day, null, "calendars/my/shows/2011-04-18/7?group=day", "Calendars\\calendarshows_minimal.json")]
-        [InlineData("2011-04-18T00:00:00.000Z", 7U, TraktCalendarGroup.Day, TraktExtendedInfo.Full, "calendars/my/shows/2011-04-18/7?group=day&extended=full", "Calendars\\calendarshows.json")]
+        [InlineData("2011-04-18T00:00:00.000Z", 7U, null, null, "calendars/my/shows/2011-04-18/7", "Calendars/calendarshows_minimal.json")]
+        [InlineData("2011-04-18T00:00:00.000Z", 7U, null, TraktExtendedInfo.Full, "calendars/my/shows/2011-04-18/7?extended=full", "Calendars/calendarshows.json")]
+        [InlineData("2011-04-18T00:00:00.000Z", 7U, TraktCalendarGroup.Day, null, "calendars/my/shows/2011-04-18/7?group=day", "Calendars/calendarshows_minimal.json")]
+        [InlineData("2011-04-18T00:00:00.000Z", 7U, TraktCalendarGroup.Day, TraktExtendedInfo.Full, "calendars/my/shows/2011-04-18/7?group=day&extended=full", "Calendars/calendarshows.json")]
         public async Task TestGetUserShows(string startDate, uint days, TraktCalendarGroup? group, TraktExtendedInfo? extendedInfo, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -43,7 +43,7 @@ namespace TraktNET.CalendarsModule
         [Fact]
         public async Task TestGetUserShowsWithFilter()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Calendars\\calendarshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Calendars/calendarshows_minimal.json");
             DateTime date = TestUtility.ParseUTCDateTime("2011-04-18T00:00:00.000Z");
 
             var filter = new TraktFilter

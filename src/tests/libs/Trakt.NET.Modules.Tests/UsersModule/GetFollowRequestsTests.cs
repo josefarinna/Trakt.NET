@@ -12,7 +12,7 @@ namespace TraktNET.UsersModule
         [InlineData(ExtendedInfo, $"{GetFollowRequestUri}?extended=full")]
         public async Task TestGetFollowRequests(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\followrequests.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/followrequests.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
 

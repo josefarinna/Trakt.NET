@@ -10,7 +10,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSmartListDraftsSummary()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist_drafts_summary.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist_drafts_summary.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetSmartListDraftsSummaryUri, responseContent);
 

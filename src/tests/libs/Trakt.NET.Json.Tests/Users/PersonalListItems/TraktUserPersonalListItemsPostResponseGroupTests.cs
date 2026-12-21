@@ -17,7 +17,7 @@
         [Fact]
         public async Task TestTraktUserPersonalListItemsPostResponseGroupFromJson()
         {
-            TraktUserPersonalListItemsPostResponseGroup? personalListItemsPostResponseGroup = await TestUtility.DeserializeJsonAsync<TraktUserPersonalListItemsPostResponseGroup>("Users\\userpersonallistimtespostresponsegroup.json");
+            TraktUserPersonalListItemsPostResponseGroup? personalListItemsPostResponseGroup = await TestUtility.DeserializeJsonAsync<TraktUserPersonalListItemsPostResponseGroup>("Users/userpersonallistimtespostresponsegroup.json");
 
             personalListItemsPostResponseGroup.ShouldNotBeNull();
             personalListItemsPostResponseGroup.Movies.ShouldBe(1U);

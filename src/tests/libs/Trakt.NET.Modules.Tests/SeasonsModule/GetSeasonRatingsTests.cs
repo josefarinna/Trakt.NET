@@ -13,7 +13,7 @@ namespace TraktNET.SeasonsModule
         [InlineData(TraktExtendedInfo.All, $"{GetSeasonRatingsUri}?extended=all")]
         public async Task TestGetSeasonRatingsWithID(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonratings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonratings.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -44,7 +44,7 @@ namespace TraktNET.SeasonsModule
         [InlineData(null, $"shows/{TestConstants.Shows.ShowSlug}/seasons/1/ratings")]
         public async Task TestGetSeasonRatingsWithSlug(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonratings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonratings.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
             
@@ -60,7 +60,7 @@ namespace TraktNET.SeasonsModule
         [InlineData(null, $"shows/{TestConstants.Shows.ShowSlug}/seasons/1/ratings")]
         public async Task TestGetSeasonRatingsWithIDs(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonratings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonratings.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
             
@@ -81,7 +81,7 @@ namespace TraktNET.SeasonsModule
                 IDs = TestConstants.Shows.ShowIDs
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonratings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonratings.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
             

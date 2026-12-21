@@ -16,7 +16,7 @@ namespace TraktNET.PeopleModule
         [InlineData(StartDate, 2U, 4U, $"{GetRecentlyUpdatedPeopleIdsUri}/2026-02-22T17:00:00Z?page=2&limit=4")]
         public async Task TestGetRecentlyUpdatedPeopleIDs(string? startDate, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\peoplerecentlyupdatedids.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/peoplerecentlyupdatedids.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page ?? 1U, 1, limit ?? 10U, UpdatedIdsCount);
 
@@ -35,7 +35,7 @@ namespace TraktNET.PeopleModule
         [Fact]
         public async Task TestGetRecentlyUpdatedPeopleIDsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\peoplerecentlyupdatedids.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/peoplerecentlyupdatedids.json");
             string uriPage2 = $"{GetRecentlyUpdatedPeopleIdsUri}?page=2&limit=10";
             string uriPage1 = $"{GetRecentlyUpdatedPeopleIdsUri}?page=1&limit=10";
 
@@ -56,7 +56,7 @@ namespace TraktNET.PeopleModule
         [Fact]
         public async Task TestGetRecentlyUpdatedPeopleIDsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\peoplerecentlyupdatedids.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/peoplerecentlyupdatedids.json");
             string uriPage1 = $"{GetRecentlyUpdatedPeopleIdsUri}?page=1&limit=10";
             string uriPage2 = $"{GetRecentlyUpdatedPeopleIdsUri}?page=2&limit=10";
 

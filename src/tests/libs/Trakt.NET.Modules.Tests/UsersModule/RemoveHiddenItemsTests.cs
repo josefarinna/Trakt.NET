@@ -11,7 +11,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestRemoveHiddenItems()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\hiddenitemsremovepostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/hiddenitemsremovepostresponse.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(RemoveHiddenItemsUri);
             ModuleTestUtility.AddMockExpectationResponse(client, RemoveHiddenItemsUri, """{"movies":[{"ids":{"trakt":1}},{"ids":{"imdb":"tt0000111"}}],"shows":[{"ids":{"trakt":1}},{"ids":{"trakt":2},"seasons":[{"number":1}]},{"ids":{"trakt":3},"seasons":[{"number":2}]}],"seasons":[{"number":0,"ids":{"trakt":61430,"tvdb":578373,"tmdb":60523}}]}""", responseContent);

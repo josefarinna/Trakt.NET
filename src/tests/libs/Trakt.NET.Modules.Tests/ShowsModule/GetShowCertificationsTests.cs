@@ -11,7 +11,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCertificationsWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcertifications.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcertifications.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowCertificationsUri, responseContent);
 
             TraktListResponse<TraktShowCertification> response = await client.Shows.GetShowCertificationsAsync(TestConstants.Shows.TraktShowID, TestContext.Current.CancellationToken);
@@ -26,7 +26,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCertificationsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcertifications.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcertifications.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowCertificationsUriWithSlug, responseContent);
 
             TraktListResponse<TraktShowCertification> response = await client.Shows.GetShowCertificationsAsync(TestConstants.Shows.ShowSlug, TestContext.Current.CancellationToken);
@@ -41,7 +41,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCertificationsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcertifications.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcertifications.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowCertificationsUriWithSlug, responseContent);
 
             TraktListResponse<TraktShowCertification> response = await client.Shows.GetShowCertificationsAsync(TestConstants.Shows.ShowIDs, TestContext.Current.CancellationToken);

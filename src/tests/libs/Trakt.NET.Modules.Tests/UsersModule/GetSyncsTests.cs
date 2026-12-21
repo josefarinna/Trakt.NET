@@ -12,7 +12,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\syncs.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/syncs.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetSyncsUri, responseContent, 1, 1, 10, ItemCount);
 
@@ -36,7 +36,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncsWithPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\syncs.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/syncs.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncsUri}?page={Page}",
@@ -55,7 +55,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncsWithLimit()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\syncs.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/syncs.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncsUri}?limit={Limit}",
@@ -74,7 +74,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncsWithPageAndLimit()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\syncs.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/syncs.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncsUri}?page={Page}&limit={Limit}",
@@ -94,7 +94,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\syncs.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/syncs.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncsUri}?page=2&limit={Limit}",
@@ -112,7 +112,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\syncs.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/syncs.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncsUri}?page=2&limit={Limit}",
@@ -130,7 +130,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\syncs.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/syncs.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncsUri}?page=1&limit={Limit}",
@@ -148,7 +148,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncsPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\syncs.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/syncs.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncsUri}?page=1&limit={Limit}",
@@ -166,7 +166,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\syncs.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/syncs.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncsUri}?page=2&limit={Limit}",
@@ -194,7 +194,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSyncsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\syncs.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/syncs.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetSyncsUri}?page=1&limit={Limit}",

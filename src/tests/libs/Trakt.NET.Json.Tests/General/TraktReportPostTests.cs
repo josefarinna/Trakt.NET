@@ -14,7 +14,7 @@ namespace TraktNET.Json.General
         [Fact]
         public async Task TestTraktReportPostFromJson()
         {
-            TraktReportPost? reportPost = await TestUtility.DeserializeJsonAsync<TraktReportPost>("General\\reportpost.json");
+            TraktReportPost? reportPost = await TestUtility.DeserializeJsonAsync<TraktReportPost>("General/reportpost.json");
 
             reportPost.ShouldNotBeNull();
             reportPost.Reason.ShouldBe(TraktReason.Spam);
@@ -30,7 +30,7 @@ namespace TraktNET.Json.General
                 Message = "This is spam."
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("General\\reportpost.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("General/reportpost.json");
             TestUtility.SerializeObject(reportPost).ShouldBe(expectedJson);
         }
 
@@ -42,7 +42,7 @@ namespace TraktNET.Json.General
                 Reason = TraktReason.Spam
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("General\\reportpost_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("General/reportpost_request_minimal.json");
             TestUtility.SerializeObject(reportPost).ShouldBe(expectedJson);
         }
 

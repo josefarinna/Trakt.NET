@@ -7,13 +7,13 @@ namespace TraktNET.MoviesModule
         private const string GetMostAnticipatedMoviesUri = "movies/anticipated";
 
         [Theory]
-        [InlineData(null, null, null, GetMostAnticipatedMoviesUri, "Movies\\mostanticipatedmovies_minimal.json")]
-        [InlineData(TraktExtendedInfo.None, null, null, GetMostAnticipatedMoviesUri, "Movies\\mostanticipatedmovies_minimal.json")]
-        [InlineData(TraktExtendedInfo.Full, null, null, $"{GetMostAnticipatedMoviesUri}?extended=full", "Movies\\mostanticipatedmovies.json")]
-        [InlineData(null, 4U, null, $"{GetMostAnticipatedMoviesUri}?page=4", "Movies\\mostanticipatedmovies_minimal.json")]
-        [InlineData(null, null, 20U, $"{GetMostAnticipatedMoviesUri}?limit=20", "Movies\\mostanticipatedmovies_minimal.json")]
-        [InlineData(TraktExtendedInfo.None, 4U, 20U, $"{GetMostAnticipatedMoviesUri}?page=4&limit=20", "Movies\\mostanticipatedmovies_minimal.json")]
-        [InlineData(TraktExtendedInfo.Full, 4U, 20U, $"{GetMostAnticipatedMoviesUri}?extended=full&page=4&limit=20", "Movies\\mostanticipatedmovies.json")]
+        [InlineData(null, null, null, GetMostAnticipatedMoviesUri, "Movies/mostanticipatedmovies_minimal.json")]
+        [InlineData(TraktExtendedInfo.None, null, null, GetMostAnticipatedMoviesUri, "Movies/mostanticipatedmovies_minimal.json")]
+        [InlineData(TraktExtendedInfo.Full, null, null, $"{GetMostAnticipatedMoviesUri}?extended=full", "Movies/mostanticipatedmovies.json")]
+        [InlineData(null, 4U, null, $"{GetMostAnticipatedMoviesUri}?page=4", "Movies/mostanticipatedmovies_minimal.json")]
+        [InlineData(null, null, 20U, $"{GetMostAnticipatedMoviesUri}?limit=20", "Movies/mostanticipatedmovies_minimal.json")]
+        [InlineData(TraktExtendedInfo.None, 4U, 20U, $"{GetMostAnticipatedMoviesUri}?page=4&limit=20", "Movies/mostanticipatedmovies_minimal.json")]
+        [InlineData(TraktExtendedInfo.Full, 4U, 20U, $"{GetMostAnticipatedMoviesUri}?extended=full&page=4&limit=20", "Movies/mostanticipatedmovies.json")]
         public async Task TestGetMostAnticipatedMovies(TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -50,13 +50,13 @@ namespace TraktNET.MoviesModule
         }
 
         [Theory]
-        [InlineData(null, null, null, $"{GetMostAnticipatedMoviesUri}?genres=action,drama&years=2024", "Movies\\mostanticipatedmovies_minimal.json")]
-        [InlineData(TraktExtendedInfo.None, null, null, $"{GetMostAnticipatedMoviesUri}?genres=action,drama&years=2024", "Movies\\mostanticipatedmovies_minimal.json")]
-        [InlineData(TraktExtendedInfo.Full, null, null, $"{GetMostAnticipatedMoviesUri}?genres=action,drama&years=2024&extended=full", "Movies\\mostanticipatedmovies.json")]
-        [InlineData(null, 4U, null, $"{GetMostAnticipatedMoviesUri}?genres=action,drama&years=2024&page=4", "Movies\\mostanticipatedmovies_minimal.json")]
-        [InlineData(null, null, 20U, $"{GetMostAnticipatedMoviesUri}?genres=action,drama&years=2024&limit=20", "Movies\\mostanticipatedmovies_minimal.json")]
-        [InlineData(TraktExtendedInfo.None, 4U, 20U, $"{GetMostAnticipatedMoviesUri}?genres=action,drama&years=2024&page=4&limit=20", "Movies\\mostanticipatedmovies_minimal.json")]
-        [InlineData(TraktExtendedInfo.Full, 4U, 20U, $"{GetMostAnticipatedMoviesUri}?genres=action,drama&years=2024&extended=full&page=4&limit=20", "Movies\\mostanticipatedmovies.json")]
+        [InlineData(null, null, null, $"{GetMostAnticipatedMoviesUri}?genres=action,drama&years=2024", "Movies/mostanticipatedmovies_minimal.json")]
+        [InlineData(TraktExtendedInfo.None, null, null, $"{GetMostAnticipatedMoviesUri}?genres=action,drama&years=2024", "Movies/mostanticipatedmovies_minimal.json")]
+        [InlineData(TraktExtendedInfo.Full, null, null, $"{GetMostAnticipatedMoviesUri}?genres=action,drama&years=2024&extended=full", "Movies/mostanticipatedmovies.json")]
+        [InlineData(null, 4U, null, $"{GetMostAnticipatedMoviesUri}?genres=action,drama&years=2024&page=4", "Movies/mostanticipatedmovies_minimal.json")]
+        [InlineData(null, null, 20U, $"{GetMostAnticipatedMoviesUri}?genres=action,drama&years=2024&limit=20", "Movies/mostanticipatedmovies_minimal.json")]
+        [InlineData(TraktExtendedInfo.None, 4U, 20U, $"{GetMostAnticipatedMoviesUri}?genres=action,drama&years=2024&page=4&limit=20", "Movies/mostanticipatedmovies_minimal.json")]
+        [InlineData(TraktExtendedInfo.Full, 4U, 20U, $"{GetMostAnticipatedMoviesUri}?genres=action,drama&years=2024&extended=full&page=4&limit=20", "Movies/mostanticipatedmovies.json")]
         public async Task TestGetMostAnticipatedMoviesWithFilter(TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -95,7 +95,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostAnticipatedMoviesPagingHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostanticipatedmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostanticipatedmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostAnticipatedMoviesUri}?page=2", responseContent, 2, 2, 10, 2);
 
             TraktPagedResponse<TraktMostAnticipatedMovie> response = await client.Movies.GetMostAnticipatedMoviesAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -119,7 +119,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostAnticipatedMoviesPagingHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostanticipatedmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostanticipatedmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostAnticipatedMoviesUri}?page=1", responseContent, 1, 2, 10, 2);
 
             TraktPagedResponse<TraktMostAnticipatedMovie> response = await client.Movies.GetMostAnticipatedMoviesAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);
@@ -143,7 +143,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostAnticipatedMoviesPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostanticipatedmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostanticipatedmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostAnticipatedMoviesUri}?page=2", responseContent, 2, 3, 10, 2);
 
             TraktPagedResponse<TraktMostAnticipatedMovie> response = await client.Movies.GetMostAnticipatedMoviesAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -167,7 +167,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostAnticipatedMoviesPagingHasNotPreviousPageAndHasNotNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostanticipatedmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostanticipatedmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostAnticipatedMoviesUri}?page=1", responseContent, 1, 1, 10, 2);
 
             TraktPagedResponse<TraktMostAnticipatedMovie> response = await client.Movies.GetMostAnticipatedMoviesAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);
@@ -191,7 +191,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostAnticipatedMoviesPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostanticipatedmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostanticipatedmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostAnticipatedMoviesUri}?page=2", responseContent, 2, 2, 10, 2);
 
             TraktPagedResponse<TraktMostAnticipatedMovie> response = await client.Movies.GetMostAnticipatedMoviesAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -234,7 +234,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostAnticipatedMoviesPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostanticipatedmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostanticipatedmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostAnticipatedMoviesUri}?page=1", responseContent, 1, 2, 10, 2);
 
             TraktPagedResponse<TraktMostAnticipatedMovie> response = await client.Movies.GetMostAnticipatedMoviesAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);

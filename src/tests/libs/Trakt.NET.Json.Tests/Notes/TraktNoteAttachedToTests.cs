@@ -18,7 +18,7 @@
         [Fact]
         public async Task TestNoteAttachedToFromJson()
         {
-            TraktNoteAttachedTo? noteAttachedTo = await TestUtility.DeserializeJsonAsync<TraktNoteAttachedTo>("Notes\\attachedto.json");
+            TraktNoteAttachedTo? noteAttachedTo = await TestUtility.DeserializeJsonAsync<TraktNoteAttachedTo>("Notes/attachedto.json");
 
             noteAttachedTo.ShouldNotBeNull();
             noteAttachedTo.Type.ShouldBe(TraktNotesObjectType.Movie);
@@ -32,7 +32,7 @@
         [Fact]
         public async Task TestNoteAttachedToFromJsonHistory()
         {
-            TraktNoteAttachedTo? noteAttachedTo = await TestUtility.DeserializeJsonAsync<TraktNoteAttachedTo>("Notes\\attachedtohistory.json");
+            TraktNoteAttachedTo? noteAttachedTo = await TestUtility.DeserializeJsonAsync<TraktNoteAttachedTo>("Notes/attachedtohistory.json");
 
             noteAttachedTo.ShouldNotBeNull();
             noteAttachedTo.Type.ShouldBe(TraktNotesObjectType.History);
@@ -42,7 +42,7 @@
         [Fact]
         public async Task TestNoteAttachedToFromJsonFull()
         {
-            TraktNoteAttachedTo? noteAttachedTo = await TestUtility.DeserializeJsonAsync<TraktNoteAttachedTo>("Notes\\attachedtofull.json");
+            TraktNoteAttachedTo? noteAttachedTo = await TestUtility.DeserializeJsonAsync<TraktNoteAttachedTo>("Notes/attachedtofull.json");
 
             noteAttachedTo.ShouldNotBeNull();
             noteAttachedTo.Type.ShouldBe(TraktNotesObjectType.History);

@@ -23,7 +23,7 @@ namespace TraktNET.UsersModule
         [InlineData(SortBy, SortHow, ExtendedInfo, Page, Limit, $"{GetPersonalListsUri}?sort_by=rank&sort_how=asc&extended=full&page=4&limit=20")]
         public async Task TestGetPersonalLists(TraktSortBy? sortBy, TraktSortHow? sortHow, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\lists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/lists.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ListItemCount);
 
@@ -43,7 +43,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\lists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/lists.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetPersonalListsUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ListItemCount);
 
             TraktPagedResponse<TraktList> response = await client.Users.GetPersonalListsAsync(Username, page: 2, limit: Limit, cancellationToken: TestContext.Current.CancellationToken);
@@ -80,7 +80,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\lists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/lists.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetPersonalListsUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ListItemCount);
 
             TraktPagedResponse<TraktList> response = await client.Users.GetPersonalListsAsync(Username, page: 1, limit: Limit, cancellationToken: TestContext.Current.CancellationToken);
@@ -117,7 +117,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListsWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\lists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/lists.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetPersonalListsUri, responseContent, 1, 1, 10, ListItemCount);
             client.IgnoreOAuthIfOptional = false;
@@ -138,7 +138,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListsWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\lists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/lists.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient("users/me/lists", responseContent, 1, 1, 10, ListItemCount);
 

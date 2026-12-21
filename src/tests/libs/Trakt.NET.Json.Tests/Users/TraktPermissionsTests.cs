@@ -15,7 +15,7 @@
         [Fact]
         public async Task TestTraktPermissionsFromJson()
         {
-            TraktPermissions? permissions = await TestUtility.DeserializeJsonAsync<TraktPermissions>("Users\\permissions.json");
+            TraktPermissions? permissions = await TestUtility.DeserializeJsonAsync<TraktPermissions>("Users/permissions.json");
 
             permissions.ShouldNotBeNull();
             permissions.Commenting.ShouldBe(true);

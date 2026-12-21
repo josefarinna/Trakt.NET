@@ -15,7 +15,7 @@ namespace TraktNET.Json.Calendars
         [Fact]
         public async Task TestTraktCalendarShowFromJsonMinimal()
         {
-            TraktCalendarShow? calendarShow = await TestUtility.DeserializeJsonAsync<TraktCalendarShow>("Calendars\\calendarshow_minimal.json");
+            TraktCalendarShow? calendarShow = await TestUtility.DeserializeJsonAsync<TraktCalendarShow>("Calendars/calendarshow_minimal.json");
 
             calendarShow.ShouldNotBeNull();
             calendarShow.FirstAired.ShouldBe(TestUtility.ParseUTCDateTime("2011-04-18T01:00:00.000Z"));
@@ -38,7 +38,7 @@ namespace TraktNET.Json.Calendars
         [Fact]
         public async Task TestTraktCalendarShowFromJsonFull()
         {
-            TraktCalendarShow? calendarShow = await TestUtility.DeserializeJsonAsync<TraktCalendarShow>("Calendars\\calendarshow.json");
+            TraktCalendarShow? calendarShow = await TestUtility.DeserializeJsonAsync<TraktCalendarShow>("Calendars/calendarshow.json");
 
             calendarShow.ShouldNotBeNull();
             calendarShow.FirstAired.ShouldBe(TestUtility.ParseUTCDateTime("2011-04-18T01:00:00.000Z"));
@@ -70,7 +70,7 @@ namespace TraktNET.Json.Calendars
         [Fact]
         public async Task TestTraktCalendarShowFromJsonGrouped()
         {
-            TraktCalendarShow? calendarShow = await TestUtility.DeserializeJsonAsync<TraktCalendarShow>("Calendars\\calendarshow_grouped.json");
+            TraktCalendarShow? calendarShow = await TestUtility.DeserializeJsonAsync<TraktCalendarShow>("Calendars/calendarshow_grouped.json");
 
             calendarShow.ShouldNotBeNull();
             calendarShow.FirstAired.ShouldBe(TestUtility.ParseUTCDateTime("2023-01-15T02:00:00.000Z"));

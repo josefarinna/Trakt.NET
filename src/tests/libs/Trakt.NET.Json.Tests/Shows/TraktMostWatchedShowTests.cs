@@ -45,7 +45,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktMostWatchedShowFromJsonMinimal()
         {
-            TraktMostWatchedShow? mostWatchedShow = await TestUtility.DeserializeJsonAsync<TraktMostWatchedShow>("Shows\\mostpwcshow_minimal.json");
+            TraktMostWatchedShow? mostWatchedShow = await TestUtility.DeserializeJsonAsync<TraktMostWatchedShow>("Shows/mostpwcshow_minimal.json");
 
             mostWatchedShow.ShouldNotBeNull();
             mostWatchedShow.WatcherCount.ShouldBe(3910U);
@@ -69,14 +69,14 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktMostWatchedShowFromJson()
         {
-            TraktMostWatchedShow? mostWatchedShow = await TestUtility.DeserializeJsonAsync<TraktMostWatchedShow>("Shows\\mostpwcshow.json");
+            TraktMostWatchedShow? mostWatchedShow = await TestUtility.DeserializeJsonAsync<TraktMostWatchedShow>("Shows/mostpwcshow.json");
             ValidateMostWatchedShow(mostWatchedShow);
         }
 
         [Fact]
         public async Task TestTraktMostWatchedShowsFromJsonMinimal()
         {
-            IReadOnlyList<TraktMostWatchedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostWatchedShow>("Shows\\mostpwcshows_minimal.json");
+            IReadOnlyList<TraktMostWatchedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostWatchedShow>("Shows/mostpwcshows_minimal.json");
 
             shows.ShouldNotBeNull();
             shows.Count.ShouldBe(2);
@@ -96,7 +96,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktMostWatchedShowsFromJson()
         {
-            IReadOnlyList<TraktMostWatchedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostWatchedShow>("Shows\\mostpwcshows.json");
+            IReadOnlyList<TraktMostWatchedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostWatchedShow>("Shows/mostpwcshows.json");
 
             shows.ShouldNotBeNull();
             shows.Count.ShouldBe(2);

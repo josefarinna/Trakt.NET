@@ -19,7 +19,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktAccountSettingsFromJson()
         {
-            TraktAccountSettings? accountSettings = await TestUtility.DeserializeJsonAsync<TraktAccountSettings>("Users\\accountsettings.json");
+            TraktAccountSettings? accountSettings = await TestUtility.DeserializeJsonAsync<TraktAccountSettings>("Users/accountsettings.json");
 
             accountSettings.ShouldNotBeNull();
             accountSettings.Timezone.ShouldBe("America/Los_Angeles");

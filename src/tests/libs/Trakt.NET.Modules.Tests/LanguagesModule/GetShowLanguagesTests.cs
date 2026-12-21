@@ -9,7 +9,7 @@ namespace TraktNET.LanguagesModule
         [Fact]
         public async Task TestGetShowLanguages()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Languages\\languagesshows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Languages/languagesshows.json");
 
             TraktClient client = ModuleTestUtility.GetClient(ShowLanguagesUri, responseContent);
             TraktListResponse<TraktLanguage> response = await client.Languages.GetShowLanguagesAsync(TestContext.Current.CancellationToken);

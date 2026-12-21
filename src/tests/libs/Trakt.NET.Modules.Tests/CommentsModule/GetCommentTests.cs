@@ -11,7 +11,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetCommentWithoutExtendedInfo()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comment.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comment.json");
             
             TraktClient client = ModuleTestUtility.GetClient(GetCommentUri, responseContent);
             
@@ -42,7 +42,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetCommentComplete()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comment.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comment.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetCommentUri}?extended={ExtendedInfo.ToURI()}", responseContent);
 

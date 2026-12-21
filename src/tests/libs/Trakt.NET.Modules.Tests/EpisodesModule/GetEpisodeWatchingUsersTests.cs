@@ -14,7 +14,7 @@ namespace TraktNET.EpisodesModule
         [InlineData(ExtendedInfo, $"shows/{TestConstants.Shows.ShowID}/seasons/1/episodes/1/watching?extended=full")]
         public async Task TestGetEpisodeWatchingUsersWithID(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodewatchingusers.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodewatchingusers.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -30,7 +30,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeWatchingUsersWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodewatchingusers.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodewatchingusers.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/watching", responseContent);
 
@@ -46,7 +46,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeWatchingUsersWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodewatchingusers.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodewatchingusers.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/watching", responseContent);
 
@@ -67,7 +67,7 @@ namespace TraktNET.EpisodesModule
                 IDs = TestConstants.Shows.ShowIDs
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodewatchingusers.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodewatchingusers.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/watching", responseContent);
 

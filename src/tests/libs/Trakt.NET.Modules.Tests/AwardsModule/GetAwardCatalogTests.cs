@@ -9,7 +9,7 @@ namespace TraktNET.AwardsModule
         [Fact]
         public async Task TestGetAwardCatalog()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards\\catalog.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards/catalog.json");
             TraktClient client = ModuleTestUtility.GetClient(GetAwardCatalogUri, responseContent);
 
             TraktListResponse<TraktAwardCatalogCeremony> response = await client.Awards.GetAwardCatalogAsync(TestContext.Current.CancellationToken);
@@ -65,7 +65,7 @@ namespace TraktNET.AwardsModule
         [Fact]
         public async Task TestGetCatalog()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards\\catalog.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards/catalog.json");
             TraktClient client = ModuleTestUtility.GetClient(GetAwardCatalogUri, responseContent);
 
             TraktListResponse<TraktAwardCatalogCeremony> response = await client.Awards.GetCatalogAsync(TestContext.Current.CancellationToken);

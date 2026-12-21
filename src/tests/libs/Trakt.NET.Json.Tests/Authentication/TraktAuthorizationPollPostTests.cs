@@ -167,7 +167,7 @@ namespace TraktNET.Json.Authentication
                 ClientSecret = TestConstants.ClientSecret
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication\\authorizationpollpost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication/authorizationpollpost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
@@ -181,7 +181,7 @@ namespace TraktNET.Json.Authentication
                 ClientSecret = null
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication\\authorizationpollpost_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication/authorizationpollpost_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 

@@ -14,7 +14,7 @@ namespace TraktNET.Json.Watchnow
         [Fact]
         public async Task TestTraktWatchnowPricesFromJson()
         {
-            TraktWatchnowPrices? watchnowPrices = await TestUtility.DeserializeJsonAsync<TraktWatchnowPrices>("Watchnow\\watchnowprices.json");
+            TraktWatchnowPrices? watchnowPrices = await TestUtility.DeserializeJsonAsync<TraktWatchnowPrices>("Watchnow/watchnowprices.json");
 
             watchnowPrices.ShouldNotBeNull();
             watchnowPrices.Rent.ShouldBe("1.99");

@@ -33,7 +33,7 @@ namespace TraktNET.Json.Recommendations
         [Fact]
         public async Task TestTraktRecommendedShowFromJson()
         {
-            TraktRecommendedShow? recommendedShow = await TestUtility.DeserializeJsonAsync<TraktRecommendedShow>("Recommendations\\recommendedshow.json");
+            TraktRecommendedShow? recommendedShow = await TestUtility.DeserializeJsonAsync<TraktRecommendedShow>("Recommendations/recommendedshow.json");
 
             recommendedShow.ShouldNotBeNull();
             recommendedShow.Title.ShouldBe("Game of Thrones");

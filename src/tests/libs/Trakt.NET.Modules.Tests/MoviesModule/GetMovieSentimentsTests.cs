@@ -12,7 +12,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieSentimentsWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\moviesentiments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/moviesentiments.json");
             TraktClient client = ModuleTestUtility.GetClient(GetMovieSentimentsUri, responseContent);
 
             TraktResponse<TraktSentiments> response = await client.Movies.GetMovieSentimentsAsync(TestConstants.Movies.TraktMovieID, TestContext.Current.CancellationToken);
@@ -39,7 +39,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieSentimentsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\moviesentiments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/moviesentiments.json");
             TraktClient client = ModuleTestUtility.GetClient(GetMovieSentimentsUriWithSlug, responseContent);
 
             TraktResponse<TraktSentiments> response = await client.Movies.GetMovieSentimentsAsync(TestConstants.Movies.MovieSlug, TestContext.Current.CancellationToken);
@@ -63,7 +63,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieSentimentsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\moviesentiments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/moviesentiments.json");
             TraktClient client = ModuleTestUtility.GetClient(GetMovieSentimentsUriWithSlug, responseContent);
 
             TraktResponse<TraktSentiments> response = await client.Movies.GetMovieSentimentsAsync(TestConstants.Movies.MovieIDs, TestContext.Current.CancellationToken);

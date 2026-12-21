@@ -14,7 +14,7 @@
         [Fact]
         public async Task TestTraktCastMemberFromJson()
         {
-            TraktCastMember? castMember = await TestUtility.DeserializeJsonAsync<TraktCastMember>("General\\castmember.json");
+            TraktCastMember? castMember = await TestUtility.DeserializeJsonAsync<TraktCastMember>("General/castmember.json");
 
             castMember.ShouldNotBeNull();
 

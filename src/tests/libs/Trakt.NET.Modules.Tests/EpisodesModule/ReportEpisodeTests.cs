@@ -7,8 +7,8 @@ namespace TraktNET.EpisodesModule
         private const string ReportEpisodeUri = $"episodes/{TestConstants.Episodes.EpisodeID}/report";
 
         [Theory]
-        [InlineData(null, "General\\reportpost_request_minimal.json")]
-        [InlineData("This is spam.", "General\\reportpost.json")]
+        [InlineData(null, "General/reportpost_request_minimal.json")]
+        [InlineData("This is spam.", "General/reportpost.json")]
         public async Task TestReportEpisodeWithID(string? message, string requestContentFile)
         {
             string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync(requestContentFile);

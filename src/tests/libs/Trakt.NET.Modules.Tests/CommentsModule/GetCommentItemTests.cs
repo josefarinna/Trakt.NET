@@ -13,7 +13,7 @@ namespace TraktNET.CommentsModule
         [InlineData(ExtendedInfo, "comments/190/item?extended=full")]
         public async Task TestGetCommentItem(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentitem.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentitem.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 

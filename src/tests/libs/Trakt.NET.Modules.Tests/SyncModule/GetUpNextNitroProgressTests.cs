@@ -18,7 +18,7 @@ namespace TraktNET.SyncModule
         [InlineData(TraktSortBy.Title, TraktSortHow.Ascending, TraktUpNextIntent.Continue, "favorites", $"{GetUpNextNitroProgressUri}?sort_by=title&sort_how=asc&intent=continue&watchnow=favorites&page=1&limit=10")]
         public async Task TestGetUpNextNitroProgress(TraktSortBy? sortBy, TraktSortHow? sortHow, TraktUpNextIntent? intent, string? watchNow, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Progress\\syncprogresswatched.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Progress/syncprogresswatched.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent, Page, 1, Limit, ItemsCount);
 
@@ -38,7 +38,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetUpNextNitroProgressPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Progress\\syncprogresswatched.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Progress/syncprogresswatched.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetUpNextNitroProgressUri}?page=2&limit={Limit}",
@@ -63,7 +63,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetUpNextNitroProgressPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Progress\\syncprogresswatched.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Progress/syncprogresswatched.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetUpNextNitroProgressUri}?page=2&limit={Limit}",
@@ -88,7 +88,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetUpNextNitroProgressPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Progress\\syncprogresswatched.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Progress/syncprogresswatched.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetUpNextNitroProgressUri}?page=1&limit={Limit}",
@@ -113,7 +113,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetUpNextNitroProgressPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Progress\\syncprogresswatched.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Progress/syncprogresswatched.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetUpNextNitroProgressUri}?page=1&limit={Limit}",
@@ -138,7 +138,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetUpNextNitroProgressPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Progress\\syncprogresswatched.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Progress/syncprogresswatched.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetUpNextNitroProgressUri}?page=2&limit={Limit}",
@@ -181,7 +181,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetUpNextNitroProgressPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Progress\\syncprogresswatched.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Progress/syncprogresswatched.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetUpNextNitroProgressUri}?page=1&limit={Limit}",

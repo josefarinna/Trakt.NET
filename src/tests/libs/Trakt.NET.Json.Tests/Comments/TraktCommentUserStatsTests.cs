@@ -15,7 +15,7 @@
         [Fact]
         public async Task TestTraktCommentUserStatsFromJson()
         {
-            TraktCommentUserStats? commentUserStats = await TestUtility.DeserializeJsonAsync<TraktCommentUserStats>("Comments\\commentuserstats.json");
+            TraktCommentUserStats? commentUserStats = await TestUtility.DeserializeJsonAsync<TraktCommentUserStats>("Comments/commentuserstats.json");
 
             commentUserStats.ShouldNotBeNull();
 

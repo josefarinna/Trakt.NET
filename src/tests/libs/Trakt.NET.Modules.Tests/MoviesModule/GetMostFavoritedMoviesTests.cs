@@ -7,17 +7,17 @@ namespace TraktNET.MoviesModule
         private const string GetMostFavoritedMoviesUri = "movies/favorited";
 
         [Theory]
-        [InlineData(null, null, null, null, GetMostFavoritedMoviesUri, "Movies\\mostfavoritedmovies_minimal.json")]
-        [InlineData(null, TraktExtendedInfo.None, null, null, GetMostFavoritedMoviesUri, "Movies\\mostfavoritedmovies_minimal.json")]
-        [InlineData(null, TraktExtendedInfo.Full, null, null, $"{GetMostFavoritedMoviesUri}?extended=full", "Movies\\mostfavoritedmovies.json")]
-        [InlineData(null, null, 4U, null, $"{GetMostFavoritedMoviesUri}?page=4", "Movies\\mostfavoritedmovies_minimal.json")]
-        [InlineData(null, null, null, 20U, $"{GetMostFavoritedMoviesUri}?limit=20", "Movies\\mostfavoritedmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Unspecified, null, null, null, GetMostFavoritedMoviesUri, "Movies\\mostfavoritedmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Monthly, null, null, null, $"{GetMostFavoritedMoviesUri}/monthly", "Movies\\mostfavoritedmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Unspecified, TraktExtendedInfo.None, 4U, 20U, $"{GetMostFavoritedMoviesUri}?page=4&limit=20", "Movies\\mostfavoritedmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Monthly, TraktExtendedInfo.None, 4U, 20U, $"{GetMostFavoritedMoviesUri}/monthly?page=4&limit=20", "Movies\\mostfavoritedmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Unspecified, TraktExtendedInfo.Full, 4U, 20U, $"{GetMostFavoritedMoviesUri}?extended=full&page=4&limit=20", "Movies\\mostfavoritedmovies.json")]
-        [InlineData(TraktTimePeriod.Monthly, TraktExtendedInfo.Full, 4U, 20U, $"{GetMostFavoritedMoviesUri}/monthly?extended=full&page=4&limit=20", "Movies\\mostfavoritedmovies.json")]
+        [InlineData(null, null, null, null, GetMostFavoritedMoviesUri, "Movies/mostfavoritedmovies_minimal.json")]
+        [InlineData(null, TraktExtendedInfo.None, null, null, GetMostFavoritedMoviesUri, "Movies/mostfavoritedmovies_minimal.json")]
+        [InlineData(null, TraktExtendedInfo.Full, null, null, $"{GetMostFavoritedMoviesUri}?extended=full", "Movies/mostfavoritedmovies.json")]
+        [InlineData(null, null, 4U, null, $"{GetMostFavoritedMoviesUri}?page=4", "Movies/mostfavoritedmovies_minimal.json")]
+        [InlineData(null, null, null, 20U, $"{GetMostFavoritedMoviesUri}?limit=20", "Movies/mostfavoritedmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Unspecified, null, null, null, GetMostFavoritedMoviesUri, "Movies/mostfavoritedmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Monthly, null, null, null, $"{GetMostFavoritedMoviesUri}/monthly", "Movies/mostfavoritedmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Unspecified, TraktExtendedInfo.None, 4U, 20U, $"{GetMostFavoritedMoviesUri}?page=4&limit=20", "Movies/mostfavoritedmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Monthly, TraktExtendedInfo.None, 4U, 20U, $"{GetMostFavoritedMoviesUri}/monthly?page=4&limit=20", "Movies/mostfavoritedmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Unspecified, TraktExtendedInfo.Full, 4U, 20U, $"{GetMostFavoritedMoviesUri}?extended=full&page=4&limit=20", "Movies/mostfavoritedmovies.json")]
+        [InlineData(TraktTimePeriod.Monthly, TraktExtendedInfo.Full, 4U, 20U, $"{GetMostFavoritedMoviesUri}/monthly?extended=full&page=4&limit=20", "Movies/mostfavoritedmovies.json")]
         public async Task TestGetMostFavoritedMovies(TraktTimePeriod? period, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -54,17 +54,17 @@ namespace TraktNET.MoviesModule
         }
 
         [Theory]
-        [InlineData(null, null, null, null, $"{GetMostFavoritedMoviesUri}?genres=action,drama&years=2024", "Movies\\mostfavoritedmovies_minimal.json")]
-        [InlineData(null, TraktExtendedInfo.None, null, null, $"{GetMostFavoritedMoviesUri}?genres=action,drama&years=2024", "Movies\\mostfavoritedmovies_minimal.json")]
-        [InlineData(null, TraktExtendedInfo.Full, null, null, $"{GetMostFavoritedMoviesUri}?genres=action,drama&years=2024&extended=full", "Movies\\mostfavoritedmovies.json")]
-        [InlineData(null, null, 4U, null, $"{GetMostFavoritedMoviesUri}?genres=action,drama&years=2024&page=4", "Movies\\mostfavoritedmovies_minimal.json")]
-        [InlineData(null, null, null, 20U, $"{GetMostFavoritedMoviesUri}?genres=action,drama&years=2024&limit=20", "Movies\\mostfavoritedmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Unspecified, null, null, null, $"{GetMostFavoritedMoviesUri}?genres=action,drama&years=2024", "Movies\\mostfavoritedmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Monthly, null, null, null, $"{GetMostFavoritedMoviesUri}/monthly?genres=action,drama&years=2024", "Movies\\mostfavoritedmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Unspecified, TraktExtendedInfo.None, 4U, 20U, $"{GetMostFavoritedMoviesUri}?genres=action,drama&years=2024&page=4&limit=20", "Movies\\mostfavoritedmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Monthly, TraktExtendedInfo.None, 4U, 20U, $"{GetMostFavoritedMoviesUri}/monthly?genres=action,drama&years=2024&page=4&limit=20", "Movies\\mostfavoritedmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Unspecified, TraktExtendedInfo.Full, 4U, 20U, $"{GetMostFavoritedMoviesUri}?genres=action,drama&years=2024&extended=full&page=4&limit=20", "Movies\\mostfavoritedmovies.json")]
-        [InlineData(TraktTimePeriod.Monthly, TraktExtendedInfo.Full, 4U, 20U, $"{GetMostFavoritedMoviesUri}/monthly?genres=action,drama&years=2024&extended=full&page=4&limit=20", "Movies\\mostfavoritedmovies.json")]
+        [InlineData(null, null, null, null, $"{GetMostFavoritedMoviesUri}?genres=action,drama&years=2024", "Movies/mostfavoritedmovies_minimal.json")]
+        [InlineData(null, TraktExtendedInfo.None, null, null, $"{GetMostFavoritedMoviesUri}?genres=action,drama&years=2024", "Movies/mostfavoritedmovies_minimal.json")]
+        [InlineData(null, TraktExtendedInfo.Full, null, null, $"{GetMostFavoritedMoviesUri}?genres=action,drama&years=2024&extended=full", "Movies/mostfavoritedmovies.json")]
+        [InlineData(null, null, 4U, null, $"{GetMostFavoritedMoviesUri}?genres=action,drama&years=2024&page=4", "Movies/mostfavoritedmovies_minimal.json")]
+        [InlineData(null, null, null, 20U, $"{GetMostFavoritedMoviesUri}?genres=action,drama&years=2024&limit=20", "Movies/mostfavoritedmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Unspecified, null, null, null, $"{GetMostFavoritedMoviesUri}?genres=action,drama&years=2024", "Movies/mostfavoritedmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Monthly, null, null, null, $"{GetMostFavoritedMoviesUri}/monthly?genres=action,drama&years=2024", "Movies/mostfavoritedmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Unspecified, TraktExtendedInfo.None, 4U, 20U, $"{GetMostFavoritedMoviesUri}?genres=action,drama&years=2024&page=4&limit=20", "Movies/mostfavoritedmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Monthly, TraktExtendedInfo.None, 4U, 20U, $"{GetMostFavoritedMoviesUri}/monthly?genres=action,drama&years=2024&page=4&limit=20", "Movies/mostfavoritedmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Unspecified, TraktExtendedInfo.Full, 4U, 20U, $"{GetMostFavoritedMoviesUri}?genres=action,drama&years=2024&extended=full&page=4&limit=20", "Movies/mostfavoritedmovies.json")]
+        [InlineData(TraktTimePeriod.Monthly, TraktExtendedInfo.Full, 4U, 20U, $"{GetMostFavoritedMoviesUri}/monthly?genres=action,drama&years=2024&extended=full&page=4&limit=20", "Movies/mostfavoritedmovies.json")]
         public async Task TestGetMostFavoritedMoviesWithFilter(TraktTimePeriod? period, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -103,7 +103,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostFavoritedMoviesPagingHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostfavoritedmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostfavoritedmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostFavoritedMoviesUri}?page=2", responseContent, 2, 2, 10, 2);
 
             TraktPagedResponse<TraktMostFavoritedMovie> response = await client.Movies.GetMostFavoritedMoviesAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -127,7 +127,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostFavoritedMoviesPagingHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostfavoritedmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostfavoritedmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostFavoritedMoviesUri}?page=1", responseContent, 1, 2, 10, 2);
 
             TraktPagedResponse<TraktMostFavoritedMovie> response = await client.Movies.GetMostFavoritedMoviesAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);
@@ -151,7 +151,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostFavoritedMoviesPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostfavoritedmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostfavoritedmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostFavoritedMoviesUri}?page=2", responseContent, 2, 3, 10, 2);
 
             TraktPagedResponse<TraktMostFavoritedMovie> response = await client.Movies.GetMostFavoritedMoviesAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -175,7 +175,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostFavoritedMoviesPagingHasNotPreviousPageAndHasNotNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostfavoritedmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostfavoritedmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostFavoritedMoviesUri}?page=1", responseContent, 1, 1, 10, 2);
 
             TraktPagedResponse<TraktMostFavoritedMovie> response = await client.Movies.GetMostFavoritedMoviesAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);
@@ -199,7 +199,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostFavoritedMoviesPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostfavoritedmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostfavoritedmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostFavoritedMoviesUri}?page=2", responseContent, 2, 2, 10, 2);
 
             TraktPagedResponse<TraktMostFavoritedMovie> response = await client.Movies.GetMostFavoritedMoviesAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -242,7 +242,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostFavoritedMoviesPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostfavoritedmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostfavoritedmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostFavoritedMoviesUri}?page=1", responseContent, 1, 2, 10, 2);
 
             TraktPagedResponse<TraktMostFavoritedMovie> response = await client.Movies.GetMostFavoritedMoviesAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);

@@ -26,7 +26,7 @@ namespace TraktNET.Json.SmartLists
         [Fact]
         public async Task TestTraktSmartListDraftsSummaryFromJson()
         {
-            TraktSmartListDraftsSummary? summary = await TestUtility.DeserializeJsonAsync<TraktSmartListDraftsSummary>("SmartLists\\smartlist_drafts_summary.json");
+            TraktSmartListDraftsSummary? summary = await TestUtility.DeserializeJsonAsync<TraktSmartListDraftsSummary>("SmartLists/smartlist_drafts_summary.json");
 
             summary.ShouldNotBeNull();
 

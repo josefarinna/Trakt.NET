@@ -21,7 +21,7 @@ namespace TraktNET.SearchModule
         [InlineData(Query, ExtendedInfo, Page, Limit, $"search/recent_by_id/global/movies?query={Query}&extended=full&page=2&limit=4")]
         public async Task TestGetTrendingSearchResults(string? searchQuery, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\trendingsearchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/trendingsearchresult.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, SearchResultItemCount);
 
@@ -48,7 +48,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetTrendingSearchResultsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\trendingsearchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/trendingsearchresult.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetTrendingSearchUri}?query={Query}&extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -73,7 +73,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetTrendingSearchResultsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\trendingsearchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/trendingsearchresult.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetTrendingSearchUri}?query={Query}&extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -98,7 +98,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetTrendingSearchResultsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\trendingsearchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/trendingsearchresult.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetTrendingSearchUri}?query={Query}&extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",
@@ -123,7 +123,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetTrendingSearchResultsPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\trendingsearchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/trendingsearchresult.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetTrendingSearchUri}?query={Query}&extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",
@@ -148,7 +148,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetTrendingSearchResultsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\trendingsearchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/trendingsearchresult.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetTrendingSearchUri}?query={Query}&extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -191,7 +191,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetTrendingSearchResultsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\trendingsearchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/trendingsearchresult.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetTrendingSearchUri}?query={Query}&extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",

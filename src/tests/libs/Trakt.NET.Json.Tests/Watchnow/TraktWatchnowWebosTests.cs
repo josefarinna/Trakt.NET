@@ -14,7 +14,7 @@ namespace TraktNET.Json.Watchnow
         [Fact]
         public async Task TestTraktWatchnowWebosFromJson()
         {
-            TraktWatchnowWebos? watchnowWebos = await TestUtility.DeserializeJsonAsync<TraktWatchnowWebos>("Watchnow\\watchnowwebos.json");
+            TraktWatchnowWebos? watchnowWebos = await TestUtility.DeserializeJsonAsync<TraktWatchnowWebos>("Watchnow/watchnowwebos.json");
 
             watchnowWebos.ShouldNotBeNull();
             watchnowWebos.ID.ShouldBe("com.netflix.webos");

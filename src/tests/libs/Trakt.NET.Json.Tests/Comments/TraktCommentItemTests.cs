@@ -21,7 +21,7 @@
         [Fact]
         public async Task TestITraktCommentItemFromJson()
         {
-            TraktCommentItem? commentItem = await TestUtility.DeserializeJsonAsync<TraktCommentItem>("Comments\\commentitem.json");
+            TraktCommentItem? commentItem = await TestUtility.DeserializeJsonAsync<TraktCommentItem>("Comments/commentitem.json");
 
             commentItem.ShouldNotBeNull();
             commentItem.Type.ShouldBe(TraktCommentObjectType.Movie);

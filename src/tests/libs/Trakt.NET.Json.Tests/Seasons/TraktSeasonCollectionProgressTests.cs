@@ -17,7 +17,7 @@ namespace TraktNET.Json.Seasons
         [Fact]
         public async Task TestTraktSeasonCollectionProgressFromJson()
         {
-            TraktSeasonCollectionProgress? collectionProgress = await TestUtility.DeserializeJsonAsync<TraktSeasonCollectionProgress>("Seasons\\seasoncollectionprogress.json");
+            TraktSeasonCollectionProgress? collectionProgress = await TestUtility.DeserializeJsonAsync<TraktSeasonCollectionProgress>("Seasons/seasoncollectionprogress.json");
 
             collectionProgress.ShouldNotBeNull();
 

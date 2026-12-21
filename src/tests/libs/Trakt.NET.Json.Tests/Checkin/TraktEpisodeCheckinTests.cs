@@ -18,7 +18,7 @@
         [Fact]
         public async Task TestTraktEpisodeCheckinFromJsonMinimal()
         {
-            TraktEpisodeCheckin? episodeCheckin = await TestUtility.DeserializeJsonAsync<TraktEpisodeCheckin>("Checkin\\checkinepisode_minimal.json");
+            TraktEpisodeCheckin? episodeCheckin = await TestUtility.DeserializeJsonAsync<TraktEpisodeCheckin>("Checkin/checkinepisode_minimal.json");
 
             episodeCheckin.ShouldNotBeNull();
 
@@ -38,7 +38,7 @@
         [Fact]
         public async Task TestTraktEpisodeCheckinFromJsonFull()
         {
-            TraktEpisodeCheckin? episodeCheckin = await TestUtility.DeserializeJsonAsync<TraktEpisodeCheckin>("Checkin\\checkinepisode.json");
+            TraktEpisodeCheckin? episodeCheckin = await TestUtility.DeserializeJsonAsync<TraktEpisodeCheckin>("Checkin/checkinepisode.json");
 
             episodeCheckin.ShouldNotBeNull();
 
@@ -76,7 +76,7 @@
                 Message = "I'm the one who knocks!"
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Checkin\\checkinepisode.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Checkin/checkinepisode.json");
             TestUtility.SerializeObject(episodeCheckin).ShouldBe(expectedJson);
         }
 
@@ -88,7 +88,7 @@
                 Episode = new TraktEpisode { IDs = new TraktEpisodeIDs { Trakt = 16U } }
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Checkin\\checkinepisode_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Checkin/checkinepisode_request_minimal.json");
             TestUtility.SerializeObject(episodeCheckin).ShouldBe(expectedJson);
         }
 

@@ -21,7 +21,7 @@ namespace TraktNET.Json.Watchnow
         [Fact]
         public async Task TestTraktWatchnowOfferFromJson()
         {
-            TraktWatchnowOffer? watchnowOffer = await TestUtility.DeserializeJsonAsync<TraktWatchnowOffer>("Watchnow\\watchnowoffer.json");
+            TraktWatchnowOffer? watchnowOffer = await TestUtility.DeserializeJsonAsync<TraktWatchnowOffer>("Watchnow/watchnowoffer.json");
 
             watchnowOffer.ShouldNotBeNull();
             watchnowOffer.Source.ShouldBe("netflix");
@@ -46,7 +46,7 @@ namespace TraktNET.Json.Watchnow
         [Fact]
         public async Task TestTraktWatchnowOffersFromJson()
         {
-            IReadOnlyList<TraktWatchnowOffer>? watchnowOffers = await TestUtility.DeserializeJsonListAsync<TraktWatchnowOffer>("Watchnow\\watchnowoffers.json");
+            IReadOnlyList<TraktWatchnowOffer>? watchnowOffers = await TestUtility.DeserializeJsonListAsync<TraktWatchnowOffer>("Watchnow/watchnowoffers.json");
 
             watchnowOffers.ShouldNotBeNull();
             watchnowOffers.Count.ShouldBe(2);

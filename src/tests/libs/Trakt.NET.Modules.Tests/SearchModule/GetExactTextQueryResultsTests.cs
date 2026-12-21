@@ -23,7 +23,7 @@ namespace TraktNET.SearchModule
         [InlineData(ExtendedInfo, Page, Limit, $"search/movie/exact?query={TextQuery}&extended=full&page=2&limit=4")]
         public async Task TestGetExactTextQueryResults(TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\searchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/searchresult.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, TextQueryItemCount);
 
@@ -43,7 +43,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetExactTextQueryResultsMultipleTypes()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\searchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/searchresult.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetExactTextQueryUriMultipleTypes, responseContent, 1, 1, 10, TextQueryItemCount);
 
@@ -64,7 +64,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetExactTextQueryResultsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\searchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/searchresult.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetExactTextQueryUri}&extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -89,7 +89,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetExactTextQueryResultsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\searchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/searchresult.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetExactTextQueryUri}&extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -114,7 +114,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetExactTextQueryResultsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\searchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/searchresult.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetExactTextQueryUri}&extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",
@@ -139,7 +139,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetExactTextQueryResultsPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\searchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/searchresult.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetExactTextQueryUri}&extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",
@@ -164,7 +164,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetExactTextQueryResultsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\searchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/searchresult.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetExactTextQueryUri}&extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -207,7 +207,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestGetExactTextQueryResultsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs\\searchresult.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Searchs/searchresult.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetExactTextQueryUri}&extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",

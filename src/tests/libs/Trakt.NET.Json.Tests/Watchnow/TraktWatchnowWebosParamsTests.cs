@@ -13,7 +13,7 @@ namespace TraktNET.Json.Watchnow
         [Fact]
         public async Task TestTraktWatchnowWebosParamsFromJson()
         {
-            TraktWatchnowWebosParams? watchnowWebosParams = await TestUtility.DeserializeJsonAsync<TraktWatchnowWebosParams>("Watchnow\\watchnowwebosparams.json");
+            TraktWatchnowWebosParams? watchnowWebosParams = await TestUtility.DeserializeJsonAsync<TraktWatchnowWebosParams>("Watchnow/watchnowwebosparams.json");
 
             watchnowWebosParams.ShouldNotBeNull();
             watchnowWebosParams.ContentTarget.ShouldBe("netflix://watch/12345");

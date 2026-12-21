@@ -45,7 +45,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktMostPlayedShowFromJsonMinimal()
         {
-            TraktMostPlayedShow? mostPlayedShow = await TestUtility.DeserializeJsonAsync<TraktMostPlayedShow>("Shows\\mostpwcshow_minimal.json");
+            TraktMostPlayedShow? mostPlayedShow = await TestUtility.DeserializeJsonAsync<TraktMostPlayedShow>("Shows/mostpwcshow_minimal.json");
 
             mostPlayedShow.ShouldNotBeNull();
             mostPlayedShow.WatcherCount.ShouldBe(3910U);
@@ -69,14 +69,14 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktMostPlayedShowFromJson()
         {
-            TraktMostPlayedShow? mostPlayedShow = await TestUtility.DeserializeJsonAsync<TraktMostPlayedShow>("Shows\\mostpwcshow.json");
+            TraktMostPlayedShow? mostPlayedShow = await TestUtility.DeserializeJsonAsync<TraktMostPlayedShow>("Shows/mostpwcshow.json");
             ValidateMostPlayedShow(mostPlayedShow);
         }
 
         [Fact]
         public async Task TestTraktMostPlayedShowsFromJsonMinimal()
         {
-            IReadOnlyList<TraktMostPlayedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostPlayedShow>("Shows\\mostpwcshows_minimal.json");
+            IReadOnlyList<TraktMostPlayedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostPlayedShow>("Shows/mostpwcshows_minimal.json");
 
             shows.ShouldNotBeNull();
             shows.Count.ShouldBe(2);
@@ -96,7 +96,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktMostPlayedShowsFromJson()
         {
-            IReadOnlyList<TraktMostPlayedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostPlayedShow>("Shows\\mostpwcshows.json");
+            IReadOnlyList<TraktMostPlayedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostPlayedShow>("Shows/mostpwcshows.json");
 
             shows.ShouldNotBeNull();
             shows.Count.ShouldBe(2);

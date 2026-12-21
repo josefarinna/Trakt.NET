@@ -14,7 +14,7 @@
         [Fact]
         public async Task TestTraktCountryFromJson()
         {
-            TraktCountry? country = await TestUtility.DeserializeJsonAsync<TraktCountry>("Countries\\country.json");
+            TraktCountry? country = await TestUtility.DeserializeJsonAsync<TraktCountry>("Countries/country.json");
 
             country.ShouldNotBeNull();
             country.Name.ShouldBe("Australia");

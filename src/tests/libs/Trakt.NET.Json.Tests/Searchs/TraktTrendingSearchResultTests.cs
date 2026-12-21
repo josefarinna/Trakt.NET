@@ -18,7 +18,7 @@ namespace TraktNET.Json.Search
         [Fact]
         public async Task TestTraktTrendingSearchResultFromJson()
         {
-            IReadOnlyList<TraktTrendingSearchResult>? results = await TestUtility.DeserializeJsonListAsync<TraktTrendingSearchResult>("Searchs\\trendingsearchresult.json");
+            IReadOnlyList<TraktTrendingSearchResult>? results = await TestUtility.DeserializeJsonListAsync<TraktTrendingSearchResult>("Searchs/trendingsearchresult.json");
 
             results.ShouldNotBeNull();
             results.Count.ShouldBe(2);

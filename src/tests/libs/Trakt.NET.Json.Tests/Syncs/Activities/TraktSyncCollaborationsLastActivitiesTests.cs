@@ -12,7 +12,7 @@ namespace TraktNET.Json.Syncs
         [Fact]
         public async Task TestTraktSyncCollaborationsLastActivitiesFromJson()
         {
-            TraktSyncCollaborationsLastActivities? collaborationsLastActivities = await TestUtility.DeserializeJsonAsync<TraktSyncCollaborationsLastActivities>("Syncs\\Activities\\synccollaborationslastactivities.json");
+            TraktSyncCollaborationsLastActivities? collaborationsLastActivities = await TestUtility.DeserializeJsonAsync<TraktSyncCollaborationsLastActivities>("Syncs/Activities/synccollaborationslastactivities.json");
 
             collaborationsLastActivities.ShouldNotBeNull();
             collaborationsLastActivities.UpdatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2015-02-18T12:54:39.000Z"));

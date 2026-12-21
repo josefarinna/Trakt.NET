@@ -47,7 +47,7 @@ namespace TraktNET.Json.Syncs
         [Fact]
         public async Task TestTraktSyncCollectionShowFromJsonMinimal()
         {
-            TraktSyncCollectionShow? syncCollectionShow = await TestUtility.DeserializeJsonAsync<TraktSyncCollectionShow>("Syncs\\Collection\\synccollectionshow_minimal.json");
+            TraktSyncCollectionShow? syncCollectionShow = await TestUtility.DeserializeJsonAsync<TraktSyncCollectionShow>("Syncs/Collection/synccollectionshow_minimal.json");
 
             syncCollectionShow.ShouldNotBeNull();
             syncCollectionShow.LastCollectedAt.ShouldBe(TestUtility.ParseUTCDateTime("2026-04-02T17:26:44.000Z"));
@@ -79,7 +79,7 @@ namespace TraktNET.Json.Syncs
         [Fact]
         public async Task TestTraktSyncCollectionShowFromJson()
         {
-            TraktSyncCollectionShow? syncCollectionShow = await TestUtility.DeserializeJsonAsync<TraktSyncCollectionShow>("Syncs\\Collection\\synccollectionshow.json");
+            TraktSyncCollectionShow? syncCollectionShow = await TestUtility.DeserializeJsonAsync<TraktSyncCollectionShow>("Syncs/Collection/synccollectionshow.json");
 
             syncCollectionShow.ShouldNotBeNull();
             syncCollectionShow.LastCollectedAt.ShouldBe(TestUtility.ParseUTCDateTime("2026-04-02T17:26:44.000Z"));

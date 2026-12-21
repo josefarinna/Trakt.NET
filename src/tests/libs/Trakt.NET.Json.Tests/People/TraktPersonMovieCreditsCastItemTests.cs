@@ -14,7 +14,7 @@
         [Fact]
         public async Task TestTraktPersonMovieCreditsCastItemFromJson()
         {
-            TraktPersonMovieCreditsCastItem? creditsCastItem = await TestUtility.DeserializeJsonAsync<TraktPersonMovieCreditsCastItem>("People\\personmoviecreditscastitem.json");
+            TraktPersonMovieCreditsCastItem? creditsCastItem = await TestUtility.DeserializeJsonAsync<TraktPersonMovieCreditsCastItem>("People/personmoviecreditscastitem.json");
 
             creditsCastItem.ShouldNotBeNull();
             creditsCastItem.Characters.ShouldNotBeNull();

@@ -17,7 +17,7 @@ namespace TraktNET.Json.Awards
         [Fact]
         public async Task TestTraktTitleAwardMovieFromJson()
         {
-            TraktTitleAward? titleAward = await TestUtility.DeserializeJsonAsync<TraktTitleAward>("Awards\\movie_award.json");
+            TraktTitleAward? titleAward = await TestUtility.DeserializeJsonAsync<TraktTitleAward>("Awards/movie_award.json");
 
             titleAward.ShouldNotBeNull();
             titleAward.Year.ShouldBe(2025U);
@@ -50,7 +50,7 @@ namespace TraktNET.Json.Awards
         [Fact]
         public async Task TestTraktTitleAwardMovieAwardsFromJson()
         {
-            IReadOnlyList<TraktTitleAward>? titleAwards = await TestUtility.DeserializeJsonListAsync<TraktTitleAward>("Awards\\movie_awards.json");
+            IReadOnlyList<TraktTitleAward>? titleAwards = await TestUtility.DeserializeJsonListAsync<TraktTitleAward>("Awards/movie_awards.json");
 
             titleAwards.ShouldNotBeNull();
             titleAwards.Count.ShouldBe(2);
@@ -74,7 +74,7 @@ namespace TraktNET.Json.Awards
         [Fact]
         public async Task TestTraktTitleAwardShowFromJson()
         {
-            TraktTitleAward? titleAward = await TestUtility.DeserializeJsonAsync<TraktTitleAward>("Awards\\show_award.json");
+            TraktTitleAward? titleAward = await TestUtility.DeserializeJsonAsync<TraktTitleAward>("Awards/show_award.json");
 
             titleAward.ShouldNotBeNull();
             titleAward.Year.ShouldBe(2024U);
@@ -107,7 +107,7 @@ namespace TraktNET.Json.Awards
         [Fact]
         public async Task TestTraktTitleAwardShowAwardsFromJson()
         {
-            IReadOnlyList<TraktTitleAward>? titleAwards = await TestUtility.DeserializeJsonListAsync<TraktTitleAward>("Awards\\show_awards.json");
+            IReadOnlyList<TraktTitleAward>? titleAwards = await TestUtility.DeserializeJsonListAsync<TraktTitleAward>("Awards/show_awards.json");
 
             titleAwards.ShouldNotBeNull();
             titleAwards.Count.ShouldBe(2);

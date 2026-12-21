@@ -14,7 +14,7 @@ namespace TraktNET.Json.Comments
         [Fact]
         public async Task TestTraktCommentGifFromJson()
         {
-            TraktCommentGif? commentGif = await TestUtility.DeserializeJsonAsync<TraktCommentGif>("Comments\\commentgif.json");
+            TraktCommentGif? commentGif = await TestUtility.DeserializeJsonAsync<TraktCommentGif>("Comments/commentgif.json");
 
             commentGif.ShouldNotBeNull();
             commentGif.Url.ShouldBe("https://example.com/image.gif");
@@ -24,7 +24,7 @@ namespace TraktNET.Json.Comments
         [Fact]
         public async Task TestTraktCommentGifFromJsonWithoutSlug()
         {
-            TraktCommentGif? commentGif = await TestUtility.DeserializeJsonAsync<TraktCommentGif>("Comments\\commentgif_minimal.json");
+            TraktCommentGif? commentGif = await TestUtility.DeserializeJsonAsync<TraktCommentGif>("Comments/commentgif_minimal.json");
 
             commentGif.ShouldNotBeNull();
             commentGif.Url.ShouldBe("https://example.com/image.gif");

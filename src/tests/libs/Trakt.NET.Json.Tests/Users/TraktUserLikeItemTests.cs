@@ -16,7 +16,7 @@
         [Fact]
         public async Task TestTraktUserLikeItemWithTypeCommentFromJson()
         {
-            TraktUserLikeItem? likeItem = await TestUtility.DeserializeJsonAsync<TraktUserLikeItem>("Users\\userlikeitem_comment.json");
+            TraktUserLikeItem? likeItem = await TestUtility.DeserializeJsonAsync<TraktUserLikeItem>("Users/userlikeitem_comment.json");
 
             likeItem.ShouldNotBeNull();
             likeItem.ShouldNotBeNull();
@@ -50,7 +50,7 @@
         [Fact]
         public async Task TestTraktUserLikeItemWithTypeListFromJson()
         {
-            TraktUserLikeItem? likeItem = await TestUtility.DeserializeJsonAsync<TraktUserLikeItem>("Users\\userlikeitem_list.json");
+            TraktUserLikeItem? likeItem = await TestUtility.DeserializeJsonAsync<TraktUserLikeItem>("Users/userlikeitem_list.json");
 
             likeItem.ShouldNotBeNull();
             likeItem.LikedAt.ShouldBe(TestUtility.ParseUTCDateTime("2015-03-30T23:18:42.000Z"));

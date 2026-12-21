@@ -14,7 +14,7 @@ namespace TraktNET.Json.Syncs
         [Fact]
         public async Task TestTraktSyncFavoritesPostFromJson()
         {
-            TraktSyncFavoritesPost? syncFavoritesPost = await TestUtility.DeserializeJsonAsync<TraktSyncFavoritesPost>("Syncs\\Favorites\\syncfavoritespost.json");
+            TraktSyncFavoritesPost? syncFavoritesPost = await TestUtility.DeserializeJsonAsync<TraktSyncFavoritesPost>("Syncs/Favorites/syncfavoritespost.json");
 
             syncFavoritesPost.ShouldNotBeNull();
 
@@ -103,7 +103,7 @@ namespace TraktNET.Json.Syncs
                 Shows = [new TraktSyncFavoritesPostShow { Notes = "I AM THE DANGER!", Title = "Breaking Bad", Year = 2008U, IDs = new TraktShowIDs { Trakt = 1U } }]
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Favorites\\syncfavoritespost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs/Favorites/syncfavoritespost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
@@ -115,7 +115,7 @@ namespace TraktNET.Json.Syncs
                 Movies = [new TraktSyncFavoritesPostMovie { IDs = new TraktMovieIDs { Trakt = 1U } }]
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Favorites\\syncfavoritespost_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs/Favorites/syncfavoritespost_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }

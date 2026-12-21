@@ -18,7 +18,7 @@ namespace TraktNET.ShowsModule
         [InlineData(ExtendedInfo, Page, Limit, $"{GetMostAnticipatedShowsUri}?extended=full&page=2&limit=4")]
         public async Task TestGetMostAnticipatedShows(TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\mostanticipatedshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/mostanticipatedshows_minimal.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ListItemCount);
 
@@ -40,7 +40,7 @@ namespace TraktNET.ShowsModule
         [InlineData(ExtendedInfo, Page, Limit, $"{GetMostAnticipatedShowsUri}?extended=full&genres=fantasy,drama&years=2011&page=2&limit=4")]
         public async Task TestGetMostAnticipatedShowsWithFilter(TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\mostanticipatedshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/mostanticipatedshows_minimal.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ListItemCount);
 
@@ -60,7 +60,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetMostAnticipatedShowsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\mostanticipatedshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/mostanticipatedshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostAnticipatedShowsUri}?page=2&limit={Limit}", responseContent, 2, 5, Limit, ListItemCount);
 
@@ -82,7 +82,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetMostAnticipatedShowsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\mostanticipatedshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/mostanticipatedshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostAnticipatedShowsUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ListItemCount);
 
@@ -104,7 +104,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetMostAnticipatedShowsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\mostanticipatedshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/mostanticipatedshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostAnticipatedShowsUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ListItemCount);
 
@@ -126,7 +126,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetMostAnticipatedShowsPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\mostanticipatedshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/mostanticipatedshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostAnticipatedShowsUri}?page=1&limit={Limit}", responseContent, 1, 1, Limit, ListItemCount);
 
@@ -148,7 +148,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetMostAnticipatedShowsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\mostanticipatedshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/mostanticipatedshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostAnticipatedShowsUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ListItemCount);
 
@@ -186,7 +186,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetMostAnticipatedShowsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\mostanticipatedshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/mostanticipatedshows_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostAnticipatedShowsUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ListItemCount);
 

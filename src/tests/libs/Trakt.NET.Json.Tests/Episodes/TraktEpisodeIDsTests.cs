@@ -126,7 +126,7 @@ namespace TraktNET.Json.Episodes
         [Fact]
         public async Task TestTraktEpisodeIDsFromJson()
         {
-            TraktEpisodeIDs? episodeIDs = await TestUtility.DeserializeJsonAsync<TraktEpisodeIDs>("Episodes\\episodeIDs.json");
+            TraktEpisodeIDs? episodeIDs = await TestUtility.DeserializeJsonAsync<TraktEpisodeIDs>("Episodes/episodeids.json");
 
             episodeIDs.ShouldNotBeNull();
 

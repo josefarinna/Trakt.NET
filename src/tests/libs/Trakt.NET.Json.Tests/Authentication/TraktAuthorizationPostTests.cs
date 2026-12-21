@@ -182,7 +182,7 @@ namespace TraktNET.Json.Authentication
                 RedirectUri = TestConstants.RedirectURI
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication\\authorizationpost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication/authorizationpost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
@@ -195,7 +195,7 @@ namespace TraktNET.Json.Authentication
                 ClientID = TestConstants.ClientID
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication\\authorizationpost_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication/authorizationpost_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 

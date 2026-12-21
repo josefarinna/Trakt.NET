@@ -83,7 +83,7 @@ namespace TraktNET.Json.Authentication
                 ClientSecret = TestConstants.ClientSecret
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication\\authorizationrevokepost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication/authorizationrevokepost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
@@ -96,7 +96,7 @@ namespace TraktNET.Json.Authentication
                 ClientID = TestConstants.ClientID
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication\\authorizationrevokepost_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication/authorizationrevokepost_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 

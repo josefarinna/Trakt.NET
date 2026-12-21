@@ -19,7 +19,7 @@
         [Fact]
         public async Task TestNoteFromJson()
         {
-            TraktNote? note = await TestUtility.DeserializeJsonAsync<TraktNote>("Notes\\note.json");
+            TraktNote? note = await TestUtility.DeserializeJsonAsync<TraktNote>("Notes/note.json");
 
             note.ShouldNotBeNull();
             note.ID.ShouldBe(49U);

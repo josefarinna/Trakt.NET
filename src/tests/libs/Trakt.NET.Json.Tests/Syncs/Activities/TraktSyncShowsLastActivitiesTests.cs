@@ -19,7 +19,7 @@
         [Fact]
         public async Task TestTraktSyncShowsLastActivitiesFromJson()
         {
-            TraktSyncShowsLastActivities? showsLastActivities = await TestUtility.DeserializeJsonAsync<TraktSyncShowsLastActivities>("Syncs\\Activities\\syncshowslastactivities.json");
+            TraktSyncShowsLastActivities? showsLastActivities = await TestUtility.DeserializeJsonAsync<TraktSyncShowsLastActivities>("Syncs/Activities/syncshowslastactivities.json");
 
             showsLastActivities.ShouldNotBeNull();
             showsLastActivities.RatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2022-06-25T23:46:52.000Z"));

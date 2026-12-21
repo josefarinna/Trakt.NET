@@ -10,7 +10,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetCommentReactionSummary()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentreactionsummary.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentreactionsummary.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetCommentReactionSummaryUri, responseContent);
             TraktResponse<TraktCommentReactionSummary> response = await client.Comments.GetCommentReactionSummaryAsync(CommentID, TestContext.Current.CancellationToken);
@@ -31,7 +31,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetCommentReactionSummaryThrowsArgumentException()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentreactionsummary.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentreactionsummary.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetCommentReactionSummaryUri, responseContent);
 

@@ -16,7 +16,7 @@ namespace TraktNET.CommentsModule
         [InlineData(Spoiler, true, """{"comment":"one two three four five reply","spoiler":true,"gif":{"url":"https://static.klipy.com/test.gif","slug":"test-gif"}}""")]
         public async Task TestPostCommentReply(bool? containsSpoiler, bool withGif, string requestContent)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentpostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentpostresponse.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(PostCommentReplyUri);
             ModuleTestUtility.AddMockExpectationResponse(client, PostCommentReplyUri, requestContent, responseContent);
@@ -61,7 +61,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestPostCommentReplyWithPostModel()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentpostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentpostresponse.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(PostCommentReplyUri);
             ModuleTestUtility.AddMockExpectationResponse(client, PostCommentReplyUri, """{"comment":"one two three four five reply","spoiler":true,"gif":{"url":"https://static.klipy.com/test.gif","slug":"test-gif"}}""", responseContent);

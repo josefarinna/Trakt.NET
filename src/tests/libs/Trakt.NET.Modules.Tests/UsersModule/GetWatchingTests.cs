@@ -13,7 +13,7 @@ namespace TraktNET.UsersModule
         [InlineData(ExtendedInfo, $"{GetWatchingUri}?extended=full")]
         public async Task TestGetWatching(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watchingitem_movie.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watchingitem_movie.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -43,7 +43,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchingWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watchingitem_movie.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watchingitem_movie.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetWatchingUri, responseContent);
             client.IgnoreOAuthIfOptional = false;
@@ -76,7 +76,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchingWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watchingitem_movie.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watchingitem_movie.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient("users/me/watching", responseContent);
             TraktResponse<TraktUserWatchingItem> response = await client.Users.GetWatchingAsync("me", cancellationToken: TestContext.Current.CancellationToken);

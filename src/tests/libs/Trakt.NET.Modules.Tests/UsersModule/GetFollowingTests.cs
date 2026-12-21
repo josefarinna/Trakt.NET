@@ -13,7 +13,7 @@ namespace TraktNET.UsersModule
         [InlineData(ExtendedInfo, $"{GetFollowingUri}?extended=full")]
         public async Task TestGetFollowing(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\follower.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/follower.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -29,7 +29,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetFollowingWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\follower.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/follower.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetFollowingUri, responseContent);
             client.IgnoreOAuthIfOptional = false;
@@ -46,7 +46,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetFollowingWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\follower.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/follower.json");
             
             TraktClient client = ModuleTestUtility.GetOAuthClient("users/me/following", responseContent);
             

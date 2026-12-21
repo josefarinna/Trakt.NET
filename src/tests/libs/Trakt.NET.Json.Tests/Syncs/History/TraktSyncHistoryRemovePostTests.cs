@@ -77,7 +77,7 @@ namespace TraktNET.Json.Syncs
                 HistoryIDs = [1UL, 13UL]
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\History\\synchistoryremovepost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs/History/synchistoryremovepost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
@@ -89,7 +89,7 @@ namespace TraktNET.Json.Syncs
                 HistoryIDs = [1UL, 13UL]
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\History\\synchistoryremovepost_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs/History/synchistoryremovepost_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }

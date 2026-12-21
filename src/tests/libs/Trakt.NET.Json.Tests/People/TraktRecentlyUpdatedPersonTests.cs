@@ -114,7 +114,7 @@ namespace TraktNET.Json.People
         [Fact]
         public async Task TestTraktRecentlyUpdatedPersonFromJson()
         {
-            var recentlyUpdatedPerson = await TestUtility.DeserializeJsonAsync<TraktRecentlyUpdatedPerson>("People\\personrecentlyupdated.json");
+            var recentlyUpdatedPerson = await TestUtility.DeserializeJsonAsync<TraktRecentlyUpdatedPerson>("People/personrecentlyupdated.json");
 
             recentlyUpdatedPerson.ShouldNotBeNull();
             recentlyUpdatedPerson.RecentlyUpdatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2022-11-03T18:58:09.000Z"));

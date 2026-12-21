@@ -12,7 +12,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonJustwatchLinksWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow\\justwatch_links.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow/justwatch_links.json");
             TraktClient client = ModuleTestUtility.GetClient(SeasonJustwatchLinksUri, responseContent);
 
             TraktResponse<Dictionary<string, string>> response =
@@ -29,7 +29,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonJustwatchLinksWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow\\justwatch_links.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow/justwatch_links.json");
             TraktClient client = ModuleTestUtility.GetClient(SeasonJustwatchLinksUriWithSlug, responseContent);
 
             TraktResponse<Dictionary<string, string>> response =
@@ -44,7 +44,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonJustwatchLinksWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow\\justwatch_links.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow/justwatch_links.json");
             TraktClient client = ModuleTestUtility.GetClient(SeasonJustwatchLinksUriWithSlug, responseContent);
 
             TraktResponse<Dictionary<string, string>> response =

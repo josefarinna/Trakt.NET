@@ -36,7 +36,7 @@ namespace TraktNET.Json.Seasons
         [Fact]
         public async Task TestTraktSeasonFromJsonMinimal()
         {
-            TraktSeasonMinimal? season = await TestUtility.DeserializeJsonAsync<TraktSeasonMinimal>("Seasons\\season_minimal.json");
+            TraktSeasonMinimal? season = await TestUtility.DeserializeJsonAsync<TraktSeasonMinimal>("Seasons/season_minimal.json");
 
             season.ShouldNotBeNull();
 
@@ -53,7 +53,7 @@ namespace TraktNET.Json.Seasons
         [Fact]
         public async Task TestTraktSeasonFromJsonMinimalWithImages()
         {
-            TraktSeasonMinimal? season = await TestUtility.DeserializeJsonAsync<TraktSeasonMinimal>("Seasons\\season_minimal_images.json");
+            TraktSeasonMinimal? season = await TestUtility.DeserializeJsonAsync<TraktSeasonMinimal>("Seasons/season_minimal_images.json");
 
             season.ShouldNotBeNull();
 
@@ -80,7 +80,7 @@ namespace TraktNET.Json.Seasons
         [Fact]
         public async Task TestTraktSeasonFromJsonFull()
         {
-            TraktSeason? season = await TestUtility.DeserializeJsonAsync<TraktSeason>("Seasons\\season_full.json");
+            TraktSeason? season = await TestUtility.DeserializeJsonAsync<TraktSeason>("Seasons/season_full.json");
 
             season.ShouldNotBeNull();
 
@@ -111,7 +111,7 @@ namespace TraktNET.Json.Seasons
         [Fact]
         public async Task TestTraktSeasonFromJsonFullWithImages()
         {
-            TraktSeason? season = await TestUtility.DeserializeJsonAsync<TraktSeason>("Seasons\\season_full_images.json");
+            TraktSeason? season = await TestUtility.DeserializeJsonAsync<TraktSeason>("Seasons/season_full_images.json");
 
             season.ShouldNotBeNull();
 
@@ -152,7 +152,7 @@ namespace TraktNET.Json.Seasons
         [Fact]
         public async Task TestTraktSeasonFromJsonFullWithEpisodes()
         {
-            TraktSeason? season = await TestUtility.DeserializeJsonAsync<TraktSeason>("Seasons\\season_full_episodes.json");
+            TraktSeason? season = await TestUtility.DeserializeJsonAsync<TraktSeason>("Seasons/season_full_episodes.json");
 
             season.ShouldNotBeNull();
 
@@ -286,7 +286,7 @@ namespace TraktNET.Json.Seasons
         [Fact]
         public async Task TestTraktSeasonFromJsonFullWithEpisodesAndImages()
         {
-            TraktSeason? season = await TestUtility.DeserializeJsonAsync<TraktSeason>("Seasons\\season_full_episodes_images.json");
+            TraktSeason? season = await TestUtility.DeserializeJsonAsync<TraktSeason>("Seasons/season_full_episodes_images.json");
 
             season.ShouldNotBeNull();
 

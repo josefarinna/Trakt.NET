@@ -8,8 +8,8 @@ namespace TraktNET.CalendarsModule
         private const string GetHotNewShowsUri = "calendars/releases/hot/new";
 
         [Theory]
-        [InlineData("2011-04-18T00:00:00.000Z", 7U, null, "calendars/releases/hot/new/2011-04-18/7", "Calendars\\calendarshows.json")]
-        [InlineData("2011-04-18T00:00:00.000Z", 7U, TraktExtendedInfo.Full, "calendars/releases/hot/new/2011-04-18/7?extended=full", "Calendars\\calendarshows.json")]
+        [InlineData("2011-04-18T00:00:00.000Z", 7U, null, "calendars/releases/hot/new/2011-04-18/7", "Calendars/calendarshows.json")]
+        [InlineData("2011-04-18T00:00:00.000Z", 7U, TraktExtendedInfo.Full, "calendars/releases/hot/new/2011-04-18/7?extended=full", "Calendars/calendarshows.json")]
         public async Task TestGetHotNewShows(string startDate, uint days, TraktExtendedInfo? extendedInfo, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -40,7 +40,7 @@ namespace TraktNET.CalendarsModule
         [Fact]
         public async Task TestGetHotNewShowsWithFilter()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Calendars\\calendarshows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Calendars/calendarshows.json");
             DateTime date = TestUtility.ParseUTCDateTime("2011-04-18T00:00:00.000Z");
 
             string requestUri = $"{GetHotNewShowsUri}/2011-04-18/7?query=game of thrones";

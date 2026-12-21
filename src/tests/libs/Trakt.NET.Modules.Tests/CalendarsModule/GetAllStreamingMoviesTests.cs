@@ -8,8 +8,8 @@ namespace TraktNET.CalendarsModule
         private const string GetAllStreamingMoviesUri = "calendars/all/streaming";
 
         [Theory]
-        [InlineData("2012-05-04T00:00:00.000Z", 7U, null, "calendars/all/streaming/2012-05-04/7", "Calendars\\calendarmovies_minimal.json")]
-        [InlineData("2012-05-04T00:00:00.000Z", 7U, TraktExtendedInfo.Full, "calendars/all/streaming/2012-05-04/7?extended=full", "Calendars\\calendarmovies.json")]
+        [InlineData("2012-05-04T00:00:00.000Z", 7U, null, "calendars/all/streaming/2012-05-04/7", "Calendars/calendarmovies_minimal.json")]
+        [InlineData("2012-05-04T00:00:00.000Z", 7U, TraktExtendedInfo.Full, "calendars/all/streaming/2012-05-04/7?extended=full", "Calendars/calendarmovies.json")]
         public async Task TestGetAllStreamingMovies(string startDate, uint days, TraktExtendedInfo? extendedInfo, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -45,7 +45,7 @@ namespace TraktNET.CalendarsModule
         [Fact]
         public async Task TestGetAllStreamingMoviesWithFilter()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Calendars\\calendarmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Calendars/calendarmovies_minimal.json");
             DateTime date = TestUtility.ParseUTCDateTime("2011-04-18T00:00:00.000Z");
 
             var filter = new TraktFilter

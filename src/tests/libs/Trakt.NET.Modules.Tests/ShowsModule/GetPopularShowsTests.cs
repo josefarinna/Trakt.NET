@@ -18,7 +18,7 @@ namespace TraktNET.ShowsModule
         [InlineData(ExtendedInfo, Page, Limit, $"{GetPopularShowsUri}?extended=full&page=2&limit=4")]
         public async Task TestGetPopularShows(TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showrelatedshows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showrelatedshows.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ListItemCount);
 
@@ -40,7 +40,7 @@ namespace TraktNET.ShowsModule
         [InlineData(ExtendedInfo, Page, Limit, $"{GetPopularShowsUri}?extended=full&genres=fantasy,drama&years=2011&page=2&limit=4")]
         public async Task TestGetPopularShowsWithFilter(TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showrelatedshows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showrelatedshows.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ListItemCount);
 
@@ -60,7 +60,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetPopularShowsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showrelatedshows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showrelatedshows.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularShowsUri}?page=2&limit={Limit}", responseContent, 2, 5, Limit, ListItemCount);
 
@@ -82,7 +82,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetPopularShowsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showrelatedshows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showrelatedshows.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularShowsUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ListItemCount);
 
@@ -104,7 +104,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetPopularShowsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showrelatedshows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showrelatedshows.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularShowsUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ListItemCount);
 
@@ -126,7 +126,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetPopularShowsPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showrelatedshows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showrelatedshows.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularShowsUri}?page=1&limit={Limit}", responseContent, 1, 1, Limit, ListItemCount);
 
@@ -148,7 +148,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetPopularShowsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showrelatedshows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showrelatedshows.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularShowsUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ListItemCount);
 
@@ -186,7 +186,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetPopularShowsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showrelatedshows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showrelatedshows.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularShowsUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ListItemCount);
 

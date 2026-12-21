@@ -11,7 +11,7 @@ namespace TraktNET.YounifyModule
         [Fact]
         public async Task TestConnect()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Younify\\connect.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Younify/connect.json");
             TraktClient client = ModuleTestUtility.GetOAuthClient(ConnectUri);
             ModuleTestUtility.AddMockExpectationResponse(client, ConnectUri, """{"service_id":"netflix","return_url":"https://trakt.tv/return"}""", responseContent);
 

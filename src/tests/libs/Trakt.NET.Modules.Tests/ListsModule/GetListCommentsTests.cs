@@ -23,7 +23,7 @@ namespace TraktNET.ListsModule
         [InlineData(CommentSortOrder, ExtendedInfo, Page, ListCommentsLimit, $"{GetListCommentsUri}/likes?extended=full&page=2&limit=4")]
         public async Task TestGetListCommentsWithID(TraktCommentSortOrder? commentSortOrder, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ListCommentsItemCount);
 
@@ -43,7 +43,7 @@ namespace TraktNET.ListsModule
         [Fact]
         public async Task TestGetListCommentsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"lists/{ListSlug}/comments", responseContent, 1, 1, 10, ListCommentsItemCount);
 
@@ -69,7 +69,7 @@ namespace TraktNET.ListsModule
                 Slug = ListSlug
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"lists/{ListSlug}/comments", responseContent, 1, 1, 10, ListCommentsItemCount);
 
@@ -98,7 +98,7 @@ namespace TraktNET.ListsModule
                 }
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"lists/{ListSlug}/comments", responseContent, 1, 1, 10, ListCommentsItemCount);
 
@@ -118,7 +118,7 @@ namespace TraktNET.ListsModule
         [Fact]
         public async Task TestGetListCommentsWithIDPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetListCommentsUri}/{CommentSortOrder.ToURI()}?page=2&limit={ListCommentsLimit}",
@@ -143,7 +143,7 @@ namespace TraktNET.ListsModule
         [Fact]
         public async Task TestGetListCommentsWithIDPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetListCommentsUri}/{CommentSortOrder.ToURI()}?page=2&limit={ListCommentsLimit}",
@@ -168,7 +168,7 @@ namespace TraktNET.ListsModule
         [Fact]
         public async Task TestGetListCommentsWithIDPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetListCommentsUri}/{CommentSortOrder.ToURI()}?page=1&limit={ListCommentsLimit}",
@@ -193,7 +193,7 @@ namespace TraktNET.ListsModule
         [Fact]
         public async Task TestGetListCommentsWithIDPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetListCommentsUri}/{CommentSortOrder.ToURI()}?page=1&limit={ListCommentsLimit}",
@@ -218,7 +218,7 @@ namespace TraktNET.ListsModule
         [Fact]
         public async Task TestGetListCommentsWithIDPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetListCommentsUri}/{CommentSortOrder.ToURI()}?page=2&limit={ListCommentsLimit}",
@@ -261,7 +261,7 @@ namespace TraktNET.ListsModule
         [Fact]
         public async Task TestGetListCommentsWithIDPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetListCommentsUri}/{CommentSortOrder.ToURI()}?page=1&limit={ListCommentsLimit}",
@@ -305,7 +305,7 @@ namespace TraktNET.ListsModule
         [InlineData(HttpStatusCode.NotFound, typeof(TraktApiListNotFoundException))]
         public async Task TestGetListCommentsWithIDThrowsApiException(HttpStatusCode statusCode, Type exceptionType)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetListCommentsUri, statusCode);
 
@@ -316,7 +316,7 @@ namespace TraktNET.ListsModule
         [Fact]
         public async Task TestGetListCommentsWithIDsThrowsArgumentException()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetListCommentsUri, HttpStatusCode.OK);
 

@@ -15,7 +15,7 @@
         [Fact]
         public async Task TestTraktUserPersonalListItemsPostResponseFromJson()
         {
-            TraktUserPersonalListItemsPostResponse? personalListItemsPostResponse = await TestUtility.DeserializeJsonAsync<TraktUserPersonalListItemsPostResponse>("Users\\userpersonallistimtespostresponse.json");
+            TraktUserPersonalListItemsPostResponse? personalListItemsPostResponse = await TestUtility.DeserializeJsonAsync<TraktUserPersonalListItemsPostResponse>("Users/userpersonallistimtespostresponse.json");
 
             personalListItemsPostResponse.ShouldNotBeNull();
 

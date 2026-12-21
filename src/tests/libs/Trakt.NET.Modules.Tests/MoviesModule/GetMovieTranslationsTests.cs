@@ -10,9 +10,9 @@ namespace TraktNET.MoviesModule
         private const string GetMovieTranslationsUriWithSlug = GetMovieTranslationsUriPrefix + "/" + TestConstants.Movies.MovieSlug + "/" + GetMovieTranslationsUriSuffix;
 
         [Theory]
-        [InlineData(null, GetMovieTranslationsUri, "Movies\\movietranslations.json")]
-        [InlineData("", GetMovieTranslationsUri, "Movies\\movietranslations.json")]
-        [InlineData("en", $"{GetMovieTranslationsUri}?language=en", "Movies\\movietranslations.json")]
+        [InlineData(null, GetMovieTranslationsUri, "Movies/movietranslations.json")]
+        [InlineData("", GetMovieTranslationsUri, "Movies/movietranslations.json")]
+        [InlineData("en", $"{GetMovieTranslationsUri}?language=en", "Movies/movietranslations.json")]
         public async Task TestGetMovieTranslationsWithID(string? language, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -43,7 +43,7 @@ namespace TraktNET.MoviesModule
         }
 
         [Theory]
-        [InlineData(null, GetMovieTranslationsUriWithSlug, "Movies\\movietranslations.json")]
+        [InlineData(null, GetMovieTranslationsUriWithSlug, "Movies/movietranslations.json")]
         public async Task TestGetMovieTranslationsWithSlug(string? language, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -74,7 +74,7 @@ namespace TraktNET.MoviesModule
         }
 
         [Theory]
-        [InlineData(null, GetMovieTranslationsUriWithSlug, "Movies\\movietranslations.json")]
+        [InlineData(null, GetMovieTranslationsUriWithSlug, "Movies/movietranslations.json")]
         public async Task TestGetMovieTranslationsWithIDs(string? language, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -117,7 +117,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieTranslationsWithIDsThrowsArgumentException()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\movietranslations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/movietranslations.json");
             TraktClient client = ModuleTestUtility.GetClient(GetMovieTranslationsUriWithSlug, responseContent);
 
 #pragma warning disable CS8625 // Cannot convert null literal to non-nullable reference type.

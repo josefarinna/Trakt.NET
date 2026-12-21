@@ -13,7 +13,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/list.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetPersonalListUri, responseContent);
             
@@ -47,7 +47,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/list.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"users/{Username}/lists/{ListSlug}", responseContent);
             
@@ -62,7 +62,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/list.json");
             
             var listIDs = new TraktListIDs
             {
@@ -83,7 +83,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/list.json");
             
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetPersonalListUri, responseContent);
             client.IgnoreOAuthIfOptional = false;
@@ -118,7 +118,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/list.json");
             
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/me/lists/{ListID}", responseContent);
             

@@ -18,7 +18,7 @@ namespace TraktNET.PeopleModule
         [InlineData(TraktExtendedInfo.Full, 2U, 20U, $"{BaseUri}?extended=full&page=2&limit=20")]
         public async Task TestGetPersonShowEpisodeCreditsWithID(TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string expectedUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\personshowepisodecredits.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/personshowepisodecredits.json");
 
             TraktClient client = ModuleTestUtility.GetClient(expectedUri, responseContent, page ?? 1U, 3U, limit ?? 10U, 25U);
             TraktPagedResponse<TraktPersonShowEpisodeCredit> response = await client.People.GetPersonShowEpisodeCreditsAsync(
@@ -58,7 +58,7 @@ namespace TraktNET.PeopleModule
         [Fact]
         public async Task TestGetPersonShowEpisodeCreditsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\personshowepisodecredits.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/personshowepisodecredits.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"people/{PersonSlug}/shows/{ShowSlug}/episodes", responseContent, 1U, 1U, 10U, 2U);
             TraktPagedResponse<TraktPersonShowEpisodeCredit> response = await client.People.GetPersonShowEpisodeCreditsAsync(
@@ -77,7 +77,7 @@ namespace TraktNET.PeopleModule
             var personIDs = new TraktPersonIDs { Trakt = PersonID, Slug = PersonSlug };
             var showIDs = new TraktShowIDs { Trakt = ShowID, Slug = ShowSlug };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\personshowepisodecredits.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/personshowepisodecredits.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"people/{PersonSlug}/shows/{ShowSlug}/episodes", responseContent, 1U, 1U, 10U, 2U);
             TraktPagedResponse<TraktPersonShowEpisodeCredit> response = await client.People.GetPersonShowEpisodeCreditsAsync(
@@ -96,7 +96,7 @@ namespace TraktNET.PeopleModule
             var person = new TraktPerson { IDs = new TraktPersonIDs { Trakt = PersonID, Slug = PersonSlug } };
             var show = new TraktShow { IDs = new TraktShowIDs { Trakt = ShowID, Slug = ShowSlug } };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\personshowepisodecredits.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/personshowepisodecredits.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"people/{PersonSlug}/shows/{ShowSlug}/episodes", responseContent, 1U, 1U, 10U, 2U);
             TraktPagedResponse<TraktPersonShowEpisodeCredit> response = await client.People.GetPersonShowEpisodeCreditsAsync(
@@ -112,7 +112,7 @@ namespace TraktNET.PeopleModule
         [Fact]
         public async Task TestGetPersonShowEpisodeCreditsWithIDPagingPreviousAndNext()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\personshowepisodecredits.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/personshowepisodecredits.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{BaseUri}?page=2&limit=10", responseContent, 2U, 3U, 10U, 25U);
 

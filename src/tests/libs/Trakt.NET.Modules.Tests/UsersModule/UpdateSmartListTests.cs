@@ -20,7 +20,7 @@ namespace TraktNET.UsersModule
                 MediaType = TraktSmartListMediaType.Movies
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateSmartListUri);
             ModuleTestUtility.AddMockExpectationResponse(client, UpdateSmartListUri, """{"name":"updated smart list","source":"popular","media_type":"movies"}""", responseContent);
@@ -43,7 +43,7 @@ namespace TraktNET.UsersModule
                 MediaType = TraktSmartListMediaType.Movies
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/smart-lists/{ListSlug}", responseContent);
 
@@ -65,7 +65,7 @@ namespace TraktNET.UsersModule
                 MediaType = TraktSmartListMediaType.Movies
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist.json");
 
             var smartList = new TraktSmartList
             {

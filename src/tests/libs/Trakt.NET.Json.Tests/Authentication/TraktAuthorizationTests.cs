@@ -32,7 +32,7 @@
         [Fact]
         public async Task TestTraktAuthorizationFromJson()
         {
-            TraktAuthorization? authorization = await TestUtility.DeserializeJsonAsync<TraktAuthorization>("Authentication\\authorization.json");
+            TraktAuthorization? authorization = await TestUtility.DeserializeJsonAsync<TraktAuthorization>("Authentication/authorization.json");
 
             authorization.ShouldNotBeNull();
 

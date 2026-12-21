@@ -9,7 +9,7 @@ namespace TraktNET.CertificationsModule
         [Fact]
         public async Task TestGetShowCertifications()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Certifications\\certifications.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Certifications/certifications.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowCertificationsUri, responseContent);
 
             TraktResponse<TraktCertifications> response = await client.Certifications.GetShowCertificationsAsync(TestContext.Current.CancellationToken);

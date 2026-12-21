@@ -86,7 +86,7 @@ namespace TraktNET.Json.Notes
                 List = new TraktList { IDs = new TraktListIDs { Trakt = 6U } }
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Notes\\notepost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Notes/notepost_request.json");
             TestUtility.SerializeObject(notePost).ShouldBe(expectedJson);
         }
 
@@ -99,7 +99,7 @@ namespace TraktNET.Json.Notes
                 Movie = new TraktMovie { IDs = new TraktMovieIDs { Trakt = 1U } }
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Notes\\notepost_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Notes/notepost_request_minimal.json");
             TestUtility.SerializeObject(notePost).ShouldBe(expectedJson);
         }
     }

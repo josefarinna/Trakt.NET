@@ -14,7 +14,7 @@ namespace TraktNET.ListsModule
         [InlineData(ExtendedInfo, "lists/1248149?extended=full")]
         public async Task TestGetListWithID(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\list.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/list.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -55,7 +55,7 @@ namespace TraktNET.ListsModule
         [Fact]
         public async Task TestGetListWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\list.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/list.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"lists/{ListSlug}", responseContent);
             
@@ -76,7 +76,7 @@ namespace TraktNET.ListsModule
                 Slug = ListSlug
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\list.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/list.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"lists/{ListSlug}", responseContent);
             

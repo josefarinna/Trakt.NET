@@ -13,7 +13,7 @@
         [Fact]
         public async Task TestTraktCheckinErrorResponseFromJson()
         {
-            TraktCheckinErrorResponse? checkinErrorResponse = await TestUtility.DeserializeJsonAsync<TraktCheckinErrorResponse>("Checkin\\errorresponse.json");
+            TraktCheckinErrorResponse? checkinErrorResponse = await TestUtility.DeserializeJsonAsync<TraktCheckinErrorResponse>("Checkin/errorresponse.json");
 
             checkinErrorResponse.ShouldNotBeNull();
 

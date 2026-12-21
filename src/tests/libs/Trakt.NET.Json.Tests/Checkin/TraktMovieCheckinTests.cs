@@ -17,7 +17,7 @@
         [Fact]
         public async Task TestTraktMovieCheckinFromJson()
         {
-            TraktMovieCheckin? movieCheckin = await TestUtility.DeserializeJsonAsync<TraktMovieCheckin>("Checkin\\checkinmovie.json");
+            TraktMovieCheckin? movieCheckin = await TestUtility.DeserializeJsonAsync<TraktMovieCheckin>("Checkin/checkinmovie.json");
 
             movieCheckin.ShouldNotBeNull();
 
@@ -58,7 +58,7 @@
                 Message = "Guardians of the Galaxy FTW!"
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Checkin\\checkinmovie.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Checkin/checkinmovie.json");
             TestUtility.SerializeObject(movieCheckin).ShouldBe(expectedJson);
         }
 
@@ -70,7 +70,7 @@
                 Movie = new TraktMovie { IDs = new TraktMovieIDs { Trakt = 28U } }
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Checkin\\checkinmovie_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Checkin/checkinmovie_request_minimal.json");
             TestUtility.SerializeObject(movieCheckin).ShouldBe(expectedJson);
         }
     }

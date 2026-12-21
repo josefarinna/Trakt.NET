@@ -33,7 +33,7 @@
         [Fact]
         public async Task TestTraktWatchedMovieFromMinimalJson()
         {
-            TraktWatchedMovie? watchedMovie = await TestUtility.DeserializeJsonAsync<TraktWatchedMovie>("Watched\\watchedmovie_minimal.json");
+            TraktWatchedMovie? watchedMovie = await TestUtility.DeserializeJsonAsync<TraktWatchedMovie>("Watched/watchedmovie_minimal.json");
 
             watchedMovie.ShouldNotBeNull();
             watchedMovie.Plays.ShouldBe(10U);
@@ -89,7 +89,7 @@
         [Fact]
         public async Task TestTraktWatchedMovieFromFullJson()
         {
-            TraktWatchedMovie? watchedMovie = await TestUtility.DeserializeJsonAsync<TraktWatchedMovie>("Watched\\watchedmovie.json");
+            TraktWatchedMovie? watchedMovie = await TestUtility.DeserializeJsonAsync<TraktWatchedMovie>("Watched/watchedmovie.json");
 
             watchedMovie.ShouldNotBeNull();
             watchedMovie.Plays.ShouldBe(10U);

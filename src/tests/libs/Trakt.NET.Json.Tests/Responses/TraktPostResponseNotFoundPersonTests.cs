@@ -13,7 +13,7 @@
         [Fact]
         public async Task TestTraktPostResponseNotFoundPersonFromJson()
         {
-            TraktPostResponseNotFoundPerson? postResponseNotFoundPerson = await TestUtility.DeserializeJsonAsync<TraktPostResponseNotFoundPerson>("Responses\\traktpostresponsenotfoundperson.json");
+            TraktPostResponseNotFoundPerson? postResponseNotFoundPerson = await TestUtility.DeserializeJsonAsync<TraktPostResponseNotFoundPerson>("Responses/traktpostresponsenotfoundperson.json");
 
             postResponseNotFoundPerson.ShouldNotBeNull();
             postResponseNotFoundPerson.IDs.ShouldNotBeNull();

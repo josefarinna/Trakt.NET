@@ -15,7 +15,7 @@
         [Fact]
         public async Task TestTraktListItemsReorderPostResponseFromJson()
         {
-            TraktListItemsReorderPostResponse? listItemsReorderPostResponse = await TestUtility.DeserializeJsonAsync<TraktListItemsReorderPostResponse>("Lists\\listitemsreorderpostresponse.json");
+            TraktListItemsReorderPostResponse? listItemsReorderPostResponse = await TestUtility.DeserializeJsonAsync<TraktListItemsReorderPostResponse>("Lists/listitemsreorderpostresponse.json");
 
             listItemsReorderPostResponse.ShouldNotBeNull();
 

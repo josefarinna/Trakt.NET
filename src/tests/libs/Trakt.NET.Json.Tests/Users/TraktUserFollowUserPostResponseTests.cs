@@ -14,7 +14,7 @@
         [Fact]
         public async Task TestTraktUserFollowUserPostResponseFromJson()
         {
-            TraktUserFollowUserPostResponse? userFollowUserPostResponse = await TestUtility.DeserializeJsonAsync<TraktUserFollowUserPostResponse>("Users\\userfollowuserpostresponse.json");
+            TraktUserFollowUserPostResponse? userFollowUserPostResponse = await TestUtility.DeserializeJsonAsync<TraktUserFollowUserPostResponse>("Users/userfollowuserpostresponse.json");
 
             userFollowUserPostResponse.ShouldNotBeNull();
 

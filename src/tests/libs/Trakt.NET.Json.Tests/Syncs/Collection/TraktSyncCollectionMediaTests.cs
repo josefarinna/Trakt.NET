@@ -23,7 +23,7 @@ namespace TraktNET.Json.Syncs
         public async Task TestTraktSyncCollectionMediaMovieFromJson()
         {
             TraktSyncCollectionMedia? syncCollectionMedia =
-                await TestUtility.DeserializeJsonAsync<TraktSyncCollectionMedia>("Syncs\\Collection\\synccollectionmedia_movie.json");
+                await TestUtility.DeserializeJsonAsync<TraktSyncCollectionMedia>("Syncs/Collection/synccollectionmedia_movie.json");
 
             syncCollectionMedia.ShouldNotBeNull();
             syncCollectionMedia.Type.ShouldBe(TraktSyncItemType.Movie);
@@ -55,7 +55,7 @@ namespace TraktNET.Json.Syncs
         public async Task TestTraktSyncCollectionMediaShowFromJson()
         {
             TraktSyncCollectionMedia? syncCollectionMedia =
-                await TestUtility.DeserializeJsonAsync<TraktSyncCollectionMedia>("Syncs\\Collection\\synccollectionmedia_show.json");
+                await TestUtility.DeserializeJsonAsync<TraktSyncCollectionMedia>("Syncs/Collection/synccollectionmedia_show.json");
 
             syncCollectionMedia.ShouldNotBeNull();
             syncCollectionMedia.Type.ShouldBe(TraktSyncItemType.Show);
@@ -93,7 +93,7 @@ namespace TraktNET.Json.Syncs
         public async Task TestTraktSyncCollectionMediaEpisodeFromJson()
         {
             TraktSyncCollectionMedia? syncCollectionMedia =
-                await TestUtility.DeserializeJsonAsync<TraktSyncCollectionMedia>("Syncs\\Collection\\synccollectionmedia_episode.json");
+                await TestUtility.DeserializeJsonAsync<TraktSyncCollectionMedia>("Syncs/Collection/synccollectionmedia_episode.json");
 
             syncCollectionMedia.ShouldNotBeNull();
             syncCollectionMedia.Type.ShouldBe(TraktSyncItemType.Episode);
@@ -134,7 +134,7 @@ namespace TraktNET.Json.Syncs
         public async Task TestTraktSyncCollectionMediaListFromJson()
         {
             IReadOnlyList<TraktSyncCollectionMedia>? syncCollectionMediaList =
-                await TestUtility.DeserializeJsonListAsync<TraktSyncCollectionMedia>("Syncs\\Collection\\synccollectionmedia.json");
+                await TestUtility.DeserializeJsonListAsync<TraktSyncCollectionMedia>("Syncs/Collection/synccollectionmedia.json");
 
             syncCollectionMediaList.ShouldNotBeNull();
             syncCollectionMediaList.Count.ShouldBe(3);

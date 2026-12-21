@@ -10,7 +10,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListCollaborations()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\lists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/lists.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetListsCollaborationsUri, responseContent);
             
@@ -26,7 +26,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListCollaborationsWithOAuthEnfored()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\lists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/lists.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetListsCollaborationsUri, responseContent);
             client.IgnoreOAuthIfOptional = false;
@@ -43,7 +43,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListCollaborationsWithOAuthEnforedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\lists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/lists.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient("users/me/lists/collaborations", responseContent);
             

@@ -17,7 +17,7 @@
         [Fact]
         public async Task TestTraktSeasonWatchedProgressFromJson()
         {
-            TraktSeasonWatchedProgress? watchedProgress = await TestUtility.DeserializeJsonAsync<TraktSeasonWatchedProgress>("Seasons\\seasonwatchedprogress.json");
+            TraktSeasonWatchedProgress? watchedProgress = await TestUtility.DeserializeJsonAsync<TraktSeasonWatchedProgress>("Seasons/seasonwatchedprogress.json");
 
             watchedProgress.ShouldNotBeNull();
 

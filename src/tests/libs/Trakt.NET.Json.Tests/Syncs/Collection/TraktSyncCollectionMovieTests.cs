@@ -45,7 +45,7 @@ namespace TraktNET.Json.Syncs
         [Fact]
         public async Task TestTraktSyncCollectionMovieFromJsonMinimal()
         {
-            TraktSyncCollectionMovie? syncCollectionMovie = await TestUtility.DeserializeJsonAsync<TraktSyncCollectionMovie>("Syncs\\Collection\\synccollectionmovie_minimal.json");
+            TraktSyncCollectionMovie? syncCollectionMovie = await TestUtility.DeserializeJsonAsync<TraktSyncCollectionMovie>("Syncs/Collection/synccollectionmovie_minimal.json");
 
             syncCollectionMovie.ShouldNotBeNull();
             syncCollectionMovie.CollectedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-09-01T09:10:11.000Z"));
@@ -67,7 +67,7 @@ namespace TraktNET.Json.Syncs
         [Fact]
         public async Task TestTraktSyncCollectionMovieFromJson()
         {
-            TraktSyncCollectionMovie? syncCollectionMovie = await TestUtility.DeserializeJsonAsync<TraktSyncCollectionMovie>("Syncs\\Collection\\synccollectionmovie.json");
+            TraktSyncCollectionMovie? syncCollectionMovie = await TestUtility.DeserializeJsonAsync<TraktSyncCollectionMovie>("Syncs/Collection/synccollectionmovie.json");
 
             syncCollectionMovie.ShouldNotBeNull();
             syncCollectionMovie.CollectedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-09-01T09:10:11.0000000Z"));

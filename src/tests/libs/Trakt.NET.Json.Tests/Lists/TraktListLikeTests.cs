@@ -14,7 +14,7 @@
         [Fact]
         public async Task TestListLikeFromJson()
         {
-            TraktListLike? listLike = await TestUtility.DeserializeJsonAsync<TraktListLike>("Lists\\listlike.json");
+            TraktListLike? listLike = await TestUtility.DeserializeJsonAsync<TraktListLike>("Lists/listlike.json");
 
             listLike.ShouldNotBeNull();
             listLike.LikedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-09-01T09:10:11.000Z"));

@@ -15,7 +15,7 @@
         [Fact]
         public async Task TestTraktNetworkFromJson()
         {
-            TraktNetwork? network = await TestUtility.DeserializeJsonAsync<TraktNetwork>("Networks\\network.json");
+            TraktNetwork? network = await TestUtility.DeserializeJsonAsync<TraktNetwork>("Networks/network.json");
 
             network.ShouldNotBeNull();
             network.Name.ShouldBe("CBS");

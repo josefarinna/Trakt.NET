@@ -16,7 +16,7 @@ namespace TraktNET.Json.General
         [Fact]
         public async Task TestTraktSentimentsFromJson()
         {
-            TraktSentiments? sentiments = await TestUtility.DeserializeJsonAsync<TraktSentiments>("General\\sentiments.json");
+            TraktSentiments? sentiments = await TestUtility.DeserializeJsonAsync<TraktSentiments>("General/sentiments.json");
 
             sentiments.ShouldNotBeNull();
             sentiments.Good.ShouldNotBeNull();

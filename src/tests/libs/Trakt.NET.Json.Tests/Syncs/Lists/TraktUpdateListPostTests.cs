@@ -15,7 +15,7 @@ namespace TraktNET.Json.Syncs
         [Fact]
         public async Task TestTraktUpdateListPostFromJson()
         {
-            TraktUpdateListPost? updateListPost = await TestUtility.DeserializeJsonAsync<TraktUpdateListPost>("Syncs\\Lists\\updatelistpost.json");
+            TraktUpdateListPost? updateListPost = await TestUtility.DeserializeJsonAsync<TraktUpdateListPost>("Syncs/Lists/updatelistpost.json");
 
             updateListPost.ShouldNotBeNull();
             updateListPost.Description.ShouldBe("Updated description");
@@ -69,7 +69,7 @@ namespace TraktNET.Json.Syncs
                 SortHow = TraktSortHow.Descending
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Lists\\updatelistpost.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs/Lists/updatelistpost.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
@@ -81,7 +81,7 @@ namespace TraktNET.Json.Syncs
                 Description = "Updated description"
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Lists\\updatelistpost_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs/Lists/updatelistpost_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }

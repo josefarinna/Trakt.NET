@@ -14,7 +14,7 @@ namespace TraktNET.EpisodesModule
         [InlineData(ExtendedInfo, "shows/1390/seasons/1/episodes/1/people?extended=full")]
         public async Task TestGetEpisodePeopleWithID(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodepeople.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodepeople.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -49,7 +49,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodePeopleWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodepeople.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodepeople.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/people", responseContent);
 
@@ -64,7 +64,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodePeopleWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodepeople.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodepeople.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/people", responseContent);
 
@@ -84,7 +84,7 @@ namespace TraktNET.EpisodesModule
                 IDs = TestConstants.Shows.ShowIDs
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodepeople.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodepeople.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/people", responseContent);
 

@@ -26,7 +26,7 @@ namespace TraktNET.SyncModule
         [InlineData(TraktSyncItemType.Movie, TraktSortBy.Added, TraktSortHow.Descending, TraktExtendedInfo.Full, 3U, 10U, null, $"{GetWatchlistUri}/movies/added/desc?extended=full&page=3&limit=10")]
         public async Task TestGetWatchlist(TraktSyncItemType? watchlistItemType, TraktSortBy? sortBy, TraktSortHow? sortHow, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, TraktFilterHide? hide, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Watchlist\\syncwatchlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Watchlist/syncwatchlist.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent, page, 1, limit, ItemCount);
 
@@ -48,7 +48,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchlistPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Watchlist\\syncwatchlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Watchlist/syncwatchlist.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetWatchlistUri}?page=2&limit={Limit}", responseContent, 2, 5, Limit, ItemCount);
 
@@ -70,7 +70,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchlistPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Watchlist\\syncwatchlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Watchlist/syncwatchlist.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetWatchlistUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -92,7 +92,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchlistPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Watchlist\\syncwatchlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Watchlist/syncwatchlist.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetWatchlistUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 
@@ -114,7 +114,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchlistPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Watchlist\\syncwatchlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Watchlist/syncwatchlist.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetWatchlistUri}?page=1&limit={Limit}", responseContent, 1, 1, Limit, ItemCount);
 
@@ -136,7 +136,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchlistPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Watchlist\\syncwatchlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Watchlist/syncwatchlist.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetWatchlistUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -174,7 +174,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchlistPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Watchlist\\syncwatchlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Watchlist/syncwatchlist.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetWatchlistUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 
