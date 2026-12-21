@@ -150,6 +150,41 @@ namespace TraktNET.Responses
             bool result = TraktPagedResponse<string>.Create(HttpStatusCode.NotFound, ["item"], null, null, null);
             result.ShouldBeFalse();
         }
+
+        // A null response is false, e.g. a field not assigned yet, instead of throwing a NullReferenceException.
+        [Fact]
+        public void TestNullResponseImplicitBoolConversion()
+        {
+            TraktResponse? response = null;
+            TraktResponse<string>? responseWithContent = null;
+            TraktListResponse<string>? listResponse = null;
+            TraktPagedResponse<string>? pagedResponse = null;
+
+            bool result = response;
+            result.ShouldBeFalse();
+
+            result = responseWithContent;
+            result.ShouldBeFalse();
+
+            result = listResponse;
+            result.ShouldBeFalse();
+
+            result = pagedResponse;
+            result.ShouldBeFalse();
+        }
+
+        // Without pages there is no previous page to get, whatever the requested page.
+        [Fact]
+        public async Task TestTraktPagedResponseWithoutPages()
+        {
+            TraktPagedResponse<string> response = CreatePagedResponse(page: 2, pageCount: 0);
+
+            response.HasPreviousPage.ShouldBeFalse();
+            response.HasNextPage.ShouldBeFalse();
+
+            (await response.GetPreviousPageAsync(TestContext.Current.CancellationToken)).ShouldBeSameAs(response);
+        }
+
         [Fact]
         public void TestTraktPagedResponseHeaderProperties()
         {

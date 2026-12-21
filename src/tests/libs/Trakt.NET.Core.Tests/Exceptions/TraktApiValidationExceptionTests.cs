@@ -16,7 +16,7 @@ namespace TraktNET.Exceptions
 
             exception.ShouldNotBeNull();
             exception.StatusCode.ShouldBe(Constants.StatusCodes.ValidationError);
-            exception.ReasonPhrase.ShouldBe("Unprocessable Entity - validation errors");
+            exception.ReasonPhrase.ShouldBe(ExceptionsTestUtility.TestReasonPhrase);
             exception.HttpMethod.ShouldBe(HttpMethod.Get);
             exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
             exception.ResponseContent.ShouldBe(ExceptionsTestUtility.TestResponseContent);

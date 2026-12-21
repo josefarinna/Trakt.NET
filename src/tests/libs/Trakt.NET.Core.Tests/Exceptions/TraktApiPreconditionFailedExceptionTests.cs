@@ -16,7 +16,7 @@ namespace TraktNET.Exceptions
 
             exception.ShouldNotBeNull();
             exception.StatusCode.ShouldBe(Constants.StatusCodes.PreconditionFailed);
-            exception.ReasonPhrase.ShouldBe("Precondition Failed - use application/json content type");
+            exception.ReasonPhrase.ShouldBe(ExceptionsTestUtility.TestReasonPhrase);
             exception.HttpMethod.ShouldBe(HttpMethod.Get);
             exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
             exception.ResponseContent.ShouldBe(ExceptionsTestUtility.TestResponseContent);

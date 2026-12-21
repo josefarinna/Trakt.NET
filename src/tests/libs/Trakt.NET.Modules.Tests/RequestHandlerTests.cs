@@ -159,7 +159,10 @@ namespace TraktNET
             TraktApiNotFoundException exception = await act.ShouldThrowAsync<TraktApiNotFoundException>();
 
             exception.ShouldBeOfType<TraktApiNotFoundException>();
-            exception.ReasonPhrase.ShouldBe(expectedMessage);
+            exception.Message.ShouldBe($"Trakt API request failed. {expectedMessage}");
+
+            // The reason phrase is the one of the server, not the description of the error.
+            exception.ReasonPhrase.ShouldBe(reasonPhrase);
         }
 
         [Theory]

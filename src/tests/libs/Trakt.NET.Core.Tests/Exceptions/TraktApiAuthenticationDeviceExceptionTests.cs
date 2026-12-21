@@ -15,8 +15,9 @@ namespace TraktNET.Exceptions
             var exception = new TraktApiAuthenticationDeviceException("Not Found - invalid device code", parameters);
 
             exception.ShouldNotBeNull();
+            exception.ShouldBeAssignableTo<TraktApiAuthenticationException>();
             exception.StatusCode.ShouldBe(Constants.StatusCodes.NotFound);
-            exception.ReasonPhrase.ShouldBe("Not Found - invalid device code");
+            exception.ReasonPhrase.ShouldBe(ExceptionsTestUtility.TestReasonPhrase);
             exception.HttpMethod.ShouldBe(HttpMethod.Get);
             exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
             exception.ResponseContent.ShouldBe(ExceptionsTestUtility.TestResponseContent);
