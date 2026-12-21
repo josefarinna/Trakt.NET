@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http.Headers;
 
 #if !NETSTANDARD2_0
@@ -27,6 +28,26 @@ namespace TraktNET
             ConfigureHttpClient(httpClient, !baseAuthRequest ? context.BaseUri : context.BaseAuthorizationUri);
             return httpClient;
         }
+
+        // The handler decompresses the responses, which the Trakt API compresses when the request accepts it (the handler adds
+        // the Accept-Encoding header): the large ones (e.g. the collection, the history, the watched shows) are several times smaller.
+#if NET5_0_OR_GREATER
+        /// <summary>Creates the message handler of the HTTP clients, which decompresses the responses.</summary>
+        internal static SocketsHttpHandler CreateHandler()
+            // Recycle pooled connections periodically, so DNS changes are picked up by the long-lived shared handler.
+            => new()
+            {
+                PooledConnectionLifetime = TimeSpan.FromMinutes(2),
+                AutomaticDecompression = DecompressionMethods.All
+            };
+#else
+        /// <summary>Creates the message handler of the HTTP clients, which decompresses the responses.</summary>
+        internal static HttpClientHandler CreateHandler()
+            => new()
+            {
+                AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate
+            };
+#endif
     }
 
     /// <summary>
@@ -39,12 +60,7 @@ namespace TraktNET
     /// </summary>
     internal sealed class DefaultHttpClientProvider : HttpClientProvider
     {
-#if NET5_0_OR_GREATER
-        // Recycle pooled connections periodically, so DNS changes are picked up by the long-lived shared handler.
-        private static readonly SocketsHttpHandler s_sharedHandler = new() { PooledConnectionLifetime = TimeSpan.FromMinutes(2) };
-#else
-        private static readonly HttpClientHandler s_sharedHandler = new();
-#endif
+        private static readonly HttpMessageHandler s_sharedHandler = CreateHandler();
 
         private HttpClient? _httpClient;
         private HttpClient? _authorizationHttpClient;

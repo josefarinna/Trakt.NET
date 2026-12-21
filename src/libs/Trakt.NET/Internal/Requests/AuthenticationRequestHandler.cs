@@ -104,7 +104,11 @@ namespace TraktNET
             }
         }
 
-        private static async Task<RequestResponse> ExecutePollingRequestAsync(TraktContext context, RequestBase request,
+        private static Task<RequestResponse> ExecutePollingRequestAsync(TraktContext context, RequestBase request,
+            CancellationToken cancellationToken = default)
+            => DisposeRequestAfterAsync(request, SendPollingRequestAsync(context, request, cancellationToken));
+
+        private static async Task<RequestResponse> SendPollingRequestAsync(TraktContext context, RequestBase request,
             CancellationToken cancellationToken = default)
         {
             request.Validate();

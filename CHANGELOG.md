@@ -88,6 +88,10 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 - **User Agent (`TraktClient.UserAgent`)**
   - The user agent may contain spaces, as most user agents do (e.g. `MyApp/1.0 (Windows NT 10.0)`). It is validated with the parser of the `User-Agent` header, so an invalid value throws an `ArgumentException` when it is set, instead of a `FormatException` in the first request.
 
+- **HTTP Requests**
+  - The responses are compressed: the HTTP handler of the default provider and the primary handlers registered by `AddTraktClient` decompress them automatically (all methods on .NET 5 and later, gzip and deflate on .NET Standard), so the large responses (e.g. the collection, the history, the watched shows) are several times smaller.
+  - The request messages are disposed with their content after the request, unless a `TraktApiException` is thrown, which exposes the request as `RequestMessage`.
+
 - **Source Generation**
   - The hash code of the arrays cached by the incremental generators is computed from their values, instead of being the same for every array, and no longer throws for `null` values.
   - Required `bool` and `DateTime` request members are no longer validated against `null`, which a value type never is.
