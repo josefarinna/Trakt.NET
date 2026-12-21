@@ -219,7 +219,7 @@ namespace TraktNET
         [InlineData("client id", null, null)]
         [InlineData(TestConstants.ClientID, "", null)]
         [InlineData(TestConstants.ClientID, "client secret", null)]
-        [InlineData(TestConstants.ClientID, null, "Custom Agent")]
+        [InlineData(TestConstants.ClientID, null, "CustomAgent/1.0 (unclosed comment")]
         public void TestAddTraktClientThrowsArgumentException(string clientID, string? clientSecret, string? userAgent)
         {
             var services = new ServiceCollection();

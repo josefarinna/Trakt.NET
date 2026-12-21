@@ -1,3 +1,9 @@
+using System.Net;
+
+#if TRAKT_NET_4XX_FRAMEWORK_TARGET
+using System.Net.Http;
+#endif
+
 namespace TraktNET
 {
     public class TraktClientTests
@@ -84,6 +90,55 @@ namespace TraktNET
             var customHttpClientProvider = new DefaultHttpClientProvider();
             client.HttpClientProvider = customHttpClientProvider;
             client.HttpClientProvider.ShouldBe(customHttpClientProvider);
+        }
+
+        [Theory]
+        [InlineData("MyApp/1.0 (Windows NT 10.0; Win64; x64)")]
+        [InlineData("MyApp/1.0 Trakt.NET/2.3.0")]
+        [InlineData("MyApp")]
+        public void TestTraktClientUserAgentWithSpaces(string userAgent)
+        {
+            var client = new TraktClient(TestConstants.ClientID, TestConstants.ClientSecret, userAgent);
+            client.UserAgent.ShouldBe(userAgent);
+
+            client.UserAgent = Constants.Request.UserAgent;
+            client.UserAgent = userAgent;
+            client.UserAgent.ShouldBe(userAgent);
+        }
+
+        [Theory]
+        [InlineData("")]
+        [InlineData("   ")]
+        [InlineData("MyApp/1.0 (unclosed comment")]
+        [InlineData("MyApp/1.0/2.0")]
+        [InlineData("MyApp@1.0")]
+        public void TestTraktClientUserAgentThrowsArgumentException(string userAgent)
+        {
+            var client = new TraktClient(TestConstants.ClientID, TestConstants.ClientSecret);
+
+            Should.Throw<ArgumentException>(() => client.UserAgent = userAgent);
+            client.UserAgent.ShouldBe(Constants.Request.UserAgent);
+        }
+
+        // The user agent is sent with the parser that validates it, so a valid value never fails in a request.
+        [Fact]
+        public async Task TestTraktClientSendsUserAgentWithSpaces()
+        {
+            const string userAgent = "MyApp/1.0 (Windows NT 10.0; Win64; x64)";
+            string? sentUserAgent = null;
+
+            TraktClient client = ModuleTestUtility.GetClient("genres/movies", request =>
+            {
+                sentUserAgent = request.Headers.UserAgent.ToString();
+                return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("[]") };
+            });
+
+            client.UserAgent = userAgent;
+
+            TraktListResponse<TraktGenre> response = await client.Genres.GetMovieGenresAsync(cancellationToken: TestContext.Current.CancellationToken);
+
+            response.IsSuccess.ShouldBeTrue();
+            sentUserAgent.ShouldBe(userAgent);
         }
 
         [Fact]

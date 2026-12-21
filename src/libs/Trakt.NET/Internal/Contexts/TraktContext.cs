@@ -167,8 +167,17 @@ namespace TraktNET
                 ArgumentValidator.ThrowIfNullOrWhiteSpace(clientSecret, "client secret must not be empty or only whitespace", checkSpaces: true);
         }
 
+        // A user agent has spaces between its products and comments (e.g. "MyApp/1.0 (Windows NT 10.0)"), so it is checked
+        // with the parser of the User-Agent header, which RequestHandler uses: an invalid value fails here, not in the first request.
         private static void ValidateUserAgent(string userAgent)
-            => ArgumentValidator.ThrowIfNullOrWhiteSpace(userAgent, "user agent must not be null or empty or only whitespace", checkSpaces: true);
+        {
+            ArgumentValidator.ThrowIfNullOrWhiteSpace(userAgent, "user agent must not be null or empty or only whitespace");
+
+            using var request = new HttpRequestMessage();
+
+            if (!request.Headers.UserAgent.TryParseAdd(userAgent))
+                throw new ArgumentException($"user agent \"{userAgent}\" is not a valid User-Agent header value", nameof(userAgent));
+        }
 
         private static string GetUserAgentOrDefault(string? userAgent)
             => !string.IsNullOrWhiteSpace(userAgent) ? userAgent! : Constants.Request.UserAgent;

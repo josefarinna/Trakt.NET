@@ -80,6 +80,9 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - The `clientSecret` parameter of `AddTraktClient(clientID, clientSecret, userAgent)` is optional and nullable.
   - The values are validated when registering without creating a context with all its modules, which was only used to name the HTTP clients.
 
+- **User Agent (`TraktClient.UserAgent`)**
+  - The user agent may contain spaces, as most user agents do (e.g. `MyApp/1.0 (Windows NT 10.0)`). It is validated with the parser of the `User-Agent` header, so an invalid value throws an `ArgumentException` when it is set, instead of a `FormatException` in the first request.
+
 - **Source Generation**
   - The hash code of the arrays cached by the incremental generators is computed from their values, instead of being the same for every array, and no longer throws for `null` values.
   - Required `bool` and `DateTime` request members are no longer validated against `null`, which a value type never is.
