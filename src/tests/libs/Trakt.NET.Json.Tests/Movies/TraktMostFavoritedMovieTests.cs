@@ -118,7 +118,7 @@
         [Fact]
         public async Task TestTraktMostFavoritedMoviesFromJsonMinimal()
         {
-            IReadOnlyList<TraktMostFavoritedMovie>? mostFavoritedMovies = await TestUtility.DeserializeJsonListAsync<TraktMostFavoritedMovie>("Movies/mostFavoritedmovies_minimal.json");
+            IReadOnlyList<TraktMostFavoritedMovie>? mostFavoritedMovies = await TestUtility.DeserializeJsonListAsync<TraktMostFavoritedMovie>("Movies/mostfavoritedmovies_minimal.json");
 
             mostFavoritedMovies.ShouldNotBeNull();
             mostFavoritedMovies.Count.ShouldBe(2);
