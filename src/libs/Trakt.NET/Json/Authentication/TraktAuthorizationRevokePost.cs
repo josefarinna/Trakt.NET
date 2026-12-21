@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json.Serialization;
 
 namespace TraktNET
@@ -25,6 +26,19 @@ namespace TraktNET
             ArgumentValidator.ThrowIfNullOrWhiteSpace(ClientID, "client id not valid", true);
 
             ArgumentValidator.ThrowIfProvidedAndInvalid(ClientSecret, "client secret not valid");
+        }
+
+        /// <summary>
+        /// Prints the members for <see cref="object.ToString" />, with the token and client secret replaced by <c>***</c>, so that it can be logged.
+        /// </summary>
+        /// <param name="builder">The builder of the string representation.</param>
+        /// <returns><see langword="true" />, because members were printed.</returns>
+        protected virtual bool PrintMembers(StringBuilder builder)
+        {
+            builder.Append("Token = ").Append(SecretFormatter.Redact(Token))
+                .Append(", ClientID = ").Append(ClientID)
+                .Append(", ClientSecret = ").Append(SecretFormatter.Redact(ClientSecret));
+            return true;
         }
     }
 }

@@ -208,6 +208,22 @@ namespace TraktNET.Json.Authentication
             Action act = () => post.Validate();
             act.ShouldThrow<ArgumentException>();
         }
+
+        [Fact]
+        public void TestTraktAuthorizationPollPostToStringRedactsSecrets()
+        {
+            var post = new TraktAuthorizationPollPost
+            {
+                Code = "deviceCode",
+                ClientID = TestConstants.ClientID,
+                ClientSecret = TestConstants.ClientSecret
+            };
+
+            post.ToString().ShouldBe($"TraktAuthorizationPollPost {{ Device = , Code = ***, ClientID = {TestConstants.ClientID}, ClientSecret = *** }}");
+
+            post.Device = new TraktDevice { DeviceCode = "deviceCode" };
+            post.ToString().ShouldNotContain("deviceCode");
+        }
     }
 }
 

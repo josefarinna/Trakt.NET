@@ -90,7 +90,31 @@
 
             device.ExpiresIn = 600;
             device.IsExpiredUnused.ShouldBeFalse();
-            device.ToString().ShouldBe($"{device.DeviceCode} (valid until {device.CreatedAt.AddSeconds(device.ExpiresInSeconds)})");
+            device.ToString().ShouldBe($"{device.UserCode} (valid until {device.CreatedAt.AddSeconds(device.ExpiresInSeconds)})");
+            device.ToString().ShouldNotContain("deviceCode");
+        }
+
+        // A derived record prints the members of the base record with its PrintMembers, which must not show the device code.
+        [Fact]
+        public void TestTraktDeviceDerivedRecordToStringRedactsDeviceCode()
+        {
+            var device = new DerivedDevice
+            {
+                DeviceCode = "deviceCode",
+                UserCode = "userCode",
+                VerificationUrl = "https://trakt.tv/activate",
+                ExpiresIn = 600,
+                Interval = 5,
+                Name = "custom"
+            };
+
+            device.ToString().ShouldBe("DerivedDevice { DeviceCode = ***, UserCode = userCode, VerificationUrl = https://trakt.tv/activate, "
+                + $"ExpiresIn = 600, Interval = 5, CreatedAt = {device.CreatedAt}, Name = custom }}");
+        }
+
+        private sealed record class DerivedDevice : TraktDevice
+        {
+            public string? Name { get; set; }
         }
     }
 }

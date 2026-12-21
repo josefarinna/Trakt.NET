@@ -198,5 +198,24 @@ namespace TraktNET.Json.Authentication
             string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication\\authorizationpost_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
+
+        [Fact]
+        public void TestTraktAuthorizationPostToStringRedactsSecrets()
+        {
+            var post = new TraktAuthorizationPost
+            {
+                Code = "authorizationCode",
+                CodeVerifier = "codeVerifier",
+                ClientID = TestConstants.ClientID,
+                ClientSecret = TestConstants.ClientSecret,
+                RedirectUri = TestConstants.RedirectURI
+            };
+
+            post.ToString().ShouldBe($"TraktAuthorizationPost {{ Code = ***, CodeVerifier = ***, ClientID = {TestConstants.ClientID}, "
+                + $"ClientSecret = ***, RedirectUri = {TestConstants.RedirectURI}, GrantType = authorization_code }}");
+
+            new TraktAuthorizationPost().ToString().ShouldBe("TraktAuthorizationPost { Code = , CodeVerifier = , ClientID = , "
+                + "ClientSecret = , RedirectUri = , GrantType = authorization_code }");
+        }
     }
 }
