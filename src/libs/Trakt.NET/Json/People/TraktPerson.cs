@@ -1,7 +1,4 @@
-﻿#if NET7_0_OR_GREATER
-using System.Globalization;
-#endif
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace TraktNET
 {
@@ -48,10 +45,11 @@ namespace TraktNET
                     if (Death.HasValue)
                         return Birthday.YearsBetween(Death);
 
+                    // The birthday is a calendar date, so the age changes with the local date, not with the date in UTC.
 #if NET7_0_OR_GREATER
-                    return Birthday.YearsBetween(DateOnly.Parse(DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), CultureInfo.InvariantCulture));
+                    return Birthday.YearsBetween(DateOnly.FromDateTime(DateTime.Today));
 #else
-                    return Birthday.YearsBetween(DateTime.Now);
+                    return Birthday.YearsBetween(DateTime.Today);
 #endif
                 }
 

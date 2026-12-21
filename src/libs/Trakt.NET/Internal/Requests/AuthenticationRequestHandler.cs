@@ -197,10 +197,10 @@ namespace TraktNET
 
         private static void ValidateAuthorizationUrlArguments(string clientId, string redirectUri)
         {
-            if (string.IsNullOrEmpty(clientId) || clientId.ContainsSpace())
+            if (string.IsNullOrEmpty(clientId) || clientId.ContainsWhiteSpace())
                 throw new ArgumentException("client id not valid", nameof(clientId));
 
-            if (string.IsNullOrEmpty(redirectUri) || redirectUri.ContainsSpace())
+            if (string.IsNullOrEmpty(redirectUri) || redirectUri.ContainsWhiteSpace())
                 throw new ArgumentException("redirect uri not valid", nameof(redirectUri));
         }
 
@@ -209,13 +209,13 @@ namespace TraktNET
         {
             ValidateAuthorizationUrlArguments(clientId, redirectUri);
 
-            if (state != null && (state.Length == 0 || state.ContainsSpace()))
+            if (state != null && (state.Length == 0 || state.ContainsWhiteSpace()))
                 throw new ArgumentException("state not valid", nameof(state));
 
-            if (codeChallenge != null && (codeChallenge.Length == 0 || codeChallenge.ContainsSpace()))
+            if (codeChallenge != null && (codeChallenge.Length == 0 || codeChallenge.ContainsWhiteSpace()))
                 throw new ArgumentException("code challenge not valid", nameof(codeChallenge));
 
-            if (codeChallengeMethod != null && (codeChallengeMethod.Length == 0 || codeChallengeMethod.ContainsSpace()))
+            if (codeChallengeMethod != null && (codeChallengeMethod.Length == 0 || codeChallengeMethod.ContainsWhiteSpace()))
                 throw new ArgumentException("code challenge method not valid", nameof(codeChallengeMethod));
 
             if (codeChallenge == null && codeChallengeMethod != null)

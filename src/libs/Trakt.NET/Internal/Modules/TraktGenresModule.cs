@@ -14,7 +14,7 @@ namespace TraktNET
                 ExtendedInfo = extendedInfo
             };
 
-            TraktListResponse<TraktGenre> response = await RequestHandler.ExecuteListRequestAsync<TraktGenre>(_context, request, cancellationToken);
+            TraktListResponse<TraktGenre> response = await RequestHandler.ExecuteListRequestAsync<TraktGenre>(_context, request, cancellationToken).ConfigureAwait(false);
 
             if (response)
             {
@@ -33,7 +33,7 @@ namespace TraktNET
                 ExtendedInfo = extendedInfo
             };
 
-            TraktListResponse<TraktGenre> response = await RequestHandler.ExecuteListRequestAsync<TraktGenre>(_context, request, cancellationToken);
+            TraktListResponse<TraktGenre> response = await RequestHandler.ExecuteListRequestAsync<TraktGenre>(_context, request, cancellationToken).ConfigureAwait(false);
 
             if (response)
             {

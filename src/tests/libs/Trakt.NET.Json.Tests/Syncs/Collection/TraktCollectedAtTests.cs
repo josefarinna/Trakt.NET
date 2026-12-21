@@ -60,6 +60,17 @@ namespace TraktNET.Json.Syncs
             defaultCollectedAt.ToString().ShouldBeEmpty();
         }
 
+        // A time without a kind is read as UTC, instead of being shifted by the time zone of the machine.
+        [Fact]
+        public void TestTraktCollectedAtDateTimeWithoutKindIsReadAsUTC()
+        {
+            var collectedAt = new TraktCollectedAt(new DateTime(2014, 9, 1, 9, 10, 11, DateTimeKind.Unspecified));
+
+            collectedAt.DateTime.ShouldBe(new DateTime(2014, 9, 1, 9, 10, 11, DateTimeKind.Utc));
+            collectedAt.DateTime!.Value.Kind.ShouldBe(DateTimeKind.Utc);
+            collectedAt.Value.ShouldBe("2014-09-01T09:10:11.000Z");
+        }
+
         [Fact]
         public void TestTraktCollectedAtJsonConverter()
         {

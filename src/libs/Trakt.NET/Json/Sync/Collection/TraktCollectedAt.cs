@@ -43,10 +43,10 @@ namespace TraktNET
         public string? Value => _literal ?? DateTime?.ToTraktLongDateTimeString();
 
         /// <summary>Initializes a new instance of the <see cref="TraktCollectedAt" /> struct with the specified <see cref="System.DateTime" />.</summary>
-        /// <param name="dateTime">The datetime when the item was collected. Converted to UTC.</param>
+        /// <param name="dateTime">The datetime when the item was collected. A local time is converted to UTC, and a time without a kind is read as UTC.</param>
         public TraktCollectedAt(DateTime dateTime)
         {
-            DateTime = dateTime.ToUniversalTime();
+            DateTime = dateTime.ToTraktUniversalTime();
             _literal = null;
         }
 

@@ -96,6 +96,20 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - The serializer context factory finds the context of a type by asking the contexts for it, and caches the result, instead of looking it up in about 1,250 lines of type sets duplicated for .NET 8+ and .NET 6/7, which had to be kept in sync with the contexts by hand. A model now only needs to be registered in its context, and the models contained in others (e.g. `TraktConnections`, `TraktShowStats`) are found too.
   - The array responses are deserialized with the context of the list, instead of the context of its item.
 
+- **Dates**
+  - A `DateTime` without a kind (`DateTimeKind.Unspecified`, e.g. `new DateTime(2026, 3, 15)`) is read as UTC in the request parameters, the filters, `TraktWatchedAt`, `TraktCollectedAt` and `TraktAuthorization.CreateWith`, instead of being shifted by the time zone of the machine (e.g. a date at midnight to the previous day). A local time is still converted to UTC.
+  - `TraktAuthorization.CreateWith` throws an `ArgumentOutOfRangeException` for a creation date before 1970-01-01 (UTC) (e.g. `default(DateTime)`), instead of creating a timestamp far in the future.
+  - `TraktPerson.Age` is zero when the date of death is before the birthday, instead of a wrong positive age, and is computed from the local date without formatting and parsing it.
+
+- **Filters (`TraktFilter`)**
+  - The values of the lists (e.g. `Studios`, `People`, `Certifications`, `Genres`) and of the enumerations (e.g. `status=returning%20series`) are escaped, so a value can't add parameters or items to the query.
+  - The boolean values and the numbers don't depend on the culture of the thread.
+
+- **Validation & Headers**
+  - The client ID, redirect URI, state, PKCE values, tokens and other values validated against spaces reject any whitespace (tabs, line breaks…), not only spaces.
+  - The numeric response headers (e.g. pagination, `X-List-Total-Runtime`) are parsed as digits with the invariant culture.
+  - `PollForAuthorizationAsync` is tested to reject a device without interval before polling, which would otherwise send the requests without waiting.
+
 - **Source Generation**
   - The hash code of the arrays cached by the incremental generators is computed from their values, instead of being the same for every array, and no longer throws for `null` values.
   - Required `bool` and `DateTime` request members are no longer validated against `null`, which a value type never is.

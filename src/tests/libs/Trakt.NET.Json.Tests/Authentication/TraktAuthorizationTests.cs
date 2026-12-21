@@ -323,6 +323,47 @@
             authorization.IsRefreshPossible.ShouldBeFalse();
         }
 
+        // 2026-01-01T12:00:00Z
+        private const ulong CreatedAtTimestamp = 1767268800UL;
+
+        [Fact]
+        public void TestTraktAuthorizationCreateWithCreatedAtWithoutKindIsReadAsUTC()
+        {
+            var createdAt = new DateTime(2026, 1, 1, 12, 0, 0, DateTimeKind.Unspecified);
+
+            TraktAuthorization.CreateWith(createdAt, ACCESS_TOKEN).CreatedAt.ShouldBe(CreatedAtTimestamp);
+            TraktAuthorization.CreateWith(createdAt, 1000, ACCESS_TOKEN).CreatedAt.ShouldBe(CreatedAtTimestamp);
+        }
+
+        [Fact]
+        public void TestTraktAuthorizationCreateWithCreatedAtUTCAndLocal()
+        {
+            var createdAt = new DateTime(2026, 1, 1, 12, 0, 0, DateTimeKind.Utc);
+
+            TraktAuthorization.CreateWith(createdAt, ACCESS_TOKEN).CreatedAt.ShouldBe(CreatedAtTimestamp);
+            TraktAuthorization.CreateWith(createdAt.ToLocalTime(), ACCESS_TOKEN).CreatedAt.ShouldBe(CreatedAtTimestamp);
+        }
+
+        [Fact]
+        public void TestTraktAuthorizationCreateWithCreatedAtUnixEpoch()
+            => TraktAuthorization.CreateWith(new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc), ACCESS_TOKEN).CreatedAt.ShouldBe(0UL);
+
+        // A negative timestamp would become a date far in the future, as the timestamp is unsigned.
+        [Theory]
+        [InlineData("1969-12-31T23:59:59Z")]
+        [InlineData("0001-01-01T00:00:00Z")]
+        public void TestTraktAuthorizationCreateWithCreatedAtBeforeUnixEpochThrowsArgumentOutOfRangeException(string createdAt)
+        {
+            DateTime createdAtDateTime = TestUtility.ParseUTCDateTime(createdAt);
+
+            Should.Throw<ArgumentOutOfRangeException>(() => TraktAuthorization.CreateWith(createdAtDateTime, ACCESS_TOKEN)).ParamName.ShouldBe("createdAt");
+            Should.Throw<ArgumentOutOfRangeException>(() => TraktAuthorization.CreateWith(createdAtDateTime, 1000, ACCESS_TOKEN)).ParamName.ShouldBe("createdAt");
+        }
+
+        [Fact]
+        public void TestTraktAuthorizationCreateWithDefaultCreatedAtThrowsArgumentOutOfRangeException()
+            => Should.Throw<ArgumentOutOfRangeException>(() => TraktAuthorization.CreateWith(default(DateTime), ACCESS_TOKEN));
+
         [Fact]
         public void TestTraktAuthorizationCreateWithCreatedAtAccessTokenRefreshToken()
         {

@@ -605,7 +605,7 @@ namespace TraktNET.SourceGeneration.Requests
 
             _sourceWriter.WriteEmptyLine();
 
-            _sourceWriter.WriteLine($"if ({name}.ContainsSpace())");
+            _sourceWriter.WriteLine($"if ({name}.ContainsWhiteSpace())");
             WriteValidationThrow(name, $"{name} must not contain any spaces");
         }
 

@@ -41,7 +41,7 @@ namespace TraktNET
             => responseHeaders.TryGetValues(headerName, out IEnumerable<string>? values) ? values.First() : null;
 
         private static uint? GetUIntHeaderValue(HttpResponseHeaders responseHeaders, string headerName)
-            => uint.TryParse(GetHeaderValue(responseHeaders, headerName), out uint value) ? value : null;
+            => uint.TryParse(GetHeaderValue(responseHeaders, headerName), NumberStyles.None, CultureInfo.InvariantCulture, out uint value) ? value : null;
 
         private static bool? GetBoolHeaderValue(HttpResponseHeaders responseHeaders, string headerName)
             => bool.TryParse(GetHeaderValue(responseHeaders, headerName), out bool value) ? value : null;

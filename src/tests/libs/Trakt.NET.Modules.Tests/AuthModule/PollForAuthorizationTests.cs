@@ -231,6 +231,26 @@ namespace TraktNET.AuthModule
             await act.ShouldThrowAsync<TraktRequestValidationException>();
         }
 
+        // Without an interval, the polling would send the requests without waiting and never reach the expiration of the device.
+        [Theory]
+        [InlineData(0U)]
+        [InlineData(null)]
+        public async Task TestPollForAuthorizationThrowsValidationExceptionWhenDeviceHasNoInterval(uint? interval)
+        {
+            TraktClient client = ModuleTestUtility.GetOAuthClient(PollForAuthorizationUri);
+            var deviceWithoutInterval = new TraktDevice
+            {
+                DeviceCode = TestConstants.MockDeviceCode,
+                UserCode = TestConstants.MockUserCode,
+                VerificationUrl = TestConstants.DeviceVerificationURL,
+                ExpiresIn = TestConstants.DeviceExpiresIn,
+                Interval = interval
+            };
+
+            Func<Task<TraktResponse<TraktAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(deviceWithoutInterval, TestContext.Current.CancellationToken);
+            await act.ShouldThrowAsync<TraktRequestValidationException>();
+        }
+
         [Fact]
         public async Task TestPollForAuthorizationDisposesResponseMessageOnError()
         {

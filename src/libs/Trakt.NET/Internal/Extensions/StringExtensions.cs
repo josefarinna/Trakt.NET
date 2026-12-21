@@ -14,6 +14,16 @@
             return filteredWords.Count();
         }
 
-        internal static bool ContainsSpace(this string value) => value.Contains(' ');
+        /// <summary>Whether the value contains any whitespace, not only spaces (e.g. tabs or line breaks).</summary>
+        internal static bool ContainsWhiteSpace(this string value)
+        {
+            foreach (char character in value)
+            {
+                if (char.IsWhiteSpace(character))
+                    return true;
+            }
+
+            return false;
+        }
     }
 }

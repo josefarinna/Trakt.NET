@@ -7,10 +7,10 @@
 #if NET8_0_OR_GREATER
             ArgumentException.ThrowIfNullOrWhiteSpace(value);
 
-            if (checkSpaces && value.ContainsSpace())
+            if (checkSpaces && value.ContainsWhiteSpace())
                 throw new ArgumentException(message, nameof(value));
 #else
-            if (string.IsNullOrWhiteSpace(value) || (checkSpaces && value!.ContainsSpace()))
+            if (string.IsNullOrWhiteSpace(value) || (checkSpaces && value!.ContainsWhiteSpace()))
                 throw new ArgumentException(message, nameof(value));
 #endif
         }
@@ -20,7 +20,7 @@
         /// </summary>
         internal static void ThrowIfProvidedAndInvalid(string? value, string message)
         {
-            if (value != null && (string.IsNullOrWhiteSpace(value) || value.ContainsSpace()))
+            if (value != null && (string.IsNullOrWhiteSpace(value) || value.ContainsWhiteSpace()))
                 throw new ArgumentException(message, nameof(value));
         }
 

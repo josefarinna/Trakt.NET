@@ -27,6 +27,11 @@ namespace TraktNET.Json.People
         [InlineData("1956-03-07", "2016-04-06", 60)]
         [InlineData("1956-03-07", "2016-03-07", 60)]
         [InlineData("1956-03-07", "2016-03-06", 59)]
+        [InlineData("2000-02-29", "2001-02-27", 0)]
+        [InlineData("2000-02-29", "2001-02-28", 1)]
+        [InlineData("1956-03-07", "1956-03-07", 0)]
+        [InlineData("1956-03-07", "1946-03-07", 0)]
+        [InlineData("1956-03-07", "1940-01-01", 0)]
         public void TestTraktPersonAgeWithDeath(string birthday, string death, int expectedAge)
         {
             var person = new TraktPerson
