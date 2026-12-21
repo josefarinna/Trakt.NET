@@ -116,7 +116,7 @@ namespace TraktNET
         }
 
         /// <summary>Gets watch now sources for a <see cref="TraktEpisode" /> with the specified global Trakt-ID or unique ID.</summary>
-        /// <param name="traktEpisodeIDOrUniqueId">The episode's global Trakt-ID or unique ID.</param>
+        /// <param name="traktEpisodeIDOrUniqueID">The episode's global Trakt-ID or unique ID.</param>
         /// <param name="country">The 2-character country code (e.g. "us").</param>
         /// <param name="links">
         /// Use to include provider links when available.
@@ -143,9 +143,9 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown if the validation (e.g. invalid id) of the request fails.</exception>
         public Task<TraktResponse<Dictionary<string, TraktWatchnowSources>>> GetEpisodeByIDWatchnowAsync(
-            string traktEpisodeIDOrUniqueId, string country, bool? links = null, TraktExtendedInfo? extendedInfo = null,
+            string traktEpisodeIDOrUniqueID, string country, bool? links = null, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
-            => GetEpisodeByIDWatchnowImplAsync(traktEpisodeIDOrUniqueId, country, links, extendedInfo, cancellationToken);
+            => GetEpisodeByIDWatchnowImplAsync(traktEpisodeIDOrUniqueID, country, links, extendedInfo, cancellationToken);
 
         /// <summary>Gets watch now sources for a <see cref="TraktEpisode" /> with the specified global Trakt-ID.</summary>
         /// <param name="traktEpisodeID">The episode's global Trakt-ID.</param>

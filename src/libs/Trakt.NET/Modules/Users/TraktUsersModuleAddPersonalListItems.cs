@@ -4,7 +4,7 @@ namespace TraktNET
     {
         /// <summary>Adds items to an user's personal list. Accepts shows, seasons, episodes and movies.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for which items should be added to a personal list.</param>
-        /// <param name="listIdOrSlug">The id or slug of the personal list, to which items should be added.</param>
+        /// <param name="listIDOrSlug">The id or slug of the personal list, to which items should be added.</param>
         /// <param name="listItemsPost">An <see cref="TraktUserPersonalListItemsPost" /> instance containing all shows, seasons, episodes and movies, which should be added.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -23,13 +23,13 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktPostValidationException">Thrown, if validation of post data fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktUserPersonalListItemsPostResponse>> AddPersonalListItemsAsync(string usernameOrSlug, string listIdOrSlug,
+        public Task<TraktResponse<TraktUserPersonalListItemsPostResponse>> AddPersonalListItemsAsync(string usernameOrSlug, string listIDOrSlug,
             TraktUserPersonalListItemsPost listItemsPost, CancellationToken cancellationToken = default)
-            => AddPersonalListItemsImplAsync(usernameOrSlug, listIdOrSlug, listItemsPost, cancellationToken);
+            => AddPersonalListItemsImplAsync(usernameOrSlug, listIDOrSlug, listItemsPost, cancellationToken);
 
         /// <summary>Adds items to an user's personal list. Accepts shows, seasons, episodes and movies.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for which items should be added to a personal list.</param>
-        /// <param name="traktListId">The Trakt-ID of the personal list, to which items should be added.</param>
+        /// <param name="traktListID">The Trakt-ID of the personal list, to which items should be added.</param>
         /// <param name="listItemsPost">An <see cref="TraktUserPersonalListItemsPost" /> instance containing all shows, seasons, episodes and movies, which should be added.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -48,19 +48,19 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktPostValidationException">Thrown, if validation of post data fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListId"/> is 0.</exception>
-        public Task<TraktResponse<TraktUserPersonalListItemsPostResponse>> AddPersonalListItemsAsync(string usernameOrSlug, uint traktListId,
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListID"/> is 0.</exception>
+        public Task<TraktResponse<TraktUserPersonalListItemsPostResponse>> AddPersonalListItemsAsync(string usernameOrSlug, uint traktListID,
             TraktUserPersonalListItemsPost listItemsPost, CancellationToken cancellationToken = default)
         {
-            if (traktListId == 0)
-                throw new ArgumentException("list id must not be 0", nameof(traktListId));
+            if (traktListID == 0)
+                throw new ArgumentException("list id must not be 0", nameof(traktListID));
 
-            return AddPersonalListItemsAsync(usernameOrSlug, traktListId.ToInvariantCultureString(), listItemsPost, cancellationToken);
+            return AddPersonalListItemsAsync(usernameOrSlug, traktListID.ToInvariantCultureString(), listItemsPost, cancellationToken);
         }
 
         /// <summary>Adds items to an user's personal list. Accepts shows, seasons, episodes and movies.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for which items should be added to a personal list.</param>
-        /// <param name="listIds">The ids of the personal list, to which items should be added.</param>
+        /// <param name="listIDs">The ids of the personal list, to which items should be added.</param>
         /// <param name="listItemsPost">An <see cref="TraktUserPersonalListItemsPost" /> instance containing all shows, seasons, episodes and movies, which should be added.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -79,17 +79,17 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktPostValidationException">Thrown, if validation of post data fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIds"/> has not any ids set.</exception>
-        public Task<TraktResponse<TraktUserPersonalListItemsPostResponse>> AddPersonalListItemsAsync(string usernameOrSlug, TraktListIDs listIds,
+        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIDs"/> has not any ids set.</exception>
+        public Task<TraktResponse<TraktUserPersonalListItemsPostResponse>> AddPersonalListItemsAsync(string usernameOrSlug, TraktListIDs listIDs,
             TraktUserPersonalListItemsPost listItemsPost, CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(listIds);
+            ArgumentValidator.ThrowIfNull(listIDs);
 
-            if (string.IsNullOrEmpty(listIds.BestID))
-                throw new ArgumentException($"{nameof(listIds)} has not any ids set", nameof(listIds));
+            if (string.IsNullOrEmpty(listIDs.BestID))
+                throw new ArgumentException($"{nameof(listIDs)} has not any ids set", nameof(listIDs));
 
-            return AddPersonalListItemsAsync(usernameOrSlug, listIds.BestID, listItemsPost, cancellationToken);
+            return AddPersonalListItemsAsync(usernameOrSlug, listIDs.BestID, listItemsPost, cancellationToken);
         }
 
         /// <summary>Adds items to an user's personal list. Accepts shows, seasons, episodes and movies.</summary>

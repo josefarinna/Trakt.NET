@@ -7,7 +7,7 @@ namespace TraktNET
     public sealed partial class TraktSmartListsModule
     {
         /// <summary>Gets a single smart list definition by its globally-unique slug.</summary>
-        /// <param name="listIdOrSlug">The id or slug of the smart list, which should be queried.</param>
+        /// <param name="listIDOrSlug">The id or slug of the smart list, which should be queried.</param>
         /// <param name="extendedInfo">The extended information options. See also <seealso cref="TraktExtendedInfo" />.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -25,12 +25,12 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktSmartList>> GetSmartListAsync(string listIdOrSlug, TraktExtendedInfo? extendedInfo = null,
+        public Task<TraktResponse<TraktSmartList>> GetSmartListAsync(string listIDOrSlug, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
-            => GetSmartListImplAsync(listIdOrSlug, extendedInfo, cancellationToken);
+            => GetSmartListImplAsync(listIDOrSlug, extendedInfo, cancellationToken);
 
         /// <summary>Gets a single smart list definition by its Trakt ID.</summary>
-        /// <param name="traktListId">The Trakt-ID of the smart list, which should be queried.</param>
+        /// <param name="traktListID">The Trakt-ID of the smart list, which should be queried.</param>
         /// <param name="extendedInfo">The extended information options. See also <seealso cref="TraktExtendedInfo" />.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -48,18 +48,18 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListId"/> is 0.</exception>
-        public Task<TraktResponse<TraktSmartList>> GetSmartListAsync(uint traktListId, TraktExtendedInfo? extendedInfo = null,
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListID"/> is 0.</exception>
+        public Task<TraktResponse<TraktSmartList>> GetSmartListAsync(uint traktListID, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
         {
-            if (traktListId == 0)
-                throw new ArgumentException("list id must not be 0", nameof(traktListId));
+            if (traktListID == 0)
+                throw new ArgumentException("list id must not be 0", nameof(traktListID));
 
-            return GetSmartListAsync(traktListId.ToInvariantCultureString(), extendedInfo, cancellationToken);
+            return GetSmartListAsync(traktListID.ToInvariantCultureString(), extendedInfo, cancellationToken);
         }
 
         /// <summary>Gets a single smart list definition by its IDs.</summary>
-        /// <param name="listIds">The ids of the smart list, which should be queried.</param>
+        /// <param name="listIDs">The ids of the smart list, which should be queried.</param>
         /// <param name="extendedInfo">The extended information options. See also <seealso cref="TraktExtendedInfo" />.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -77,17 +77,17 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIds"/> has not any ids set.</exception>
-        public Task<TraktResponse<TraktSmartList>> GetSmartListAsync(TraktListIDs listIds, TraktExtendedInfo? extendedInfo = null,
+        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIDs"/> has not any ids set.</exception>
+        public Task<TraktResponse<TraktSmartList>> GetSmartListAsync(TraktListIDs listIDs, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(listIds);
+            ArgumentValidator.ThrowIfNull(listIDs);
 
-            if (string.IsNullOrEmpty(listIds.BestID))
-                throw new ArgumentException($"{nameof(listIds)} has not any ids set", nameof(listIds));
+            if (string.IsNullOrEmpty(listIDs.BestID))
+                throw new ArgumentException($"{nameof(listIDs)} has not any ids set", nameof(listIDs));
 
-            return GetSmartListAsync(listIds.BestID, extendedInfo, cancellationToken);
+            return GetSmartListAsync(listIDs.BestID, extendedInfo, cancellationToken);
         }
 
         /// <summary>Gets a single smart list definition by its object reference.</summary>
@@ -118,7 +118,7 @@ namespace TraktNET
         }
 
         /// <summary>Gets items of a smart list.</summary>
-        /// <param name="listIdOrSlug">The id or slug of the smart list, for which items should be retrieved.</param>
+        /// <param name="listIDOrSlug">The id or slug of the smart list, for which items should be retrieved.</param>
         /// <param name="type">Determines, which type of smart list items should be queried. See also <seealso cref="TraktSmartListItemType" />.</param>
         /// <param name="sortBy">Determines, how to sort the smart list items. See also <seealso cref="TraktSortBy" />.</param>
         /// <param name="sortHow">Determines, the sort direction for the smart list items. See also <seealso cref="TraktSortHow" />.</param>
@@ -145,13 +145,13 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
         public Task<TraktPagedResponse<TraktListItem>> GetSmartListItemsAsync(
-            string listIdOrSlug, TraktSmartListItemType? type = null, TraktSortBy? sortBy = null, TraktSortHow? sortHow = null,
+            string listIDOrSlug, TraktSmartListItemType? type = null, TraktSortBy? sortBy = null, TraktSortHow? sortHow = null,
             TraktFilter? filter = null, string? watchnow = null, string? watchnowCountry = null,
             TraktExtendedInfo? extendedInfo = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
-            => GetSmartListItemsImplAsync(listIdOrSlug, type, sortBy, sortHow, filter, watchnow, watchnowCountry, extendedInfo, page, limit, cancellationToken);
+            => GetSmartListItemsImplAsync(listIDOrSlug, type, sortBy, sortHow, filter, watchnow, watchnowCountry, extendedInfo, page, limit, cancellationToken);
 
         /// <summary>Gets items of a smart list.</summary>
-        /// <param name="traktListId">The Trakt-ID of the smart list, for which items should be retrieved.</param>
+        /// <param name="traktListID">The Trakt-ID of the smart list, for which items should be retrieved.</param>
         /// <param name="type">Determines, which type of smart list items should be queried. See also <seealso cref="TraktSmartListItemType" />.</param>
         /// <param name="sortBy">Determines, how to sort the smart list items. See also <seealso cref="TraktSortBy" />.</param>
         /// <param name="sortHow">Determines, the sort direction for the smart list items. See also <seealso cref="TraktSortHow" />.</param>
@@ -177,20 +177,20 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListId"/> is 0.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListID"/> is 0.</exception>
         public Task<TraktPagedResponse<TraktListItem>> GetSmartListItemsAsync(
-            uint traktListId, TraktSmartListItemType? type = null, TraktSortBy? sortBy = null, TraktSortHow? sortHow = null,
+            uint traktListID, TraktSmartListItemType? type = null, TraktSortBy? sortBy = null, TraktSortHow? sortHow = null,
             TraktFilter? filter = null, string? watchnow = null, string? watchnowCountry = null,
             TraktExtendedInfo? extendedInfo = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
-            if (traktListId == 0)
-                throw new ArgumentException("list id must not be 0", nameof(traktListId));
+            if (traktListID == 0)
+                throw new ArgumentException("list id must not be 0", nameof(traktListID));
 
-            return GetSmartListItemsAsync(traktListId.ToInvariantCultureString(), type, sortBy, sortHow, filter, watchnow, watchnowCountry, extendedInfo, page, limit, cancellationToken);
+            return GetSmartListItemsAsync(traktListID.ToInvariantCultureString(), type, sortBy, sortHow, filter, watchnow, watchnowCountry, extendedInfo, page, limit, cancellationToken);
         }
 
         /// <summary>Gets items of a smart list.</summary>
-        /// <param name="listIds">The ids of the smart list, for which items should be retrieved.</param>
+        /// <param name="listIDs">The ids of the smart list, for which items should be retrieved.</param>
         /// <param name="type">Determines, which type of smart list items should be queried. See also <seealso cref="TraktSmartListItemType" />.</param>
         /// <param name="sortBy">Determines, how to sort the smart list items. See also <seealso cref="TraktSortBy" />.</param>
         /// <param name="sortHow">Determines, the sort direction for the smart list items. See also <seealso cref="TraktSortHow" />.</param>
@@ -216,19 +216,19 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIds"/> has not any ids set.</exception>
+        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIDs"/> has not any ids set.</exception>
         public Task<TraktPagedResponse<TraktListItem>> GetSmartListItemsAsync(
-            TraktListIDs listIds, TraktSmartListItemType? type = null, TraktSortBy? sortBy = null, TraktSortHow? sortHow = null,
+            TraktListIDs listIDs, TraktSmartListItemType? type = null, TraktSortBy? sortBy = null, TraktSortHow? sortHow = null,
             TraktFilter? filter = null, string? watchnow = null, string? watchnowCountry = null,
             TraktExtendedInfo? extendedInfo = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(listIds);
+            ArgumentValidator.ThrowIfNull(listIDs);
 
-            if (string.IsNullOrEmpty(listIds.BestID))
-                throw new ArgumentException($"{nameof(listIds)} has not any ids set", nameof(listIds));
+            if (string.IsNullOrEmpty(listIDs.BestID))
+                throw new ArgumentException($"{nameof(listIDs)} has not any ids set", nameof(listIDs));
 
-            return GetSmartListItemsAsync(listIds.BestID, type, sortBy, sortHow, filter, watchnow, watchnowCountry, extendedInfo, page, limit, cancellationToken);
+            return GetSmartListItemsAsync(listIDs.BestID, type, sortBy, sortHow, filter, watchnow, watchnowCountry, extendedInfo, page, limit, cancellationToken);
         }
 
         /// <summary>Gets items of a smart list.</summary>

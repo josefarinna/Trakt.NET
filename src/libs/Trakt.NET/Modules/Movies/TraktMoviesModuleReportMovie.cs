@@ -27,7 +27,7 @@ namespace TraktNET
         /// <summary>
         /// Reports a <see cref="TraktMovie" /> for moderator review with the specified Trakt-ID.
         /// </summary>
-        /// <param name="traktMovieId">The movie's Trakt-ID.</param>
+        /// <param name="traktMovieID">The movie's Trakt-ID.</param>
         /// <param name="reason">The reason for reporting the movie. See also <seealso cref="TraktReason" />.</param>
         /// <param name="message">An optional message providing additional context for the report.</param>
         /// <param name="cancellationToken">
@@ -43,19 +43,19 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown if the validation (e.g. invalid id) of the request fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktMovieId"/> is 0.</exception>
-        public Task<TraktResponse> ReportMovieAsync(uint traktMovieId, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktMovieID"/> is 0.</exception>
+        public Task<TraktResponse> ReportMovieAsync(uint traktMovieID, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
         {
-            if (traktMovieId == 0)
-                throw new ArgumentException("movie id must not be 0", nameof(traktMovieId));
+            if (traktMovieID == 0)
+                throw new ArgumentException("movie id must not be 0", nameof(traktMovieID));
 
-            return ReportMovieAsync(traktMovieId.ToInvariantCultureString(), reason, message, cancellationToken);
+            return ReportMovieAsync(traktMovieID.ToInvariantCultureString(), reason, message, cancellationToken);
         }
 
         /// <summary>
         /// Reports a <see cref="TraktMovie" /> for moderator review with the specified <see cref="TraktMovieIDs" />.
         /// </summary>
-        /// <param name="movieIds">The movie's IDs. See also <seealso cref="TraktMovieIDs" />.</param>
+        /// <param name="movieIDs">The movie's IDs. See also <seealso cref="TraktMovieIDs" />.</param>
         /// <param name="reason">The reason for reporting the movie. See also <seealso cref="TraktReason" />.</param>
         /// <param name="message">An optional message providing additional context for the report.</param>
         /// <param name="cancellationToken">
@@ -71,16 +71,16 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown if the validation (e.g. invalid id) of the request fails.</exception>
-        /// <exception cref="ArgumentException">Throw if the given <paramref name="movieIds" /> has not set any IDs.</exception>
-        /// <exception cref="ArgumentNullException">Thrown if the given <paramref name="movieIds" /> is null.</exception>
-        public Task<TraktResponse> ReportMovieAsync(TraktMovieIDs movieIds, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentException">Throw if the given <paramref name="movieIDs" /> has not set any IDs.</exception>
+        /// <exception cref="ArgumentNullException">Thrown if the given <paramref name="movieIDs" /> is null.</exception>
+        public Task<TraktResponse> ReportMovieAsync(TraktMovieIDs movieIDs, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(movieIds);
+            ArgumentValidator.ThrowIfNull(movieIDs);
 
-            if (string.IsNullOrEmpty(movieIds.BestID))
-                throw new ArgumentException($"{nameof(movieIds)} has not any IDs set", nameof(movieIds));
+            if (string.IsNullOrEmpty(movieIDs.BestID))
+                throw new ArgumentException($"{nameof(movieIDs)} has not any IDs set", nameof(movieIDs));
 
-            return ReportMovieAsync(movieIds.BestID, reason, message, cancellationToken);
+            return ReportMovieAsync(movieIDs.BestID, reason, message, cancellationToken);
         }
     }
 }

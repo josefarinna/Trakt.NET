@@ -46,24 +46,24 @@ namespace TraktNET
                 cancellationToken);
         }
 
-        private Task<TraktResponse<TraktList>> GetListImplAsync(string listIdOrSlug, TraktExtendedInfo? extendedInfo = null,
+        private Task<TraktResponse<TraktList>> GetListImplAsync(string listIDOrSlug, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
         {
             var request = new SingleListGetRequest
             {
-                Id = listIdOrSlug,
+                Id = listIDOrSlug,
                 ExtendedInfo = extendedInfo
             };
 
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktList>(_context, request, cancellationToken);
         }
 
-        private Task<TraktPagedResponse<TraktComment>> GetListCommentsImplAsync(string listIdOrSlug, TraktCommentSortOrder? commentSortOrder = null,
+        private Task<TraktPagedResponse<TraktComment>> GetListCommentsImplAsync(string listIDOrSlug, TraktCommentSortOrder? commentSortOrder = null,
             TraktExtendedInfo? extendedInfo = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
             var request = new ListCommentsGetRequest
             {
-                Id = listIdOrSlug,
+                Id = listIDOrSlug,
                 Sort = commentSortOrder,
                 ExtendedInfo = extendedInfo,
                 Page = page,
@@ -73,7 +73,7 @@ namespace TraktNET
             return RequestHandler.ExecutePagedListRequestAsync<TraktComment>(_context, request, (page, limit)
                 => new ListCommentsGetRequest
                 {
-                    Id = listIdOrSlug,
+                    Id = listIDOrSlug,
                     Sort = commentSortOrder,
                     ExtendedInfo = extendedInfo,
                     Page = page,
@@ -82,7 +82,7 @@ namespace TraktNET
                 cancellationToken);
         }
 
-        private Task<TraktPagedResponse<TraktListItem>> GetListItemsImplAsync(string listIdOrSlug, TraktListItemType? listItemType = null,
+        private Task<TraktPagedResponse<TraktListItem>> GetListItemsImplAsync(string listIDOrSlug, TraktListItemType? listItemType = null,
             TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, uint? page = null, uint? limit = null,
             CancellationToken cancellationToken = default)
         {
@@ -91,7 +91,7 @@ namespace TraktNET
 
             var request = new ListItemsGetRequest
             {
-                Id = listIdOrSlug,
+                Id = listIDOrSlug,
                 Type = listItemType,
                 ExtendedInfo = extendedInfo,
                 Filter = filter,
@@ -102,7 +102,7 @@ namespace TraktNET
             return RequestHandler.ExecutePagedListRequestAsync<TraktListItem>(_context, request, (page, limit)
                 => new ListItemsGetRequest
                 {
-                    Id = listIdOrSlug,
+                    Id = listIDOrSlug,
                     Type = listItemType,
                     ExtendedInfo = extendedInfo,
                     Filter = filter,
@@ -112,12 +112,12 @@ namespace TraktNET
                 cancellationToken);
         }
 
-        private Task<TraktPagedResponse<TraktListLike>> GetListLikesImplAsync(string listIdOrSlug, TraktExtendedInfo? extendedInfo = null,
+        private Task<TraktPagedResponse<TraktListLike>> GetListLikesImplAsync(string listIDOrSlug, TraktExtendedInfo? extendedInfo = null,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
             var request = new ListLikesGetRequest
             {
-                Id = listIdOrSlug,
+                Id = listIDOrSlug,
                 ExtendedInfo = extendedInfo,
                 Page = page,
                 Limit = limit
@@ -126,7 +126,7 @@ namespace TraktNET
             return RequestHandler.ExecutePagedListRequestAsync<TraktListLike>(_context, request, (page, limit)
                 => new ListLikesGetRequest
                 {
-                    Id = listIdOrSlug,
+                    Id = listIDOrSlug,
                     ExtendedInfo = extendedInfo,
                     Page = page,
                     Limit = limit
@@ -134,27 +134,27 @@ namespace TraktNET
                 cancellationToken);
         }
 
-        private Task<TraktResponse> LikeListImplAsync(string listIdOrSlug, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> LikeListImplAsync(string listIDOrSlug, CancellationToken cancellationToken = default)
         {
             var request = new ListLikePostRequest
             {
-                Id = listIdOrSlug
+                Id = listIDOrSlug
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> UnlikeListImplAsync(string listIdOrSlug, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> UnlikeListImplAsync(string listIDOrSlug, CancellationToken cancellationToken = default)
         {
             var request = new ListUnlikeDeleteRequest
             {
-                Id = listIdOrSlug
+                Id = listIDOrSlug
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> ReportListImplAsync(string listIdOrSlug, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> ReportListImplAsync(string listIDOrSlug, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
         {
             var content = new TraktReportPost
             {
@@ -164,7 +164,7 @@ namespace TraktNET
 
             var request = new ListReportPostRequest
             {
-                Id = listIdOrSlug,
+                Id = listIDOrSlug,
                 TraktReportPost = content
             };
 

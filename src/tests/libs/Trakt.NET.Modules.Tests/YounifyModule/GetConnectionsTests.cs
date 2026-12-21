@@ -26,7 +26,7 @@ namespace TraktNET.YounifyModule
             TraktYounifyConnection connection = response.Content[0];
             connection.ID.ShouldBe("netflix");
             connection.Name.ShouldBe("Netflix");
-            connection.Vip.ShouldBe(false);
+            connection.VIP.ShouldBe(false);
             connection.Color.ShouldBe("#e50914");
             connection.Images.ShouldNotBeNull();
             connection.Images.Logo.ShouldBe("https://walter.trakt.tv/images/younify/netflix.png");

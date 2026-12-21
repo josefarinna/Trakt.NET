@@ -27,7 +27,7 @@ namespace TraktNET
         /// <summary>
         /// Reports a <see cref="TraktPerson" /> for moderator review with the specified Trakt-ID.
         /// </summary>
-        /// <param name="traktPersonId">The person's Trakt-ID.</param>
+        /// <param name="traktPersonID">The person's Trakt-ID.</param>
         /// <param name="reason">The reason for reporting the person. See also <seealso cref="TraktReason" />.</param>
         /// <param name="message">An optional message providing additional context for the report.</param>
         /// <param name="cancellationToken">
@@ -43,19 +43,19 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown if the validation (e.g. invalid id) of the request fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktPersonId"/> is 0.</exception>
-        public Task<TraktResponse> ReportPersonAsync(uint traktPersonId, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktPersonID"/> is 0.</exception>
+        public Task<TraktResponse> ReportPersonAsync(uint traktPersonID, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
         {
-            if (traktPersonId == 0)
-                throw new ArgumentException("traktPersonID must not be 0", nameof(traktPersonId));
+            if (traktPersonID == 0)
+                throw new ArgumentException("traktPersonID must not be 0", nameof(traktPersonID));
 
-            return ReportPersonAsync(traktPersonId.ToInvariantCultureString(), reason, message, cancellationToken);
+            return ReportPersonAsync(traktPersonID.ToInvariantCultureString(), reason, message, cancellationToken);
         }
 
         /// <summary>
         /// Reports a <see cref="TraktPerson" /> for moderator review with the specified <see cref="TraktPersonIDs" />.
         /// </summary>
-        /// <param name="personIds">The person's id's. See also <seealso cref="TraktPersonIDs" />.</param>
+        /// <param name="personIDs">The person's id's. See also <seealso cref="TraktPersonIDs" />.</param>
         /// <param name="reason">The reason for reporting the person. See also <seealso cref="TraktReason" />.</param>
         /// <param name="message">An optional message providing additional context for the report.</param>
         /// <param name="cancellationToken">
@@ -71,16 +71,16 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown if the validation (e.g. invalid id) of the request fails.</exception>
-        /// <exception cref="ArgumentException">Throw if the given <paramref name="personIds" /> has not set any IDs.</exception>
-        /// <exception cref="ArgumentNullException">Thrown if the given <paramref name="personIds" /> is null.</exception>
-        public Task<TraktResponse> ReportPersonAsync(TraktPersonIDs personIds, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentException">Throw if the given <paramref name="personIDs" /> has not set any IDs.</exception>
+        /// <exception cref="ArgumentNullException">Thrown if the given <paramref name="personIDs" /> is null.</exception>
+        public Task<TraktResponse> ReportPersonAsync(TraktPersonIDs personIDs, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(personIds);
+            ArgumentValidator.ThrowIfNull(personIDs);
 
-            if (string.IsNullOrEmpty(personIds.BestID))
-                throw new ArgumentException($"{nameof(personIds)} has not any IDs set", nameof(personIds));
+            if (string.IsNullOrEmpty(personIDs.BestID))
+                throw new ArgumentException($"{nameof(personIDs)} has not any IDs set", nameof(personIDs));
 
-            return ReportPersonAsync(personIds.BestID, reason, message, cancellationToken);
+            return ReportPersonAsync(personIDs.BestID, reason, message, cancellationToken);
         }
     }
 }

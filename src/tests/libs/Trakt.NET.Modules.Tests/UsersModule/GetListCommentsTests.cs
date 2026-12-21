@@ -64,14 +64,14 @@ namespace TraktNET.UsersModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listcomments.json");
 
-            var listIds = new TraktListIDs
+            var listIDs = new TraktListIDs
             {
                 Trakt = TraktListID
             };
 
             TraktClient client = ModuleTestUtility.GetClient(GetListCommentsUri, responseContent, 1, 1, 10, ListCommentsItemCount);
 
-            TraktPagedResponse<TraktComment> response = await client.Users.GetListCommentsAsync(Username, listIds, cancellationToken: TestContext.Current.CancellationToken);
+            TraktPagedResponse<TraktComment> response = await client.Users.GetListCommentsAsync(Username, listIDs, cancellationToken: TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

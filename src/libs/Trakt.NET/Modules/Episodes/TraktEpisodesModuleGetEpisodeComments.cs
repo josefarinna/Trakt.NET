@@ -3,7 +3,7 @@ namespace TraktNET
     public sealed partial class TraktEpisodesModule
     {
         /// <summary>Gets top level comments for a <see cref="TraktEpisode" /> in a show with the given Trakt-Show-Id or -Slug.</summary>
-        /// <param name="showIdOrSlug">The show's Trakt-Id or -Slug. See also <seealso cref="TraktShowIDs" />.</param>
+        /// <param name="showIDOrSlug">The show's Trakt-Id or -Slug. See also <seealso cref="TraktShowIDs" />.</param>
         /// <param name="seasonNumber">The number of the season containing the episode, for which the comments should be queried.</param>
         /// <param name="episodeNumber">The number of the episode, for which the comments should be queried.</param>
         /// <param name="commentSortOrder">The comments sort order. See also <seealso cref="TraktCommentSortOrder" />.</param>
@@ -32,10 +32,10 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktPagedResponse<TraktComment>> GetEpisodeCommentsAsync(string showIdOrSlug, uint seasonNumber, uint episodeNumber,
+        public Task<TraktPagedResponse<TraktComment>> GetEpisodeCommentsAsync(string showIDOrSlug, uint seasonNumber, uint episodeNumber,
             TraktCommentSortOrder? commentSortOrder = null, TraktExtendedInfo? extendedInfo = null, string? language = null, uint? page = null, uint? limit = null,
             CancellationToken cancellationToken = default)
-            => GetEpisodeCommentsImplAsync(showIdOrSlug, seasonNumber, episodeNumber, commentSortOrder, extendedInfo, language, page, limit, cancellationToken);
+            => GetEpisodeCommentsImplAsync(showIDOrSlug, seasonNumber, episodeNumber, commentSortOrder, extendedInfo, language, page, limit, cancellationToken);
 
         /// <summary>Gets top level comments for a <see cref="TraktEpisode" /> in a show with the given Trakt-Show-Id or -Slug.</summary>
         /// <param name="traktShowID">The show's Trakt-Id. See also <seealso cref="TraktShowIDs" />.</param>
@@ -80,7 +80,7 @@ namespace TraktNET
         }
 
         /// <summary>Gets top level comments for a <see cref="TraktEpisode" /> in a show with the given Trakt-Show-Id or -Slug.</summary>
-        /// <param name="showIds">The show's ids. See also <seealso cref="TraktShowIDs" />.</param>
+        /// <param name="showIDs">The show's ids. See also <seealso cref="TraktShowIDs" />.</param>
         /// <param name="seasonNumber">The number of the season containing the episode, for which the comments should be queried.</param>
         /// <param name="episodeNumber">The number of the episode, for which the comments should be queried.</param>
         /// <param name="commentSortOrder">The comments sort order. See also <seealso cref="TraktCommentSortOrder" />.</param>
@@ -109,17 +109,17 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="showIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="showIds"/> has not any ids set.</exception>
-        public Task<TraktPagedResponse<TraktComment>> GetEpisodeCommentsAsync(TraktShowIDs showIds, uint seasonNumber, uint episodeNumber,
+        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="showIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="showIDs"/> has not any ids set.</exception>
+        public Task<TraktPagedResponse<TraktComment>> GetEpisodeCommentsAsync(TraktShowIDs showIDs, uint seasonNumber, uint episodeNumber,
             TraktCommentSortOrder? commentSortOrder = null, TraktExtendedInfo? extendedInfo = null, string? language = null, uint? page = null, uint? limit = null,
             CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(showIds);
-            if (string.IsNullOrEmpty(showIds.BestID))
-                throw new ArgumentException($"{nameof(showIds)} has not any ids set", nameof(showIds));
+            ArgumentValidator.ThrowIfNull(showIDs);
+            if (string.IsNullOrEmpty(showIDs.BestID))
+                throw new ArgumentException($"{nameof(showIDs)} has not any ids set", nameof(showIDs));
 
-            return GetEpisodeCommentsImplAsync(showIds.BestID, seasonNumber, episodeNumber, commentSortOrder,
+            return GetEpisodeCommentsImplAsync(showIDs.BestID, seasonNumber, episodeNumber, commentSortOrder,
                                            extendedInfo, language, page, limit, cancellationToken);
         }
 

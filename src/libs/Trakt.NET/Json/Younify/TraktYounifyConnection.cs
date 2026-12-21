@@ -13,7 +13,8 @@ namespace TraktNET
         public string? Name { get; set; }
 
         /// <summary>Gets or sets whether the service requires Trakt VIP. <c>false</c> is the free tier.</summary>
-        public bool? Vip { get; set; }
+        [JsonPropertyName("vip")]
+        public bool? VIP { get; set; }
 
         /// <summary>Gets or sets the brand color of the streaming service.</summary>
         public string? Color { get; set; }

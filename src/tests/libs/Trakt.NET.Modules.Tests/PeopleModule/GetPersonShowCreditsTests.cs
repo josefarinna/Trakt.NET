@@ -139,14 +139,14 @@ namespace TraktNET.PeopleModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("People\\personshowcredits.json");
 
-            var personIds = new TraktPersonIDs
+            var personIDs = new TraktPersonIDs
             {
                 Trakt = PersonID,
                 Slug = PersonSlug
             };
 
             TraktClient client = ModuleTestUtility.GetClient($"people/{PersonSlug}/shows", responseContent);
-            TraktResponse<TraktPersonShowCredits> response = await client.People.GetPersonShowCreditsAsync(personIds, cancellationToken: TestContext.Current.CancellationToken);
+            TraktResponse<TraktPersonShowCredits> response = await client.People.GetPersonShowCreditsAsync(personIDs, cancellationToken: TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

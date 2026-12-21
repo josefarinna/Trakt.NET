@@ -98,7 +98,7 @@ namespace TraktNET.UsersModule
 
             string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistitempostresponse.json");
 
-            var listIds = new TraktListIDs
+            var listIDs = new TraktListIDs
             {
                 Trakt = TraktListID,
                 Slug = ListSlug
@@ -107,7 +107,7 @@ namespace TraktNET.UsersModule
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/items", responseContent);
 
             TraktResponse<TraktUserPersonalListItemsPostResponse> response =
-                await client.Users.AddPersonalListItemsAsync(Username, listIds, content, TestContext.Current.CancellationToken);
+                await client.Users.AddPersonalListItemsAsync(Username, listIDs, content, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

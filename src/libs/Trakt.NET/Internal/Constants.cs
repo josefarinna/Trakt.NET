@@ -181,7 +181,7 @@ namespace TraktNET
                     new TraktUserSocialActivityTypeJsonConverter(),
                     new TraktUserSyncItemKindJsonConverter(),
                     new TraktUserSyncTypeJsonConverter(),
-                    new TraktVipVeteranTitleJsonConverter(),
+                    new TraktVIPVeteranTitleJsonConverter(),
                     new TraktVideoTypeJsonConverter()
                 }
             };

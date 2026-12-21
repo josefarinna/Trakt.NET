@@ -125,7 +125,7 @@ namespace TraktNET
         [InlineData(HttpStatusCode.Locked, typeof(TraktApiLockedUserAccountException))]
         [InlineData(HttpStatusCode.TooManyRequests, typeof(TraktApiRateLimitException))]
 #endif
-        [InlineData(HttpStatusCode.UpgradeRequired, typeof(TraktApiVipValidationException))]
+        [InlineData(HttpStatusCode.UpgradeRequired, typeof(TraktApiVIPValidationException))]
         [InlineData(HttpStatusCode.InternalServerError, typeof(TraktApiServerException))]
         [InlineData(HttpStatusCode.BadGateway, typeof(TraktApiBadGatewayException))]
         [InlineData(HttpStatusCode.ServiceUnavailable, typeof(TraktApiServerUnavailableException))]

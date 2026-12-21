@@ -3,7 +3,7 @@ namespace TraktNET
     public sealed partial class TraktListsModule
     {
         /// <summary>Unlike a list.</summary>
-        /// <param name="listIdOrSlug">The id or slug of the list, which will be unliked. See also <seealso cref="TraktListIDs" />.</param>
+        /// <param name="listIDOrSlug">The id or slug of the list, which will be unliked. See also <seealso cref="TraktListIDs" />.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -17,11 +17,11 @@ namespace TraktNET
         /// </remarks>>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse> UnlikeListAsync(string listIdOrSlug, CancellationToken cancellationToken = default)
-            => UnlikeListImplAsync(listIdOrSlug, cancellationToken);
+        public Task<TraktResponse> UnlikeListAsync(string listIDOrSlug, CancellationToken cancellationToken = default)
+            => UnlikeListImplAsync(listIDOrSlug, cancellationToken);
 
         /// <summary>Unlike a list.</summary>
-        /// <param name="traktListId">The Trakt ID of the list, which will be unliked. See also <seealso cref="TraktListIDs" />.</param>
+        /// <param name="traktListID">The Trakt ID of the list, which will be unliked. See also <seealso cref="TraktListIDs" />.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -35,17 +35,17 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListId"/> is 0.</exception>
-        public Task<TraktResponse> UnlikeListAsync(uint traktListId, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListID"/> is 0.</exception>
+        public Task<TraktResponse> UnlikeListAsync(uint traktListID, CancellationToken cancellationToken = default)
         {
-            if (traktListId == 0)
-                throw new ArgumentException("list id must not be 0", nameof(traktListId));
+            if (traktListID == 0)
+                throw new ArgumentException("list id must not be 0", nameof(traktListID));
 
-            return UnlikeListAsync(traktListId.ToInvariantCultureString(), cancellationToken);
+            return UnlikeListAsync(traktListID.ToInvariantCultureString(), cancellationToken);
         }
 
         /// <summary>Unlike a list.</summary>
-        /// <param name="listIds">The ids of the list, which will be inliked. See also <seealso cref="TraktListIDs" />.</param>
+        /// <param name="listIDs">The ids of the list, which will be inliked. See also <seealso cref="TraktListIDs" />.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -59,16 +59,16 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIds"/> has not any ids set.</exception>
-        public Task<TraktResponse> UnlikeListAsync(TraktListIDs listIds, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIDs"/> has not any ids set.</exception>
+        public Task<TraktResponse> UnlikeListAsync(TraktListIDs listIDs, CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(listIds);
+            ArgumentValidator.ThrowIfNull(listIDs);
 
-            if (string.IsNullOrEmpty(listIds.BestID))
-                throw new ArgumentException($"{nameof(listIds)} has not any ids set", nameof(listIds));
+            if (string.IsNullOrEmpty(listIDs.BestID))
+                throw new ArgumentException($"{nameof(listIDs)} has not any ids set", nameof(listIDs));
 
-            return UnlikeListAsync(listIds.BestID, cancellationToken);
+            return UnlikeListAsync(listIDs.BestID, cancellationToken);
         }
 
         /// <summary>Unlike a list.</summary>

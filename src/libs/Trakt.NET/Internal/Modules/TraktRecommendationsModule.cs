@@ -52,20 +52,20 @@ namespace TraktNET
                 }, cancellationToken);
         }
 
-        private Task<TraktResponse> HideMovieRecommendationImplAsync(string movieIdOrSlug, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> HideMovieRecommendationImplAsync(string movieIDOrSlug, CancellationToken cancellationToken = default)
         {
             return RequestHandler.ExecuteNoContentRequestAsync(_context, new UserRecommendationHideMovieDeleteRequest
             {
-                Id = movieIdOrSlug
+                Id = movieIDOrSlug
             },
             cancellationToken);
         }
 
-        private Task<TraktResponse> HideShowRecommendationImplAsync(string showIdOrSlug, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> HideShowRecommendationImplAsync(string showIDOrSlug, CancellationToken cancellationToken = default)
         {
             return RequestHandler.ExecuteNoContentRequestAsync(_context, new UserRecommendationHideShowDeleteRequest
             {
-                Id = showIdOrSlug
+                Id = showIDOrSlug
             },
             cancellationToken);
         }

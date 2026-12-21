@@ -6,12 +6,12 @@ namespace TraktNET
     /// </summary>
     public sealed partial class TraktSmartListsModule(TraktContext context) : BaseModule(context)
     {
-        private Task<TraktResponse<TraktSmartList>> GetSmartListImplAsync(string listIdOrSlug, TraktExtendedInfo? extendedInfo = null,
+        private Task<TraktResponse<TraktSmartList>> GetSmartListImplAsync(string listIDOrSlug, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
         {
             var request = new SmartListGetRequest
             {
-                Id = listIdOrSlug,
+                Id = listIDOrSlug,
                 ExtendedInfo = extendedInfo
             };
 
@@ -19,13 +19,13 @@ namespace TraktNET
         }
 
         private Task<TraktPagedResponse<TraktListItem>> GetSmartListItemsImplAsync(
-            string listIdOrSlug, TraktSmartListItemType? type = null, TraktSortBy? sortBy = null, TraktSortHow? sortHow = null,
+            string listIDOrSlug, TraktSmartListItemType? type = null, TraktSortBy? sortBy = null, TraktSortHow? sortHow = null,
             TraktFilter? filter = null, string? watchnow = null, string? watchnowCountry = null,
             TraktExtendedInfo? extendedInfo = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
             var request = new SmartListItemsGetRequest
             {
-                ListId = listIdOrSlug,
+                ListId = listIDOrSlug,
                 Type = type,
                 SortBy = sortBy,
                 SortHow = sortHow,
@@ -40,7 +40,7 @@ namespace TraktNET
             return RequestHandler.ExecutePagedListRequestAsync<TraktListItem>(_context, request, (page, limit)
                 => new SmartListItemsGetRequest
                 {
-                    ListId = listIdOrSlug,
+                    ListId = listIDOrSlug,
                     Type = type,
                     SortBy = sortBy,
                     SortHow = sortHow,

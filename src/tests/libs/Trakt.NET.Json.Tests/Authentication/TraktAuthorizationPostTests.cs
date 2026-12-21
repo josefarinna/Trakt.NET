@@ -21,7 +21,7 @@ namespace TraktNET.Json.Authentication
             var post = new TraktAuthorizationPost
             {
                 Code = "code",
-                ClientID = "clientId",
+                ClientID = "clientID",
                 ClientSecret = "clientSecret",
                 RedirectUri = "https://trakt.tv/callback"
             };
@@ -55,10 +55,10 @@ namespace TraktNET.Json.Authentication
             post.ClientID = "   ";
             act.ShouldThrow<ArgumentException>();
 
-            post.ClientID = "clientId with spaces";
+            post.ClientID = "clientID with spaces";
             act.ShouldThrow<ArgumentException>();
 
-            post.ClientID = "clientId";
+            post.ClientID = "clientID";
 
             // ClientSecret validation (when CodeVerifier is null)
             post.ClientSecret = null;
@@ -98,7 +98,7 @@ namespace TraktNET.Json.Authentication
             var post = new TraktAuthorizationPost
             {
                 Code = "code",
-                ClientID = "clientId",
+                ClientID = "clientID",
                 CodeVerifier = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk",
                 ClientSecret = null,
                 RedirectUri = "https://trakt.tv/callback"

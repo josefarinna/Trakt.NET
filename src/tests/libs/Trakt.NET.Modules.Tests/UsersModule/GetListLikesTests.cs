@@ -63,7 +63,7 @@ namespace TraktNET.UsersModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listlikes.json");
 
-            var listIds = new TraktListIDs
+            var listIDs = new TraktListIDs
             {
                 Trakt = TraktListID
             };
@@ -71,7 +71,7 @@ namespace TraktNET.UsersModule
             TraktClient client = ModuleTestUtility.GetClient($"users/{Username}/lists/{TraktListID}/likes",
                 responseContent, 1, 1, 10, ListLikesItemCount);
 
-            TraktPagedResponse<TraktListLike> response = await client.Users.GetListLikesAsync(Username, listIds, cancellationToken: TestContext.Current.CancellationToken);
+            TraktPagedResponse<TraktListLike> response = await client.Users.GetListLikesAsync(Username, listIDs, cancellationToken: TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

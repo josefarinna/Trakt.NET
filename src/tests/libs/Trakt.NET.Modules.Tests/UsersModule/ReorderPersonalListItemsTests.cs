@@ -70,7 +70,7 @@ namespace TraktNET.UsersModule
                 Rank = ReorderedCustomListItems
             };
 
-            var listIds = new TraktListIDs
+            var listIDs = new TraktListIDs
             {
                 Trakt = TraktListID,
                 Slug = ListSlug
@@ -80,7 +80,7 @@ namespace TraktNET.UsersModule
                 responseContent);
 
             TraktResponse<TraktListItemsReorderPostResponse> response =
-                await client.Users.ReorderPersonalListItemsAsync(Username, listIds, ReorderedCustomListItems, TestContext.Current.CancellationToken);
+                await client.Users.ReorderPersonalListItemsAsync(Username, listIDs, ReorderedCustomListItems, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

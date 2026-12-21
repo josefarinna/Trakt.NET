@@ -125,7 +125,7 @@ namespace TraktNET
                 ?? throw new InvalidOperationException($"cannot determine the directory of '{assemblyPath}'");
         }
 
-        public static async Task<string> BuildEncodedAuthorizeUrl(string clientId, string redirectUri, string? state = null,
+        public static async Task<string> BuildEncodedAuthorizeUrl(string clientID, string redirectUri, string? state = null,
                                                                    bool? showSignupPage = null, bool? forceLoginPrompt = null,
                                                                    string? codeChallenge = null)
         {
@@ -134,7 +134,7 @@ namespace TraktNET
             var uriParams = new Dictionary<string, string>
             {
                 ["response_type"] = "code",
-                ["client_id"] = clientId,
+                ["client_id"] = clientID,
                 ["redirect_uri"] = redirectUri
             };
 

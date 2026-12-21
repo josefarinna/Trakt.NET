@@ -35,7 +35,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestDeletePersonalListWithIDs()
         {
-            var listIds = new TraktListIDs
+            var listIDs = new TraktListIDs
             {
                 Trakt = TraktListID,
                 Slug = ListSlug
@@ -43,7 +43,7 @@ namespace TraktNET.UsersModule
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}", HttpStatusCode.NoContent);
             
-            TraktResponse response = await client.Users.DeletePersonalListAsync(Username, listIds, TestContext.Current.CancellationToken);
+            TraktResponse response = await client.Users.DeletePersonalListAsync(Username, listIDs, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

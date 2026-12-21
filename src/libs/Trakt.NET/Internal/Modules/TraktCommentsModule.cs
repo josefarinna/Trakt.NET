@@ -6,36 +6,36 @@ namespace TraktNET
     /// </summary>
     public sealed partial class TraktCommentsModule(TraktContext context) : BaseModule(context)
     {
-        private Task<TraktResponse<TraktComment>> GetCommentImplAsync(uint commentId, TraktExtendedInfo? extendedInfo = null,
+        private Task<TraktResponse<TraktComment>> GetCommentImplAsync(uint commentID, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
         {
             var request = new CommentSummaryGetRequest
             {
-                Id = commentId,
+                Id = commentID,
                 ExtendedInfo = extendedInfo
             };
 
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktComment>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktCommentItem>> GetCommentItemImplAsync(uint commentId, TraktExtendedInfo? extendedInfo = null,
+        private Task<TraktResponse<TraktCommentItem>> GetCommentItemImplAsync(uint commentID, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
         {
             var request = new CommentItemGetRequest
             {
-                Id = commentId,
+                Id = commentID,
                 ExtendedInfo = extendedInfo
             };
 
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktCommentItem>(_context, request, cancellationToken);
         }
 
-        private Task<TraktPagedResponse<TraktCommentLike>> GetCommentLikesImplAsync(uint commentId, TraktExtendedInfo? extendedInfo = null,
+        private Task<TraktPagedResponse<TraktCommentLike>> GetCommentLikesImplAsync(uint commentID, TraktExtendedInfo? extendedInfo = null,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
             var request = new CommentLikesGetRequest
             {
-                Id = commentId,
+                Id = commentID,
                 ExtendedInfo = extendedInfo,
                 Page = page,
                 Limit = limit
@@ -44,7 +44,7 @@ namespace TraktNET
             return RequestHandler.ExecutePagedListRequestAsync<TraktCommentLike>(_context, request, (page, limit)
                 => new CommentLikesGetRequest
                 {
-                    Id = commentId,
+                    Id = commentID,
                     ExtendedInfo = extendedInfo,
                     Page = page,
                     Limit = limit
@@ -186,7 +186,7 @@ namespace TraktNET
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktCommentPostResponse>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktCommentPostResponse>> UpdateCommentImplAsync(uint commentId, string? comment, bool? containsSpoiler = null,
+        private Task<TraktResponse<TraktCommentPostResponse>> UpdateCommentImplAsync(uint commentID, string? comment, bool? containsSpoiler = null,
             TraktCommentGif? gif = null, CancellationToken cancellationToken = default)
         {
             var content = new TraktCommentUpdatePost
@@ -196,22 +196,22 @@ namespace TraktNET
                 Gif = gif
             };
 
-            return UpdateCommentImplAsync(commentId, content, cancellationToken);
+            return UpdateCommentImplAsync(commentID, content, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktCommentPostResponse>> UpdateCommentImplAsync(uint commentId, TraktCommentUpdatePost commentUpdatePost,
+        private Task<TraktResponse<TraktCommentPostResponse>> UpdateCommentImplAsync(uint commentID, TraktCommentUpdatePost commentUpdatePost,
             CancellationToken cancellationToken = default)
         {
             var request = new CommentUpdatePutRequest
             {
-                Id = commentId,
+                Id = commentID,
                 TraktCommentUpdatePost = commentUpdatePost
             };
 
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktCommentPostResponse>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktCommentPostResponse>> PostCommentReplyImplAsync(uint commentId, string? comment, bool? containsSpoiler = null,
+        private Task<TraktResponse<TraktCommentPostResponse>> PostCommentReplyImplAsync(uint commentID, string? comment, bool? containsSpoiler = null,
             TraktCommentGif? gif = null, CancellationToken cancellationToken = default)
         {
             var content = new TraktCommentReplyPost
@@ -221,57 +221,57 @@ namespace TraktNET
                 Gif = gif
             };
 
-            return PostCommentReplyImplAsync(commentId, content, cancellationToken);
+            return PostCommentReplyImplAsync(commentID, content, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktCommentPostResponse>> PostCommentReplyImplAsync(uint commentId, TraktCommentReplyPost commentReplyPost,
+        private Task<TraktResponse<TraktCommentPostResponse>> PostCommentReplyImplAsync(uint commentID, TraktCommentReplyPost commentReplyPost,
             CancellationToken cancellationToken = default)
         {
             var request = new CommentReplyPostRequest
             {
-                Id = commentId,
+                Id = commentID,
                 TraktCommentReplyPost = commentReplyPost
             };
 
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktCommentPostResponse>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> DeleteCommentImplAsync(uint commentId, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> DeleteCommentImplAsync(uint commentID, CancellationToken cancellationToken = default)
         {
             var request = new CommentDeleteRequest
             {
-                Id = commentId
+                Id = commentID
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> LikeCommentImplAsync(uint commentId, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> LikeCommentImplAsync(uint commentID, CancellationToken cancellationToken = default)
         {
             var request = new CommentLikePostRequest
             {
-                Id = commentId
+                Id = commentID
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> UnlikeCommentImplAsync(uint commentId, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> UnlikeCommentImplAsync(uint commentID, CancellationToken cancellationToken = default)
         {
             var request = new CommentUnlikeDeleteRequest
             {
-                Id = commentId
+                Id = commentID
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktPagedResponse<TraktComment>> GetCommentRepliesImplAsync(uint commentId, TraktExtendedInfo? extendedInfo = null,
+        private Task<TraktPagedResponse<TraktComment>> GetCommentRepliesImplAsync(uint commentID, TraktExtendedInfo? extendedInfo = null,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
             var request = new CommentRepliesGetRequest
             {
-                Id = commentId,
+                Id = commentID,
                 ExtendedInfo = extendedInfo,
                 Page = page,
                 Limit = limit,
@@ -280,14 +280,14 @@ namespace TraktNET
             return RequestHandler.ExecutePagedListRequestAsync<TraktComment>(_context, request, (page, limit)
                 => new CommentRepliesGetRequest
                 {
-                    Id = commentId,
+                    Id = commentID,
                     ExtendedInfo = extendedInfo,
                     Page = page,
                     Limit = limit,
                 }, cancellationToken);
         }
 
-        private Task<TraktResponse> ReportCommentImplAsync(uint commentId, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> ReportCommentImplAsync(uint commentID, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
         {
             var content = new TraktReportPost
             {
@@ -297,29 +297,29 @@ namespace TraktNET
 
             var request = new CommentReportPostRequest
             {
-                Id = commentId,
+                Id = commentID,
                 TraktReportPost = content
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktCommentReactionSummary>> GetCommentReactionSummaryImplAsync(uint commentId, CancellationToken cancellationToken = default)
+        private Task<TraktResponse<TraktCommentReactionSummary>> GetCommentReactionSummaryImplAsync(uint commentID, CancellationToken cancellationToken = default)
         {
             var request = new CommentReactionsSummaryGetRequest
             {
-                Id = commentId
+                Id = commentID
             };
 
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktCommentReactionSummary>(_context, request, cancellationToken);
         }
 
-        private Task<TraktPagedResponse<TraktCommentUserReaction>> GetCommentReactionsImplAsync(uint commentId, TraktExtendedInfo? extendedInfo = null,
+        private Task<TraktPagedResponse<TraktCommentUserReaction>> GetCommentReactionsImplAsync(uint commentID, TraktExtendedInfo? extendedInfo = null,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
             var request = new CommentReactionsGetRequest
             {
-                Id = commentId,
+                Id = commentID,
                 ExtendedInfo = extendedInfo,
                 Page = page,
                 Limit = limit
@@ -328,29 +328,29 @@ namespace TraktNET
             return RequestHandler.ExecutePagedListRequestAsync<TraktCommentUserReaction>(_context, request, (page, limit)
                 => new CommentReactionsGetRequest
                 {
-                    Id = commentId,
+                    Id = commentID,
                     ExtendedInfo = extendedInfo,
                     Page = page,
                     Limit = limit
                 }, cancellationToken);
         }
 
-        private Task<TraktResponse> AddCommentReactionImplAsync(uint commentId, TraktReactionType reactionType, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> AddCommentReactionImplAsync(uint commentID, TraktReactionType reactionType, CancellationToken cancellationToken = default)
         {
             var request = new CommentReactionAddPostRequest
             {
-                Id = commentId,
+                Id = commentID,
                 Type = reactionType
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> RemoveCommentReactionImplAsync(uint commentId, TraktReactionType reactionType, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> RemoveCommentReactionImplAsync(uint commentID, TraktReactionType reactionType, CancellationToken cancellationToken = default)
         {
             var request = new CommentReactionRemoveDeleteRequest
             {
-                Id = commentId,
+                Id = commentID,
                 Type = reactionType
             };
 

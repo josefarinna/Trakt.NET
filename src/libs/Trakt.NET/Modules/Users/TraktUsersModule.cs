@@ -541,7 +541,7 @@ namespace TraktNET
             => UnfollowUserImplAsync(usernameOrSlug, cancellationToken);
 
         /// <summary>Approves a follower request with the given id.</summary>
-        /// <param name="followerRequestId">The id of the follower request, which should be approved.</param>
+        /// <param name="followerRequestID">The id of the follower request, which should be approved.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -558,11 +558,11 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktUserFollower>> ApproveFollowRequestAsync(uint followerRequestId, CancellationToken cancellationToken = default)
-            => ApproveFollowRequestImplAsync(followerRequestId, cancellationToken);
+        public Task<TraktResponse<TraktUserFollower>> ApproveFollowRequestAsync(uint followerRequestID, CancellationToken cancellationToken = default)
+            => ApproveFollowRequestImplAsync(followerRequestID, cancellationToken);
 
         /// <summary>Denies a follower request with the given id.</summary>
-        /// <param name="followerRequestId">The id of the follower request, which should be denied.</param>
+        /// <param name="followerRequestID">The id of the follower request, which should be denied.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -576,13 +576,13 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse> DenyFollowRequestAsync(uint followerRequestId, CancellationToken cancellationToken = default)
-            => DenyFollowRequestImplAsync(followerRequestId, cancellationToken);
+        public Task<TraktResponse> DenyFollowRequestAsync(uint followerRequestID, CancellationToken cancellationToken = default)
+            => DenyFollowRequestImplAsync(followerRequestID, cancellationToken);
 
         /// <summary>Gets all movies, shows, seasons and / or episodes an user has watched, sorted by most recent.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for which the watched history should be queried.</param>
         /// <param name="historyItemType">Determines, which type of history items should be queried. See also <seealso cref="TraktSyncItemType" />.</param>
-        /// <param name="itemId">The Trakt Id for the item, which should be specifically queried. Will be ignored, if <paramref name="historyItemType" /> is not set or unspecified.</param>
+        /// <param name="itemID">The Trakt Id for the item, which should be specifically queried. Will be ignored, if <paramref name="historyItemType" /> is not set or unspecified.</param>
         /// <param name="startAt">The datetime, after which history items should be queried. Will be converted to the Trakt UTC-datetime and -format.</param>
         /// <param name="endAt">The datetime, until which history items should be queried. Will be converted to the Trakt UTC-datetime and -format.</param>
         /// <param name="filter">
@@ -614,9 +614,9 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
         public Task<TraktPagedResponse<TraktHistoryItem>> GetWatchedHistoryAsync(string usernameOrSlug, TraktSyncItemType? historyItemType = null,
-            uint? itemId = null, DateTime? startAt = null, DateTime? endAt = null, TraktFilter? filter = null,
+            uint? itemID = null, DateTime? startAt = null, DateTime? endAt = null, TraktFilter? filter = null,
             TraktExtendedInfo? extendedInfo = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
-            => GetWatchedHistoryImplAsync(usernameOrSlug, historyItemType, itemId, startAt, endAt, filter, extendedInfo, page, limit, cancellationToken);
+            => GetWatchedHistoryImplAsync(usernameOrSlug, historyItemType, itemID, startAt, endAt, filter, extendedInfo, page, limit, cancellationToken);
 
         /// <summary>Gets an user's favorite movies and / or shows.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for which the favorites should be queried.</param>
@@ -1116,7 +1116,7 @@ namespace TraktNET
 
         /// <summary>Updates the authenticated user's cover image.</summary>
         /// <param name="coverType">The type of the cover image. See also <seealso cref="TraktCoverType" />.</param>
-        /// <param name="coverId">The Trakt ID of the movie, show, or episode.</param>
+        /// <param name="coverID">The Trakt ID of the movie, show, or episode.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -1135,8 +1135,8 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktPostValidationException">Thrown, if validation of post data fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse> UpdateCoverImageAsync(TraktCoverType coverType, uint coverId, CancellationToken cancellationToken = default)
-            => UpdateCoverImageImplAsync(coverType, coverId, cancellationToken);
+        public Task<TraktResponse> UpdateCoverImageAsync(TraktCoverType coverType, uint coverID, CancellationToken cancellationToken = default)
+            => UpdateCoverImageImplAsync(coverType, coverID, cancellationToken);
 
         /// <summary>
         /// Gets the last 7 days of watch activity from a user's social graph (following, followers, or friends).
@@ -1232,7 +1232,7 @@ namespace TraktNET
             => GetSyncsByTypeImplAsync(syncType, page, limit, cancellationToken);
 
         /// <summary>Gets details for a single data sync.</summary>
-        /// <param name="syncId">The numeric ID of the data sync.</param>
+        /// <param name="syncID">The numeric ID of the data sync.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -1250,12 +1250,12 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktUserSync>> GetSyncDetailsAsync(ulong syncId,
+        public Task<TraktResponse<TraktUserSync>> GetSyncDetailsAsync(ulong syncID,
             CancellationToken cancellationToken = default)
-            => GetSyncDetailsImplAsync(syncId, cancellationToken);
+            => GetSyncDetailsImplAsync(syncID, cancellationToken);
 
         /// <summary>Undoes a data sync for the authenticated user.</summary>
-        /// <param name="syncId">The numeric ID of the data sync to undo.</param>
+        /// <param name="syncID">The numeric ID of the data sync to undo.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -1272,11 +1272,11 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse> UndoSyncAsync(ulong syncId, CancellationToken cancellationToken = default)
-            => UndoSyncImplAsync(syncId, cancellationToken);
+        public Task<TraktResponse> UndoSyncAsync(ulong syncID, CancellationToken cancellationToken = default)
+            => UndoSyncImplAsync(syncID, cancellationToken);
 
         /// <summary>Gets paused items for a data sync.</summary>
-        /// <param name="syncId">The numeric ID of the data sync.</param>
+        /// <param name="syncID">The numeric ID of the data sync.</param>
         /// <param name="page">Specifies the page which should be queried. Defaults to the first page.</param>
         /// <param name="limit">Specifies the number of items which should be queried per page. Defaults to 10.</param>
         /// <param name="cancellationToken">
@@ -1298,12 +1298,12 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktPagedResponse<TraktUserSyncItem>> GetSyncPausedItemsAsync(ulong syncId,
+        public Task<TraktPagedResponse<TraktUserSyncItem>> GetSyncPausedItemsAsync(ulong syncID,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
-            => GetSyncPausedItemsImplAsync(syncId, page, limit, cancellationToken);
+            => GetSyncPausedItemsImplAsync(syncID, page, limit, cancellationToken);
 
         /// <summary>Gets skipped items for a data sync.</summary>
-        /// <param name="syncId">The numeric ID of the data sync.</param>
+        /// <param name="syncID">The numeric ID of the data sync.</param>
         /// <param name="page">Specifies the page which should be queried. Defaults to the first page.</param>
         /// <param name="limit">Specifies the number of items which should be queried per page. Defaults to 10.</param>
         /// <param name="cancellationToken">
@@ -1325,9 +1325,9 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktPagedResponse<TraktUserSyncItem>> GetSyncSkippedItemsAsync(ulong syncId,
+        public Task<TraktPagedResponse<TraktUserSyncItem>> GetSyncSkippedItemsAsync(ulong syncID,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
-            => GetSyncSkippedItemsImplAsync(syncId, page, limit, cancellationToken);
+            => GetSyncSkippedItemsImplAsync(syncID, page, limit, cancellationToken);
 
         /// <summary>Gets month in review stats for a user.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for which month in review should be queried, or "me" for the authenticated user.</param>
