@@ -95,10 +95,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktNotesObjectType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktNotesObjectType.All, options).ShouldBe("\"all\"");
             JsonSerializer.Deserialize<TraktNotesObjectType>("\"all\"", options).ShouldBe(TraktNotesObjectType.All);

@@ -85,10 +85,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktReactionType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktReactionType.Like, options).ShouldBe("\"like\"");
             JsonSerializer.Deserialize<TraktReactionType>("\"like\"", options).ShouldBe(TraktReactionType.Like);

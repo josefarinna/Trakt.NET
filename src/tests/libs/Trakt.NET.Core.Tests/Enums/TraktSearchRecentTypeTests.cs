@@ -70,10 +70,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktSearchRecentType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktSearchRecentType.Movie, options).ShouldBe("\"movies\"");
             JsonSerializer.Deserialize<TraktSearchRecentType>("\"movies\"", options).ShouldBe(TraktSearchRecentType.Movie);

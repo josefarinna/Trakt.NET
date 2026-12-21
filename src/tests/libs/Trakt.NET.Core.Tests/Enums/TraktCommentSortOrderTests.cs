@@ -85,10 +85,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktCommentSortOrder)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktCommentSortOrder.Newest, options).ShouldBe("\"newest\"");
             JsonSerializer.Deserialize<TraktCommentSortOrder>("\"newest\"", options).ShouldBe(TraktCommentSortOrder.Newest);

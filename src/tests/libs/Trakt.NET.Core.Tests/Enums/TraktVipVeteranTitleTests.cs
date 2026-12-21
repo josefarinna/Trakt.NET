@@ -42,10 +42,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktVipVeteranTitle)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktVipVeteranTitle.Veteran, options).ShouldBe("\"veteran\"");
             JsonSerializer.Deserialize<TraktVipVeteranTitle>("\"veteran\"", options).ShouldBe(TraktVipVeteranTitle.Veteran);

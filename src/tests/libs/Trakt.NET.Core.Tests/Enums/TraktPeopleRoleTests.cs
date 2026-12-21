@@ -51,10 +51,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktPeopleRole)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktPeopleRole.Cast, options).ShouldBe("\"cast\"");
             JsonSerializer.Deserialize<TraktPeopleRole>("\"cast\"", options).ShouldBe(TraktPeopleRole.Cast);

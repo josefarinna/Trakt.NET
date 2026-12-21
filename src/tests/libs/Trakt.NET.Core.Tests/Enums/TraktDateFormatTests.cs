@@ -48,10 +48,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktDateFormat)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktDateFormat.MonthDayYear, options).ShouldBe("\"mdy\"");
             JsonSerializer.Deserialize<TraktDateFormat>("\"mdy\"", options).ShouldBe(TraktDateFormat.MonthDayYear);

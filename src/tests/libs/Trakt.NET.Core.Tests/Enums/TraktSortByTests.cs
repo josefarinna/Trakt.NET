@@ -155,10 +155,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktSortBy)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktSortBy.Rank, options).ShouldBe("\"rank\"");
             JsonSerializer.Deserialize<TraktSortBy>("\"rank\"", options).ShouldBe(TraktSortBy.Rank);

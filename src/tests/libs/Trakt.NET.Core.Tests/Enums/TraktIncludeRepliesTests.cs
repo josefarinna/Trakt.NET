@@ -65,10 +65,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktIncludeReplies)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktIncludeReplies.True, options).ShouldBe("\"true\"");
             JsonSerializer.Deserialize<TraktIncludeReplies>("\"true\"", options).ShouldBe(TraktIncludeReplies.True);

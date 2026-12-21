@@ -48,10 +48,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktMediaHDR)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktMediaHDR.DolbyVision, options).ShouldBe("\"dolby_vision\"");
             JsonSerializer.Deserialize<TraktMediaHDR>("\"dolby_vision\"", options).ShouldBe(TraktMediaHDR.DolbyVision);

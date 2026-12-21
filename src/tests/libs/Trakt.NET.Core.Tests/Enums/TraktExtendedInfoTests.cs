@@ -212,10 +212,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktExtendedInfo)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktExtendedInfo.Metadata, options).ShouldBe("\"metadata\"");
             JsonSerializer.Serialize(TraktExtendedInfo.Full | TraktExtendedInfo.VIP, options).ShouldBe("null");

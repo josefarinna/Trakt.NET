@@ -63,10 +63,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktEpisodeType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktEpisodeType.Standard, options).ShouldBe("\"standard\"");
             JsonSerializer.Deserialize<TraktEpisodeType>("\"standard\"", options).ShouldBe(TraktEpisodeType.Standard);

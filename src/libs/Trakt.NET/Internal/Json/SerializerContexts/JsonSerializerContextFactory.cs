@@ -11,10 +11,10 @@ namespace TraktNET
 {
     internal static class JsonSerializerContextFactory
     {
-        internal static JsonSerializerContext GetContext<TJsonObjectType>()
-        {
-            Type jsonObjectType = typeof(TJsonObjectType);
+        internal static JsonSerializerContext GetContext<TJsonObjectType>() => GetContext(typeof(TJsonObjectType));
 
+        internal static JsonSerializerContext GetContext(Type jsonObjectType)
+        {
             foreach ((IReadOnlySet<Type> jsonTypes, string contextCacheKey) in s_contextLookup)
             {
                 if (jsonTypes.Contains(jsonObjectType))
@@ -181,7 +181,6 @@ namespace TraktNET
             typeof(TraktEpisodeIDs),
             typeof(TraktEpisodeImages),
             typeof(TraktEpisodeMinimal),
-            typeof(TraktEpisodeProgress),
             typeof(TraktEpisodeStatistics),
             typeof(TraktEpisodeStats),
             typeof(TraktEpisodeTranslation),
@@ -239,7 +238,6 @@ namespace TraktNET
             typeof(TraktListLike),
             typeof(TraktPopularList),
             typeof(TraktTrendingList),
-            typeof(TraktTrendingOrPopularList),
             typeof(TraktListStaleOrigin)
         });
 
@@ -382,7 +380,6 @@ namespace TraktNET
             typeof(TraktShowIDs),
             typeof(TraktShowImages),
             typeof(TraktShowMinimal),
-            typeof(TraktShowProgress),
             typeof(TraktShowResetWatchedProgress),
             typeof(TraktShowSocialIDs),
             typeof(TraktShowStatistics),
@@ -405,7 +402,9 @@ namespace TraktNET
             typeof(TraktSmartListDraftConverted),
             typeof(TraktSmartListDraftsSummary),
             typeof(TraktSmartListDraftSummaryList),
-            typeof(TraktSmartListTemplate)
+            typeof(TraktSmartListTemplate),
+            typeof(TraktFilterOperator),
+            typeof(TraktPeopleRole)
         });
 
         private static readonly FrozenSet<Type> s_syncsJsonTypes = FrozenSet.ToFrozenSet(new[]
@@ -610,6 +609,45 @@ namespace TraktNET
             typeof(TraktUserYearInReview),
             typeof(TraktUserAllTimeYearInReview),
             typeof(TraktUserMonthInReview),
+            typeof(TraktUserReviewStats),
+            typeof(TraktUserReviewCategoryStats),
+            typeof(TraktUserReviewAllStats),
+            typeof(TraktUserReviewStatItem),
+            typeof(TraktUserReviewImages),
+            typeof(TraktUserReviewWatchedItem),
+            typeof(TraktUserReviewCountries),
+            typeof(TraktUserReviewCountryGroup),
+            typeof(TraktUserReviewCountry),
+            typeof(TraktUserReviewTrends),
+            typeof(TraktUserReviewShowTrend),
+            typeof(TraktUserReviewMovieTrend),
+            typeof(TraktUserReviewThanks),
+            typeof(TraktUserReviewThanksShow),
+            typeof(TraktUserReviewThanksMovie),
+            typeof(TraktUserReviewStreamingServices),
+            typeof(TraktUserReviewStreamingService),
+            typeof(TraktUserReviewYearlyPlayCount),
+            typeof(TraktUserReviewRatingCount),
+            typeof(TraktUserReviewDistributions),
+            typeof(TraktUserReviewCompany),
+            typeof(TraktUserReviewMostWatched),
+            typeof(TraktUserReviewMostWatchedShow),
+            typeof(TraktUserReviewMostWatchedMovie),
+            typeof(TraktUserReviewGenreItem),
+            typeof(TraktUserReviewGenreCount),
+            typeof(TraktUserReviewGenres),
+            typeof(TraktUserReviewTopRatedShow),
+            typeof(TraktUserReviewTopRatedMovie),
+            typeof(TraktUserReviewTopRated),
+            typeof(TraktUserReviewYearCount),
+            typeof(TraktUserReviewDecadeCount),
+            typeof(TraktUserReviewReleaseYears),
+            typeof(TraktUserReviewAllTimeReleaseYears),
+            typeof(TraktUserReviewListProgress),
+            typeof(TraktUserReviewAllTimeListProgress),
+            typeof(TraktUserReviewGlobalTopShow),
+            typeof(TraktUserReviewGlobalTopMovie),
+            typeof(TraktUserReviewAllTimeGlobalTop),
             typeof(Dictionary<string, List<string>>),
             typeof(Dictionary<string, Dictionary<string, Dictionary<string, List<string>>>>)
         });
@@ -761,7 +799,6 @@ namespace TraktNET
             typeof(TraktEpisodeIDs),
             typeof(TraktEpisodeImages),
             typeof(TraktEpisodeMinimal),
-            typeof(TraktEpisodeProgress),
             typeof(TraktEpisodeStatistics),
             typeof(TraktEpisodeStats),
             typeof(TraktEpisodeTranslation),
@@ -814,7 +851,6 @@ namespace TraktNET
             typeof(TraktListLike),
             typeof(TraktPopularList),
             typeof(TraktTrendingList),
-            typeof(TraktTrendingOrPopularList),
             typeof(TraktListStaleOrigin)
         ];
 
@@ -945,7 +981,6 @@ namespace TraktNET
             typeof(TraktShowIDs),
             typeof(TraktShowImages),
             typeof(TraktShowMinimal),
-            typeof(TraktShowProgress),
             typeof(TraktShowResetWatchedProgress),
             typeof(TraktShowSocialIDs),
             typeof(TraktShowStatistics),
@@ -967,7 +1002,9 @@ namespace TraktNET
             typeof(TraktSmartListDraftConverted),
             typeof(TraktSmartListDraftsSummary),
             typeof(TraktSmartListDraftSummaryList),
-            typeof(TraktSmartListTemplate)
+            typeof(TraktSmartListTemplate),
+            typeof(TraktFilterOperator),
+            typeof(TraktPeopleRole)
         ];
 
         private static readonly HashSet<Type> s_syncsJsonTypes = [
@@ -1168,6 +1205,45 @@ namespace TraktNET
             typeof(TraktUserYearInReview),
             typeof(TraktUserAllTimeYearInReview),
             typeof(TraktUserMonthInReview),
+            typeof(TraktUserReviewStats),
+            typeof(TraktUserReviewCategoryStats),
+            typeof(TraktUserReviewAllStats),
+            typeof(TraktUserReviewStatItem),
+            typeof(TraktUserReviewImages),
+            typeof(TraktUserReviewWatchedItem),
+            typeof(TraktUserReviewCountries),
+            typeof(TraktUserReviewCountryGroup),
+            typeof(TraktUserReviewCountry),
+            typeof(TraktUserReviewTrends),
+            typeof(TraktUserReviewShowTrend),
+            typeof(TraktUserReviewMovieTrend),
+            typeof(TraktUserReviewThanks),
+            typeof(TraktUserReviewThanksShow),
+            typeof(TraktUserReviewThanksMovie),
+            typeof(TraktUserReviewStreamingServices),
+            typeof(TraktUserReviewStreamingService),
+            typeof(TraktUserReviewYearlyPlayCount),
+            typeof(TraktUserReviewRatingCount),
+            typeof(TraktUserReviewDistributions),
+            typeof(TraktUserReviewCompany),
+            typeof(TraktUserReviewMostWatched),
+            typeof(TraktUserReviewMostWatchedShow),
+            typeof(TraktUserReviewMostWatchedMovie),
+            typeof(TraktUserReviewGenreItem),
+            typeof(TraktUserReviewGenreCount),
+            typeof(TraktUserReviewGenres),
+            typeof(TraktUserReviewTopRatedShow),
+            typeof(TraktUserReviewTopRatedMovie),
+            typeof(TraktUserReviewTopRated),
+            typeof(TraktUserReviewYearCount),
+            typeof(TraktUserReviewDecadeCount),
+            typeof(TraktUserReviewReleaseYears),
+            typeof(TraktUserReviewAllTimeReleaseYears),
+            typeof(TraktUserReviewListProgress),
+            typeof(TraktUserReviewAllTimeListProgress),
+            typeof(TraktUserReviewGlobalTopShow),
+            typeof(TraktUserReviewGlobalTopMovie),
+            typeof(TraktUserReviewAllTimeGlobalTop),
             typeof(Dictionary<string, List<string>>),
             typeof(Dictionary<string, Dictionary<string, Dictionary<string, List<string>>>>)
         ];

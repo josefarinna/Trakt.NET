@@ -70,10 +70,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktSearchIDType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktSearchIDType.Trakt, options).ShouldBe("\"trakt\"");
             JsonSerializer.Deserialize<TraktSearchIDType>("\"trakt\"", options).ShouldBe(TraktSearchIDType.Trakt);

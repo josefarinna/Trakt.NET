@@ -57,10 +57,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktDayOfWeek)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktDayOfWeek.Monday, options).ShouldBe("\"Monday\"");
             JsonSerializer.Deserialize<TraktDayOfWeek>("\"Monday\"", options).ShouldBe(TraktDayOfWeek.Monday);

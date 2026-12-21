@@ -75,10 +75,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktTimePeriod)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktTimePeriod.Daily, options).ShouldBe("\"daily\"");
             JsonSerializer.Deserialize<TraktTimePeriod>("\"daily\"", options).ShouldBe(TraktTimePeriod.Daily);

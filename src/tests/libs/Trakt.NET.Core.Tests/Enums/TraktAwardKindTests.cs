@@ -42,10 +42,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktAwardKind)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktAwardKind.Title, options).ShouldBe("\"title\"");
             JsonSerializer.Deserialize<TraktAwardKind>("\"title\"", options).ShouldBe(TraktAwardKind.Title);
