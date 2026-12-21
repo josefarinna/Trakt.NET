@@ -45,5 +45,18 @@ namespace TraktNET.Json
             => Should.Throw<NotSupportedException>(() => JsonContentFactory.Create(new JsonContentFactoryTests()))
                 .Message.ShouldContain(typeof(JsonContentFactoryTests).FullName!);
 #endif
+
+#if NET8_0_OR_GREATER
+        [Fact]
+        public void TestGetTypeInfoFromContextOfType()
+            => JsonContentFactory.GetTypeInfo(JsonSerializerContextFactory.GetContext<TraktListItemUpdatePost>(), typeof(TraktListItemUpdatePost))
+                .Type.ShouldBe(typeof(TraktListItemUpdatePost));
+
+        [Fact]
+        public void TestGetTypeInfoThrowsForTypeNotInContext()
+            => Should.Throw<NotSupportedException>(
+                () => JsonContentFactory.GetTypeInfo(JsonSerializerContextFactory.GetContext<TraktGenre>(), typeof(TraktListItemUpdatePost)))
+                .Message.ShouldContain(typeof(TraktListItemUpdatePost).FullName!);
+#endif
     }
 }

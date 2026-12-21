@@ -27,11 +27,7 @@ namespace TraktNET
             Type payloadType = payload.GetType();
 
 #if NET8_0_OR_GREATER
-            JsonSerializerContext context = JsonSerializerContextFactory.GetContext(payloadType);
-
-            JsonTypeInfo typeInfo = context.GetTypeInfo(payloadType)
-                ?? throw new NotSupportedException($"Json type {payloadType.FullName} has no metadata in its json serializer context.");
-
+            JsonTypeInfo typeInfo = GetTypeInfo(JsonSerializerContextFactory.GetContext(payloadType), payloadType);
             return JsonContent.Create(payload, typeInfo);
 #elif NET6_0_OR_GREATER
             // JsonContent has no overload with source generation metadata before .NET 8.
@@ -44,5 +40,16 @@ namespace TraktNET
             return JsonContent.Create(payload, payloadType, options: Constants.Json.JsonOptions);
 #endif
         }
+
+#if NET8_0_OR_GREATER
+        /// <summary>Gets the metadata of <paramref name="type"/> from <paramref name="context"/>.</summary>
+        /// <param name="context">The serializer context in which <paramref name="type"/> is registered.</param>
+        /// <param name="type">The type to serialize.</param>
+        /// <returns>The metadata of <paramref name="type"/>.</returns>
+        /// <exception cref="NotSupportedException"><paramref name="context"/> has no metadata of <paramref name="type"/>.</exception>
+        internal static JsonTypeInfo GetTypeInfo(JsonSerializerContext context, Type type)
+            => context.GetTypeInfo(type)
+                ?? throw new NotSupportedException($"Json type {type.FullName} has no metadata in its json serializer context.");
+#endif
     }
 }
