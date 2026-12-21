@@ -41,7 +41,7 @@ namespace TraktNET
             set => _context.OAuthAuthorizationCode = value;
         }
 
-        /// <summary>Gets or sets the Trakt Device information /> for Device authentication. See also<see cref="TraktDevice" />.</summary>
+        /// <summary>Gets or sets the Trakt Device information for Device authentication. See also <seealso cref="TraktDevice" />.</summary>
         public TraktDevice? Device
         {
             get => _context.Device;
@@ -83,7 +83,7 @@ namespace TraktNET
         /// <summary>Provides access to the checkins module. See <seealso cref="TraktCheckinsModule" />.</summary>
         public TraktCheckinsModule Checkins => _context.Checkins;
 
-        /// <summary>Provides access to the commends module. See <seealso cref="TraktCommentsModule" />.</summary>
+        /// <summary>Provides access to the comments module. See <seealso cref="TraktCommentsModule" />.</summary>
         public TraktCommentsModule Comments => _context.Comments;
 
         /// <summary>Provides access to the countries module. See <seealso cref="TraktCountriesModule" />.</summary>
@@ -150,12 +150,13 @@ namespace TraktNET
         public TraktYounifyModule Younify => _context.Younify;
 
         /// <summary>
-        /// Create the a <see cref="TraktClient" /> with the given <paramref name="clientID" /> and <paramref name="clientSecret" />.
+        /// Creates a <see cref="TraktClient" /> with the given <paramref name="clientID" />, <paramref name="clientSecret" /> and <paramref name="userAgent" />.
         /// </summary>
         /// <param name="clientID">The Trakt Client ID to be used in the <see cref="TraktClient" />.</param>
-        /// <param name="clientSecret">The Trakt Client Secret to be used in the <see cref="TraktClient" />.</param>
-        /// <param name="userAgent">The User Agent to be used in the <see cref="TraktClient" />.</param>
+        /// <param name="clientSecret">The optional Trakt Client Secret to be used in the <see cref="TraktClient" />.</param>
+        /// <param name="userAgent">The optional User Agent to be used in the <see cref="TraktClient" />.</param>
         /// <returns>A <see cref="TraktClient" /> instance.</returns>
+        /// <exception cref="ArgumentException">Thrown, if one of the given values is not valid.</exception>
         public static TraktClient Create(string clientID, string? clientSecret = null, string? userAgent = null) => new(new TraktDefaultContext(clientID, clientSecret, userAgent));
 
         /// <summary>Initializes a new instance of the <see cref="TraktClient" /> class.</summary>

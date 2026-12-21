@@ -60,7 +60,7 @@ namespace TraktNET
         /// <summary>Provides access to the checkins module. See <seealso cref="TraktCheckinsModule" />.</summary>
         public TraktCheckinsModule Checkins { get; }
 
-        /// <summary>Provides access to the commends module. See <seealso cref="TraktCommentsModule" />.</summary>
+        /// <summary>Provides access to the comments module. See <seealso cref="TraktCommentsModule" />.</summary>
         public TraktCommentsModule Comments { get; }
 
         /// <summary>Provides access to the countries module. See <seealso cref="TraktCountriesModule" />.</summary>
