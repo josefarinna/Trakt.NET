@@ -51,10 +51,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktCleanupReasonType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktCleanupReasonType.Age, options).ShouldBe("\"age\"");
             JsonSerializer.Deserialize<TraktCleanupReasonType>("\"age\"", options).ShouldBe(TraktCleanupReasonType.Age);

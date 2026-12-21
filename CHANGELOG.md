@@ -74,7 +74,7 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - Properties with a `null` value are no longer sent in request bodies (e.g. `"spoiler":null` or `"privacy":null`), so the Trakt API applies its own defaults.
   - `null` notes are still sent in `UpdateFavoriteItemAsync`, `UpdateWatchlistItemAsync`, and `UpdatePersonalListItemAsync`, where they delete the current notes.
   - `TraktPerson.Age` is computed from the birthday and is no longer serialized, so person payloads no longer send `"age":0`.
-  - Request bodies are serialized with the source generation contexts, as responses already were, instead of reflection, so they also work in Native AOT and trimmed applications (.NET 6 and later).
+  - Request bodies are serialized with the source generation contexts, as responses already were, instead of reflection, so they also work in Native AOT and trimmed applications (.NET 6 and later). `UpdatePersonalListAsync` sets its body through the request payload, like every other request.
 
 - **Native AOT & Trimming**
   - The assemblies are now marked as trimmable (.NET 6 and later), and the trim (.NET 6 and later) and AOT (.NET 8 and later) analyzers run on their build: `IsTrimmable` and `IsAotCompatible` were never set, because their condition read `DefineConstants` before the SDK defines the target framework symbols.
@@ -88,6 +88,8 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 - **Tests**
   - Module tests now verify the request body sent to every write endpoint, and JSON tests verify the serialization of every request model against `_request.json` and `_request_minimal.json` fixtures.
   - The source generator tests cover its models and the remaining request and enum cases, raising its coverage from 90.5% to 99.8%.
+  - The library tests run on .NET 8 and later without the reflection of System.Text.Json, like a Native AOT application, and `TestUtility.SerializeObject` serializes with the source generation contexts. Tests of a converter alone enable the reflection explicitly with `TestUtility.CreateConverterOptions`.
+  - New tests check that the serializer context factory finds every model of the contexts in a context that serializes it.
 
 ## [2.2.0] - 2026-11-09
 

@@ -65,10 +65,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktLastActivity)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktLastActivity.Collected, options).ShouldBe("\"collected\"");
             JsonSerializer.Deserialize<TraktLastActivity>("\"collected\"", options).ShouldBe(TraktLastActivity.Collected);

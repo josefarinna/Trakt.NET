@@ -874,7 +874,7 @@ namespace TraktNET
             {
                 Id = usernameOrSlug,
                 ListId = listIdOrSlug,
-                Content = JsonContentFactory.Create(personalListPost)
+                TraktUserPersonalListPost = personalListPost
             },
             cancellationToken);
         }

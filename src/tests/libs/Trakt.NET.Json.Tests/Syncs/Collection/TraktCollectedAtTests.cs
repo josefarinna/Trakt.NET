@@ -67,10 +67,7 @@ namespace TraktNET.Json.Syncs
             converter.CanConvert(typeof(TraktCollectedAt)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktCollectedAt.Released, options).ShouldBe("\"released\"");
             JsonSerializer.Serialize(TraktCollectedAt.Unknown, options).ShouldBe("\"unknown\"");

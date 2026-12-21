@@ -115,10 +115,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktFilterHide)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktFilterHide.Unwatched, options).ShouldBe("\"unwatched\"");
             JsonSerializer.Deserialize<TraktFilterHide>("\"unwatched\"", options).ShouldBe(TraktFilterHide.Unwatched);

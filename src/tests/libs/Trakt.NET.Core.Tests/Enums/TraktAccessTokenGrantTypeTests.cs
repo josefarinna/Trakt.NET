@@ -42,10 +42,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktAccessTokenGrantType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktAccessTokenGrantType.AuthorizationCode, options).ShouldBe("\"authorization_code\"");
             JsonSerializer.Deserialize<TraktAccessTokenGrantType>("\"authorization_code\"", options).ShouldBe(TraktAccessTokenGrantType.AuthorizationCode);

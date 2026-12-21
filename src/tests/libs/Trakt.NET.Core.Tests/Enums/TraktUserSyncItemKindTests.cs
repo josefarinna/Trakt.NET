@@ -42,10 +42,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktUserSyncItemKind)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktUserSyncItemKind.History, options).ShouldBe("\"history\"");
             JsonSerializer.Deserialize<TraktUserSyncItemKind>("\"history\"", options).ShouldBe(TraktUserSyncItemKind.History);

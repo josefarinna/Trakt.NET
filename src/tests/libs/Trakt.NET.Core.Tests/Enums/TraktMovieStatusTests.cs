@@ -54,10 +54,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktMovieStatus)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktMovieStatus.Released, options).ShouldBe("\"released\"");
             JsonSerializer.Deserialize<TraktMovieStatus>("\"released\"", options).ShouldBe(TraktMovieStatus.Released);

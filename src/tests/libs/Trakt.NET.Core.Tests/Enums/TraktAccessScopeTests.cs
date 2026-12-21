@@ -45,10 +45,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktAccessScope)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktAccessScope.Private, options).ShouldBe("\"private\"");
             JsonSerializer.Deserialize<TraktAccessScope>("\"private\"", options).ShouldBe(TraktAccessScope.Private);

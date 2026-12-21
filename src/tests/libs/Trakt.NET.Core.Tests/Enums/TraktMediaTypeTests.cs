@@ -60,10 +60,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktMediaType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktMediaType.Digital, options).ShouldBe("\"digital\"");
             JsonSerializer.Deserialize<TraktMediaType>("\"digital\"", options).ShouldBe(TraktMediaType.Digital);

@@ -57,10 +57,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktSmartListSource)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktSmartListSource.Trending, options).ShouldBe("\"trending\"");
             JsonSerializer.Deserialize<TraktSmartListSource>("\"trending\"", options).ShouldBe(TraktSmartListSource.Trending);

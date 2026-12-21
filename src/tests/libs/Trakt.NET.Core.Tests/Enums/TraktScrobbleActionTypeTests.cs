@@ -45,10 +45,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktScrobbleActionType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktScrobbleActionType.Start, options).ShouldBe("\"start\"");
             JsonSerializer.Deserialize<TraktScrobbleActionType>("\"start\"", options).ShouldBe(TraktScrobbleActionType.Start);

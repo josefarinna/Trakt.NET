@@ -65,10 +65,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktSmartListItemType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktSmartListItemType.Movies, options).ShouldBe("\"movies\"");
             JsonSerializer.Deserialize<TraktSmartListItemType>("\"movies\"", options).ShouldBe(TraktSmartListItemType.Movies);

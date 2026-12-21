@@ -42,10 +42,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktFilterOperator)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktFilterOperator.And, options).ShouldBe("\"and\"");
             JsonSerializer.Deserialize<TraktFilterOperator>("\"and\"", options).ShouldBe(TraktFilterOperator.And);

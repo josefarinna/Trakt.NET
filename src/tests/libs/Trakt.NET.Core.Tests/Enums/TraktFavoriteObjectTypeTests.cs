@@ -65,10 +65,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktFavoriteObjectType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktFavoriteObjectType.Media, options).ShouldBe("\"media\"");
             JsonSerializer.Serialize(TraktFavoriteObjectType.Movie, options).ShouldBe("\"movie\"");

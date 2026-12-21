@@ -60,10 +60,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktMediaResolution)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktMediaResolution.UHD4k, options).ShouldBe("\"uhd_4k\"");
             JsonSerializer.Deserialize<TraktMediaResolution>("\"uhd_4k\"", options).ShouldBe(TraktMediaResolution.UHD4k);

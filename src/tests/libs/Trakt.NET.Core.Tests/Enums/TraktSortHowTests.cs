@@ -60,10 +60,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktSortHow)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktSortHow.Ascending, options).ShouldBe("\"asc\"");
             JsonSerializer.Deserialize<TraktSortHow>("\"asc\"", options).ShouldBe(TraktSortHow.Ascending);

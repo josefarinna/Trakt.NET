@@ -65,10 +65,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktUserSyncType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktUserSyncType.Younify, options).ShouldBe("\"younify\"");
             JsonSerializer.Deserialize<TraktUserSyncType>("\"younify\"", options).ShouldBe(TraktUserSyncType.Younify);

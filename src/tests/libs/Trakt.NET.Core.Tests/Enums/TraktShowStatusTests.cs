@@ -60,10 +60,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktShowStatus)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktShowStatus.ReturningSeries, options).ShouldBe("\"returning series\"");
             JsonSerializer.Deserialize<TraktShowStatus>("\"returning series\"", options).ShouldBe(TraktShowStatus.ReturningSeries);
