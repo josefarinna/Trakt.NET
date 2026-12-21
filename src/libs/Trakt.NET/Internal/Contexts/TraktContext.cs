@@ -158,7 +158,7 @@ namespace TraktNET
         {
             ValidateClientID(clientID);
             ValidateClientSecret(clientSecret);
-            ValidateUserAgent(GetUserAgentOrDefault(userAgent));
+            ValidateUserAgent(userAgent ?? Constants.Request.UserAgent);
         }
 
         private static void ValidateClientID(string clientID)
@@ -182,9 +182,6 @@ namespace TraktNET
                 throw new ArgumentException($"user agent \"{userAgent}\" is not a valid User-Agent header value", nameof(userAgent));
         }
 
-        private static string GetUserAgentOrDefault(string? userAgent)
-            => !string.IsNullOrWhiteSpace(userAgent) ? userAgent! : Constants.Request.UserAgent;
-
         protected TraktContext(string clientID, string? clientSecret, string? userAgent)
         {
             ID = Guid.NewGuid().ToString();
@@ -193,7 +190,8 @@ namespace TraktNET
             BaseUri = new Uri(Constants.Api.BaseURL);
             BaseAuthorizationUri = new Uri(Constants.Api.BaseAuthorizationURL);
             HttpClientProvider = new DefaultHttpClientProvider();
-            UserAgent = GetUserAgentOrDefault(userAgent);
+            // Only null uses the default: an empty or invalid value is rejected, like the setter of TraktClient.UserAgent does.
+            UserAgent = userAgent ?? Constants.Request.UserAgent;
 
             Auth = new TraktAuthModule(this);
             Awards = new TraktAwardsModule(this);
