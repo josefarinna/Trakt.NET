@@ -92,6 +92,10 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - The responses are compressed: the HTTP handler of the default provider and the primary handlers registered by `AddTraktClient` decompress them automatically (all methods on .NET 5 and later, gzip and deflate on .NET Standard), so the large responses (e.g. the collection, the history, the watched shows) are several times smaller.
   - The request messages are disposed with their content after the request, unless a `TraktApiException` is thrown, which exposes the request as `RequestMessage`.
 
+- **JSON Serialization**
+  - The serializer context factory finds the context of a type by asking the contexts for it, and caches the result, instead of looking it up in about 1,250 lines of type sets duplicated for .NET 8+ and .NET 6/7, which had to be kept in sync with the contexts by hand. A model now only needs to be registered in its context, and the models contained in others (e.g. `TraktConnections`, `TraktShowStats`) are found too.
+  - The array responses are deserialized with the context of the list, instead of the context of its item.
+
 - **Dates**
   - A `DateTime` without a kind (`DateTimeKind.Unspecified`, e.g. `new DateTime(2026, 3, 15)`) is read as UTC in the request parameters, the filters, `TraktWatchedAt`, `TraktCollectedAt` and `TraktAuthorization.CreateWith`, instead of being shifted by the time zone of the machine (e.g. a date at midnight to the previous day). A local time is still converted to UTC.
   - `TraktAuthorization.CreateWith` throws an `ArgumentOutOfRangeException` for a creation date before 1970-01-01 (UTC) (e.g. `default(DateTime)`), instead of creating a timestamp far in the future.
