@@ -48,7 +48,11 @@ namespace TraktNET
             set => _context.Device = value;
         }
 
-        /// <summary>Gets a GUID, which can be used for OAuth authentication requests.</summary>
+        /// <summary>
+        /// Gets the state of the last authorization URL created with the default state (e.g.
+        /// <see cref="TraktAuthModule.CreateAuthorizationUrlWithDefaultState(bool?, bool?)" />): 32 cryptographically random bytes,
+        /// Base64url encoded. A new one is generated for each URL: check that the state of the redirect equals it.
+        /// </summary>
         public string AntiForgeryToken => _context.AntiForgeryToken;
 
         /// <summary>Gets or sets, whether authorization should be ignored, if it is optional. This is disabled by default.</summary>

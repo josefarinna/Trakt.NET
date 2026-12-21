@@ -63,6 +63,7 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 - `TraktContext` and `TraktDefaultContext` are internal, the constructors of the modules (e.g. `TraktMoviesModule`) are internal and `BaseModule` was removed, so the modules are only created by `TraktClient` (`client.Movies`, `client.Sync`…), like the context, which `TraktClient.Context` already kept internal. Use `TraktClient.Create` or `new TraktClient(...)` to create a client.
 - `RequiredMemberAttribute` and `CompilerFeatureRequiredAttribute` (namespace `System.Runtime.CompilerServices`) are internal and only compiled for the targets before .NET 7, which lack them, so they no longer conflict with those of the runtime or of other libraries.
 - Removed `TraktApiException.RequestMessage`: the request message holds the access token in its headers and, in the OAuth endpoints, the client secret, the refresh token, the authorization code or the code verifier in its content, which were exposed by the exception (e.g. in logs that serialize its properties). Use `RequestUri` and `HttpMethod`, which the exception keeps.
+- `TraktClient.AntiForgeryToken` is 32 cryptographically random bytes, Base64url encoded (43 characters), instead of a GUID, and each authorization URL created with the default state (`CreateAuthorizationUrlWithDefaultState` and `CreateAuthorizationUrlWithDefaultStateAndPkce`) gets a new one, so that no state is used for two authorizations: read it after creating the URL, not before. A call with invalid arguments keeps the state of the last URL.
 
 ### Improvements & Fixes
 
@@ -117,6 +118,7 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - The boolean values and the numbers don't depend on the culture of the thread.
 
 - **Validation & Headers**
+  - The values of the URI path (e.g. a slug, a username, a list ID or a country code) are escaped, so a value with `/`, `?` or `#` can't change the endpoint or add a query, which would send the access token to another endpoint. A value that is a dot segment (`.` or `..`) throws a `TraktRequestValidationException`, as it would remove segments of the path even escaped.
   - The client ID, redirect URI, state, PKCE values, tokens and other values validated against spaces reject any whitespace (tabs, line breaks…), not only spaces.
   - The numeric response headers (e.g. pagination, `X-List-Total-Runtime`) are parsed as digits with the invariant culture.
   - `PollForAuthorizationAsync` is tested to reject a device without interval before polling, which would otherwise send the requests without waiting.

@@ -77,10 +77,14 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithDefaultStateAndPkce()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(TestConstants.ClientID, TestConstants.RedirectURI,
-                client.AntiForgeryToken, null, null, CodeChallenge);
+            string previousState = client.AntiForgeryToken;
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithDefaultStateAndPkce(s_pkce);
+
+            // Each URL gets a new state, which the client keeps to check the redirect.
+            client.AntiForgeryToken.ShouldNotBe(previousState);
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(TestConstants.ClientID, TestConstants.RedirectURI,
+                client.AntiForgeryToken, null, null, CodeChallenge);
             createdUrl.ShouldBe(encodedUrl);
             client.CodeVerifier.ShouldBe(CodeVerifier);
         }
@@ -89,10 +93,14 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithDefaultStateAndPkceWithClientID()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(CustomClientID, TestConstants.RedirectURI,
-                client.AntiForgeryToken, null, null, CodeChallenge);
+            string previousState = client.AntiForgeryToken;
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithDefaultStateAndPkce(s_pkce, CustomClientID);
+
+            // Each URL gets a new state, which the client keeps to check the redirect.
+            client.AntiForgeryToken.ShouldNotBe(previousState);
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(CustomClientID, TestConstants.RedirectURI,
+                client.AntiForgeryToken, null, null, CodeChallenge);
             createdUrl.ShouldBe(encodedUrl);
         }
 
@@ -100,10 +108,14 @@ namespace TraktNET.AuthModule
         public async Task TestCreateAuthorizationUrlWithDefaultStateAndPkceWithAllParameters()
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
-            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(CustomClientID, CustomRedirectUri,
-                client.AntiForgeryToken, true, true, CodeChallenge);
+            string previousState = client.AntiForgeryToken;
 
             string createdUrl = client.Auth.CreateAuthorizationUrlWithDefaultStateAndPkce(s_pkce, CustomClientID, CustomRedirectUri, true, true);
+
+            // Each URL gets a new state, which the client keeps to check the redirect.
+            client.AntiForgeryToken.ShouldNotBe(previousState);
+            string encodedUrl = await TestUtility.BuildEncodedAuthorizeUrl(CustomClientID, CustomRedirectUri,
+                client.AntiForgeryToken, true, true, CodeChallenge);
             createdUrl.ShouldBe(encodedUrl);
         }
 

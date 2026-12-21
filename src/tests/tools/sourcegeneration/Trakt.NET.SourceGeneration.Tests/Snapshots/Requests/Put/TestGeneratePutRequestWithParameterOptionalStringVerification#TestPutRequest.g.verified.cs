@@ -19,7 +19,7 @@ namespace SourceGeneraterTestNamespace
 
         internal override void BuildUri()
         {
-            string requestUri = $"notes/{Id}".Replace("//", "/");
+            string requestUri = $"notes/{Id?.ToPathSegment()}".Replace("//", "/");
             RequestUri = new Uri(requestUri, UriKind.Relative);
         }
 
@@ -33,6 +33,11 @@ namespace SourceGeneraterTestNamespace
             if (Id.ContainsWhiteSpace())
             {
                 throw new TraktRequestValidationException(nameof(Id), "Id must not contain any spaces");
+            }
+
+            if (Id.IsDotSegment())
+            {
+                throw new TraktRequestValidationException(nameof(Id), "Id must not be a dot segment");
             }
         }
     }

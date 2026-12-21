@@ -15,7 +15,7 @@ namespace TraktNET
             set => _context.RedirectUri = value;
         }
 
-        /// <summary>Creates a new OAuth authorization URL. Uses the current <see cref="TraktContext.ClientID" /> and <see cref="RedirectUri" /> to build the authorization URL.</summary>
+        /// <summary>Creates a new OAuth authorization URL. Uses the current <see cref="TraktClient.ClientID" /> and <see cref="RedirectUri" /> to build the authorization URL.</summary>
         /// <param name="showSignupPage">Prefer the account sign up page to be the default.</param>
         /// <param name="forceLoginPrompt">Force the user to sign in and authorize your app.</param>
         /// <returns>The created authorization URL.</returns>
@@ -61,7 +61,7 @@ namespace TraktNET
         /// <param name="clientID">The Trakt Client ID, which will be used to build the authorization URL.</param>
         /// <param name="redirectUri">The redirect URI, which will be used to build the authorization URL.</param>
         /// <param name="state">
-        /// The state variable, which will be used to build the authorization URL. See also <see cref="TraktContext.AntiForgeryToken" />.
+        /// The state variable, which will be used to build the authorization URL. See also <see cref="TraktClient.AntiForgeryToken" />.
         /// This parameter is optional and will not be used if it's null or empty.
         /// </param>
         /// <param name="showSignupPage">Prefer the account sign up page to be the default.</param>
@@ -76,7 +76,7 @@ namespace TraktNET
         public string CreateAuthorizationUrl(string clientID, string redirectUri, string state, bool? showSignupPage = null, bool? forceLoginPrompt = null)
             => CreateAuthorizationUrlCore(clientID, redirectUri, state, showSignupPage, forceLoginPrompt);
 
-        /// <summary>Creates a new OAuth authorization URL. Uses the current <see cref="TraktContext.ClientID" />, <see cref="RedirectUri" /> and <see cref="TraktContext.AntiForgeryToken" /> as state variable to build the authorization URL.</summary>
+        /// <summary>Creates a new OAuth authorization URL with a new <see cref="TraktClient.AntiForgeryToken" /> as state: read it after creating the URL and check that the state of the redirect equals it. Uses the current <see cref="TraktClient.ClientID" /> and <see cref="RedirectUri" />.</summary>
         /// <param name="showSignupPage">Prefer the account sign up page to be the default.</param>
         /// <param name="forceLoginPrompt">Force the user to sign in and authorize your app.</param>
         /// <returns>The created authorization URL.</returns>
@@ -89,7 +89,7 @@ namespace TraktNET
         public string CreateAuthorizationUrlWithDefaultState(bool? showSignupPage = null, bool? forceLoginPrompt = null)
             => CreateAuthorizationUrlWithDefaultState(_context.ClientID, showSignupPage, forceLoginPrompt);
 
-        /// <summary>Creates a new OAuth authorization URL. Uses the current <see cref="RedirectUri" /> and <see cref="TraktContext.AntiForgeryToken" /> as state variable to build the authorization URL.</summary>
+        /// <summary>Creates a new OAuth authorization URL with a new <see cref="TraktClient.AntiForgeryToken" /> as state: read it after creating the URL and check that the state of the redirect equals it. Uses the current <see cref="RedirectUri" />.</summary>
         /// <param name="clientID">The Trakt Client ID, which will be used to build the authorization URL.</param>
         /// <param name="showSignupPage">Prefer the account sign up page to be the default.</param>
         /// <param name="forceLoginPrompt">Force the user to sign in and authorize your app.</param>
@@ -103,7 +103,7 @@ namespace TraktNET
         public string CreateAuthorizationUrlWithDefaultState(string clientID, bool? showSignupPage = null, bool? forceLoginPrompt = null)
             => CreateAuthorizationUrlWithDefaultState(clientID, RedirectUri, showSignupPage, forceLoginPrompt);
 
-        /// <summary>Creates a new OAuth authorization URL. Uses the <see cref="TraktContext.AntiForgeryToken" /> as state variable to build the authorization URL.</summary>
+        /// <summary>Creates a new OAuth authorization URL with a new <see cref="TraktClient.AntiForgeryToken" /> as state: read it after creating the URL and check that the state of the redirect equals it.</summary>
         /// <param name="clientID">The Trakt Client ID, which will be used to build the authorization URL.</param>
         /// <param name="redirectUri">The redirect URI, which will be used to build the authorization URL.</param>
         /// <param name="showSignupPage">Prefer the account sign up page to be the default.</param>
@@ -119,8 +119,8 @@ namespace TraktNET
             => CreateAuthorizationUrlWithDefaultStateCore(clientID, redirectUri, showSignupPage, forceLoginPrompt);
 
         /// <summary>
-        /// Creates a new OAuth authorization URL with PKCE. Uses the current <see cref="TraktContext.ClientID" /> and <see cref="RedirectUri" /> to build the authorization URL.
-        /// Stores <see cref="TraktPkceChallenge.CodeVerifier" /> in <see cref="TraktContext.CodeVerifier" />, so that a subsequent call to
+        /// Creates a new OAuth authorization URL with PKCE. Uses the current <see cref="TraktClient.ClientID" /> and <see cref="RedirectUri" /> to build the authorization URL.
+        /// Stores <see cref="TraktPkceChallenge.CodeVerifier" /> in <see cref="TraktClient.CodeVerifier" />, so that a subsequent call to
         /// <see cref="GetAuthorizationAsync(CancellationToken)" /> automatically exchanges the code using PKCE.
         /// </summary>
         /// <param name="pkce">The PKCE challenge pair, e.g. created with <see cref="TraktPkce.Create(int)" />.</param>
@@ -140,7 +140,7 @@ namespace TraktNET
 
         /// <summary>
         /// Creates a new OAuth authorization URL with PKCE. Uses the current <see cref="RedirectUri" /> to build the authorization URL.
-        /// Stores <see cref="TraktPkceChallenge.CodeVerifier" /> in <see cref="TraktContext.CodeVerifier" />.
+        /// Stores <see cref="TraktPkceChallenge.CodeVerifier" /> in <see cref="TraktClient.CodeVerifier" />.
         /// </summary>
         /// <param name="pkce">The PKCE challenge pair, e.g. created with <see cref="TraktPkce.Create(int)" />.</param>
         /// <param name="clientID">The Trakt Client ID, which will be used to build the authorization URL.</param>
@@ -160,13 +160,13 @@ namespace TraktNET
 
         /// <summary>
         /// Creates a new OAuth authorization URL with PKCE.
-        /// Stores <see cref="TraktPkceChallenge.CodeVerifier" /> in <see cref="TraktContext.CodeVerifier" />.
+        /// Stores <see cref="TraktPkceChallenge.CodeVerifier" /> in <see cref="TraktClient.CodeVerifier" />.
         /// </summary>
         /// <param name="pkce">The PKCE challenge pair, e.g. created with <see cref="TraktPkce.Create(int)" />.</param>
         /// <param name="clientID">The Trakt Client ID, which will be used to build the authorization URL.</param>
         /// <param name="redirectUri">The redirect URI, which will be used to build the authorization URL.</param>
         /// <param name="state">
-        /// The state variable, which will be used to build the authorization URL. See also <see cref="TraktContext.AntiForgeryToken" />.
+        /// The state variable, which will be used to build the authorization URL. See also <see cref="TraktClient.AntiForgeryToken" />.
         /// This parameter is optional and will not be used if it's null.
         /// </param>
         /// <param name="showSignupPage">Prefer the account sign up page to be the default.</param>
@@ -190,9 +190,8 @@ namespace TraktNET
         }
 
         /// <summary>
-        /// Creates a new OAuth authorization URL with PKCE. Uses the current <see cref="TraktContext.ClientID" />, <see cref="RedirectUri" />
-        /// and <see cref="TraktContext.AntiForgeryToken" /> as state variable to build the authorization URL.
-        /// Stores <see cref="TraktPkceChallenge.CodeVerifier" /> in <see cref="TraktContext.CodeVerifier" />.
+        /// Creates a new OAuth authorization URL with PKCE and a new <see cref="TraktClient.AntiForgeryToken" /> as state: read it after creating the URL and check that the state of the redirect equals it. Uses the current <see cref="TraktClient.ClientID" /> and <see cref="RedirectUri" />.
+        /// Stores <see cref="TraktPkceChallenge.CodeVerifier" /> in <see cref="TraktClient.CodeVerifier" />.
         /// </summary>
         /// <param name="pkce">The PKCE challenge pair, e.g. created with <see cref="TraktPkce.Create(int)" />.</param>
         /// <param name="showSignupPage">Prefer the account sign up page to be the default.</param>
@@ -210,9 +209,8 @@ namespace TraktNET
             => CreateAuthorizationUrlWithDefaultStateAndPkce(pkce, _context.ClientID, showSignupPage, forceLoginPrompt);
 
         /// <summary>
-        /// Creates a new OAuth authorization URL with PKCE. Uses the current <see cref="RedirectUri" />
-        /// and <see cref="TraktContext.AntiForgeryToken" /> as state variable to build the authorization URL.
-        /// Stores <see cref="TraktPkceChallenge.CodeVerifier" /> in <see cref="TraktContext.CodeVerifier" />.
+        /// Creates a new OAuth authorization URL with PKCE and a new <see cref="TraktClient.AntiForgeryToken" /> as state: read it after creating the URL and check that the state of the redirect equals it. Uses the current <see cref="RedirectUri" />.
+        /// Stores <see cref="TraktPkceChallenge.CodeVerifier" /> in <see cref="TraktClient.CodeVerifier" />.
         /// </summary>
         /// <param name="pkce">The PKCE challenge pair, e.g. created with <see cref="TraktPkce.Create(int)" />.</param>
         /// <param name="clientID">The Trakt Client ID, which will be used to build the authorization URL.</param>
@@ -231,8 +229,8 @@ namespace TraktNET
             => CreateAuthorizationUrlWithDefaultStateAndPkce(pkce, clientID, RedirectUri, showSignupPage, forceLoginPrompt);
 
         /// <summary>
-        /// Creates a new OAuth authorization URL with PKCE. Uses the <see cref="TraktContext.AntiForgeryToken" /> as state variable to build the authorization URL.
-        /// Stores <see cref="TraktPkceChallenge.CodeVerifier" /> in <see cref="TraktContext.CodeVerifier" />.
+        /// Creates a new OAuth authorization URL with PKCE and a new <see cref="TraktClient.AntiForgeryToken" /> as state: read it after creating the URL and check that the state of the redirect equals it.
+        /// Stores <see cref="TraktPkceChallenge.CodeVerifier" /> in <see cref="TraktClient.CodeVerifier" />.
         /// </summary>
         /// <param name="pkce">The PKCE challenge pair, e.g. created with <see cref="TraktPkce.Create(int)" />.</param>
         /// <param name="clientID">The Trakt Client ID, which will be used to build the authorization URL.</param>
@@ -259,10 +257,10 @@ namespace TraktNET
 
         /// <summary>
         /// Exchanges the OAuth authorization code from the user for a new access token. Uses the current
-        /// <see cref="TraktContext.OAuthAuthorizationCode" /> for the request, which has to be set before a call to this method.
-        /// Also uses the current <see cref="TraktContext.ClientID" />, <see cref="TraktContext.ClientSecret" /> and <see cref="RedirectUri" /> for the request.
-        /// If <see cref="TraktContext.CodeVerifier" /> is set, the code is exchanged using PKCE (see <see cref="GetAuthorizationWithPkceAsync(string, string, CancellationToken)" />).
-        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// <see cref="TraktClient.OAuthAuthorizationCode" /> for the request, which has to be set before a call to this method.
+        /// Also uses the current <see cref="TraktClient.ClientID" />, <see cref="TraktClient.ClientSecret" /> and <see cref="RedirectUri" /> for the request.
+        /// If <see cref="TraktClient.CodeVerifier" /> is set, the code is exchanged using PKCE (see <see cref="GetAuthorizationWithPkceAsync(string, string, CancellationToken)" />).
+        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -293,8 +291,8 @@ namespace TraktNET
 
         /// <summary>
         /// Exchanges the OAuth authorization code from the user for a new access token. Uses the current
-        /// <see cref="TraktContext.ClientID" />, <see cref="TraktContext.ClientSecret" /> and <see cref="RedirectUri" /> for the request.
-        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// <see cref="TraktClient.ClientID" />, <see cref="TraktClient.ClientSecret" /> and <see cref="RedirectUri" /> for the request.
+        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="code">The OAuth authorization code, which will be used for the request.</param>
         /// <param name="cancellationToken">
@@ -324,8 +322,8 @@ namespace TraktNET
 
         /// <summary>
         /// Exchanges the OAuth authorization code from the user for a new access token. Uses the current
-        /// <see cref="TraktContext.ClientSecret" /> and <see cref="RedirectUri" /> for the request.
-        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// <see cref="TraktClient.ClientSecret" /> and <see cref="RedirectUri" /> for the request.
+        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="code">The OAuth authorization code, which will be used for the request.</param>
         /// <param name="clientID">The Trakt Client ID, which will be used for the request.</param>
@@ -357,7 +355,7 @@ namespace TraktNET
         /// <summary>
         /// Exchanges the OAuth authorization code from the user for a new access token. Uses the current
         /// <see cref="RedirectUri" /> for the request.
-        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="code">The OAuth authorization code, which will be used for the request.</param>
         /// <param name="clientID">The Trakt Client ID, which will be used for the request.</param>
@@ -389,7 +387,7 @@ namespace TraktNET
 
         /// <summary>
         /// Exchanges the OAuth authorization code from the user for a new access token.
-        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="code">The OAuth authorization code, which will be used for the request.</param>
         /// <param name="clientID">The Trakt Client ID, which will be used for the request.</param>
@@ -422,8 +420,8 @@ namespace TraktNET
 
         /// <summary>
         /// Exchanges the OAuth authorization code from the user for a new access token using PKCE. Uses the current
-        /// <see cref="TraktContext.ClientID" /> and <see cref="RedirectUri" /> for the request.
-        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// <see cref="TraktClient.ClientID" /> and <see cref="RedirectUri" /> for the request.
+        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="code">The OAuth authorization code, which will be used for the request.</param>
         /// <param name="codeVerifier">The PKCE code verifier, which will be used for the request.</param>
@@ -441,7 +439,7 @@ namespace TraktNET
         /// <summary>
         /// Exchanges the OAuth authorization code from the user for a new access token using PKCE. Uses the current
         /// <see cref="RedirectUri" /> for the request.
-        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="code">The OAuth authorization code, which will be used for the request.</param>
         /// <param name="codeVerifier">The PKCE code verifier, which will be used for the request.</param>
@@ -459,7 +457,7 @@ namespace TraktNET
 
         /// <summary>
         /// Exchanges the OAuth authorization code from the user for a new access token using PKCE.
-        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="code">The OAuth authorization code, which will be used for the request.</param>
         /// <param name="codeVerifier">The PKCE code verifier, which will be used for the request.</param>
@@ -478,7 +476,7 @@ namespace TraktNET
 
         /// <summary>
         /// Exchanges the OAuth authorization code from the user for a new access token using PKCE.
-        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="code">The OAuth authorization code, which will be used for the request.</param>
         /// <param name="codeVerifier">The PKCE code verifier, which will be used for the request.</param>
@@ -497,8 +495,8 @@ namespace TraktNET
             => GetAuthorizationImplAsync(code, codeVerifier, clientID, clientSecret, redirectUri, cancellationToken);
 
         /// <summary>
-        /// Generates a new Trakt device and starts the device authentication process. Uses the current <see cref="TraktContext.ClientID" /> for the request.
-        /// Assigns the returned <see cref="TraktDevice" /> instance to <see cref="TraktContext.Device" /> if successful.
+        /// Generates a new Trakt device and starts the device authentication process. Uses the current <see cref="TraktClient.ClientID" /> for the request.
+        /// Assigns the returned <see cref="TraktDevice" /> instance to <see cref="TraktClient.Device" /> if successful.
         /// </summary>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -521,7 +519,7 @@ namespace TraktNET
 
         /// <summary>
         /// Generates a new Trakt device and starts the device authentication process.
-        /// Assigns the returned <see cref="TraktDevice" /> instance to <see cref="TraktContext.Device" /> if successful.
+        /// Assigns the returned <see cref="TraktDevice" /> instance to <see cref="TraktClient.Device" /> if successful.
         /// </summary>
         /// <param name="clientID">The Trakt Client ID, which will be used for the request.</param>
         /// <param name="cancellationToken">
@@ -545,9 +543,9 @@ namespace TraktNET
 
         /// <summary>
         /// Exchanges the current refresh token for a new access token, without re-authenticating the associated user.
-        /// Uses the current <see cref="TraktContext.Authorization" />'s refresh token, <see cref="TraktContext.ClientID" />,
-        /// <see cref="TraktContext.ClientSecret" /> and <see cref="RedirectUri" /> for the request.
-        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// Uses the current <see cref="TraktClient.Authorization" />'s refresh token, <see cref="TraktClient.ClientID" />,
+        /// <see cref="TraktClient.ClientSecret" /> and <see cref="RedirectUri" /> for the request.
+        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -580,8 +578,8 @@ namespace TraktNET
 
         /// <summary>
         /// Exchanges the current refresh token for a new access token, without re-authenticating the associated user.
-        /// Uses the current <see cref="TraktContext.ClientID" />, <see cref="TraktContext.ClientSecret" /> and <see cref="RedirectUri" /> for the request.
-        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// Uses the current <see cref="TraktClient.ClientID" />, <see cref="TraktClient.ClientSecret" /> and <see cref="RedirectUri" /> for the request.
+        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="refreshToken">The refresh token, which will be used for the exchange.</param>
         /// <param name="cancellationToken">
@@ -615,8 +613,8 @@ namespace TraktNET
 
         /// <summary>
         /// Exchanges the current refresh token for a new access token, without re-authenticating the associated user.
-        /// Uses the current <see cref="TraktContext.ClientSecret" /> and <see cref="RedirectUri" /> for the request.
-        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// Uses the current <see cref="TraktClient.ClientSecret" /> and <see cref="RedirectUri" /> for the request.
+        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="refreshToken">The refresh token, which will be used for the exchange.</param>
         /// <param name="clientID">The Trakt Client ID, which will be used for the request.</param>
@@ -652,7 +650,7 @@ namespace TraktNET
         /// <summary>
         /// Exchanges the current refresh token for a new access token, without re-authenticating the associated user.
         /// Uses the current <see cref="RedirectUri" /> for the request.
-        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="refreshToken">The refresh token, which will be used for the exchange.</param>
         /// <param name="clientID">The Trakt Client ID, which will be used for the request.</param>
@@ -688,7 +686,7 @@ namespace TraktNET
 
         /// <summary>
         /// Exchanges the current refresh token for a new access token, without re-authenticating the associated user.
-        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="refreshToken">The refresh token, which will be used for the exchange.</param>
         /// <param name="clientID">The Trakt Client ID, which will be used for the request.</param>
@@ -726,7 +724,7 @@ namespace TraktNET
         /// <summary>
         /// Revokes the current access token. If successful, the current access token will be invalid
         /// and the user has to be re-authenticated.
-        /// Uses the current <see cref="TraktContext.Authorization" />'s access token, <see cref="TraktContext.ClientID" /> and <see cref="TraktContext.ClientSecret" /> for the request.
+        /// Uses the current <see cref="TraktClient.Authorization" />'s access token, <see cref="TraktClient.ClientID" /> and <see cref="TraktClient.ClientSecret" /> for the request.
         /// </summary>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -757,7 +755,7 @@ namespace TraktNET
         /// <summary>
         /// Revokes the current access token. If successful, the current access token will be invalid
         /// and the user has to be re-authenticated.
-        /// Uses the current <see cref="TraktContext.ClientID" /> and <see cref="TraktContext.ClientSecret" /> for the request.
+        /// Uses the current <see cref="TraktClient.ClientID" /> and <see cref="TraktClient.ClientSecret" /> for the request.
         /// </summary>
         /// <param name="accessToken">The given access token, which will be revoked.</param>
         /// <param name="cancellationToken">
@@ -789,7 +787,7 @@ namespace TraktNET
         /// <summary>
         /// Revokes the current access token. If successful, the current access token will be invalid
         /// and the user has to be re-authenticated.
-        /// Uses the current <see cref="TraktContext.ClientSecret" /> for the request.
+        /// Uses the current <see cref="TraktClient.ClientSecret" /> for the request.
         /// </summary>
         /// <param name="accessToken">The given access token, which will be revoked.</param>
         /// <param name="clientID">The Trakt Client ID, which will be used for the request.</param>
@@ -854,8 +852,8 @@ namespace TraktNET
             => RevokeAuthorizationImplAsync(accessToken, clientID, clientSecret, cancellationToken);
 
         /// <summary>
-        /// Polls for a new access token. Uses the current <see cref="TraktContext.Device" />, <see cref="TraktContext.ClientID" /> and <see cref="TraktContext.ClientSecret" /> for the request.
-        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// Polls for a new access token. Uses the current <see cref="TraktClient.Device" />, <see cref="TraktClient.ClientID" /> and <see cref="TraktClient.ClientSecret" /> for the request.
+        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -887,8 +885,8 @@ namespace TraktNET
             => PollForAuthorizationAsync(_context.Device!, cancellationToken);
 
         /// <summary>
-        /// Polls for a new access token. Uses the current <see cref="TraktContext.ClientID" /> and <see cref="TraktContext.ClientSecret" /> for the request.
-        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// Polls for a new access token. Uses the current <see cref="TraktClient.ClientID" /> and <see cref="TraktClient.ClientSecret" /> for the request.
+        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="device">The <see cref="TraktDevice" />, which will be used for the request.</param>
         /// <param name="cancellationToken">
@@ -921,8 +919,8 @@ namespace TraktNET
             => PollForAuthorizationAsync(device, _context.ClientID, cancellationToken);
 
         /// <summary>
-        /// Polls for a new access token. Uses the current <see cref="TraktContext.ClientSecret" /> for the request.
-        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// Polls for a new access token. Uses the current <see cref="TraktClient.ClientSecret" /> for the request.
+        /// Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="device">The <see cref="TraktDevice" />, which will be used for the request.</param>
         /// <param name="clientID">The Trakt Client ID, which will be used for the request.</param>
@@ -956,7 +954,7 @@ namespace TraktNET
             => PollForAuthorizationImplAsync(device, clientID, _context.ClientSecret, cancellationToken);
 
         /// <summary>
-        /// Polls for a new access token. Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktContext.Authorization" /> if successful.
+        /// Polls for a new access token. Assigns the returned <see cref="TraktAuthorization" /> instance to <see cref="TraktClient.Authorization" /> if successful.
         /// </summary>
         /// <param name="device">The <see cref="TraktDevice" />, which will be used for the request.</param>
         /// <param name="clientID">The Trakt Client ID, which will be used for the request.</param>

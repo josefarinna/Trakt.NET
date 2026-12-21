@@ -25,7 +25,7 @@ namespace SourceGeneraterTestNamespace
 
         internal override void BuildUri()
         {
-            string requestUri = $"shows/{Id}/seasons/{SeasonNumber}/episodes/{EpisodeNumber}";
+            string requestUri = $"shows/{Id.ToPathSegment()}/seasons/{SeasonNumber.ToPathSegment()}/episodes/{EpisodeNumber.ToPathSegment()}";
 
             if (ExtendedInfo.HasValue && ExtendedInfo.Value != TraktExtendedInfo.None)
             {
@@ -33,6 +33,24 @@ namespace SourceGeneraterTestNamespace
             }
 
             RequestUri = new Uri(requestUri, UriKind.Relative);
+        }
+
+        internal override void Validate()
+        {
+            if (Id.IsDotSegment())
+            {
+                throw new TraktRequestValidationException(nameof(Id), "Id must not be a dot segment");
+            }
+
+            if (SeasonNumber.IsDotSegment())
+            {
+                throw new TraktRequestValidationException(nameof(SeasonNumber), "SeasonNumber must not be a dot segment");
+            }
+
+            if (EpisodeNumber.IsDotSegment())
+            {
+                throw new TraktRequestValidationException(nameof(EpisodeNumber), "EpisodeNumber must not be a dot segment");
+            }
         }
     }
 }

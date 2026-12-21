@@ -25,5 +25,19 @@
 
             return false;
         }
+
+        /// <summary>
+        /// Whether the value is a dot segment ("." or ".."), which would remove segments of a URI path, even escaped.
+        /// </summary>
+        internal static bool IsDotSegment(this string? value) => value is "." or "..";
+
+        /// <summary>
+        /// Escapes a value for a segment of a URI path, so it can't add segments, a query or a fragment.
+        /// <para>
+        /// Commas are not escaped: they separate the values of the lists of the Trakt API and have no meaning in a path.
+        /// Dot segments must be rejected before (<see cref="IsDotSegment(string?)" />).
+        /// </para>
+        /// </summary>
+        internal static string ToPathSegment(this string value) => Uri.EscapeDataString(value).Replace("%2C", ",");
     }
 }
