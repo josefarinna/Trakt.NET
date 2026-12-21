@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text;
 
 #if TRAKT_NET_4XX_FRAMEWORK_TARGET
 using System.Net.Http;
@@ -191,6 +192,108 @@ namespace TraktNET.AuthModule
             exception.RequestUri.AbsolutePath.ShouldEndWith(PollForAuthorizationUri);
         }
 
+        [Theory]
+        [InlineData(HttpStatusCode.OK, null)]
+        [InlineData(HttpStatusCode.OK, "")]
+        [InlineData(HttpStatusCode.OK, "null")]
+        [InlineData(HttpStatusCode.NoContent, null)]
+        public async Task TestPollForAuthorizationThrowsDeviceExceptionForResponseWithoutAuthorization(HttpStatusCode statusCode, string? content)
+        {
+            TraktClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri, _ => new HttpResponseMessage(statusCode)
+            {
+                Content = content != null ? new StringContent(content, Encoding.UTF8, "application/json") : null
+            });
+            client.Device = TestConstants.MockDevice;
+            client.Authorization = TestConstants.MockAuthorization;
+
+            Func<Task<TraktResponse<TraktAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(TestContext.Current.CancellationToken);
+            TraktApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<TraktApiAuthenticationDeviceException>();
+            exception.StatusCode.ShouldBe(statusCode);
+
+            // The current authorization is not replaced by a missing one.
+            client.Authorization.ShouldBeSameAs(TestConstants.MockAuthorization);
+        }
+
+        [Theory]
+        [InlineData("null")]
+        [InlineData("")]
+        public async Task TestPollForAuthorizationThrowsDeviceExceptionForStreamedResponseWithoutAuthorization(string content)
+        {
+            // A content of the network is read only once, and without a Content-Length (chunked) when it is not seekable.
+            TraktClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri, _ => new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StreamContent(new NonSeekableStream(Encoding.UTF8.GetBytes(content)))
+            });
+            client.Device = TestConstants.MockDevice;
+
+            Func<Task<TraktResponse<TraktAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(TestContext.Current.CancellationToken);
+            TraktApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<TraktApiAuthenticationDeviceException>();
+            exception.StatusCode.ShouldBe(HttpStatusCode.OK);
+            exception.ResponseContent.ShouldBe(content);
+            exception.Message.ShouldContain("unexpected response");
+        }
+
+        [Fact]
+        public async Task TestPollForAuthorizationThrowsDeviceExceptionWithoutWaitingWhenDeviceExpiresBeforeNextPoll()
+        {
+            TraktClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri, _ => new HttpResponseMessage(HttpStatusCode.BadRequest));
+            var stopwatch = System.Diagnostics.Stopwatch.StartNew();
+
+            // The device code expires in 2 seconds, before the next poll in 30 seconds.
+            Func<Task<TraktResponse<TraktAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(CreateDevice(30, 2),
+                TestContext.Current.CancellationToken);
+            TraktApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<TraktApiAuthenticationDeviceException>();
+            exception.ReasonPhrase.ShouldBe("Device authorization polling timed out.");
+            stopwatch.Elapsed.ShouldBeLessThan(TimeSpan.FromSeconds(10));
+        }
+
+        [Fact]
+        public async Task TestPollForAuthorizationThrowsDeviceExceptionWhenDeviceExpiresDuringSlowRequests()
+        {
+            // Each request takes 0.6 seconds, so the device code expires before the sum of the intervals (1 second each) reaches 3.
+            // The device is not validated again between the polls, so its expiration is not a TraktRequestValidationException.
+            TraktClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri, _ =>
+            {
+                Thread.Sleep(600);
+                return new HttpResponseMessage(HttpStatusCode.BadRequest);
+            });
+
+            Func<Task<TraktResponse<TraktAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(CreateDevice(1, 3),
+                TestContext.Current.CancellationToken);
+            TraktApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<TraktApiAuthenticationDeviceException>();
+            exception.ReasonPhrase.ShouldBe("Device authorization polling timed out.");
+            exception.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+        }
+
+        [Fact]
+        public async Task TestPollForAuthorizationDisposesPendingResponseAndRequests()
+        {
+            string authorizationJson = TestUtility.SerializeObject(TestConstants.MockAuthorization);
+            var pendingContent = new TrackingStringContent(string.Empty);
+            var requests = new List<HttpRequestMessage>();
+            bool pendingContentDisposedBeforeNextPoll = false;
+
+            TraktClient client = ModuleTestUtility.GetClient(PollForAuthorizationUri, requestMessage =>
+            {
+                requests.Add(requestMessage);
+
+                if (requests.Count == 1)
+                    return new HttpResponseMessage(HttpStatusCode.BadRequest) { Content = pendingContent };
+
+                pendingContentDisposedBeforeNextPoll = pendingContent.IsDisposed;
+                return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(authorizationJson, Encoding.UTF8, "application/json") };
+            });
+
+            await client.Auth.PollForAuthorizationAsync(CreateDevice(1, 60), TestContext.Current.CancellationToken);
+
+            // The pending response is released before waiting for the next poll, and every poll request is disposed.
+            pendingContentDisposedBeforeNextPoll.ShouldBeTrue();
+            requests.Count.ShouldBe(2);
+
+            foreach (HttpRequestMessage request in requests)
+                await Should.ThrowAsync<ObjectDisposedException>(() => request.Content!.ReadAsStringAsync());
+        }
+
         [Fact]
         public async Task TestPollForAuthorizationThrowsValidationExceptionWhenDeviceIsNull()
         {
@@ -288,6 +391,21 @@ namespace TraktNET.AuthModule
             client.Authorization.ShouldBeSameAs(auth);
             client.Authorization.AccessToken.ShouldBe(auth.AccessToken);
             client.Authorization.RefreshToken.ShouldBe(auth.RefreshToken);
+        }
+
+        private static TraktDevice CreateDevice(uint interval, uint expiresIn) => new()
+        {
+            DeviceCode = TestConstants.MockDeviceCode,
+            UserCode = TestConstants.MockUserCode,
+            VerificationUrl = TestConstants.DeviceVerificationURL,
+            ExpiresIn = expiresIn,
+            Interval = interval
+        };
+
+        /// <summary>A stream that can only be read once, as the content of a response read from the network.</summary>
+        private sealed class NonSeekableStream(byte[] buffer) : MemoryStream(buffer)
+        {
+            public override bool CanSeek => false;
         }
 
         private sealed class TrackingStringContent(string content) : StringContent(content)

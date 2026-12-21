@@ -102,6 +102,11 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - The HTTP handler of the default provider and the primary handlers registered by `AddTraktClient` no longer store cookies: they are shared by every client and user of the process, so a cookie of a response (e.g. of Cloudflare) was sent with the requests of the other clients. The Trakt API doesn't use cookies.
   - The `RequestUri` of the `TraktApiAuthenticationDeviceException` thrown by `PollForAuthorizationAsync` (polling timed out or unexpected status code) is the URI of the request, instead of `null`.
 
+- **Device Authentication (`PollForAuthorizationAsync`)**
+  - The device code expires by the clock: the time of the requests counts too, not only the sum of the intervals, and the polling times out without waiting for the next poll when the code expires before it. A code that expires between the polls throws a `TraktApiAuthenticationDeviceException` instead of a `TraktRequestValidationException`, as the device is only validated before the first poll.
+  - Each pending response is released before waiting for the next poll, instead of at the end of the polling.
+  - A `200` response without an authorization (no content, an empty one or `null`) throws a `TraktApiAuthenticationDeviceException`, instead of failing to read the JSON, or returning a response without content and setting `TraktClient.Authorization` to `null`.
+
 - **JSON Serialization**
   - The serializer context factory finds the context of a type by asking the contexts for it, and caches the result, instead of looking it up in about 1,250 lines of type sets duplicated for .NET 8+ and .NET 6/7, which had to be kept in sync with the contexts by hand. A model now only needs to be registered in its context, and the models contained in others (e.g. `TraktConnections`, `TraktShowStats`) are found too.
   - The array responses are deserialized with the context of the list, instead of the context of its item.

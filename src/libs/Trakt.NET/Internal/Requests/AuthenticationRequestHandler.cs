@@ -57,60 +57,64 @@ namespace TraktNET
         {
             request.Validate();
 
-            uint totalExpiredSeconds = 0;
+            var interval = TimeSpan.FromSeconds(device.IntervalInSeconds);
 
             while (true)
             {
                 cancellationToken.ThrowIfCancellationRequested();
 
-                var requestMessageBuilder = new AuthorizationPollRequest
+                using var pollRequest = new AuthorizationPollRequest
                 {
                     TraktAuthorizationPollPost = request.TraktAuthorizationPollPost,
                     Flags = request.Flags
                 };
 
-                using RequestResponse response = await ExecutePollingRequestAsync(context, requestMessageBuilder, cancellationToken).ConfigureAwait(false);
+                ExceptionParameters pendingParameters;
 
-                if (response.ResponseMessage.StatusCode == HttpStatusCode.OK)
+                // The response is released before waiting for the next poll.
+                using (RequestResponse response = await ExecutePollingRequestAsync(context, pollRequest, cancellationToken).ConfigureAwait(false))
                 {
-                    var contentResponse = (ContentRequestResponse)response;
-                    TraktAuthorization? auth = await contentResponse.ResponseContentStream.ReadAsJsonAsync<TraktAuthorization>(cancellationToken).ConfigureAwait(false);
-                    context.Authorization = auth;
-
-                    return TraktResponse<TraktAuthorization>.Create(
-                        response.ResponseMessage.StatusCode, auth, response.TraktHeaders,
-                        response.ResponseMessage.Headers, response.ResponseMessage.Content.Headers);
-                }
-
-                // A bad request response means, that the authorization is still pending.
-                if (response.ResponseMessage.StatusCode == HttpStatusCode.BadRequest)
-                {
-                    totalExpiredSeconds += device.IntervalInSeconds;
-
-                    if (totalExpiredSeconds >= device.ExpiresInSeconds)
+                    if (response.ResponseMessage.StatusCode == HttpStatusCode.OK && response is ContentRequestResponse contentResponse
+                        && contentResponse.ResponseContentStream != Stream.Null)
                     {
-                        throw new TraktApiAuthenticationDeviceException("Device authorization polling timed out.",
-                            await ExceptionParameters.CreateAsync(requestMessageBuilder, response.ResponseMessage, response.TraktHeaders, true, cancellationToken).ConfigureAwait(false));
+                        TraktAuthorization? authorization = await contentResponse.ResponseContentStream.ReadAsJsonAsync<TraktAuthorization>(cancellationToken).ConfigureAwait(false);
+
+                        if (authorization != null)
+                        {
+                            context.Authorization = authorization;
+
+                            // The authorization was read from the content, so the response has one.
+                            return TraktResponse<TraktAuthorization>.Create(
+                                response.ResponseMessage.StatusCode, authorization, response.TraktHeaders,
+                                response.ResponseMessage.Headers, response.ResponseMessage.Content!.Headers);
+                        }
                     }
 
-                    await Task.Delay((int)device.IntervalInMilliseconds, cancellationToken).ConfigureAwait(false);
-                    continue;
+                    if (response is not PendingPollingResponse pendingResponse)
+                    {
+                        // Unsuccessful status codes are already handled while executing the request, so only successful responses
+                        // without an authorization remain here (another status code than 200, or no content).
+                        throw new TraktApiAuthenticationDeviceException("Device authorization polling failed - unexpected response",
+                            await ExceptionParameters.CreateAsync(pollRequest, response.ResponseMessage, response.TraktHeaders, true, cancellationToken).ConfigureAwait(false));
+                    }
+
+                    pendingParameters = pendingResponse.Parameters;
                 }
 
-                // Unsuccessful status codes are already handled while executing the request,
-                // so only unexpected successful status codes remain here.
-                throw new TraktApiAuthenticationDeviceException("Device authorization polling failed - unexpected response status code",
-                    await ExceptionParameters.CreateAsync(requestMessageBuilder, response.ResponseMessage, response.TraktHeaders, true, cancellationToken).ConfigureAwait(false));
+                // The device code expires by the clock: the requests take time too, so the sum of the intervals is not enough. If it
+                // expires before the next poll, the polling times out now instead of waiting for it.
+                if (device.CreatedAt.AddSeconds(device.ExpiresInSeconds) - DateTime.UtcNow <= interval)
+                    throw new TraktApiAuthenticationDeviceException("Device authorization polling timed out.", pendingParameters);
+
+                await Task.Delay(interval, cancellationToken).ConfigureAwait(false);
             }
         }
 
         private static async Task<RequestResponse> ExecutePollingRequestAsync(TraktContext context, RequestBase request,
             CancellationToken cancellationToken = default)
         {
-            // The request is disposed with its content, as nothing reads it afterwards: a TraktApiException only keeps its URI and method.
-            using RequestBase disposedRequest = request;
-
-            request.Validate();
+            // The post was validated before the first poll. It is not validated again, as the device code can expire between the
+            // polls: then the polling times out, or Trakt answers 410 (a TraktApiAuthenticationDeviceException), not a validation exception.
             request.BuildUri();
             AddRequestMessageHeaders(context, request);
 
@@ -125,27 +129,47 @@ namespace TraktNET
 
                 if (!responseMessage.IsSuccessStatusCode)
                 {
+                    // A bad request response means that the authorization is still pending: the normal shape of the polling loop.
+                    if (responseMessage.StatusCode == HttpStatusCode.BadRequest)
+                    {
+                        return new PendingPollingResponse
+                        {
+                            ResponseMessage = responseMessage,
+                            TraktHeaders = traktHeaders,
+                            Parameters = await ExceptionParameters.CreateAsync(request, responseMessage, traktHeaders, true, cancellationToken).ConfigureAwait(false)
+                        };
+                    }
+
                     await HandleErrorAsync(request, responseMessage, traktHeaders, true, cancellationToken).ConfigureAwait(false);
                 }
-                else
+
+                Stream responseContentStream = Stream.Null;
+
+                // A response without content has no content (.NET Framework) or an empty one (.NET 5 and later), which isn't read.
+                // The small content of the token is buffered: its length is known also without a Content-Length (chunked), and it
+                // can be read again for the exception of a response without an authorization (e.g. "null").
+                if (responseMessage.StatusCode != HttpStatusCode.NoContent && responseMessage.Content != null)
                 {
-#if NET5_0_OR_GREATER
-                    Stream responseContentStream = await GetResponseContentStreamAsync(responseMessage, cancellationToken).ConfigureAwait(false);
+#if NET9_0_OR_GREATER
+                    await responseMessage.Content.LoadIntoBufferAsync(cancellationToken).ConfigureAwait(false);
 #else
-                    Stream responseContentStream = await GetResponseContentStreamAsync(responseMessage).ConfigureAwait(false);
+                    await responseMessage.Content.LoadIntoBufferAsync().ConfigureAwait(false);
 #endif
 
-                    return new ContentRequestResponse
+                    if (responseMessage.Content.Headers.ContentLength != 0)
                     {
-                        ResponseMessage = responseMessage,
-                        ResponseContentStream = responseContentStream,
-                        TraktHeaders = traktHeaders
-                    };
+#if NET5_0_OR_GREATER
+                        responseContentStream = await GetResponseContentStreamAsync(responseMessage, cancellationToken).ConfigureAwait(false);
+#else
+                        responseContentStream = await GetResponseContentStreamAsync(responseMessage).ConfigureAwait(false);
+#endif
+                    }
                 }
 
-                return new RequestResponse
+                return new ContentRequestResponse
                 {
                     ResponseMessage = responseMessage,
+                    ResponseContentStream = responseContentStream,
                     TraktHeaders = traktHeaders
                 };
             }
@@ -155,7 +179,6 @@ namespace TraktNET
                 throw;
             }
         }
-
         private static string CreateEncodedAuthorizationUriParameters(string clientID, string redirectUri, string? state = null,
             bool? showSignupPage = null, bool? forceLoginPrompt = null, string? codeChallenge = null, string? codeChallengeMethod = null)
         {
@@ -220,5 +243,10 @@ namespace TraktNET
             if (codeChallenge == null && codeChallengeMethod != null)
                 throw new ArgumentException("code challenge method cannot be set without code challenge", nameof(codeChallengeMethod));
         }
+    }
+
+    internal record class PendingPollingResponse : RequestResponse
+    {
+        internal required ExceptionParameters Parameters { get; init; }
     }
 }
