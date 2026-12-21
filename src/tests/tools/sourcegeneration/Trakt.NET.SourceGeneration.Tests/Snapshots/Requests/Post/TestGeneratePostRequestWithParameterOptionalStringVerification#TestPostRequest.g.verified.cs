@@ -30,7 +30,7 @@ namespace SourceGeneraterTestNamespace
                 throw new TraktRequestValidationException(nameof(Id), "Id must not be null or empty");
             }
 
-            if (Id.ContainsSpace())
+            if (Id.ContainsWhiteSpace())
             {
                 throw new TraktRequestValidationException(nameof(Id), "Id must not contain any spaces");
             }

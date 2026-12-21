@@ -44,7 +44,7 @@ namespace SourceGeneraterTestNamespace
                 throw new TraktRequestValidationException(nameof(Id1), "Id1 must not be null or empty");
             }
 
-            if (Id1.ContainsSpace())
+            if (Id1.ContainsWhiteSpace())
             {
                 throw new TraktRequestValidationException(nameof(Id1), "Id1 must not contain any spaces");
             }
@@ -54,7 +54,7 @@ namespace SourceGeneraterTestNamespace
                 throw new TraktRequestValidationException(nameof(Id2), "Id2 must not be null or empty");
             }
 
-            if (Id2.ContainsSpace())
+            if (Id2.ContainsWhiteSpace())
             {
                 throw new TraktRequestValidationException(nameof(Id2), "Id2 must not contain any spaces");
             }
@@ -64,7 +64,7 @@ namespace SourceGeneraterTestNamespace
                 throw new TraktRequestValidationException(nameof(Id3), "Id3 must not be null or empty");
             }
 
-            if (Id3.ContainsSpace())
+            if (Id3.ContainsWhiteSpace())
             {
                 throw new TraktRequestValidationException(nameof(Id3), "Id3 must not contain any spaces");
             }
@@ -74,7 +74,7 @@ namespace SourceGeneraterTestNamespace
                 throw new TraktRequestValidationException(nameof(Id4), "Id4 must not be null or empty");
             }
 
-            if (Id4.ContainsSpace())
+            if (Id4.ContainsWhiteSpace())
             {
                 throw new TraktRequestValidationException(nameof(Id4), "Id4 must not contain any spaces");
             }

@@ -1,5 +1,3 @@
-using System.Globalization;
-
 namespace TraktNET
 {
     public sealed partial class TraktFilter
@@ -113,13 +111,19 @@ namespace TraktNET
         private static void AddJoined<T>(List<string> values, string name, T[]? items)
         {
             if (items != null && items.Length > 0)
-                values.Add($"{name}={string.Join(",", items)}");
+                values.Add($"{name}={JoinEscaped(items.Select(item => FormattableString.Invariant($"{item}")))}");
         }
+
+        /// <summary>
+        /// Joins the escaped values with commas, which separate them: a value can't add parameters (e.g. with <c>&amp;</c>) or
+        /// items (with a comma).
+        /// </summary>
+        private static string JoinEscaped(IEnumerable<string> items) => string.Join(",", items.Select(Uri.EscapeDataString));
 
         private static void AddBool(List<string> values, string name, bool? value)
         {
             if (value.HasValue)
-                values.Add($"{name}={value.Value.ToString().ToLower(CultureInfo.CurrentCulture)}");
+                values.Add($"{name}={(value.Value ? "true" : "false")}");
         }
 
         /// <summary>Adds the JSON values of all specified enum items, skipping the given unspecified value.</summary>
@@ -129,16 +133,17 @@ namespace TraktNET
             if (items == null || items.Length == 0)
                 return;
 
-            string?[] jsonValues = items
+            string[] jsonValues = items
                 .Where(item => !EqualityComparer<TEnum>.Default.Equals(item, unspecified))
                 .Select(toJson)
                 .Where(json => !string.IsNullOrEmpty(json))
+                .Select(json => json!)
                 .ToArray();
 
             if (jsonValues.Length == 0)
                 return;
 
-            values.Add($"{name}={string.Join(",", jsonValues)}");
+            values.Add($"{name}={JoinEscaped(jsonValues)}");
         }
 
         /// <summary>Adds the JSON value of the specified enum value, if it is set, not unspecified and has a JSON representation.</summary>
@@ -151,7 +156,7 @@ namespace TraktNET
             string? json = toJson(value.Value);
 
             if (!string.IsNullOrEmpty(json))
-                values.Add($"{name}={json}");
+                values.Add($"{name}={Uri.EscapeDataString(json)}");
         }
 
         private static void AddYearsRange(List<string> values, Range<uint>? range)

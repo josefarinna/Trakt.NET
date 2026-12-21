@@ -53,7 +53,7 @@ namespace TraktNET
         /// </para>
         /// </summary>
         [JsonIgnore]
-        public bool IsValid => !string.IsNullOrWhiteSpace(AccessToken) && !AccessToken!.ContainsSpace();
+        public bool IsValid => !string.IsNullOrWhiteSpace(AccessToken) && !AccessToken!.ContainsWhiteSpace();
 
         /// <summary>
         /// Returns, whether this authorization information can be refreshed with a refresh token.
@@ -62,7 +62,7 @@ namespace TraktNET
         /// </para>
         /// </summary>
         [JsonIgnore]
-        public bool IsRefreshPossible => !string.IsNullOrEmpty(RefreshToken) && !RefreshToken!.ContainsSpace();
+        public bool IsRefreshPossible => !string.IsNullOrEmpty(RefreshToken) && !RefreshToken!.ContainsWhiteSpace();
 
         /// <summary>Gets or sets, whether token expiration should be ignored.</summary>
         [JsonIgnore]
@@ -129,10 +129,13 @@ namespace TraktNET
         /// <see cref="ExpiresInSeconds" /> of the created <see cref="TraktAuthorization" /> instance will have the default
         /// value of 3600 * 24 * 90 seconds, equal to 90 days.
         /// </summary>
-        /// <param name="createdAt">The datetime, when the given access token was created. Will be converted to UTC datetime.</param>
+        /// <param name="createdAt">
+        /// The datetime, when the given access token was created. A local time is converted to UTC, and a time without a kind is read as UTC.
+        /// </param>
         /// <param name="accessToken">The access token for the new <see cref="TraktAuthorization" /> instance.</param>
         /// <param name="refreshToken">The optional refresh token for the new <see cref="TraktAuthorization" /> instance.</param>
         /// <returns>A new <see cref="TraktAuthorization" /> instance with the given values.</returns>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown, if <paramref name="createdAt" /> is before 1970-01-01 (UTC).</exception>
         public static TraktAuthorization CreateWith(DateTime createdAt, string? accessToken, string? refreshToken = null)
         {
             TraktAuthorization authorization = CreateWith(createdAt, 7776000, accessToken, refreshToken);
@@ -141,11 +144,14 @@ namespace TraktNET
         }
 
         /// <summary>Creates a new <see cref="TraktAuthorization" /> instance with the given values.</summary>
-        /// <param name="createdAt">The datetime, when the given access token was created. Will be converted to UTC datetime.</param>
+        /// <param name="createdAt">
+        /// The datetime, when the given access token was created. A local time is converted to UTC, and a time without a kind is read as UTC.
+        /// </param>
         /// <param name="expiresInSeconds">The seconds, after which the given access token will expire.</param>
         /// <param name="accessToken">The access token for the new <see cref="TraktAuthorization" /> instance.</param>
         /// <param name="refreshToken">The optional refresh token for the new <see cref="TraktAuthorization" /> instance.</param>
         /// <returns>A new <see cref="TraktAuthorization" /> instance with the given values.</returns>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown, if <paramref name="createdAt" /> is before 1970-01-01 (UTC).</exception>
         public static TraktAuthorization CreateWith(DateTime createdAt, uint expiresInSeconds, string? accessToken, string? refreshToken = null)
             => new()
             {
@@ -157,6 +163,15 @@ namespace TraktNET
                 TokenType = TraktAccessTokenType.Bearer
             };
 
-        private static ulong CalculateTimestamp(DateTime createdAt) => (ulong)new DateTimeOffset(createdAt).ToUnixTimeSeconds();
+        private static ulong CalculateTimestamp(DateTime createdAt)
+        {
+            long timestamp = new DateTimeOffset(createdAt.ToTraktUniversalTime()).ToUnixTimeSeconds();
+
+            // The timestamp is unsigned: a negative one would become a date far in the future.
+            if (timestamp < 0)
+                throw new ArgumentOutOfRangeException(nameof(createdAt), createdAt, "The creation date must not be before 1970-01-01 (UTC).");
+
+            return (ulong)timestamp;
+        }
     }
 }

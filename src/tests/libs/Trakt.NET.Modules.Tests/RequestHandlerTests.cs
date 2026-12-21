@@ -230,6 +230,27 @@ namespace TraktNET
             response.ListTotalRuntime.ShouldBeNull();
         }
 
+        // The numbers of the headers are only digits: no sign, thousands separator or other format of a culture.
+        [Theory]
+        [InlineData("+5")]
+        [InlineData("-5")]
+        [InlineData("1,000")]
+        [InlineData("1.000")]
+        [InlineData("5.0")]
+        public async Task TestResponseIgnoresNumberHeaderValuesWhichAreNotDigits(string value)
+        {
+            TraktClient client = ModuleTestUtility.GetClient(GetFriendsUri, _ =>
+            {
+                HttpResponseMessage response = CreateResponse(HttpStatusCode.OK, "[]");
+                response.Headers.TryAddWithoutValidation("X-List-Total-Runtime", value);
+                return response;
+            });
+
+            TraktListResponse<TraktUserFriend> response = await client.Users.GetFriendsAsync(Username, cancellationToken: TestContext.Current.CancellationToken);
+
+            response.ListTotalRuntime.ShouldBeNull();
+        }
+
         [Theory]
         [InlineData(true, false)]
         [InlineData(false, true)]

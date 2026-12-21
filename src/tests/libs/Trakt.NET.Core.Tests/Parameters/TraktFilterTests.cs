@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace TraktNET.Paramters
 {
     public sealed class TraktFilterTests
@@ -572,6 +574,57 @@ namespace TraktNET.Paramters
 
             filter.ToString().ShouldNotBeNull();
             filter.ToString().ShouldBeEmpty();
+        }
+
+        // Each value is escaped, so it can't add parameters (&) or items (,) to the query.
+        [Fact]
+        public void TestTraktFilterToStringEscapesJoinedValues()
+        {
+            var filter = new TraktFilter
+            {
+                Studios = ["warner bros", "a&b=c", "one,two"],
+                People = ["tom-hardy", "#1?"]
+            };
+
+            filter.ToString().ShouldBe("studios=warner%20bros,a%26b%3Dc,one%2Ctwo&people=tom-hardy,%231%3F");
+        }
+
+        [Fact]
+        public void TestTraktFilterToStringEscapesEnumValues()
+        {
+            var filter = new TraktFilter
+            {
+                Status = [TraktShowStatus.ReturningSeries, TraktShowStatus.InProduction]
+            };
+
+            filter.ToString().ShouldBe($"status={Uri.EscapeDataString(TraktShowStatus.ReturningSeries.ToJson()!)},{Uri.EscapeDataString(TraktShowStatus.InProduction.ToJson()!)}");
+            filter.ToString().ShouldStartWith("status=returning%20series,");
+        }
+
+        // The values don't depend on the culture of the thread (e.g. the dotless i of Turkish).
+        [Fact]
+        public void TestTraktFilterToStringDoesNotDependOnCulture()
+        {
+            CultureInfo previousCulture = CultureInfo.CurrentCulture;
+
+            try
+            {
+                CultureInfo.CurrentCulture = new CultureInfo("tr-TR");
+
+                var filter = new TraktFilter
+                {
+                    IgnoreWatched = true,
+                    IgnoreCollected = false,
+                    NetworkIDs = [1000, 2000],
+                    IMDBRatings = new Range<float>(5.5f, 7.25f)
+                };
+
+                filter.ToString().ShouldBe("imdb_ratings=5.5-7.25&network_ids=1000,2000&ignore_watched=true&ignore_collected=false");
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = previousCulture;
+            }
         }
 
         [Fact]

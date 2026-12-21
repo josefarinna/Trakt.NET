@@ -13,8 +13,13 @@ namespace TraktNET.Extensions
 
         [Theory]
         [InlineData("one two", true)]
+        [InlineData("one\ttwo", true)]
+        [InlineData("one\rtwo", true)]
+        [InlineData("one\ntwo", true)]
+        [InlineData("one\u00A0two", true)]
         [InlineData("one", false)]
-        public void TestContainsSpace(string value, bool expected)
-            => value.ContainsSpace().ShouldBe(expected);
+        [InlineData("", false)]
+        public void TestContainsWhiteSpace(string value, bool expected)
+            => value.ContainsWhiteSpace().ShouldBe(expected);
     }
 }
