@@ -12,7 +12,7 @@ namespace TraktNET.Json.Lists
         [Fact]
         public async Task TestListItemsReorderPostFromJson()
         {
-            TraktListItemsReorderPost? listItemsReorderPost = await TestUtility.DeserializeJsonAsync<TraktListItemsReorderPost>("Lists\\listitemsreorder.json");
+            TraktListItemsReorderPost? listItemsReorderPost = await TestUtility.DeserializeJsonAsync<TraktListItemsReorderPost>("Lists/listitemsreorder.json");
 
             listItemsReorderPost.ShouldNotBeNull();
             listItemsReorderPost.Rank.ShouldNotBeNull();
@@ -28,7 +28,7 @@ namespace TraktNET.Json.Lists
                 Rank = [823, 224, 88768, 356456, 245, 2, 890]
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Lists\\listitemsreorder.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Lists/listitemsreorder.json");
             TestUtility.SerializeObject(listItemsReorderPost).ShouldBe(expectedJson);
         }
     }

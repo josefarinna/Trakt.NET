@@ -9,7 +9,7 @@ namespace TraktNET.NetworksModule
         [Fact]
         public async Task TestGetNetworks()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Networks\\networks.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Networks/networks.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetNetworksUri, responseContent);
             TraktListResponse<TraktNetwork> response = await client.Networks.GetNetworksAsync(TestContext.Current.CancellationToken);

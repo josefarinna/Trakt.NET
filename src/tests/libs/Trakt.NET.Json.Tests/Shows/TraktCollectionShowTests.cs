@@ -204,7 +204,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktCollectionShowFromJsonMinimal()
         {
-            TraktCollectionShow? collectionShow = await TestUtility.DeserializeJsonAsync<TraktCollectionShow>("Shows\\collectionshow_minimal.json");
+            TraktCollectionShow? collectionShow = await TestUtility.DeserializeJsonAsync<TraktCollectionShow>("Shows/collectionshow_minimal.json");
 
             collectionShow.ShouldNotBeNull();
             collectionShow.Show.ShouldNotBeNull();
@@ -227,7 +227,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktCollectionShowFromJson()
         {
-            TraktCollectionShow? collectionShow = await TestUtility.DeserializeJsonAsync<TraktCollectionShow>("Shows\\collectionshow.json");
+            TraktCollectionShow? collectionShow = await TestUtility.DeserializeJsonAsync<TraktCollectionShow>("Shows/collectionshow.json");
 
             collectionShow.ShouldNotBeNull();
             collectionShow.Show.ShouldNotBeNull();
@@ -325,7 +325,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktCollectionShowsFromJsonMinimal()
         {
-            IReadOnlyList<TraktCollectionShow>? collectionShows = await TestUtility.DeserializeJsonListAsync<TraktCollectionShow>("Shows\\collectionshows_minimal.json");
+            IReadOnlyList<TraktCollectionShow>? collectionShows = await TestUtility.DeserializeJsonListAsync<TraktCollectionShow>("Shows/collectionshows_minimal.json");
 
             collectionShows.ShouldNotBeNull();
             collectionShows.Count.ShouldBe(2);
@@ -354,7 +354,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktCollectionShowsFromJson()
         {
-            IReadOnlyList<TraktCollectionShow>? collectionShows = await TestUtility.DeserializeJsonListAsync<TraktCollectionShow>("Shows\\collectionshows.json");
+            IReadOnlyList<TraktCollectionShow>? collectionShows = await TestUtility.DeserializeJsonListAsync<TraktCollectionShow>("Shows/collectionshows.json");
 
             collectionShows.ShouldNotBeNull();
             collectionShows.Count.ShouldBe(2);

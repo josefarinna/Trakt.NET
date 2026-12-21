@@ -21,7 +21,7 @@ namespace TraktNET.Json.Notes
         [Fact]
         public async Task TestNoteItemFromJsonMovie()
         {
-            TraktNoteItem? noteItem = await TestUtility.DeserializeJsonAsync<TraktNoteItem>("Notes\\noteitem.json");
+            TraktNoteItem? noteItem = await TestUtility.DeserializeJsonAsync<TraktNoteItem>("Notes/noteitem.json");
 
             noteItem.ShouldNotBeNull();
 
@@ -63,7 +63,7 @@ namespace TraktNET.Json.Notes
         [Fact]
         public async Task TestNoteItemFromJsonMovieHistory()
         {
-            TraktNoteItem? noteItem = await TestUtility.DeserializeJsonAsync<TraktNoteItem>("Notes\\noteitemhistory.json");
+            TraktNoteItem? noteItem = await TestUtility.DeserializeJsonAsync<TraktNoteItem>("Notes/noteitemhistory.json");
 
             noteItem.ShouldNotBeNull();
 
@@ -85,7 +85,7 @@ namespace TraktNET.Json.Notes
         [Fact]
         public async Task TestNoteItemFromJsonList()
         {
-            TraktNoteItem? noteItem = await TestUtility.DeserializeJsonAsync<TraktNoteItem>("Notes\\noteitemlist.json");
+            TraktNoteItem? noteItem = await TestUtility.DeserializeJsonAsync<TraktNoteItem>("Notes/noteitemlist.json");
 
             noteItem.ShouldNotBeNull();
 

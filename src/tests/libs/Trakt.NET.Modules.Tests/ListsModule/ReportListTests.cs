@@ -11,8 +11,8 @@ namespace TraktNET.ListsModule
         private const string ListSlug = "incredible-thoughts";
 
         [Theory]
-        [InlineData(null, "General\\reportpost_request_minimal.json")]
-        [InlineData("This is spam.", "General\\reportpost.json")]
+        [InlineData(null, "General/reportpost_request_minimal.json")]
+        [InlineData("This is spam.", "General/reportpost.json")]
         public async Task TestReportListWithID(string? message, string requestContentFile)
         {
             string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync(requestContentFile);

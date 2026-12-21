@@ -16,7 +16,7 @@ namespace TraktNET.Json.Awards
         [Fact]
         public async Task TestTraktAwardCatalogCeremonyFromJson()
         {
-            TraktAwardCatalogCeremony? ceremony = await TestUtility.DeserializeJsonAsync<TraktAwardCatalogCeremony>("Awards\\catalog_ceremony.json");
+            TraktAwardCatalogCeremony? ceremony = await TestUtility.DeserializeJsonAsync<TraktAwardCatalogCeremony>("Awards/catalog_ceremony.json");
 
             ceremony.ShouldNotBeNull();
             ceremony.Slug.ShouldBe("golden-globes");

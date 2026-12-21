@@ -15,7 +15,7 @@ namespace TraktNET.Json.People
         [Fact]
         public async Task TestTraktPersonShowEpisodeCreditsFromJson()
         {
-            IReadOnlyList<TraktPersonShowEpisodeCredit>? credits = await TestUtility.DeserializeJsonListAsync<TraktPersonShowEpisodeCredit>("People\\personshowepisodecredits.json");
+            IReadOnlyList<TraktPersonShowEpisodeCredit>? credits = await TestUtility.DeserializeJsonListAsync<TraktPersonShowEpisodeCredit>("People/personshowepisodecredits.json");
 
             credits.ShouldNotBeNull();
             credits.Count.ShouldBe(2);

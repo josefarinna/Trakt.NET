@@ -19,7 +19,7 @@
         [Fact]
         public async Task TestTraktUserWatchingItemWithTypeMovieFromMinimalJson()
         {
-            TraktUserWatchingItem? watchingItem = await TestUtility.DeserializeJsonAsync<TraktUserWatchingItem>("Users\\userwatching_movie_minimal.json");
+            TraktUserWatchingItem? watchingItem = await TestUtility.DeserializeJsonAsync<TraktUserWatchingItem>("Users/userwatching_movie_minimal.json");
 
             watchingItem.ShouldNotBeNull();
             watchingItem.StartedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-10-23T06:44:02.000Z"));
@@ -54,7 +54,7 @@
         [Fact]
         public async Task TestTraktUserWatchingItemWithTypeEpisodeFromMinimalJson()
         {
-            TraktUserWatchingItem? watchingItem = await TestUtility.DeserializeJsonAsync<TraktUserWatchingItem>("Users\\userwatching_episode_minimal.json");
+            TraktUserWatchingItem? watchingItem = await TestUtility.DeserializeJsonAsync<TraktUserWatchingItem>("Users/userwatching_episode_minimal.json");
 
             watchingItem.ShouldNotBeNull();
             watchingItem.StartedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-10-23T06:44:02.000Z"));
@@ -111,7 +111,7 @@
         [Fact]
         public async Task TestTraktUserWatchingItemWithTypeMovieFromFullJson()
         {
-            TraktUserWatchingItem? watchingItem = await TestUtility.DeserializeJsonAsync<TraktUserWatchingItem>("Users\\userwatching_movie.json");
+            TraktUserWatchingItem? watchingItem = await TestUtility.DeserializeJsonAsync<TraktUserWatchingItem>("Users/userwatching_movie.json");
 
             watchingItem.ShouldNotBeNull();
             watchingItem.StartedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-10-23T06:44:02.000Z"));
@@ -154,7 +154,7 @@
         [Fact]
         public async Task TestTraktUserWatchingItemWithTypeEpisodeFromFullJson()
         {
-            TraktUserWatchingItem? watchingItem = await TestUtility.DeserializeJsonAsync<TraktUserWatchingItem>("Users\\userwatching_episode.json");
+            TraktUserWatchingItem? watchingItem = await TestUtility.DeserializeJsonAsync<TraktUserWatchingItem>("Users/userwatching_episode.json");
 
             watchingItem.ShouldNotBeNull();
             watchingItem.StartedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-10-23T06:44:02.000Z"));

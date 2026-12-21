@@ -33,7 +33,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktUserFromJsonMinimal()
         {
-            TraktUserMinimal? user = await TestUtility.DeserializeJsonAsync<TraktUserMinimal>("Users\\user_minimal.json");
+            TraktUserMinimal? user = await TestUtility.DeserializeJsonAsync<TraktUserMinimal>("Users/user_minimal.json");
 
             user.ShouldNotBeNull();
 
@@ -53,7 +53,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktUserFromJson()
         {
-            TraktUser? user = await TestUtility.DeserializeJsonAsync<TraktUser>("Users\\user.json");
+            TraktUser? user = await TestUtility.DeserializeJsonAsync<TraktUser>("Users/user.json");
 
             user.ShouldNotBeNull();
 

@@ -22,7 +22,7 @@ namespace TraktNET.UsersModule
         [InlineData(CommentSortOrder, Page, ListCommentsLimits, $"{GetListCommentsUri}/likes?page=2&limit=4")]
         public async Task TestGetListCommentsWithID(TraktCommentSortOrder? commentSortOrder, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ListCommentsItemCount);
 
@@ -42,7 +42,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListCommentsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"users/{Username}/lists/{ListSlug}/comments", responseContent, 1, 1, 10, ListCommentsItemCount);
 
@@ -62,7 +62,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListCommentsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listcomments.json");
 
             var listIDs = new TraktListIDs
             {
@@ -87,7 +87,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListCommentsWithList()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listcomments.json");
 
             var list = new TraktList
             {
@@ -115,7 +115,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListCommentsWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetListCommentsUri, responseContent, 1, 1, 10, ListCommentsItemCount);
             client.IgnoreOAuthIfOptional = false;
@@ -136,7 +136,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListCommentsWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/me/lists/{ListID}/comments", responseContent, 1, 1, 10, ListCommentsItemCount);
 
@@ -156,7 +156,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListCommentsWithIDPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetListCommentsUri}/{CommentSortOrder.ToURI()}?page=2&limit={ListCommentsLimits}",
@@ -181,7 +181,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListCommentsWithIDPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetListCommentsUri}/{CommentSortOrder.ToURI()}?page=2&limit={ListCommentsLimits}",
@@ -206,7 +206,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListCommentsWithIDPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetListCommentsUri}/{CommentSortOrder.ToURI()}?page=1&limit={ListCommentsLimits}",
@@ -231,7 +231,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListCommentsWithIDPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetListCommentsUri}/{CommentSortOrder.ToURI()}?page=1&limit={ListCommentsLimits}",
@@ -256,7 +256,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListCommentsWithIDPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetListCommentsUri}/{CommentSortOrder.ToURI()}?page=2&limit={ListCommentsLimits}",
@@ -299,7 +299,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListCommentsWithIDPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetListCommentsUri}/{CommentSortOrder.ToURI()}?page=1&limit={ListCommentsLimits}",

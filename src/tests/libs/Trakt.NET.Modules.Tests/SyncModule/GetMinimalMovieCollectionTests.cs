@@ -11,7 +11,7 @@ namespace TraktNET.SyncModule
         [InlineData(TraktAvailableOn.Digital, $"{GetMinimalMovieCollectionUri}?available_on=digital")]
         public async Task TestGetMinimalMovieCollection(TraktAvailableOn? availableOn, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\getsynccollectionminimalmovies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Collection/getsynccollectionminimalmovies.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
 

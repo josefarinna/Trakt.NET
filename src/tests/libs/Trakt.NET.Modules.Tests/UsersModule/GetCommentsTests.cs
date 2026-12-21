@@ -23,7 +23,7 @@ namespace TraktNET.UsersModule
         [InlineData(CommentType, ObjectType, ExtendedInfo, Page, CommentsLimit, $"{GetCommentsUri}/shouts/episodes" + $"?extended=full&page=2&limit=6")]
         public async Task TestGetComments(TraktCommentType? type, TraktCommentObjectType? objectType, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, CommentsItemCount);
 
@@ -42,7 +42,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCommentsWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercomments.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetCommentsUri, responseContent, 1, 1, 10, CommentsItemCount);
             client.IgnoreOAuthIfOptional = false;
@@ -62,7 +62,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCommentsWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercomments.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient("users/me/comments", responseContent, 1, 1, 10, CommentsItemCount);
 
@@ -81,7 +81,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCommentsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCommentsUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +
@@ -106,7 +106,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCommentsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCommentsUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +
@@ -132,7 +132,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCommentsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCommentsUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +
@@ -158,7 +158,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCommentsPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCommentsUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +
@@ -184,7 +184,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCommentsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCommentsUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +
@@ -228,7 +228,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCommentsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCommentsUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +

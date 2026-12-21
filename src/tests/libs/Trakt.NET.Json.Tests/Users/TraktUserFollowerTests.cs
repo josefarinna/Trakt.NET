@@ -14,7 +14,7 @@
         [Fact]
         public async Task TestTraktUserFollowerFromJson()
         {
-            TraktUserFollower? userFollower = await TestUtility.DeserializeJsonAsync<TraktUserFollower>("Users\\userfollower.json");
+            TraktUserFollower? userFollower = await TestUtility.DeserializeJsonAsync<TraktUserFollower>("Users/userfollower.json");
 
             userFollower.ShouldNotBeNull();
             userFollower.FollowedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-09-01T09:10:11.000Z"));

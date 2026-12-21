@@ -9,7 +9,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetSettings()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usersettings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usersettings.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetSettingsUri, responseContent);
             

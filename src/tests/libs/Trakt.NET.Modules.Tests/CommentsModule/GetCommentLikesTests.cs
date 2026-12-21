@@ -21,7 +21,7 @@ namespace TraktNET.CommentsModule
         [InlineData(null, Page, Limit, "comments/190/likes?page=2&limit=4")]
         public async Task TestGetCommentLikes(TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentlikes.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ItemCount);
 
@@ -41,7 +41,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetCommentLikesPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentlikes.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetCommentLikesUri}?page=2&limit={Limit}", responseContent, 2, 5, Limit, ItemCount);
 
@@ -63,7 +63,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetCommentLikesPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentlikes.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetCommentLikesUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -85,7 +85,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetCommentLikesPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentlikes.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetCommentLikesUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 
@@ -107,7 +107,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetCommentLikesPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentlikes.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetCommentLikesUri}?page=1&limit={Limit}", responseContent, 1, 1, Limit, ItemCount);
 
@@ -129,7 +129,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetCommentLikesPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentlikes.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetCommentLikesUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -167,7 +167,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetCommentLikesPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentlikes.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetCommentLikesUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 

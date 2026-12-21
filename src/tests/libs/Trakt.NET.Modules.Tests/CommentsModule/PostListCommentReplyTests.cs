@@ -29,7 +29,7 @@ namespace TraktNET.CommentsModule
                 Sharing = withSharing ? new TraktConnections { Twitter = true, Tumblr = true } : null
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentpostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentpostresponse.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(PostListCommentUri);
             ModuleTestUtility.AddMockExpectationResponse(client, PostListCommentUri, requestContent, responseContent);

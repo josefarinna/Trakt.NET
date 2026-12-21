@@ -24,7 +24,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktUserActivityFromJson()
         {
-            IReadOnlyList<TraktUserActivity>? activities = await TestUtility.DeserializeJsonListAsync<TraktUserActivity>("Users\\activities.json");
+            IReadOnlyList<TraktUserActivity>? activities = await TestUtility.DeserializeJsonListAsync<TraktUserActivity>("Users/activities.json");
 
             activities.ShouldNotBeNull();
             activities.Count.ShouldBe(1);

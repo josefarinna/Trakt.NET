@@ -14,7 +14,7 @@
         [Fact]
         public async Task TestTraktSyncFavoritesRemovePostResponseFromJson()
         {
-            TraktSyncFavoritesRemovePostResponse? syncFavoritesRemovePostResponse = await TestUtility.DeserializeJsonAsync<TraktSyncFavoritesRemovePostResponse>("Syncs\\Favorites\\syncfavoritesremovepostresponse.json");
+            TraktSyncFavoritesRemovePostResponse? syncFavoritesRemovePostResponse = await TestUtility.DeserializeJsonAsync<TraktSyncFavoritesRemovePostResponse>("Syncs/Favorites/syncfavoritesremovepostresponse.json");
 
             syncFavoritesRemovePostResponse.ShouldNotBeNull();
 

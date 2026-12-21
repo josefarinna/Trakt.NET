@@ -18,7 +18,7 @@ namespace TraktNET.ListsModule
         [InlineData(ExtendedInfo, Page, Limit, $"{GetPopularListsUri}?extended=full&page=2&limit=4")]
         public async Task TestGetPopularLists(TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listpopularortrending.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listpopularortrending.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ItemCount);
 
@@ -38,7 +38,7 @@ namespace TraktNET.ListsModule
         [Fact]
         public async Task TestGetPopularListsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listpopularortrending.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listpopularortrending.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularListsUri}?page=2&limit={Limit}", responseContent, 2, 5, Limit, ItemCount);
 
@@ -60,7 +60,7 @@ namespace TraktNET.ListsModule
         [Fact]
         public async Task TestGetPopularListsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listpopularortrending.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listpopularortrending.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularListsUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -82,7 +82,7 @@ namespace TraktNET.ListsModule
         [Fact]
         public async Task TestGetPopularListsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listpopularortrending.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listpopularortrending.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularListsUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 
@@ -104,7 +104,7 @@ namespace TraktNET.ListsModule
         [Fact]
         public async Task TestGetPopularListsPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listpopularortrending.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listpopularortrending.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularListsUri}?page=1&limit={Limit}", responseContent, 1, 1, Limit, ItemCount);
 
@@ -126,7 +126,7 @@ namespace TraktNET.ListsModule
         [Fact]
         public async Task TestGetPopularListsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listpopularortrending.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listpopularortrending.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularListsUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -164,7 +164,7 @@ namespace TraktNET.ListsModule
         [Fact]
         public async Task TestGetPopularListsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listpopularortrending.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listpopularortrending.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetPopularListsUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 

@@ -13,7 +13,7 @@ namespace TraktNET.SeasonsModule
         [InlineData(ExtendedInfo, $"shows/{TestConstants.Shows.ShowID}/seasons/1/info?extended=full")]
         public async Task TestGetSeasonWithID(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\season_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/season_minimal.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -32,7 +32,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\season_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/season_minimal.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/info", responseContent);
             
@@ -47,7 +47,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\season_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/season_minimal.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/info", responseContent);
             
@@ -67,7 +67,7 @@ namespace TraktNET.SeasonsModule
                 IDs = TestConstants.Shows.ShowIDs
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\season_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/season_minimal.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/info", responseContent);
             

@@ -17,7 +17,7 @@ namespace TraktNET.NotesModule
         [InlineData(Spoiler, Privacy, """{"spoiler":true,"privacy":"friends","notes":"Watch this in IMAX!"}""")]
         public async Task TestUpdateNote(bool? spoiler, TraktListPrivacy? privacy, string requestContent)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Notes\\notepost.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Notes/notepost.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateNoteUri);
             ModuleTestUtility.AddMockExpectationResponse(client, UpdateNoteUri, requestContent, responseContent);

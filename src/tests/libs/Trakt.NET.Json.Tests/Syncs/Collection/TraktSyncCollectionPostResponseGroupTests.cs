@@ -14,7 +14,7 @@ namespace TraktNET.Json.Syncs
         [Fact]
         public async Task TestTraktSyncCollectionPostResponseGroupFromJson()
         {
-            TraktSyncCollectionPostResponseGroup? responseGroup = await TestUtility.DeserializeJsonAsync<TraktSyncCollectionPostResponseGroup>("Syncs\\Collection\\synccollectionpostresponsegroup.json");
+            TraktSyncCollectionPostResponseGroup? responseGroup = await TestUtility.DeserializeJsonAsync<TraktSyncCollectionPostResponseGroup>("Syncs/Collection/synccollectionpostresponsegroup.json");
 
             responseGroup.ShouldNotBeNull();
             responseGroup.Movies.ShouldBe(1U);

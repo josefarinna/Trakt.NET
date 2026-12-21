@@ -17,7 +17,7 @@
         [Fact]
         public async Task TestTraktEpisodeCheckinResponseFromJson()
         {
-            TraktEpisodeCheckinResponse? response = await TestUtility.DeserializeJsonAsync<TraktEpisodeCheckinResponse>("Checkin\\checkinepisode_response.json");
+            TraktEpisodeCheckinResponse? response = await TestUtility.DeserializeJsonAsync<TraktEpisodeCheckinResponse>("Checkin/checkinepisode_response.json");
 
             response.ShouldNotBeNull();
 

@@ -11,7 +11,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowWatchnowWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow\\watchnow.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow/watchnow.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowWatchnowUri, responseContent);
 
             TraktResponse<Dictionary<string, TraktWatchnowSources>> response =
@@ -30,7 +30,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowWatchnowWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow\\watchnow.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow/watchnow.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowWatchnowUriWithSlug, responseContent);
 
             TraktResponse<Dictionary<string, TraktWatchnowSources>> response =
@@ -45,7 +45,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowWatchnowWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow\\watchnow.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow/watchnow.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowWatchnowUriWithSlug, responseContent);
 
             TraktResponse<Dictionary<string, TraktWatchnowSources>> response =

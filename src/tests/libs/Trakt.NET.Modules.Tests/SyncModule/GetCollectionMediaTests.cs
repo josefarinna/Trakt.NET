@@ -19,7 +19,7 @@ namespace TraktNET.SyncModule
         [InlineData(null, null, null, null, GetCollectionMediaUri)]
         public async Task TestGetCollectionMedia(TraktExtendedInfo? extendedInfo, TraktAvailableOn? availableOn, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\synccollectionmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Collection/synccollectionmedia.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent, page ?? 1U, 1, limit ?? 10U, ItemCount);
 
@@ -39,7 +39,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetCollectionMediaWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\synccollectionmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Collection/synccollectionmedia.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetCollectionMediaUri}?page={Page}&limit={Limit}", responseContent, Page, 1, Limit, ItemCount);
             client.IgnoreOAuthIfOptional = false;
@@ -60,7 +60,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetCollectionMediaPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\synccollectionmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Collection/synccollectionmedia.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetCollectionMediaUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -98,7 +98,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetCollectionMediaPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\synccollectionmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Collection/synccollectionmedia.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetCollectionMediaUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 

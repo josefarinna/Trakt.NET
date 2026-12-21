@@ -18,7 +18,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestUpdatePersonalListWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/list.json");
 
             var content = new TraktUserPersonalListPost
             {
@@ -62,7 +62,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestUpdatePersonalListWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/list.json");
 
             var content = new TraktUserPersonalListPost
             {
@@ -82,7 +82,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestUpdatePersonalListWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/list.json");
 
             var content = new TraktUserPersonalListPost
             {
@@ -108,7 +108,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestUpdatePersonalListWithList()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/list.json");
 
             var content = new TraktUserPersonalListPost
             {

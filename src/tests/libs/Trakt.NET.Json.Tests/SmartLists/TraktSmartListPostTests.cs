@@ -90,7 +90,7 @@ namespace TraktNET.Json.SmartLists
                 Privacy = TraktListPrivacy.Private
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("SmartLists\\smartlist_post_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("SmartLists/smartlist_post_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
@@ -104,7 +104,7 @@ namespace TraktNET.Json.SmartLists
                 MediaType = TraktSmartListMediaType.Movies
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("SmartLists\\smartlist_post_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("SmartLists/smartlist_post_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }

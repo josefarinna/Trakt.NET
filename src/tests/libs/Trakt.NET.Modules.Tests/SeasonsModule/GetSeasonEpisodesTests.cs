@@ -15,7 +15,7 @@ namespace TraktNET.SeasonsModule
         [InlineData("all", TraktExtendedInfo.Full, $"{GetSeasonEpisodesUri}?translations=all&extended=full")]
         public async Task TestGetSeasonEpisodesWithID(string? translations, TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonepisodes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonepisodes.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -48,7 +48,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonEpisodesWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonepisodes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonepisodes.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/1", responseContent);
 
@@ -70,7 +70,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonEpisodesWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonepisodes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonepisodes.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/1", responseContent, 1, 1, 10, ItemCount);
 
@@ -91,7 +91,7 @@ namespace TraktNET.SeasonsModule
                 IDs = TestConstants.Shows.ShowIDs
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonepisodes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonepisodes.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/1", responseContent, 1, 1, 10, ItemCount);
 

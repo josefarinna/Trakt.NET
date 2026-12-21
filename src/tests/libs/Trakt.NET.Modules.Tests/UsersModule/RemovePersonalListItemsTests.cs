@@ -14,7 +14,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestRemovePersonalListItemsWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistitemsremovepostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/customlistitemsremovepostresponse.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(RemovePersonalListItemsUri);
             ModuleTestUtility.AddMockExpectationResponse(client, RemovePersonalListItemsUri, """{"movies":[{"ids":{"trakt":1}},{"ids":{"imdb":"tt0000111"}}],"shows":[{"ids":{"trakt":1}},{"ids":{"trakt":2},"seasons":[{"number":1}]},{"ids":{"trakt":3},"seasons":[{"number":1,"episodes":[{"number":1},{"number":2}]}]}],"people":[{"ids":{"trakt":2,"slug":"jeff-bridges","imdb":"nm0000313","tmdb":1229}}]}""", responseContent);
@@ -60,7 +60,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestRemovePersonalListItemsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistitemsremovepostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/customlistitemsremovepostresponse.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/items/remove",
                 responseContent);
@@ -77,7 +77,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestRemovePersonalListItemsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistitemsremovepostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/customlistitemsremovepostresponse.json");
 
             var listIDs = new TraktListIDs
             {
@@ -100,7 +100,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestRemovePersonalListItemsWithList()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistitemsremovepostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/customlistitemsremovepostresponse.json");
 
             var list = new TraktList
             {

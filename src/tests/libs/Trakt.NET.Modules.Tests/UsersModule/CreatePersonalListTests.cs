@@ -26,7 +26,7 @@ namespace TraktNET.UsersModule
                 AllowComments = AllowComments
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/list.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(CreatePersonalListUri);
             ModuleTestUtility.AddMockExpectationResponse(client, CreatePersonalListUri, requestContent, responseContent);

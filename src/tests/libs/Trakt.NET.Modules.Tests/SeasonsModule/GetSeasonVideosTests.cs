@@ -13,7 +13,7 @@ namespace TraktNET.SeasonsModule
         [InlineData(ExtendedInfo, $"shows/{TestConstants.Shows.ShowID}/seasons/1/videos?extended=full")]
         public async Task TestGetSeasonVideosWithID(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonvideos.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonvideos.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -29,7 +29,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonVideosWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonvideos.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonvideos.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/videos", responseContent);
 
@@ -45,7 +45,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonVideosWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonvideos.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonvideos.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/videos", responseContent);
 
@@ -66,7 +66,7 @@ namespace TraktNET.SeasonsModule
                 IDs = TestConstants.Shows.ShowIDs
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonvideos.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonvideos.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/videos", responseContent);
 

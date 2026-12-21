@@ -9,7 +9,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestUpdateSettings()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usersettings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usersettings.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(UpdateSettingsUri);
             ModuleTestUtility.AddMockExpectationResponse(client, UpdateSettingsUri, """{"browsing":{"watch_only_once":true,"watchnow":{"country":"us","favorites":["1"],"only_favorites":true}}}""", responseContent);

@@ -19,7 +19,7 @@
         [Fact]
         public async Task TestTraktSyncPlaybackProgressItemWithTypeMovieFromMinimalJson()
         {
-            TraktSyncPlaybackProgressItem? playbackProgressItem = await TestUtility.DeserializeJsonAsync<TraktSyncPlaybackProgressItem>("Syncs\\Playback\\syncplaybackmovie_minimal.json");
+            TraktSyncPlaybackProgressItem? playbackProgressItem = await TestUtility.DeserializeJsonAsync<TraktSyncPlaybackProgressItem>("Syncs/Playback/syncplaybackmovie_minimal.json");
 
             playbackProgressItem.ShouldNotBeNull();
             playbackProgressItem.ID.ShouldBe(37U);
@@ -54,7 +54,7 @@
         [Fact]
         public async Task TestTraktSyncPlaybackProgressItemWithTypeEpisodeFromMinimalJson()
         {
-            TraktSyncPlaybackProgressItem? playbackProgressItem = await TestUtility.DeserializeJsonAsync<TraktSyncPlaybackProgressItem>("Syncs\\Playback\\syncplaybackepisode_minimal.json");
+            TraktSyncPlaybackProgressItem? playbackProgressItem = await TestUtility.DeserializeJsonAsync<TraktSyncPlaybackProgressItem>("Syncs/Playback/syncplaybackepisode_minimal.json");
 
             playbackProgressItem.ShouldNotBeNull();
             playbackProgressItem.ID.ShouldBe(37U);
@@ -111,7 +111,7 @@
         [Fact]
         public async Task TestTraktSyncPlaybackProgressItemWithTypeMovieFromFullJson()
         {
-            TraktSyncPlaybackProgressItem? playbackProgressItem = await TestUtility.DeserializeJsonAsync<TraktSyncPlaybackProgressItem>("Syncs\\Playback\\syncplaybackmovie.json");
+            TraktSyncPlaybackProgressItem? playbackProgressItem = await TestUtility.DeserializeJsonAsync<TraktSyncPlaybackProgressItem>("Syncs/Playback/syncplaybackmovie.json");
 
             playbackProgressItem.ShouldNotBeNull();
             playbackProgressItem.ID.ShouldBe(37U);
@@ -154,7 +154,7 @@
         [Fact]
         public async Task TestTraktSyncPlaybackProgressItemWithTypeEpisodeFromFullJson()
         {
-            TraktSyncPlaybackProgressItem? playbackProgressItem = await TestUtility.DeserializeJsonAsync<TraktSyncPlaybackProgressItem>("Syncs\\Playback\\syncplaybackepisode.json");
+            TraktSyncPlaybackProgressItem? playbackProgressItem = await TestUtility.DeserializeJsonAsync<TraktSyncPlaybackProgressItem>("Syncs/Playback/syncplaybackepisode.json");
 
             playbackProgressItem.ShouldNotBeNull();
             playbackProgressItem.ID.ShouldBe(37U);

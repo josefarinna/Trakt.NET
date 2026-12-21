@@ -32,7 +32,7 @@ namespace TraktNET.Json.Users
                 CoverID = 123U
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users\\usercoverpost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users/usercoverpost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }

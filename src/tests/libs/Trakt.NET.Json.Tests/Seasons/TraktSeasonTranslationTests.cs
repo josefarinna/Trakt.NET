@@ -18,7 +18,7 @@ namespace TraktNET.Json.Seasons
         [Fact]
         public async Task TestTraktSeasonTranslationFromJson()
         {
-            TraktSeasonTranslation? seasonTranslation = await TestUtility.DeserializeJsonAsync<TraktSeasonTranslation>("Seasons\\seasontranslation.json");
+            TraktSeasonTranslation? seasonTranslation = await TestUtility.DeserializeJsonAsync<TraktSeasonTranslation>("Seasons/seasontranslation.json");
 
             seasonTranslation.ShouldNotBeNull();
 

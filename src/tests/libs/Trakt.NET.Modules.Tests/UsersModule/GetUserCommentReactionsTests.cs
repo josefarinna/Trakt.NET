@@ -16,7 +16,7 @@ namespace TraktNET.UsersModule
         [InlineData(Page, Limit, $"{URIPath}?page=2&limit=10")]
         public async Task TestGetCommentReactions(uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentreactions.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentreactions.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent, page, 1, limit, ItemCount);
 
@@ -36,7 +36,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCommentReactionsWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentreactions.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentreactions.json");
             TraktClient client = ModuleTestUtility.GetOAuthClient(URIPath, responseContent, 1, 1, 10, ItemCount);
             client.IgnoreOAuthIfOptional = false;
 
@@ -51,7 +51,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCommentReactionsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentreactions.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentreactions.json");
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{URIPath}?page=2&limit={Limit}", responseContent, 2, 5, Limit, ItemCount);
 
             TraktPagedResponse<TraktCommentReaction> response = await client.Users.GetCommentReactionsAsync(2, Limit, cancellationToken: TestContext.Current.CancellationToken);
@@ -67,7 +67,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCommentReactionsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentreactions.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentreactions.json");
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{URIPath}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
             TraktPagedResponse<TraktCommentReaction> response = await client.Users.GetCommentReactionsAsync(2, Limit, cancellationToken: TestContext.Current.CancellationToken);
@@ -83,7 +83,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCommentReactionsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentreactions.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentreactions.json");
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{URIPath}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 
             TraktPagedResponse<TraktCommentReaction> response = await client.Users.GetCommentReactionsAsync(1, Limit, cancellationToken: TestContext.Current.CancellationToken);
@@ -99,7 +99,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCommentReactionsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentreactions.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentreactions.json");
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{URIPath}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
             TraktPagedResponse<TraktCommentReaction> response = await client.Users.GetCommentReactionsAsync(2, Limit, cancellationToken: TestContext.Current.CancellationToken);
@@ -126,7 +126,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCommentReactionsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentreactions.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentreactions.json");
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{URIPath}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 
             TraktPagedResponse<TraktCommentReaction> response = await client.Users.GetCommentReactionsAsync(1, Limit, cancellationToken: TestContext.Current.CancellationToken);

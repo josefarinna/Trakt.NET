@@ -26,7 +26,7 @@ namespace TraktNET.SmartListsModule
         public async Task TestGetSmartListItemsWithID(TraktSmartListItemType? itemType, TraktSortBy? sortBy, TraktSortHow? sortHow, string? watchnow, string? watchnowCountry,
                                                       TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listitems.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page ?? 1U, 1, limit ?? 10U, ListItemCount);
 
@@ -47,7 +47,7 @@ namespace TraktNET.SmartListsModule
         [Fact]
         public async Task TestGetSmartListItemsWithFilterAndQuery()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listitems.json");
 
             var filter = new TraktFilter
             {
@@ -71,7 +71,7 @@ namespace TraktNET.SmartListsModule
         [Fact]
         public async Task TestGetSmartListItemsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listitems.json");
 
             string expectedUri = $"{GetSmartListItemsUriWithSlug}?page={Page}&limit={Limit}";
 
@@ -100,7 +100,7 @@ namespace TraktNET.SmartListsModule
                 Slug = ListSlug
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listitems.json");
 
             string expectedUri = $"{GetSmartListItemsUriWithSlug}?page={Page}&limit={Limit}";
 
@@ -132,7 +132,7 @@ namespace TraktNET.SmartListsModule
                 }
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listitems.json");
 
             string expectedUri = $"{GetSmartListItemsUriWithSlug}?page={Page}&limit={Limit}";
 
@@ -155,7 +155,7 @@ namespace TraktNET.SmartListsModule
         [Fact]
         public async Task TestGetSmartListItemsWithParentalFilter()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listitems.json");
 
             var filter = new TraktFilter
             {
@@ -179,7 +179,7 @@ namespace TraktNET.SmartListsModule
         [Fact]
         public async Task TestGetSmartListItemsComplete()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listitems.json");
 
             var filter = new TraktFilter
             {
@@ -210,7 +210,7 @@ namespace TraktNET.SmartListsModule
         [Fact]
         public async Task TestGetSmartListItemsWithIDPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listitems.json");
 
             string expectedUri = $"{GetSmartListItemsUri}?extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}";
 
@@ -235,7 +235,7 @@ namespace TraktNET.SmartListsModule
         [Fact]
         public async Task TestGetSmartListItemsWithIDPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listitems.json");
 
             string expectedUri = $"{GetSmartListItemsUri}?extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}";
 
@@ -260,7 +260,7 @@ namespace TraktNET.SmartListsModule
         [Fact]
         public async Task TestGetSmartListItemsWithIDPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listitems.json");
 
             string expectedUri = $"{GetSmartListItemsUri}?extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}";
 
@@ -285,7 +285,7 @@ namespace TraktNET.SmartListsModule
         [Fact]
         public async Task TestGetSmartListItemsWithIDPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listitems.json");
 
             string expectedUri = $"{GetSmartListItemsUri}?extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}";
 
@@ -310,7 +310,7 @@ namespace TraktNET.SmartListsModule
         [Fact]
         public async Task TestGetSmartListItemsWithIDPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listitems.json");
 
             string expectedUri = $"{GetSmartListItemsUri}?extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}";
 
@@ -352,7 +352,7 @@ namespace TraktNET.SmartListsModule
         [Fact]
         public async Task TestGetSmartListItemsWithIDPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listitems.json");
 
             string expectedUri = $"{GetSmartListItemsUri}?extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}";
 

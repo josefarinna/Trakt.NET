@@ -16,7 +16,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktUserBlockedUserFromJson()
         {
-            TraktUserBlockedUser? blockedUser = await TestUtility.DeserializeJsonAsync<TraktUserBlockedUser>("Users\\blockeduser.json");
+            TraktUserBlockedUser? blockedUser = await TestUtility.DeserializeJsonAsync<TraktUserBlockedUser>("Users/blockeduser.json");
 
             blockedUser.ShouldNotBeNull();
             blockedUser.BlockedAt.ShouldBe(TestUtility.ParseUTCDateTime("2024-01-15T10:30:00.000Z"));
@@ -33,7 +33,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktUserBlockedUsersFromJson()
         {
-            IReadOnlyList<TraktUserBlockedUser>? blockedUsers = await TestUtility.DeserializeJsonListAsync<TraktUserBlockedUser>("Users\\blockedusers.json");
+            IReadOnlyList<TraktUserBlockedUser>? blockedUsers = await TestUtility.DeserializeJsonListAsync<TraktUserBlockedUser>("Users/blockedusers.json");
 
             blockedUsers.ShouldNotBeNull();
             blockedUsers.Count.ShouldBe(2);

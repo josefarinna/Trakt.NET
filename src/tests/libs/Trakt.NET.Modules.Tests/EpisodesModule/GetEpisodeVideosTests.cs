@@ -11,7 +11,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeVideosWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodevideos.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodevideos.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetEpisodeVideosUri, responseContent);
 
@@ -23,7 +23,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeVideosWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodevideos.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodevideos.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/1/episodes/1/videos", responseContent);
 
@@ -35,7 +35,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeVideosWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodevideos.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodevideos.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/1/episodes/1/videos", responseContent);
 
@@ -52,7 +52,7 @@ namespace TraktNET.EpisodesModule
                 IDs = TestConstants.Shows.ShowIDs
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodevideos.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodevideos.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/1/episodes/1/videos", responseContent);
 

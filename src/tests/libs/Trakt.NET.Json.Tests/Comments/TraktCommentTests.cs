@@ -24,7 +24,7 @@ namespace TraktNET.Json.Comments
         [Fact]
         public async Task TestTraktCommentFromJson()
         {
-            TraktComment? comment = await TestUtility.DeserializeJsonAsync<TraktComment>("Comments\\comment.json");
+            TraktComment? comment = await TestUtility.DeserializeJsonAsync<TraktComment>("Comments/comment.json");
 
             comment.ShouldNotBeNull();
 

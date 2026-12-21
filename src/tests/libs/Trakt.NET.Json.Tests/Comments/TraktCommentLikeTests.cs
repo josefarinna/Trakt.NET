@@ -14,7 +14,7 @@
         [Fact]
         public async Task TestITraktCommentLikeFromJson()
         {
-            TraktCommentLike? commentLike = await TestUtility.DeserializeJsonAsync<TraktCommentLike>("Comments\\commentlike.json");
+            TraktCommentLike? commentLike = await TestUtility.DeserializeJsonAsync<TraktCommentLike>("Comments/commentlike.json");
 
             commentLike.ShouldNotBeNull();
             commentLike.LikedAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-10-11T17:00:54.000Z"));

@@ -9,7 +9,7 @@ namespace TraktNET.TeamModule
         [Fact]
         public async Task TestGetTeamMembers()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Team\\teammembers.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Team/teammembers.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GET_TEAM_MEMBERS_URI, responseContent);
 

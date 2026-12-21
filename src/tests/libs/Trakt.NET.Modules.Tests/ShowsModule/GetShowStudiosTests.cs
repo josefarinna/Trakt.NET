@@ -11,7 +11,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowStudiosWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\moviestudios.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/moviestudios.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowStudiosUri, responseContent);
 
             TraktListResponse<TraktStudio> response = await client.Shows.GetShowStudiosAsync(TestConstants.Shows.TraktShowID, TestContext.Current.CancellationToken);
@@ -26,7 +26,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowStudiosWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\moviestudios.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/moviestudios.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowStudiosUriWithSlug, responseContent);
 
             TraktListResponse<TraktStudio> response = await client.Shows.GetShowStudiosAsync(TestConstants.Shows.ShowSlug, TestContext.Current.CancellationToken);
@@ -41,7 +41,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowStudiosWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\moviestudios.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/moviestudios.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowStudiosUriWithSlug, responseContent);
 
             TraktListResponse<TraktStudio> response = await client.Shows.GetShowStudiosAsync(TestConstants.Shows.ShowIDs, TestContext.Current.CancellationToken);

@@ -11,7 +11,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeStatisticsWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodestatistics.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodestatistics.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetEpisodeStatisticsUri, responseContent);
             
@@ -35,7 +35,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeStatisticsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodestatistics.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodestatistics.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/stats",
                 responseContent);
@@ -52,7 +52,7 @@ namespace TraktNET.EpisodesModule
         public async Task TestGetEpisodeStatisticsWithIDs()
         {
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodestatistics.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodestatistics.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/stats",
                 responseContent);
@@ -73,7 +73,7 @@ namespace TraktNET.EpisodesModule
                 IDs = TestConstants.Shows.ShowIDs
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodestatistics.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodestatistics.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/stats",
                 responseContent);

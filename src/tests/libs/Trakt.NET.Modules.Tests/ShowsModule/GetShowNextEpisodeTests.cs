@@ -13,7 +13,7 @@ namespace TraktNET.ShowsModule
         [InlineData(ExtendedInfo, $"{GetShowNextEpisodeUri}?extended=full")]
         public async Task TestGetShowNextEpisodeWithID(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episode_full.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episode_full.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -28,7 +28,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowNextEpisodeWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episode_full.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episode_full.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowNextEpisodeUriWithSlug, responseContent);
 
             TraktResponse<TraktEpisode> response = await client.Shows.GetShowNextEpisodeAsync(TestConstants.Shows.ShowSlug, cancellationToken: TestContext.Current.CancellationToken);
@@ -42,7 +42,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowNextEpisodeWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episode_full.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episode_full.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowNextEpisodeUriWithSlug, responseContent);
 
             TraktResponse<TraktEpisode> response = await client.Shows.GetShowNextEpisodeAsync(TestConstants.Shows.ShowIDs, cancellationToken: TestContext.Current.CancellationToken);

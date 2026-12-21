@@ -11,7 +11,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieJustwatchLinksWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow\\justwatch_links.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow/justwatch_links.json");
             TraktClient client = ModuleTestUtility.GetClient(GetMovieJustwatchLinksUri, responseContent);
 
             TraktResponse<Dictionary<string, string>> response =
@@ -28,7 +28,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieJustwatchLinksWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow\\justwatch_links.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow/justwatch_links.json");
             TraktClient client = ModuleTestUtility.GetClient(GetMovieJustwatchLinksUriWithSlug, responseContent);
 
             TraktResponse<Dictionary<string, string>> response =
@@ -43,7 +43,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieJustwatchLinksWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow\\justwatch_links.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow/justwatch_links.json");
             TraktClient client = ModuleTestUtility.GetClient(GetMovieJustwatchLinksUriWithSlug, responseContent);
 
             TraktResponse<Dictionary<string, string>> response =

@@ -20,7 +20,7 @@ namespace TraktNET.SeasonsModule
         [InlineData(TraktCommentSortOrder.Likes, TraktExtendedInfo.Full, Page, Limit, $"{GetSeasonCommentsUri}/likes?extended=full&page=2&limit=4")]
         public async Task TestGetSeasonCommentsWithID(TraktCommentSortOrder? commentSortOrder, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasoncomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasoncomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ItemCount);
 
@@ -41,7 +41,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonCommentsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasoncomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasoncomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/comments", responseContent, 1, 1, 10, ItemCount);
 
@@ -61,7 +61,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonCommentsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasoncomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasoncomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/comments", responseContent, 1, 1, 10, ItemCount);
 
@@ -86,7 +86,7 @@ namespace TraktNET.SeasonsModule
                 IDs = TestConstants.Shows.ShowIDs
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasoncomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasoncomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/comments", responseContent, 1, 1, 10, ItemCount);
 
@@ -106,7 +106,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonCommentsWithIDPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasoncomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasoncomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetSeasonCommentsUri}/{CommentSortOrder.ToURI()}?page=2&limit={Limit}", responseContent, 2, 5, Limit, ItemCount);
 
@@ -128,7 +128,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonCommentsWithIDPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasoncomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasoncomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetSeasonCommentsUri}/{CommentSortOrder.ToURI()}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -150,7 +150,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonCommentsWithIDPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasoncomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasoncomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetSeasonCommentsUri}/{CommentSortOrder.ToURI()}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 
@@ -172,7 +172,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonCommentsWithIDPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasoncomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasoncomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetSeasonCommentsUri}/{CommentSortOrder.ToURI()}?page=1&limit={Limit}", responseContent, 1, 1, Limit, ItemCount);
 
@@ -194,7 +194,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonCommentsWithIDPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasoncomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasoncomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetSeasonCommentsUri}/{CommentSortOrder.ToURI()}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -232,7 +232,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonCommentsWithIDPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasoncomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasoncomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetSeasonCommentsUri}/{CommentSortOrder.ToURI()}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 
@@ -269,8 +269,8 @@ namespace TraktNET.SeasonsModule
         }
 
         [Theory]
-        [InlineData("es", $"{GetSeasonCommentsUri}?language=es", "Seasons\\seasoncomments.json")]
-        [InlineData("en", $"{GetSeasonCommentsUri}?language=en", "Seasons\\seasoncomments.json")]
+        [InlineData("es", $"{GetSeasonCommentsUri}?language=es", "Seasons/seasoncomments.json")]
+        [InlineData("en", $"{GetSeasonCommentsUri}?language=en", "Seasons/seasoncomments.json")]
         public async Task TestGetSeasonCommentsWithLanguage(string language, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -289,7 +289,7 @@ namespace TraktNET.SeasonsModule
         [InlineData(HttpStatusCode.NotFound, typeof(TraktApiSeasonNotFoundException))]
         public async Task TestGetSeasonCommentsWithIDThrowsApiException(HttpStatusCode statusCode, Type exceptionType)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasoncomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasoncomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetSeasonCommentsUri, statusCode);
 
@@ -300,7 +300,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonCommentsWithIDsThrowsArgumentException()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasoncomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasoncomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetSeasonCommentsUri, HttpStatusCode.OK);
 

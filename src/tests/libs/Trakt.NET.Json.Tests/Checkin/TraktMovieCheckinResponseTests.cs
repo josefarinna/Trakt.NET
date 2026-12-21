@@ -16,7 +16,7 @@
         [Fact]
         public async Task TestTraktMovieCheckinResponseFromJson()
         {
-            TraktMovieCheckinResponse? response = await TestUtility.DeserializeJsonAsync<TraktMovieCheckinResponse>("Checkin\\checkinmovie_response.json");
+            TraktMovieCheckinResponse? response = await TestUtility.DeserializeJsonAsync<TraktMovieCheckinResponse>("Checkin/checkinmovie_response.json");
 
             response.ShouldNotBeNull();
 

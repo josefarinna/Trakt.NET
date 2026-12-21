@@ -10,9 +10,9 @@ namespace TraktNET.ShowsModule
         private const TraktExtendedInfo ExtendedInfoImages = TraktExtendedInfo.Full | TraktExtendedInfo.Images;
 
         [Theory]
-        [InlineData(null, GetShowUri, "Shows\\show_minimal.json")]
-        [InlineData(ExtendedInfo, $"{GetShowUri}?extended=full", "Shows\\show_full.json")]
-        [InlineData(ExtendedInfoImages, $"{GetShowUri}?extended=full,images", "Shows\\show_full_images.json")]
+        [InlineData(null, GetShowUri, "Shows/show_minimal.json")]
+        [InlineData(ExtendedInfo, $"{GetShowUri}?extended=full", "Shows/show_full.json")]
+        [InlineData(ExtendedInfoImages, $"{GetShowUri}?extended=full,images", "Shows/show_full_images.json")]
         public async Task TestGetShowWithID(TraktExtendedInfo? extendedInfo, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -30,7 +30,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\show_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/show_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowUriWithSlug, responseContent);
 
             TraktResponse<TraktShow> response =
@@ -45,7 +45,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\show_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/show_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowUriWithSlug, responseContent);
 
             TraktResponse<TraktShow> response =

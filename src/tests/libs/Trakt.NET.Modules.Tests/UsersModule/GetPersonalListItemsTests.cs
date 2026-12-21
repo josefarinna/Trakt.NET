@@ -23,7 +23,7 @@ namespace TraktNET.UsersModule
         [InlineData(ListItemType, "batman", ExtendedInfo, $"users/{Username}/lists/{ListID}/items/movie?query=batman&extended=full&page=2&limit=4")]
         public async Task TestGetPersonalListItemsWithID(TraktListItemType? listItemType, string? query, TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listitems.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, Page, 1, Limit, 10);
 
@@ -41,7 +41,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListItemsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listitems.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"users/{Username}/lists/{ListSlug}/items?page={Page}&limit={Limit}", responseContent, Page, 1, Limit, 10);
 
@@ -57,7 +57,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListItemsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listitems.json");
 
             var listIDs = new TraktListIDs
             {
@@ -78,7 +78,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListItemsWithList()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listitems.json");
 
             var list = new TraktList
             {
@@ -102,7 +102,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListItemsWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listitems.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetPersonalListItemsUri}?page={Page}&limit={Limit}", responseContent, Page, 1, Limit, 10);
             client.IgnoreOAuthIfOptional = false;
@@ -120,7 +120,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListItemsWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listitems.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/me/lists/{ListID}/items?page={Page}&limit={Limit}", responseContent, Page, 1, Limit, 10);
 
@@ -137,7 +137,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListItemsWithIDPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listitems.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetPersonalListItemsUri}/{ListItemType.ToURI()}?extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -162,7 +162,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListItemsWithIDPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listitems.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetPersonalListItemsUri}/{ListItemType.ToURI()}?extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -187,7 +187,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListItemsWithIDPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listitems.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetPersonalListItemsUri}/{ListItemType.ToURI()}?extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",
@@ -212,7 +212,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListItemsWithIDPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listitems.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetPersonalListItemsUri}/{ListItemType.ToURI()}?extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",
@@ -237,7 +237,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListItemsWithIDPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listitems.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetPersonalListItemsUri}/{ListItemType.ToURI()}?extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -280,7 +280,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetPersonalListItemsWithIDPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listitems.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetPersonalListItemsUri}/{ListItemType.ToURI()}?extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",

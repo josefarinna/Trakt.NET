@@ -25,7 +25,7 @@ namespace TraktNET.SyncModule
         [InlineData(TraktSyncType.Movie, "2015-02-18T12:54:39.000Z", "2016-11-07T03:11:00.000Z", null, 3U, 10U, $"{GetPlaybackUri}/movies?start_at={StartAtString}&end_at={EndAtString}&page=3&limit=10")]
         public async Task TestGetPlaybackProgress(TraktSyncType? objectType, string? startAt, string? endAt, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Playback\\syncplaybackprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Playback/syncplaybackprogress.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent, page, 1, limit, ItemCount);
 
@@ -48,7 +48,7 @@ namespace TraktNET.SyncModule
         {
             var filter = new TraktFilter { Query = "batman" };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Playback\\syncplaybackprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Playback/syncplaybackprogress.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent, page, 1, limit, ItemCount);
 
@@ -68,7 +68,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetPlaybackProgressPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Playback\\syncplaybackprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Playback/syncplaybackprogress.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetPlaybackUri}?page=2&limit={Limit}", responseContent, 2, 5, Limit, ItemCount);
 
@@ -90,7 +90,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetPlaybackProgressPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Playback\\syncplaybackprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Playback/syncplaybackprogress.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetPlaybackUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -112,7 +112,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetPlaybackProgressPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Playback\\syncplaybackprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Playback/syncplaybackprogress.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetPlaybackUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 
@@ -134,7 +134,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetPlaybackProgressPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Playback\\syncplaybackprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Playback/syncplaybackprogress.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetPlaybackUri}?page=1&limit={Limit}", responseContent, 1, 1, Limit, ItemCount);
 
@@ -156,7 +156,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetPlaybackProgressPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Playback\\syncplaybackprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Playback/syncplaybackprogress.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetPlaybackUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -194,7 +194,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetPlaybackProgressPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Playback\\syncplaybackprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Playback/syncplaybackprogress.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetPlaybackUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 

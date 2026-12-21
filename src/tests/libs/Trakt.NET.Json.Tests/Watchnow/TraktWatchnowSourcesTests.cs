@@ -18,7 +18,7 @@ namespace TraktNET.Json.Watchnow
         [Fact]
         public async Task TestTraktWatchnowSourcesFromJson()
         {
-            TraktWatchnowSources? watchnowSources = await TestUtility.DeserializeJsonAsync<TraktWatchnowSources>("Watchnow\\watchnowsources.json");
+            TraktWatchnowSources? watchnowSources = await TestUtility.DeserializeJsonAsync<TraktWatchnowSources>("Watchnow/watchnowsources.json");
 
             watchnowSources.ShouldNotBeNull();
 

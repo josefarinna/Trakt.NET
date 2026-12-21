@@ -89,7 +89,7 @@ namespace TraktNET.Json.Syncs
                 Episodes = [new TraktSyncCollectionPostEpisode { CollectedAt = TraktCollectedAt.Now, IDs = new TraktEpisodeIDs { Trakt = 73640U } }]
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Collection\\synccollectionpost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs/Collection/synccollectionpost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
@@ -101,7 +101,7 @@ namespace TraktNET.Json.Syncs
                 Movies = [new TraktSyncCollectionPostMovie { IDs = new TraktMovieIDs { Trakt = 1U } }]
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Collection\\synccollectionpost_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs/Collection/synccollectionpost_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }

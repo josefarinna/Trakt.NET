@@ -20,7 +20,7 @@ namespace TraktNET.RecommendationsModule
         [InlineData(true, true, ExtendedInfo, Page, Limit, $"{GetMovieRecommendationsUri}" + $"?ignore_collected=true&ignore_watchlisted=true&extended=full&page=2&limit=4")]
         public async Task TestGetMovieRecommendations(bool? ignoreCollected, bool? ignoreWatchlisted, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\recommendedmovies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/recommendedmovies.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent, page, 1, limit, MovieRecommendationsCount);
 
@@ -40,7 +40,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetMovieRecommendationsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\recommendedmovies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/recommendedmovies.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetMovieRecommendationsUri}" +
                 $"?ignore_collected=true&ignore_watchlisted=true&extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -64,7 +64,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetMovieRecommendationsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\recommendedmovies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/recommendedmovies.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetMovieRecommendationsUri}" +
                 $"?ignore_collected=true&ignore_watchlisted=true&extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -88,7 +88,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetMovieRecommendationsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\recommendedmovies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/recommendedmovies.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetMovieRecommendationsUri}" +
                 $"?ignore_collected=true&ignore_watchlisted=true&extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",
@@ -112,7 +112,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetMovieRecommendationsPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\recommendedmovies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/recommendedmovies.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetMovieRecommendationsUri}" +
                 $"?ignore_collected=true&ignore_watchlisted=true&extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",
@@ -136,7 +136,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetMovieRecommendationsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\recommendedmovies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/recommendedmovies.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetMovieRecommendationsUri}" +
                 $"?ignore_collected=true&ignore_watchlisted=true&extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -178,7 +178,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetMovieRecommendationsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\recommendedmovies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/recommendedmovies.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetMovieRecommendationsUri}" +
                 $"?ignore_collected=true&ignore_watchlisted=true&extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",

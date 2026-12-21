@@ -22,7 +22,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktUserSyncFromJson()
         {
-            TraktUserSync? sync = await TestUtility.DeserializeJsonAsync<TraktUserSync>("Users\\sync_details.json");
+            TraktUserSync? sync = await TestUtility.DeserializeJsonAsync<TraktUserSync>("Users/sync_details.json");
 
             sync.ShouldNotBeNull();
             sync.ID.ShouldBe(12345UL);

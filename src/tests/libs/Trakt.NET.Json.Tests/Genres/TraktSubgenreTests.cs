@@ -15,7 +15,7 @@
         [Fact]
         public async Task TestTraktSubgenreFromJson()
         {
-            TraktSubgenre? traktSubgenre = await TestUtility.DeserializeJsonAsync<TraktSubgenre>("Genres\\genre.json");
+            TraktSubgenre? traktSubgenre = await TestUtility.DeserializeJsonAsync<TraktSubgenre>("Genres/genre.json");
 
             traktSubgenre.ShouldNotBeNull();
             traktSubgenre.Name.ShouldBe("Action");

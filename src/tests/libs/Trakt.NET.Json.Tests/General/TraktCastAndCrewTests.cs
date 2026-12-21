@@ -15,7 +15,7 @@ namespace TraktNET.Json.General
         [Fact]
         public async Task TestTraktCastAndCrewFromJson()
         {
-            TraktCastAndCrew? castAndCrew = await TestUtility.DeserializeJsonAsync<TraktCastAndCrew>("General\\castandcrew.json");
+            TraktCastAndCrew? castAndCrew = await TestUtility.DeserializeJsonAsync<TraktCastAndCrew>("General/castandcrew.json");
 
             castAndCrew.ShouldNotBeNull();
 

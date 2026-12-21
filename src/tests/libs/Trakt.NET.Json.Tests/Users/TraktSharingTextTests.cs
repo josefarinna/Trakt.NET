@@ -15,7 +15,7 @@
         [Fact]
         public async Task TestTraktSharingTextFromJson()
         {
-            TraktSharingText? sharingText = await TestUtility.DeserializeJsonAsync<TraktSharingText>("Users\\sharingtext.json");
+            TraktSharingText? sharingText = await TestUtility.DeserializeJsonAsync<TraktSharingText>("Users/sharingtext.json");
 
             sharingText.ShouldNotBeNull();
             sharingText.Watching.ShouldBe("I'm watching [item]");

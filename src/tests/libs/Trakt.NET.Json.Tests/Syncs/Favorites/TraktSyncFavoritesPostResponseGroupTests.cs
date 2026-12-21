@@ -14,7 +14,7 @@
         [Fact]
         public async Task TestTraktSyncFavoritesPostResponseGroupFromJson()
         {
-            TraktSyncFavoritesPostResponseGroup? syncFavoritesPostResponseGroup = await TestUtility.DeserializeJsonAsync<TraktSyncFavoritesPostResponseGroup>("Syncs\\Favorites\\syncfavoritespostresponsegroup.json");
+            TraktSyncFavoritesPostResponseGroup? syncFavoritesPostResponseGroup = await TestUtility.DeserializeJsonAsync<TraktSyncFavoritesPostResponseGroup>("Syncs/Favorites/syncfavoritespostresponsegroup.json");
 
             syncFavoritesPostResponseGroup.ShouldNotBeNull();
 

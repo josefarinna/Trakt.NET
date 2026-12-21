@@ -17,7 +17,7 @@
         [Fact]
         public async Task TestTraktRateLimitInfoFromJson()
         {
-            TraktRateLimitInfo? rateLimitInfo = await TestUtility.DeserializeJsonAsync<TraktRateLimitInfo>("General\\ratelimitinfo.json");
+            TraktRateLimitInfo? rateLimitInfo = await TestUtility.DeserializeJsonAsync<TraktRateLimitInfo>("General/ratelimitinfo.json");
 
             rateLimitInfo.ShouldNotBeNull();
 

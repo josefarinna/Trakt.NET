@@ -43,7 +43,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktMostAnticipatedShowFromJsonMinimal()
         {
-            TraktMostAnticipatedShow? mostAnticipatedShow = await TestUtility.DeserializeJsonAsync<TraktMostAnticipatedShow>("Shows\\mostanticipatedshow_minimal.json");
+            TraktMostAnticipatedShow? mostAnticipatedShow = await TestUtility.DeserializeJsonAsync<TraktMostAnticipatedShow>("Shows/mostanticipatedshow_minimal.json");
 
             mostAnticipatedShow.ShouldNotBeNull();
             mostAnticipatedShow.ListCount.ShouldBe(12805U);
@@ -65,14 +65,14 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktMostAnticipatedShowFromJson()
         {
-            TraktMostAnticipatedShow? mostAnticipatedShow = await TestUtility.DeserializeJsonAsync<TraktMostAnticipatedShow>("Shows\\mostanticipatedshow.json");
+            TraktMostAnticipatedShow? mostAnticipatedShow = await TestUtility.DeserializeJsonAsync<TraktMostAnticipatedShow>("Shows/mostanticipatedshow.json");
             ValidateMostAnticipatedShow(mostAnticipatedShow);
         }
 
         [Fact]
         public async Task TestTraktMostAnticipatedShowsFromJsonMinimal()
         {
-            IReadOnlyList<TraktMostAnticipatedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostAnticipatedShow>("Shows\\mostanticipatedshows_minimal.json");
+            IReadOnlyList<TraktMostAnticipatedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostAnticipatedShow>("Shows/mostanticipatedshows_minimal.json");
 
             shows.ShouldNotBeNull();
             shows.Count.ShouldBe(2);
@@ -94,7 +94,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktMostAnticipatedShowsFromJson()
         {
-            IReadOnlyList<TraktMostAnticipatedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostAnticipatedShow>("Shows\\mostanticipatedshows.json");
+            IReadOnlyList<TraktMostAnticipatedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostAnticipatedShow>("Shows/mostanticipatedshows.json");
 
             shows.ShouldNotBeNull();
             shows.Count.ShouldBe(2);

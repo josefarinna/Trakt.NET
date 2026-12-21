@@ -19,7 +19,7 @@ namespace TraktNET.Json.Syncs
         [Fact]
         public async Task TestTraktSyncCollectionEpisodeFromJson()
         {
-            TraktSyncCollectionEpisode? syncCollectionEpisode = await TestUtility.DeserializeJsonAsync<TraktSyncCollectionEpisode>("Syncs\\Collection\\synccollectionepisode.json");
+            TraktSyncCollectionEpisode? syncCollectionEpisode = await TestUtility.DeserializeJsonAsync<TraktSyncCollectionEpisode>("Syncs/Collection/synccollectionepisode.json");
 
             syncCollectionEpisode.ShouldNotBeNull();
             syncCollectionEpisode.Type.ShouldBe(TraktSyncItemType.Episode);
@@ -58,7 +58,7 @@ namespace TraktNET.Json.Syncs
         [Fact]
         public async Task TestTraktSyncCollectionEpisodeArrayFromJson()
         {
-            IReadOnlyList<TraktSyncCollectionEpisode>? syncCollectionEpisodes = await TestUtility.DeserializeJsonListAsync<TraktSyncCollectionEpisode>("Syncs\\Collection\\synccollectionepisodes.json");
+            IReadOnlyList<TraktSyncCollectionEpisode>? syncCollectionEpisodes = await TestUtility.DeserializeJsonListAsync<TraktSyncCollectionEpisode>("Syncs/Collection/synccollectionepisodes.json");
 
             syncCollectionEpisodes.ShouldNotBeNull();
             syncCollectionEpisodes.Count.ShouldBe(2);

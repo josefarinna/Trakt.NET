@@ -23,7 +23,7 @@ namespace TraktNET.SyncModule
         [InlineData(TraktFavoriteObjectType.Movie, TraktSortBy.Added, TraktSortHow.Descending, TraktExtendedInfo.Full, 3U, 10U, $"{GetFavoritesUri}/movies/added/desc?extended=full&page=3&limit=10")]
         public async Task TestGetFavorites(TraktFavoriteObjectType? favoriteObjectType, TraktSortBy? sortBy, TraktSortHow? sortHow, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Favorites\\syncfavorites.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Favorites/syncfavorites.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent, page, 1, limit, ItemCount);
 
@@ -43,7 +43,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetFavoritesPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Favorites\\syncfavorites.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Favorites/syncfavorites.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetFavoritesUri}?page=2&limit={Limit}", responseContent, 2, 5, Limit, ItemCount);
 
@@ -65,7 +65,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetFavoritesPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Favorites\\syncfavorites.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Favorites/syncfavorites.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetFavoritesUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -87,7 +87,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetFavoritesPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Favorites\\syncfavorites.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Favorites/syncfavorites.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetFavoritesUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 
@@ -109,7 +109,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetFavoritesPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Favorites\\syncfavorites.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Favorites/syncfavorites.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetFavoritesUri}?page=1&limit={Limit}", responseContent, 1, 1, Limit, ItemCount);
 
@@ -131,7 +131,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetFavoritesPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Favorites\\syncfavorites.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Favorites/syncfavorites.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetFavoritesUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -169,7 +169,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetFavoritesPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Favorites\\syncfavorites.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Favorites/syncfavorites.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetFavoritesUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 

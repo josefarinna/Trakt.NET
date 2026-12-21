@@ -39,7 +39,7 @@ namespace TraktNET.Json.General
         [Fact]
         public async Task TestTraktRatingFromJson()
         {
-            TraktRating? rating = await TestUtility.DeserializeJsonAsync<TraktRating>("General\\rating.json");
+            TraktRating? rating = await TestUtility.DeserializeJsonAsync<TraktRating>("General/rating.json");
 
             rating.ShouldNotBeNull();
 
@@ -76,7 +76,7 @@ namespace TraktNET.Json.General
         [Fact]
         public async Task TestTraktRatingExtendedAllFromJson()
         {
-            TraktRating? rating = await TestUtility.DeserializeJsonAsync<TraktRating>("General\\rating_extended_all.json");
+            TraktRating? rating = await TestUtility.DeserializeJsonAsync<TraktRating>("General/rating_extended_all.json");
 
             rating.ShouldNotBeNull();
 

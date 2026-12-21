@@ -19,7 +19,7 @@ namespace TraktNET.Json.SmartLists
         [Fact]
         public async Task TestTraktSmartListTemplateFromJson()
         {
-            TraktSmartListTemplate? template = await TestUtility.DeserializeJsonAsync<TraktSmartListTemplate>("SmartLists\\smartlist_template.json");
+            TraktSmartListTemplate? template = await TestUtility.DeserializeJsonAsync<TraktSmartListTemplate>("SmartLists/smartlist_template.json");
 
             template.ShouldNotBeNull();
             template.ID.ShouldBe("hidden-gems");
@@ -64,7 +64,7 @@ namespace TraktNET.Json.SmartLists
         [Fact]
         public async Task TestTraktSmartListTemplatesFromJson()
         {
-            IReadOnlyList<TraktSmartListTemplate>? templates = await TestUtility.DeserializeJsonListAsync<TraktSmartListTemplate>("SmartLists\\smartlist_templates.json");
+            IReadOnlyList<TraktSmartListTemplate>? templates = await TestUtility.DeserializeJsonListAsync<TraktSmartListTemplate>("SmartLists/smartlist_templates.json");
 
             templates.ShouldNotBeNull();
             templates.Count.ShouldBe(2);

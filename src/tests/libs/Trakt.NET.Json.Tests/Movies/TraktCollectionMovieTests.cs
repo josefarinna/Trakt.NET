@@ -191,7 +191,7 @@ namespace TraktNET.Json.Movies
         [Fact]
         public async Task TestTraktCollectionMovieFromJsonMinimal()
         {
-            TraktCollectionMovie? collectionMovie = await TestUtility.DeserializeJsonAsync<TraktCollectionMovie>("Movies\\collectionmovie_minimal.json");
+            TraktCollectionMovie? collectionMovie = await TestUtility.DeserializeJsonAsync<TraktCollectionMovie>("Movies/collectionmovie_minimal.json");
 
             collectionMovie.ShouldNotBeNull();
             collectionMovie.Movie.ShouldNotBeNull();
@@ -213,7 +213,7 @@ namespace TraktNET.Json.Movies
         [Fact]
         public async Task TestTraktCollectionMovieFromJson()
         {
-            TraktCollectionMovie? collectionMovie = await TestUtility.DeserializeJsonAsync<TraktCollectionMovie>("Movies\\collectionmovie.json");
+            TraktCollectionMovie? collectionMovie = await TestUtility.DeserializeJsonAsync<TraktCollectionMovie>("Movies/collectionmovie.json");
 
             collectionMovie.ShouldNotBeNull();
             collectionMovie.Movie.ShouldNotBeNull();
@@ -302,7 +302,7 @@ namespace TraktNET.Json.Movies
         [Fact]
         public async Task TestTraktCollectionMoviesFromJsonMinimal()
         {
-            IReadOnlyList<TraktCollectionMovie>? collectionMovies = await TestUtility.DeserializeJsonListAsync<TraktCollectionMovie>("Movies\\collectionmovies_minimal.json");
+            IReadOnlyList<TraktCollectionMovie>? collectionMovies = await TestUtility.DeserializeJsonListAsync<TraktCollectionMovie>("Movies/collectionmovies_minimal.json");
 
             collectionMovies.ShouldNotBeNull();
             collectionMovies.Count.ShouldBe(2);
@@ -335,7 +335,7 @@ namespace TraktNET.Json.Movies
         [Fact]
         public async Task TestTraktCollectionMoviesFromJson()
         {
-            IReadOnlyList<TraktCollectionMovie>? collectionMovies = await TestUtility.DeserializeJsonListAsync<TraktCollectionMovie>("Movies\\collectionmovies.json");
+            IReadOnlyList<TraktCollectionMovie>? collectionMovies = await TestUtility.DeserializeJsonListAsync<TraktCollectionMovie>("Movies/collectionmovies.json");
 
             collectionMovies.ShouldNotBeNull();
             collectionMovies.Count.ShouldBe(2);

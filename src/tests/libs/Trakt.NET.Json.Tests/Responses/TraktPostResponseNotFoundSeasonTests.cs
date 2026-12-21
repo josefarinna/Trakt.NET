@@ -16,7 +16,7 @@
         [Fact]
         public async Task TestTraktPostResponseNotFoundSeasonFromJson()
         {
-            TraktPostResponseNotFoundSeason? postResponseNotFoundSeason = await TestUtility.DeserializeJsonAsync<TraktPostResponseNotFoundSeason>("Responses\\traktpostresponsenotfoundseason.json");
+            TraktPostResponseNotFoundSeason? postResponseNotFoundSeason = await TestUtility.DeserializeJsonAsync<TraktPostResponseNotFoundSeason>("Responses/traktpostresponsenotfoundseason.json");
 
             postResponseNotFoundSeason.ShouldNotBeNull();
             postResponseNotFoundSeason.IDs.ShouldNotBeNull();
@@ -28,7 +28,7 @@
         [Fact]
         public async Task TestTraktPostResponseNotFoundSeasonFromJsonShowShaped()
         {
-            TraktPostResponseNotFoundSeason? postResponseNotFoundSeason = await TestUtility.DeserializeJsonAsync<TraktPostResponseNotFoundSeason>("Responses\\traktpostresponsenotfoundshowshaped.json");
+            TraktPostResponseNotFoundSeason? postResponseNotFoundSeason = await TestUtility.DeserializeJsonAsync<TraktPostResponseNotFoundSeason>("Responses/traktpostresponsenotfoundshowshaped.json");
 
             postResponseNotFoundSeason.ShouldNotBeNull();
             postResponseNotFoundSeason.Title.ShouldBe("Breaking Bad");

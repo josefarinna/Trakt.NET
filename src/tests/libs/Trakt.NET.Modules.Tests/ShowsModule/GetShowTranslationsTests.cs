@@ -12,7 +12,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowTranslationsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showtranslations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showtranslations.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowTranslationsUriWithSlug, responseContent);
 
             TraktListResponse<TraktShowTranslation> response = await client.Shows.GetShowTranslationsAsync(TestConstants.Shows.ShowSlug, cancellationToken: TestContext.Current.CancellationToken);
@@ -30,7 +30,7 @@ namespace TraktNET.ShowsModule
         [InlineData("", GetShowTranslationsUri)]
         public async Task TestGetShowTranslationsWithID(string? language, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showtranslations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showtranslations.json");
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
             TraktListResponse<TraktShowTranslation> response = await client.Shows.GetShowTranslationsAsync(TestConstants.Shows.TraktShowID, language, TestContext.Current.CancellationToken);
@@ -45,7 +45,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowTranslationsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showtranslations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showtranslations.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowTranslationsUriWithSlug, responseContent);
 
             TraktListResponse<TraktShowTranslation> response = await client.Shows.GetShowTranslationsAsync(TestConstants.Shows.ShowIDs, cancellationToken: TestContext.Current.CancellationToken);

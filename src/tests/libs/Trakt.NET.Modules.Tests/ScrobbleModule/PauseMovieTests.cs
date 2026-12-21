@@ -16,7 +16,7 @@ namespace TraktNET.ScrobbleModule
                 Progress = PauseProgress
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Scrobbles\\moviepausescrobbleresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Scrobbles/moviepausescrobbleresponse.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(ScrobblePauseUri);
             ModuleTestUtility.AddMockExpectationResponse(client, ScrobblePauseUri, """{"movie":{"ids":{"trakt":1}},"progress":75}""", responseContent);

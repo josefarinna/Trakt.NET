@@ -16,7 +16,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowListsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showlists.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowListsUriWithSlug, responseContent, 1, 1, 10, ListItemCount);
 
             TraktPagedResponse<TraktList> response = await client.Shows.GetShowListsAsync(TestConstants.Shows.ShowSlug, cancellationToken: TestContext.Current.CancellationToken);
@@ -42,7 +42,7 @@ namespace TraktNET.ShowsModule
         [InlineData(ListType, SortOrder, ExtendedInfo, Page, Limit, $"{GetShowListsUri}/personal/popular?extended=full&page=4&limit=20")]
         public async Task TestGetShowListsWithID(TraktListType? listType, TraktListSortOrder? listSortOrder, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showlists.json");
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page ?? 1U, 1, limit ?? 10U, ListItemCount);
 
             TraktPagedResponse<TraktList> response = await client.Shows.GetShowListsAsync(TestConstants.Shows.TraktShowID, listType, listSortOrder, extendedInfo, page, limit, TestContext.Current.CancellationToken);
@@ -61,7 +61,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowListsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showlists.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowListsUriWithSlug, responseContent);
 
             TraktPagedResponse<TraktList> response = await client.Shows.GetShowListsAsync(TestConstants.Shows.ShowIDs, cancellationToken: TestContext.Current.CancellationToken);
@@ -75,7 +75,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowListsWithIDPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showlists.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowListsUri}?page=2&limit={Limit}", responseContent, 2, 5, Limit, ListItemCount);
 
             TraktPagedResponse<TraktList> response = await client.Shows.GetShowListsAsync(TestConstants.Shows.TraktShowID, page: 2, limit: Limit, cancellationToken: TestContext.Current.CancellationToken);
@@ -96,7 +96,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowListsWithIDPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showlists.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowListsUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ListItemCount);
 
             TraktPagedResponse<TraktList> response = await client.Shows.GetShowListsAsync(TestConstants.Shows.TraktShowID, page: 2, limit: Limit, cancellationToken: TestContext.Current.CancellationToken);
@@ -117,7 +117,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowListsWithIDPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showlists.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowListsUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ListItemCount);
 
             TraktPagedResponse<TraktList> response = await client.Shows.GetShowListsAsync(TestConstants.Shows.TraktShowID, page: 1, limit: Limit, cancellationToken: TestContext.Current.CancellationToken);
@@ -138,7 +138,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowListsWithIDPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showlists.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowListsUri}?page=1&limit={Limit}", responseContent, 1, 1, Limit, ListItemCount);
 
             TraktPagedResponse<TraktList> response = await client.Shows.GetShowListsAsync(TestConstants.Shows.TraktShowID, page: 1, limit: Limit, cancellationToken: TestContext.Current.CancellationToken);
@@ -159,7 +159,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowListsWithIDPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showlists.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowListsUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ListItemCount);
 
             TraktPagedResponse<TraktList> response = await client.Shows.GetShowListsAsync(TestConstants.Shows.TraktShowID, page: 2, limit: Limit, cancellationToken: TestContext.Current.CancellationToken);
@@ -196,7 +196,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowListsWithIDPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showlists.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowListsUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ListItemCount);
 
             TraktPagedResponse<TraktList> response = await client.Shows.GetShowListsAsync(TestConstants.Shows.TraktShowID, page: 1, limit: Limit, cancellationToken: TestContext.Current.CancellationToken);
@@ -243,7 +243,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowListsWithIDsThrowsArgumentException()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showlists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showlists.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowListsUriWithSlug, responseContent);
 
             Func<Task<TraktPagedResponse<TraktList>>> act = () => client.Shows.GetShowListsAsync(default(TraktShowIDs)!, cancellationToken: TestContext.Current.CancellationToken);

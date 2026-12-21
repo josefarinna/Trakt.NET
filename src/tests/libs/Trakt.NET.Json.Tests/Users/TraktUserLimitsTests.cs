@@ -20,7 +20,7 @@
         [Fact]
         public async Task TestTraktUserLimitsFromJson()
         {
-            TraktUserLimits? userLimits = await TestUtility.DeserializeJsonAsync<TraktUserLimits>("Users\\userlimits.json");
+            TraktUserLimits? userLimits = await TestUtility.DeserializeJsonAsync<TraktUserLimits>("Users/userlimits.json");
 
             userLimits.ShouldNotBeNull();
 

@@ -21,7 +21,7 @@
         [Fact]
         public async Task TestTraktShowWatchedProgressFromJson()
         {
-            TraktShowWatchedProgress? watchedProgress = await TestUtility.DeserializeJsonAsync<TraktShowWatchedProgress>("Shows\\showwatchedprogress.json");
+            TraktShowWatchedProgress? watchedProgress = await TestUtility.DeserializeJsonAsync<TraktShowWatchedProgress>("Shows/showwatchedprogress.json");
 
             watchedProgress.ShouldNotBeNull();
 

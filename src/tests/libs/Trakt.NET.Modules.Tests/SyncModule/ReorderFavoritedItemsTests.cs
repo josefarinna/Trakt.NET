@@ -10,7 +10,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestReorderFavoritedItems()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listitemsreorderpostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listitemsreorderpostresponse.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(ReorderFavoritedItemsUri);
             ModuleTestUtility.AddMockExpectationResponse(client, ReorderFavoritedItemsUri, """{"rank":[923,324,98768,456456,345,2,990]}""", responseContent);

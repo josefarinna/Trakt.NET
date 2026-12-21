@@ -16,7 +16,7 @@ namespace TraktNET.Json.Watched
         [Fact]
         public async Task TestTraktWatchedEpisodeFromJson()
         {
-            TraktWatchedEpisode? watchedEpisode = await TestUtility.DeserializeJsonAsync<TraktWatchedEpisode>("Watched\\watchedepisode.json");
+            TraktWatchedEpisode? watchedEpisode = await TestUtility.DeserializeJsonAsync<TraktWatchedEpisode>("Watched/watchedepisode.json");
 
             watchedEpisode.ShouldNotBeNull();
             watchedEpisode.Plays.ShouldBe(1U);

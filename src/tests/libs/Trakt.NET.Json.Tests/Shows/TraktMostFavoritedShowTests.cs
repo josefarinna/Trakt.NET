@@ -41,7 +41,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktMostFavoritedShowFromJsonMinimal()
         {
-            TraktMostFavoritedShow? mostFavoritedShow = await TestUtility.DeserializeJsonAsync<TraktMostFavoritedShow>("Shows\\mostfavoritedshow_minimal.json");
+            TraktMostFavoritedShow? mostFavoritedShow = await TestUtility.DeserializeJsonAsync<TraktMostFavoritedShow>("Shows/mostfavoritedshow_minimal.json");
 
             mostFavoritedShow.ShouldNotBeNull();
             mostFavoritedShow.UserCount.ShouldBe(128U);
@@ -63,14 +63,14 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktMostFavoritedShowFromJson()
         {
-            TraktMostFavoritedShow? mostFavoritedShow = await TestUtility.DeserializeJsonAsync<TraktMostFavoritedShow>("Shows\\mostfavoritedshow.json");
+            TraktMostFavoritedShow? mostFavoritedShow = await TestUtility.DeserializeJsonAsync<TraktMostFavoritedShow>("Shows/mostfavoritedshow.json");
             ValidateMostFavoritedShow(mostFavoritedShow);
         }
 
         [Fact]
         public async Task TestTraktMostFavoritedShowsFromJsonMinimal()
         {
-            IReadOnlyList<TraktMostFavoritedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostFavoritedShow>("Shows\\mostfavoritedshows_minimal.json");
+            IReadOnlyList<TraktMostFavoritedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostFavoritedShow>("Shows/mostfavoritedshows_minimal.json");
 
             shows.ShouldNotBeNull();
             shows.Count.ShouldBe(2);
@@ -91,7 +91,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktMostFavoritedShowsFromJson()
         {
-            IReadOnlyList<TraktMostFavoritedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostFavoritedShow>("Shows\\mostfavoritedshows.json");
+            IReadOnlyList<TraktMostFavoritedShow>? shows = await TestUtility.DeserializeJsonListAsync<TraktMostFavoritedShow>("Shows/mostfavoritedshows.json");
 
             shows.ShouldNotBeNull();
             shows.Count.ShouldBe(2);

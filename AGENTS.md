@@ -102,6 +102,7 @@ The official Trakt developer portal has migrated to `developer.trakt.tv`. Note t
    - **NuGet.org Account**: `jose.farinna`
    - **Deployment Workflow**: `.github/workflows/ci.yml` -> `build.yml`
    - Requires `id-token: write` permission in CI jobs to generate ephemeral OIDC tokens.
+   - The tests run on Windows (all targets, with coverage) and on Linux (`test-linux` job, net11.0), and the packages are only published if both pass.
 3. **Documentation Publishing**:
    - The DocFX site is built on every CI run, but deployed to GitHub Pages (`gh-pages`) only from `v*` tags (`.github/workflows/documentation.yml`), so it always matches the released package. To redeploy it, run the CI workflow manually on the release tag.
 4. **Release Process**:
@@ -142,7 +143,7 @@ Every API endpoint method must be tested following the same convention in all mo
 
 ### 2. JSON Serialization Tests (`Trakt.NET.Json.Tests/`)
 Every new or modified data model class or DTO must include JSON unit tests:
-- **Mock JSON Fixture Mandate**: Deserialization reader unit tests (`SingleObjectReader`, `ArrayReader`) MUST load mock JSON fixture files (`.json`) from `src/tests/libs/JsonData/<ModuleName>/` using `TestUtility.GetJsonFileContentAsync(...)`.
+- **Mock JSON Fixture Mandate**: Deserialization reader unit tests (`SingleObjectReader`, `ArrayReader`) MUST load mock JSON fixture files (`.json`) from `src/tests/libs/JsonData/<ModuleName>/` using `TestUtility.GetJsonFileContentAsync(...)`. Write the fixture path with `/` and the exact casing of the file name (e.g. `"Users/profile.json"`): the tests also run on Linux, where `\` is not a directory separator and file names are case-sensitive.
 - **Field-by-Field Assertions**: Never stop at asserting non-null; perform deep field-by-field assertions (`ShouldBe`) on every deserialized model property to verify exact property mappings.
 - **Writer/Serialization Tests**: Verify serializing model instances back to JSON.
 - **Request Models (`...Post`)**: Every model sent as a request body has `Test<Model>Serialization`, with every property set, and `Test<Model>SerializationOmitsNullValues`, with only the required ones, comparing `TestUtility.SerializeObject(post)` with the fixtures `<model>_request.json` and `<model>_request_minimal.json` read with `TestUtility.GetMinifiedJsonFileContentAsync(...)`. Reuse an existing fixture when it already is the request body. The fixture keeps the order in which the model is serialized: properties of a derived class are written before those of its base class.

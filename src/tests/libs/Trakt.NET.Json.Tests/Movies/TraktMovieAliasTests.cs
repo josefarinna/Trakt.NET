@@ -14,7 +14,7 @@
         [Fact]
         public async Task TestTraktMovieAliasFromJson()
         {
-            TraktMovieAlias? movieAlias = await TestUtility.DeserializeJsonAsync<TraktMovieAlias>("Movies\\moviealias.json");
+            TraktMovieAlias? movieAlias = await TestUtility.DeserializeJsonAsync<TraktMovieAlias>("Movies/moviealias.json");
 
             movieAlias.ShouldNotBeNull();
 
@@ -25,7 +25,7 @@
         [Fact]
         public async Task TestTraktMovieAliasesFromJson()
         {
-            IReadOnlyList<TraktMovieAlias>? movieAliases = await TestUtility.DeserializeJsonListAsync<TraktMovieAlias>("Movies\\moviealiases.json");
+            IReadOnlyList<TraktMovieAlias>? movieAliases = await TestUtility.DeserializeJsonListAsync<TraktMovieAlias>("Movies/moviealiases.json");
 
             movieAliases.ShouldNotBeNull();
             movieAliases.Count.ShouldBe(2);

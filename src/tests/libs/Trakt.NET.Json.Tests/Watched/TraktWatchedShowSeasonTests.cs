@@ -14,7 +14,7 @@
         [Fact]
         public async Task TestTraktWatchedShowSeasonFromJson()
         {
-            TraktWatchedShowSeason? watchedShowSeason = await TestUtility.DeserializeJsonAsync<TraktWatchedShowSeason>("Watched\\watchedshowseason.json");
+            TraktWatchedShowSeason? watchedShowSeason = await TestUtility.DeserializeJsonAsync<TraktWatchedShowSeason>("Watched/watchedshowseason.json");
 
             watchedShowSeason.ShouldNotBeNull();
             watchedShowSeason.Number.ShouldBe(1U);

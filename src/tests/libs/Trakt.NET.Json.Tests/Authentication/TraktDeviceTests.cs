@@ -23,7 +23,7 @@
         [Fact]
         public async Task TestTraktDeviceFromJson()
         {
-            TraktDevice? device = await TestUtility.DeserializeJsonAsync<TraktDevice>("Authentication\\device.json");
+            TraktDevice? device = await TestUtility.DeserializeJsonAsync<TraktDevice>("Authentication/device.json");
 
             device.ShouldNotBeNull();
 

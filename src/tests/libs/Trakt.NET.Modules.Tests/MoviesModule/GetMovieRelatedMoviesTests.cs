@@ -10,14 +10,14 @@ namespace TraktNET.MoviesModule
         private static readonly string GetMovieRelatedMoviesUri = $"{GetMovieRelatedMoviesUriPrefix}/{TestConstants.Movies.TraktMovieID}/{GetMovieRelatedMoviesUriSuffix}";
 
         [Theory]
-        [InlineData(null, null, null, null, $"{GetMovieRelatedMoviesUriPrefix}/293990/{GetMovieRelatedMoviesUriSuffix}", "Movies\\movierelatedmovies.json")]
-        [InlineData(TraktExtendedInfo.None, null, null, null, $"{GetMovieRelatedMoviesUriPrefix}/293990/{GetMovieRelatedMoviesUriSuffix}", "Movies\\movierelatedmovies.json")]
-        [InlineData(TraktExtendedInfo.Full, null, null, null, $"{GetMovieRelatedMoviesUriPrefix}/293990/{GetMovieRelatedMoviesUriSuffix}?extended=full", "Movies\\movierelatedmovies.json")]
-        [InlineData(null, true, null, null, $"{GetMovieRelatedMoviesUriPrefix}/293990/{GetMovieRelatedMoviesUriSuffix}?personalized=true", "Movies\\movierelatedmovies.json")]
-        [InlineData(null, false, null, null, $"{GetMovieRelatedMoviesUriPrefix}/293990/{GetMovieRelatedMoviesUriSuffix}?personalized=false", "Movies\\movierelatedmovies.json")]
-        [InlineData(null, null, 4U, null, $"{GetMovieRelatedMoviesUriPrefix}/293990/{GetMovieRelatedMoviesUriSuffix}?page=4", "Movies\\movierelatedmovies.json")]
-        [InlineData(null, null, null, 20U, $"{GetMovieRelatedMoviesUriPrefix}/293990/{GetMovieRelatedMoviesUriSuffix}?limit=20", "Movies\\movierelatedmovies.json")]
-        [InlineData(TraktExtendedInfo.Full, true, 4U, 20U, $"{GetMovieRelatedMoviesUriPrefix}/293990/{GetMovieRelatedMoviesUriSuffix}?personalized=true&extended=full&page=4&limit=20", "Movies\\movierelatedmovies.json")]
+        [InlineData(null, null, null, null, $"{GetMovieRelatedMoviesUriPrefix}/293990/{GetMovieRelatedMoviesUriSuffix}", "Movies/movierelatedmovies.json")]
+        [InlineData(TraktExtendedInfo.None, null, null, null, $"{GetMovieRelatedMoviesUriPrefix}/293990/{GetMovieRelatedMoviesUriSuffix}", "Movies/movierelatedmovies.json")]
+        [InlineData(TraktExtendedInfo.Full, null, null, null, $"{GetMovieRelatedMoviesUriPrefix}/293990/{GetMovieRelatedMoviesUriSuffix}?extended=full", "Movies/movierelatedmovies.json")]
+        [InlineData(null, true, null, null, $"{GetMovieRelatedMoviesUriPrefix}/293990/{GetMovieRelatedMoviesUriSuffix}?personalized=true", "Movies/movierelatedmovies.json")]
+        [InlineData(null, false, null, null, $"{GetMovieRelatedMoviesUriPrefix}/293990/{GetMovieRelatedMoviesUriSuffix}?personalized=false", "Movies/movierelatedmovies.json")]
+        [InlineData(null, null, 4U, null, $"{GetMovieRelatedMoviesUriPrefix}/293990/{GetMovieRelatedMoviesUriSuffix}?page=4", "Movies/movierelatedmovies.json")]
+        [InlineData(null, null, null, 20U, $"{GetMovieRelatedMoviesUriPrefix}/293990/{GetMovieRelatedMoviesUriSuffix}?limit=20", "Movies/movierelatedmovies.json")]
+        [InlineData(TraktExtendedInfo.Full, true, 4U, 20U, $"{GetMovieRelatedMoviesUriPrefix}/293990/{GetMovieRelatedMoviesUriSuffix}?personalized=true&extended=full&page=4&limit=20", "Movies/movierelatedmovies.json")]
         public async Task TestGetMovieRelatedMoviesWithID(TraktExtendedInfo? extendedInfo, bool? personalized, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -54,7 +54,7 @@ namespace TraktNET.MoviesModule
         }
 
         [Theory]
-        [InlineData(null, null, null, null, GetMovieRelatedMoviesUriWithSlug, "Movies\\movierelatedmovies.json")]
+        [InlineData(null, null, null, null, GetMovieRelatedMoviesUriWithSlug, "Movies/movierelatedmovies.json")]
         public async Task TestGetMovieRelatedMoviesWithSlug(TraktExtendedInfo? extendedInfo, bool? personalized, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -91,7 +91,7 @@ namespace TraktNET.MoviesModule
         }
 
         [Theory]
-        [InlineData(null, null, null, null, GetMovieRelatedMoviesUriWithSlug, "Movies\\movierelatedmovies.json")]
+        [InlineData(null, null, null, null, GetMovieRelatedMoviesUriWithSlug, "Movies/movierelatedmovies.json")]
         public async Task TestGetMovieRelatedMoviesWithIDs(TraktExtendedInfo? extendedInfo, bool? personalized, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -130,7 +130,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieRelatedMoviesWithIDPagingHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\movierelatedmovies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/movierelatedmovies.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMovieRelatedMoviesUri}?page=2", responseContent, 2, 2, 10, 2);
 
             TraktPagedResponse<TraktMovie> response = await client.Movies.GetMovieRelatedMoviesAsync(TestConstants.Movies.TraktMovieID, page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -154,7 +154,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieRelatedMoviesWithIDPagingHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\movierelatedmovies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/movierelatedmovies.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMovieRelatedMoviesUri}?page=1", responseContent, 1, 2, 10, 2);
 
             TraktPagedResponse<TraktMovie> response = await client.Movies.GetMovieRelatedMoviesAsync(TestConstants.Movies.TraktMovieID, page: 1, cancellationToken: TestContext.Current.CancellationToken);
@@ -178,7 +178,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieRelatedMoviesWithIDPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\movierelatedmovies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/movierelatedmovies.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMovieRelatedMoviesUri}?page=2", responseContent, 2, 3, 10, 2);
 
             TraktPagedResponse<TraktMovie> response = await client.Movies.GetMovieRelatedMoviesAsync(TestConstants.Movies.TraktMovieID, page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -202,7 +202,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieRelatedMoviesWithIDPagingHasNotPreviousPageAndHasNotNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\movierelatedmovies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/movierelatedmovies.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMovieRelatedMoviesUri}?page=1", responseContent, 1, 1, 10, 2);
 
             TraktPagedResponse<TraktMovie> response = await client.Movies.GetMovieRelatedMoviesAsync(TestConstants.Movies.TraktMovieID, page: 1, cancellationToken: TestContext.Current.CancellationToken);
@@ -226,7 +226,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieRelatedMoviesWithIDPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\movierelatedmovies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/movierelatedmovies.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMovieRelatedMoviesUri}?page=2", responseContent, 2, 2, 10, 2);
 
             TraktPagedResponse<TraktMovie> response = await client.Movies.GetMovieRelatedMoviesAsync(TestConstants.Movies.TraktMovieID, page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -269,7 +269,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieRelatedMoviesWithIDPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\movierelatedmovies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/movierelatedmovies.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMovieRelatedMoviesUri}?page=1", responseContent, 1, 2, 10, 2);
 
             TraktPagedResponse<TraktMovie> response = await client.Movies.GetMovieRelatedMoviesAsync(TestConstants.Movies.TraktMovieID, page: 1, cancellationToken: TestContext.Current.CancellationToken);
@@ -322,7 +322,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieRelatedMoviesWithIDsThrowsArgumentException()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\movierelatedmovies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/movierelatedmovies.json");
             TraktClient client = ModuleTestUtility.GetClient(GetMovieRelatedMoviesUriWithSlug, responseContent);
 
 #pragma warning disable CS8625 // Cannot convert null literal to non-nullable reference type.

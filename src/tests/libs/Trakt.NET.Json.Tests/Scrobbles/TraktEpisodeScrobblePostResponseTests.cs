@@ -18,7 +18,7 @@
         [Fact]
         public async Task TestTraktEpisodeScrobblePostResponseFromJson()
         {
-            TraktEpisodeScrobblePostResponse? episodeScrobbleResponse = await TestUtility.DeserializeJsonAsync<TraktEpisodeScrobblePostResponse>("Scrobbles\\episodescrobblepostresponse.json");
+            TraktEpisodeScrobblePostResponse? episodeScrobbleResponse = await TestUtility.DeserializeJsonAsync<TraktEpisodeScrobblePostResponse>("Scrobbles/episodescrobblepostresponse.json");
 
             episodeScrobbleResponse.ShouldNotBeNull();
             episodeScrobbleResponse.ID.ShouldBe(3373536623UL);

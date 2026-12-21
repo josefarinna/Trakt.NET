@@ -10,7 +10,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowWatchedProgressWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showwatchedprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showwatchedprogress.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowWatchedProgressUriWithSlug, responseContent);
 
             TraktResponse<TraktShowWatchedProgress> response = await client.Shows.GetShowWatchedProgressAsync(
@@ -30,7 +30,7 @@ namespace TraktNET.ShowsModule
         [InlineData(true, true, true, $"{GetShowWatchedProgressUri}?hidden=true&specials=true&count_specials=true")]
         public async Task TestGetShowWatchedProgressWithID(bool? hidden, bool? specials, bool? countSpecials, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showwatchedprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showwatchedprogress.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -45,7 +45,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowWatchedProgressWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showwatchedprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showwatchedprogress.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowWatchedProgressUriWithSlug, responseContent);
 
             TraktResponse<TraktShowWatchedProgress> response = await client.Shows.GetShowWatchedProgressAsync(

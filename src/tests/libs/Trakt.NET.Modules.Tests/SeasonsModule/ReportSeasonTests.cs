@@ -7,8 +7,8 @@ namespace TraktNET.SeasonsModule
         private const string ReportSeasonUri = $"seasons/{TestConstants.Seasons.SeasonID}/report";
 
         [Theory]
-        [InlineData(null, "General\\reportpost_request_minimal.json")]
-        [InlineData("This is spam.", "General\\reportpost.json")]
+        [InlineData(null, "General/reportpost_request_minimal.json")]
+        [InlineData("This is spam.", "General/reportpost.json")]
         public async Task TestReportSeasonWithID(string? message, string requestContentFile)
         {
             string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync(requestContentFile);

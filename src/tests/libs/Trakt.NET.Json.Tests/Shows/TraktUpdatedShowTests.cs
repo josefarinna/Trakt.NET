@@ -38,7 +38,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktUpdatedShowFromJsonMinimal()
         {
-            TraktUpdatedShow? updatedShow = await TestUtility.DeserializeJsonAsync<TraktUpdatedShow>("Shows\\updatedshow_minimal.json");
+            TraktUpdatedShow? updatedShow = await TestUtility.DeserializeJsonAsync<TraktUpdatedShow>("Shows/updatedshow_minimal.json");
 
             updatedShow.ShouldNotBeNull();
             updatedShow.UpdatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2026-02-22T00:31:21.000Z"));
@@ -59,7 +59,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktUpdatedShowFromJson()
         {
-            TraktUpdatedShow? updatedShow = await TestUtility.DeserializeJsonAsync<TraktUpdatedShow>("Shows\\updatedshow.json");
+            TraktUpdatedShow? updatedShow = await TestUtility.DeserializeJsonAsync<TraktUpdatedShow>("Shows/updatedshow.json");
 
             updatedShow.ShouldNotBeNull();
             updatedShow.UpdatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2026-02-22T00:31:21.000Z"));
@@ -82,7 +82,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktUpdatedShowsFromJsonMinimal()
         {
-            IReadOnlyList<TraktUpdatedShow>? updatedShows = await TestUtility.DeserializeJsonListAsync<TraktUpdatedShow>("Shows\\updatedshows_minimal.json");
+            IReadOnlyList<TraktUpdatedShow>? updatedShows = await TestUtility.DeserializeJsonListAsync<TraktUpdatedShow>("Shows/updatedshows_minimal.json");
 
             updatedShows.ShouldNotBeNull();
             updatedShows.Count.ShouldBe(2);
@@ -101,7 +101,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktUpdatedShowsFromJson()
         {
-            IReadOnlyList<TraktUpdatedShow>? updatedShows = await TestUtility.DeserializeJsonListAsync<TraktUpdatedShow>("Shows\\updatedshows.json");
+            IReadOnlyList<TraktUpdatedShow>? updatedShows = await TestUtility.DeserializeJsonListAsync<TraktUpdatedShow>("Shows/updatedshows.json");
 
             updatedShows.ShouldNotBeNull();
             updatedShows.Count.ShouldBe(2);

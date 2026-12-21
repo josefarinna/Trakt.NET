@@ -28,7 +28,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktUserSyncItemFromJson()
         {
-            IReadOnlyList<TraktUserSyncItem>? items = await TestUtility.DeserializeJsonListAsync<TraktUserSyncItem>("Users\\sync_paused.json");
+            IReadOnlyList<TraktUserSyncItem>? items = await TestUtility.DeserializeJsonListAsync<TraktUserSyncItem>("Users/sync_paused.json");
 
             items.ShouldNotBeNull();
             items.Count.ShouldBe(1);

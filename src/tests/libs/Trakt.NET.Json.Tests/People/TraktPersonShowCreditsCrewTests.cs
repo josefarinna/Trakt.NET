@@ -23,7 +23,7 @@
         [Fact]
         public async Task TestTraktPersonShowCreditsCrewFromJson()
         {
-            TraktPersonShowCreditsCrew? creditsCrew = await TestUtility.DeserializeJsonAsync<TraktPersonShowCreditsCrew>("People\\personshowcreditscrew.json");
+            TraktPersonShowCreditsCrew? creditsCrew = await TestUtility.DeserializeJsonAsync<TraktPersonShowCreditsCrew>("People/personshowcreditscrew.json");
 
             creditsCrew.ShouldNotBeNull();
             creditsCrew.Production.ShouldNotBeNull();

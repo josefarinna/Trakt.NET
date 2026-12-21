@@ -105,7 +105,7 @@
                 AppDate = "2014-09-22"
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Scrobbles\\episodescrobblepost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Scrobbles/episodescrobblepost_request.json");
             TestUtility.SerializeObject(episodeScrobblePost).ShouldBe(expectedJson);
         }
 
@@ -118,7 +118,7 @@
                 Progress = 10.5f
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Scrobbles\\episodescrobblepost_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Scrobbles/episodescrobblepost_request_minimal.json");
             TestUtility.SerializeObject(episodeScrobblePost).ShouldBe(expectedJson);
         }
     }

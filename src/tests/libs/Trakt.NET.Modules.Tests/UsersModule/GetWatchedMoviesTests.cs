@@ -16,7 +16,7 @@ namespace TraktNET.UsersModule
         [InlineData(ExtendedInfo, $"{GetWatchedMoviesUri}?extended=full&page=2&limit=4")]
         public async Task TestGetWatchedMovies(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watched_movies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watched_movies.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, Page, 1, Limit, MoviesCount);
 
@@ -36,7 +36,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchedMoviesWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watched_movies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watched_movies.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetWatchedMoviesUri}?page={Page}&limit={Limit}", responseContent, Page, 1, Limit, MoviesCount);
             client.IgnoreOAuthIfOptional = false;
@@ -57,7 +57,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchedMoviesWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watched_movies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watched_movies.json");
             
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/me/watched/movies?page={Page}&limit={Limit}", responseContent, Page, 1, Limit, MoviesCount);
             
@@ -77,7 +77,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchedMoviesPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watched_movies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watched_movies.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetWatchedMoviesUri}?extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -102,7 +102,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchedMoviesPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watched_movies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watched_movies.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetWatchedMoviesUri}?extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -127,7 +127,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchedMoviesPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watched_movies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watched_movies.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetWatchedMoviesUri}?extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",
@@ -152,7 +152,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchedMoviesPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watched_movies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watched_movies.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetWatchedMoviesUri}?extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",
@@ -177,7 +177,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchedMoviesPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watched_movies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watched_movies.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetWatchedMoviesUri}?extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -220,7 +220,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetWatchedMoviesPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\watched_movies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/watched_movies.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetWatchedMoviesUri}?extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",

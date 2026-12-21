@@ -14,7 +14,7 @@ namespace TraktNET.Json.People
         [Fact]
         public async Task TestTraktPersonImagesFromJson()
         {
-            TraktPersonImages? personImages = await TestUtility.DeserializeJsonAsync<TraktPersonImages>("People\\personimages.json");
+            TraktPersonImages? personImages = await TestUtility.DeserializeJsonAsync<TraktPersonImages>("People/personimages.json");
 
             personImages.ShouldNotBeNull();
 

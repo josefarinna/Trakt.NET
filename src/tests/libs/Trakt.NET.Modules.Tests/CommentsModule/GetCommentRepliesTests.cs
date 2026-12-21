@@ -22,7 +22,7 @@ namespace TraktNET.CommentsModule
         [InlineData(ExtendedInfo, Page, Limit, "comments/190/replies?extended=full&page=2&limit=4")]
         public async Task TestGetCommentReplies(TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentreplies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentreplies.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, CommentRepliesItemCount);
 
@@ -42,7 +42,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetCommentRepliesPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentreplies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentreplies.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetCommentRepliesUri}?page=2&limit={Limit}", responseContent, 2, 5, Limit, CommentRepliesItemCount);
 
@@ -64,7 +64,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetCommentRepliesPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentreplies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentreplies.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetCommentRepliesUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, CommentRepliesItemCount);
 
@@ -86,7 +86,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetCommentRepliesPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentreplies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentreplies.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetCommentRepliesUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, CommentRepliesItemCount);
 
@@ -108,7 +108,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetCommentRepliesPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentreplies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentreplies.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetCommentRepliesUri}?page=1&limit={Limit}", responseContent, 1, 1, Limit, CommentRepliesItemCount);
 
@@ -130,7 +130,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetCommentRepliesPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentreplies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentreplies.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetCommentRepliesUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, CommentRepliesItemCount);
 
@@ -168,7 +168,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetCommentRepliesPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\commentreplies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/commentreplies.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetCommentRepliesUri}?page=1&limit={Limit}",
                                                            responseContent, 1, 2, Limit, CommentRepliesItemCount);

@@ -41,7 +41,7 @@ namespace TraktNET.Json.Watched
         [Fact]
         public async Task TestTraktWatchedShowFromMinimalJson()
         {
-            TraktWatchedShow? watchedShow = await TestUtility.DeserializeJsonAsync<TraktWatchedShow>("Watched\\watchedshow_minimal.json");
+            TraktWatchedShow? watchedShow = await TestUtility.DeserializeJsonAsync<TraktWatchedShow>("Watched/watchedshow_minimal.json");
 
             watchedShow.ShouldNotBeNull();
             watchedShow.Plays.ShouldBe(20U);
@@ -152,7 +152,7 @@ namespace TraktNET.Json.Watched
         [Fact]
         public async Task TestTraktWatchedShowFromFullJson()
         {
-            TraktWatchedShow? watchedShow = await TestUtility.DeserializeJsonAsync<TraktWatchedShow>("Watched\\watchedshow.json");
+            TraktWatchedShow? watchedShow = await TestUtility.DeserializeJsonAsync<TraktWatchedShow>("Watched/watchedshow.json");
 
             watchedShow.ShouldNotBeNull();
             watchedShow.Plays.ShouldBe(20U);

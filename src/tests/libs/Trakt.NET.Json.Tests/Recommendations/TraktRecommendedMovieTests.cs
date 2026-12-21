@@ -31,7 +31,7 @@ namespace TraktNET.Json.Recommendations
         [Fact]
         public async Task TestTraktRecommendedMovieFromJson()
         {
-            TraktRecommendedMovie? recommendedMovie = await TestUtility.DeserializeJsonAsync<TraktRecommendedMovie>("Recommendations\\recommendedmovie.json");
+            TraktRecommendedMovie? recommendedMovie = await TestUtility.DeserializeJsonAsync<TraktRecommendedMovie>("Recommendations/recommendedmovie.json");
 
             recommendedMovie.ShouldNotBeNull();
             recommendedMovie.Title.ShouldBe("Star Wars: The Force Awakens");

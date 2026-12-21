@@ -17,7 +17,7 @@ namespace TraktNET.SeasonsModule
         [InlineData(ExtendedInfo, "all", $"{GetAllSeasonsUri}?extended=full&translations=all")]
         public async Task TestGetAllSeasonsWithID(TraktExtendedInfo? extendedInfo, string? translationLanguageCode, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\allseasons.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/allseasons.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -33,7 +33,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetAllSeasonsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\allseasons.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/allseasons.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons", responseContent);
             
@@ -49,7 +49,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetAllSeasonsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\allseasons.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/allseasons.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons", responseContent);
             
@@ -70,7 +70,7 @@ namespace TraktNET.SeasonsModule
                 IDs = TestConstants.Shows.ShowIDs
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\allseasons.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/allseasons.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons", responseContent);
             

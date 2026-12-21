@@ -17,7 +17,7 @@ namespace TraktNET.Json.Syncs
         [Fact]
         public async Task TestTraktSyncAccountLastActivitiesFromJson()
         {
-            TraktSyncAccountLastActivities? accountLastActivities = await TestUtility.DeserializeJsonAsync<TraktSyncAccountLastActivities>("Syncs\\Activities\\syncaccountlastactivities.json");
+            TraktSyncAccountLastActivities? accountLastActivities = await TestUtility.DeserializeJsonAsync<TraktSyncAccountLastActivities>("Syncs/Activities/syncaccountlastactivities.json");
 
             accountLastActivities.ShouldNotBeNull();
             accountLastActivities.SettingsAt.ShouldBe(TestUtility.ParseUTCDateTime("2023-06-26T18:08:03.000Z"));

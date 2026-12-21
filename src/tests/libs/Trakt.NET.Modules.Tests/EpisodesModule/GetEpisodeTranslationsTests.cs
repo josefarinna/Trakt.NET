@@ -13,7 +13,7 @@ namespace TraktNET.EpisodesModule
         [InlineData("en", $"{GetEpisodeTranslationsUri}?language=en")]
         public async Task TestGetEpisodeTranslationsWithID(string? languageCode, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodetranslations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodetranslations.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -29,7 +29,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeTranslationsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodetranslations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodetranslations.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/translations", responseContent);
 
@@ -45,7 +45,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeTranslationsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodetranslations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodetranslations.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/translations", responseContent);
 
@@ -66,7 +66,7 @@ namespace TraktNET.EpisodesModule
                 IDs = TestConstants.Shows.ShowIDs
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodetranslations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodetranslations.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/translations", responseContent);
 

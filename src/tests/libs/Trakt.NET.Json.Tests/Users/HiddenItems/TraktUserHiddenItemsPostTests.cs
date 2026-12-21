@@ -70,7 +70,7 @@ namespace TraktNET.Json.Users
                 Users = [new TraktUser { Username = "sean", IDs = new TraktUserIDs { Slug = "sean" } }]
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users\\hiddenitemspost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users/hiddenitemspost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
@@ -82,7 +82,7 @@ namespace TraktNET.Json.Users
                 Movies = [new TraktUserHiddenItemsPostMovie { IDs = new TraktMovieIDs { Trakt = 1U } }]
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users\\hiddenitemspost_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users/hiddenitemspost_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }

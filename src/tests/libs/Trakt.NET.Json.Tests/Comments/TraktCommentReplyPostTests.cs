@@ -48,7 +48,7 @@ namespace TraktNET.Json.Comments
                 Gif = new TraktCommentGif { Url = "https://static.klipy.com/test.gif", Slug = "test-gif" }
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Comments\\commentreplypost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Comments/commentreplypost_request.json");
             TestUtility.SerializeObject(commentPost).ShouldBe(expectedJson);
         }
 
@@ -60,7 +60,7 @@ namespace TraktNET.Json.Comments
                 Comment = "one two three four five comment"
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Comments\\commentreplypost_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Comments/commentreplypost_request_minimal.json");
             TestUtility.SerializeObject(commentPost).ShouldBe(expectedJson);
         }
     }

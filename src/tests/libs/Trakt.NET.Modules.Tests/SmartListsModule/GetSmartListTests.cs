@@ -12,7 +12,7 @@ namespace TraktNET.SmartListsModule
         [Fact]
         public async Task TestGetSmartListWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"smart-lists/{ListID}", responseContent);
 
@@ -27,7 +27,7 @@ namespace TraktNET.SmartListsModule
         [Fact]
         public async Task TestGetSmartListWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"smart-lists/{ListSlug}", responseContent);
 
@@ -48,7 +48,7 @@ namespace TraktNET.SmartListsModule
                 Slug = ListSlug
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"smart-lists/{ListSlug}", responseContent);
 
@@ -72,7 +72,7 @@ namespace TraktNET.SmartListsModule
                 }
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"smart-lists/{ListSlug}", responseContent);
 
@@ -87,7 +87,7 @@ namespace TraktNET.SmartListsModule
         [Fact]
         public async Task TestGetSmartListComplete()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists\\smartlist.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("SmartLists/smartlist.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"smart-lists/{ListID}?extended={ExtendedInfo.ToURI()}", responseContent);
 

@@ -18,7 +18,7 @@
         [Fact]
         public async Task TestTraktUserHiddenItemWithTypeMovieJson()
         {
-            TraktUserHiddenItem? hiddenItem = await TestUtility.DeserializeJsonAsync<TraktUserHiddenItem>("Users\\userhiddenitem_movie.json");
+            TraktUserHiddenItem? hiddenItem = await TestUtility.DeserializeJsonAsync<TraktUserHiddenItem>("Users/userhiddenitem_movie.json");
 
             hiddenItem.ShouldNotBeNull();
             hiddenItem.HiddenAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-09-01T09:10:11.000Z"));
@@ -39,7 +39,7 @@
         [Fact]
         public async Task TestTraktUserHiddenItemWithTypeShowJson()
         {
-            TraktUserHiddenItem? hiddenItem = await TestUtility.DeserializeJsonAsync<TraktUserHiddenItem>("Users\\userhiddenitem_show.json");
+            TraktUserHiddenItem? hiddenItem = await TestUtility.DeserializeJsonAsync<TraktUserHiddenItem>("Users/userhiddenitem_show.json");
 
             hiddenItem.ShouldNotBeNull();
             hiddenItem.HiddenAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-09-01T09:10:11.000Z"));
@@ -61,7 +61,7 @@
         [Fact]
         public async Task TestTraktUserHiddenItemWithTypeSeasonJson()
         {
-            TraktUserHiddenItem? hiddenItem = await TestUtility.DeserializeJsonAsync<TraktUserHiddenItem>("Users\\userhiddenitem_season.json");
+            TraktUserHiddenItem? hiddenItem = await TestUtility.DeserializeJsonAsync<TraktUserHiddenItem>("Users/userhiddenitem_season.json");
 
             hiddenItem.ShouldNotBeNull();
             hiddenItem.HiddenAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-09-01T09:10:11.000Z"));
@@ -80,7 +80,7 @@
         [Fact]
         public async Task TestTraktUserHiddenItemWithTypeUserJson()
         {
-            TraktUserHiddenItem? hiddenItem = await TestUtility.DeserializeJsonAsync<TraktUserHiddenItem>("Users\\userhiddenitem_user.json");
+            TraktUserHiddenItem? hiddenItem = await TestUtility.DeserializeJsonAsync<TraktUserHiddenItem>("Users/userhiddenitem_user.json");
 
             hiddenItem.ShouldNotBeNull();
             hiddenItem.HiddenAt.ShouldBe(TestUtility.ParseUTCDateTime("2014-09-01T09:10:11.000Z"));

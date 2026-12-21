@@ -16,7 +16,7 @@
         [Fact]
         public async Task TestTraktSyncListsLastActivitiesFromJson()
         {
-            TraktSyncListsLastActivities? listsLastActivities = await TestUtility.DeserializeJsonAsync<TraktSyncListsLastActivities>("Syncs\\Activities\\synclistslastactivities.json");
+            TraktSyncListsLastActivities? listsLastActivities = await TestUtility.DeserializeJsonAsync<TraktSyncListsLastActivities>("Syncs/Activities/synclistslastactivities.json");
 
             listsLastActivities.ShouldNotBeNull();
             listsLastActivities.LikedAt.ShouldBe(TestUtility.ParseUTCDateTime("2022-06-28T21:32:53.000Z"));

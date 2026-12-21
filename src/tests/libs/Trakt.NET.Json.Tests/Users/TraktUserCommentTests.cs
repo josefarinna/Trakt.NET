@@ -17,11 +17,11 @@
         }
 
         [Theory]
-        [InlineData("Users\\usercommentmovie.json", TraktCommentObjectType.Movie)]
-        [InlineData("Users\\usercommentshow.json", TraktCommentObjectType.Show)]
-        [InlineData("Users\\usercommentseason.json", TraktCommentObjectType.Season)]
-        [InlineData("Users\\usercommentepisode.json", TraktCommentObjectType.Episode)]
-        [InlineData("Users\\usercommentlist.json", TraktCommentObjectType.List)]
+        [InlineData("Users/usercommentmovie.json", TraktCommentObjectType.Movie)]
+        [InlineData("Users/usercommentshow.json", TraktCommentObjectType.Show)]
+        [InlineData("Users/usercommentseason.json", TraktCommentObjectType.Season)]
+        [InlineData("Users/usercommentepisode.json", TraktCommentObjectType.Episode)]
+        [InlineData("Users/usercommentlist.json", TraktCommentObjectType.List)]
         public async Task TestTraktUserCommentFromJson(string jsonFile, TraktCommentObjectType expectedType)
         {
             TraktUserComment? userComment = await TestUtility.DeserializeJsonAsync<TraktUserComment>(jsonFile);

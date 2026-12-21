@@ -14,7 +14,7 @@
         [Fact]
         public async Task TestTraktCalendarMovieFromJsonMinimal()
         {
-            TraktCalendarMovie? calendarMovie = await TestUtility.DeserializeJsonAsync<TraktCalendarMovie>("Calendars\\calendarmovie_minimal.json");
+            TraktCalendarMovie? calendarMovie = await TestUtility.DeserializeJsonAsync<TraktCalendarMovie>("Calendars/calendarmovie_minimal.json");
 
             calendarMovie.ShouldNotBeNull();
             calendarMovie.Released.ShouldBe(TestUtility.ParseUTCDateTime("2012-05-04T00:00:00.000Z"));
@@ -32,7 +32,7 @@
         [Fact]
         public async Task TestTraktCalendarMovieFromJsonFull()
         {
-            TraktCalendarMovie? calendarMovie = await TestUtility.DeserializeJsonAsync<TraktCalendarMovie>("Calendars\\calendarmovie.json");
+            TraktCalendarMovie? calendarMovie = await TestUtility.DeserializeJsonAsync<TraktCalendarMovie>("Calendars/calendarmovie.json");
 
             calendarMovie.ShouldNotBeNull();
             calendarMovie.Released.ShouldBe(TestUtility.ParseUTCDateTime("2012-05-04T00:00:00.000Z"));

@@ -14,7 +14,7 @@
         [Fact]
         public async Task TestTraktUserRatingsStatisticsFromJson()
         {
-            TraktUserRatingsStatistics? userRatingsStatistics = await TestUtility.DeserializeJsonAsync<TraktUserRatingsStatistics>("Users\\userratingsstatistics.json");
+            TraktUserRatingsStatistics? userRatingsStatistics = await TestUtility.DeserializeJsonAsync<TraktUserRatingsStatistics>("Users/userratingsstatistics.json");
 
             userRatingsStatistics.ShouldNotBeNull();
             userRatingsStatistics.Total.ShouldBe(9257U);

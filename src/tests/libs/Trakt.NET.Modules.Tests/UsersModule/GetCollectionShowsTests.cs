@@ -16,7 +16,7 @@ namespace TraktNET.UsersModule
         [InlineData(ExtendedInfo, $"{GetCollectionShowsUri}?extended=full&page=2&limit=4")]
         public async Task TestGetCollectionShows(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercollection_shows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercollection_shows.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, Page, 1, Limit, ShowsCount);
 
@@ -36,7 +36,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCollectionShowsWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercollection_shows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercollection_shows.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetCollectionShowsUri}?page={Page}&limit={Limit}", responseContent, Page, 1, Limit, ShowsCount);
             client.IgnoreOAuthIfOptional = false;
@@ -57,7 +57,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCollectionShowsWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercollection_shows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercollection_shows.json");
             
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/me/collection/shows?page={Page}&limit={Limit}", responseContent, Page, 1, Limit, ShowsCount);
             
@@ -77,7 +77,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCollectionShowsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercollection_shows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercollection_shows.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCollectionShowsUri}?extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -102,7 +102,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCollectionShowsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercollection_shows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercollection_shows.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCollectionShowsUri}?extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -127,7 +127,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCollectionShowsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercollection_shows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercollection_shows.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCollectionShowsUri}?extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",
@@ -152,7 +152,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCollectionShowsPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercollection_shows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercollection_shows.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCollectionShowsUri}?extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",
@@ -177,7 +177,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCollectionShowsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercollection_shows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercollection_shows.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCollectionShowsUri}?extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -220,7 +220,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetCollectionShowsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\usercollection_shows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/usercollection_shows.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetCollectionShowsUri}?extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",

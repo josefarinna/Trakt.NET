@@ -24,7 +24,7 @@ namespace TraktNET.Json.SmartLists
         [Fact]
         public async Task TestTraktSmartListFromJson()
         {
-            TraktSmartList? smartList = await TestUtility.DeserializeJsonAsync<TraktSmartList>("SmartLists\\smartlist.json");
+            TraktSmartList? smartList = await TestUtility.DeserializeJsonAsync<TraktSmartList>("SmartLists/smartlist.json");
 
             smartList.ShouldNotBeNull();
             smartList.Name.ShouldBe("Sci-Fi Movies");
@@ -198,7 +198,7 @@ namespace TraktNET.Json.SmartLists
         [Fact]
         public async Task TestTraktSmartListPostResponseFromJson()
         {
-            TraktSmartListPostResponse? response = await TestUtility.DeserializeJsonAsync<TraktSmartListPostResponse>("SmartLists\\smartlist_post_response.json");
+            TraktSmartListPostResponse? response = await TestUtility.DeserializeJsonAsync<TraktSmartListPostResponse>("SmartLists/smartlist_post_response.json");
 
             response.ShouldNotBeNull();
             response.IDs.ShouldNotBeNull();

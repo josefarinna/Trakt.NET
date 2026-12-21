@@ -13,7 +13,7 @@ namespace TraktNET.UsersModule
         [InlineData(ExtendedInfo, $"{GetFriendsUri}?extended=full")]
         public async Task TestGetFriends(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\friends.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/friends.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -29,7 +29,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetFriendsWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\friends.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/friends.json");
             
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetFriendsUri, responseContent);
             client.IgnoreOAuthIfOptional = false;
@@ -46,7 +46,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetFriendsWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\friends.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/friends.json");
             
             TraktClient client = ModuleTestUtility.GetOAuthClient("users/me/friends", responseContent);
             

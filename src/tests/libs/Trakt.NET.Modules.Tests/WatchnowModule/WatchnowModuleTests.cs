@@ -11,7 +11,7 @@ namespace TraktNET.WatchnowModule
         [Fact]
         public async Task TestGetWatchnowSources()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow\\watchnow_sources.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow/watchnow_sources.json");
             TraktClient client = ModuleTestUtility.GetClient(SourcesUri, responseContent);
 
             TraktListResponse<Dictionary<string, IReadOnlyList<TraktWatchnowSource>>> response =
@@ -30,7 +30,7 @@ namespace TraktNET.WatchnowModule
         [Fact]
         public async Task TestGetWatchnowSourcesWithCountry()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow\\watchnow_sources.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Watchnow/watchnow_sources.json");
             TraktClient client = ModuleTestUtility.GetClient(SourcesCountryUri, responseContent);
 
             TraktListResponse<Dictionary<string, IReadOnlyList<TraktWatchnowSource>>> response =

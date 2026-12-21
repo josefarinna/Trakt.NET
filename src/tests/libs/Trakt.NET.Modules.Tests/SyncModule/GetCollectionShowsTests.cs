@@ -15,7 +15,7 @@ namespace TraktNET.SyncModule
         [InlineData(ExtendedInfo, AvailableOn, $"{GetCollectionsShowUri}?available_on=digital&extended=full")]
         public async Task TestGetCollectionShows(TraktExtendedInfo? extendedInfo, TraktAvailableOn? availableOn, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Collection\\synccollectionshows.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Collection/synccollectionshows.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent);
 

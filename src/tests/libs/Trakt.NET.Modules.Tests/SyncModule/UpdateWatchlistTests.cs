@@ -15,7 +15,7 @@ namespace TraktNET.SyncModule
         [InlineData(NewDescription, TraktSortBy.Rank, TraktSortHow.Descending, TraktExtendedInfo.Images, "sync/watchlist?extended=images", """{"description":"new description","sort_by":"rank","sort_how":"desc"}""")]
         public async Task TestUpdateWatchlist(string? description, TraktSortBy? sortBy, TraktSortHow? sortHow, TraktExtendedInfo? extendedInfo, string expectedUri, string requestContent)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\list.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/list.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(expectedUri);
             ModuleTestUtility.AddMockExpectationResponse(client, expectedUri, requestContent, responseContent);

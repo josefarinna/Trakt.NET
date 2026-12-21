@@ -11,7 +11,7 @@ namespace TraktNET.PeopleModule
         [Fact]
         public async Task TestGetPersonMovieCreditsWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\personmoviecredits.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/personmoviecredits.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetPersonMovieCreditsUri, responseContent);
             TraktResponse<TraktPersonMovieCredits> response = await client.People.GetPersonMovieCreditsAsync(PersonID, cancellationToken: TestContext.Current.CancellationToken);
@@ -123,7 +123,7 @@ namespace TraktNET.PeopleModule
         [Fact]
         public async Task TestGetPersonMovieCreditsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\personmoviecredits.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/personmoviecredits.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"people/{PersonSlug}/movies", responseContent);
             TraktResponse<TraktPersonMovieCredits> response = await client.People.GetPersonMovieCreditsAsync(PersonSlug, cancellationToken: TestContext.Current.CancellationToken);
@@ -137,7 +137,7 @@ namespace TraktNET.PeopleModule
         [Fact]
         public async Task TestGetPersonMovieCreditsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\personmoviecredits.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/personmoviecredits.json");
 
             var personIDs = new TraktPersonIDs
             {
@@ -157,7 +157,7 @@ namespace TraktNET.PeopleModule
         [Fact]
         public async Task TestGetPersonMovieCreditsWithPerson()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\personmoviecredits.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/personmoviecredits.json");
 
             var person = new TraktPerson
             {
@@ -180,7 +180,7 @@ namespace TraktNET.PeopleModule
         [Fact]
         public async Task TestGetPersonMovieCreditsWithExtendedInfo()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("People\\personmoviecredits.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("People/personmoviecredits.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetPersonMovieCreditsUri}?extended=full", responseContent);
             TraktResponse<TraktPersonMovieCredits> response = await client.People.GetPersonMovieCreditsAsync(PersonID, TraktExtendedInfo.Full, TestContext.Current.CancellationToken);

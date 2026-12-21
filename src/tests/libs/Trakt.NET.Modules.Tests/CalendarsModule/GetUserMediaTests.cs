@@ -8,10 +8,10 @@ namespace TraktNET.CalendarsModule
         private const string GetUserMediaUri = "calendars/my/media";
 
         [Theory]
-        [InlineData("2012-05-04T00:00:00.000Z", 7U, null, null, null, "calendars/my/media/2012-05-04/7", "Calendars\\calendarmedia.json")]
-        [InlineData("2012-05-04T00:00:00.000Z", 7U, TraktCalendarMediaType.Movie, null, TraktExtendedInfo.Full, "calendars/my/media/2012-05-04/7?type=movie&extended=full", "Calendars\\calendarmedia.json")]
-        [InlineData("2012-05-04T00:00:00.000Z", 7U, null, TraktCalendarGroup.Day, null, "calendars/my/media/2012-05-04/7?group=day", "Calendars\\calendarmedia.json")]
-        [InlineData("2012-05-04T00:00:00.000Z", 7U, TraktCalendarMediaType.Show, TraktCalendarGroup.Day, TraktExtendedInfo.Full, "calendars/my/media/2012-05-04/7?group=day&type=show&extended=full", "Calendars\\calendarmedia.json")]
+        [InlineData("2012-05-04T00:00:00.000Z", 7U, null, null, null, "calendars/my/media/2012-05-04/7", "Calendars/calendarmedia.json")]
+        [InlineData("2012-05-04T00:00:00.000Z", 7U, TraktCalendarMediaType.Movie, null, TraktExtendedInfo.Full, "calendars/my/media/2012-05-04/7?type=movie&extended=full", "Calendars/calendarmedia.json")]
+        [InlineData("2012-05-04T00:00:00.000Z", 7U, null, TraktCalendarGroup.Day, null, "calendars/my/media/2012-05-04/7?group=day", "Calendars/calendarmedia.json")]
+        [InlineData("2012-05-04T00:00:00.000Z", 7U, TraktCalendarMediaType.Show, TraktCalendarGroup.Day, TraktExtendedInfo.Full, "calendars/my/media/2012-05-04/7?group=day&type=show&extended=full", "Calendars/calendarmedia.json")]
         public async Task TestGetUserMedia(string startDate, uint days, TraktCalendarMediaType? type, TraktCalendarGroup? group, TraktExtendedInfo? extendedInfo, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -48,7 +48,7 @@ namespace TraktNET.CalendarsModule
         [Fact]
         public async Task TestGetUserMediaWithFilter()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Calendars\\calendarmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Calendars/calendarmedia.json");
             DateTime date = TestUtility.ParseUTCDateTime("2011-04-18T00:00:00.000Z");
 
             string requestUri = $"{GetUserMediaUri}/2011-04-18/7?query=game of thrones";

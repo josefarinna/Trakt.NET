@@ -19,7 +19,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktShowCollectionProgressFromJson()
         {
-            TraktShowCollectionProgress? collectionProgress = await TestUtility.DeserializeJsonAsync<TraktShowCollectionProgress>("Shows\\showcollectionprogress.json");
+            TraktShowCollectionProgress? collectionProgress = await TestUtility.DeserializeJsonAsync<TraktShowCollectionProgress>("Shows/showcollectionprogress.json");
 
             collectionProgress.ShouldNotBeNull();
 

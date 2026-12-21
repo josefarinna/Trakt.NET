@@ -10,9 +10,9 @@ namespace TraktNET.MoviesModule
         private static readonly string GetMoviePeopleUri = $"{GetMoviePeopleUriPrefix}/{TestConstants.Movies.TraktMovieID}/{GetMoviePeopleUriSuffix}";
 
         [Theory]
-        [InlineData(null, $"{GetMoviePeopleUriPrefix}/293990/{GetMoviePeopleUriSuffix}", "Movies\\moviepeople.json")]
-        [InlineData(TraktExtendedInfo.None, $"{GetMoviePeopleUriPrefix}/293990/{GetMoviePeopleUriSuffix}", "Movies\\moviepeople.json")]
-        [InlineData(TraktExtendedInfo.Full, $"{GetMoviePeopleUriPrefix}/293990/{GetMoviePeopleUriSuffix}?extended=full", "Movies\\moviepeople.json")]
+        [InlineData(null, $"{GetMoviePeopleUriPrefix}/293990/{GetMoviePeopleUriSuffix}", "Movies/moviepeople.json")]
+        [InlineData(TraktExtendedInfo.None, $"{GetMoviePeopleUriPrefix}/293990/{GetMoviePeopleUriSuffix}", "Movies/moviepeople.json")]
+        [InlineData(TraktExtendedInfo.Full, $"{GetMoviePeopleUriPrefix}/293990/{GetMoviePeopleUriSuffix}?extended=full", "Movies/moviepeople.json")]
         public async Task TestGetMoviePeopleWithID(TraktExtendedInfo? extendedInfo, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -41,7 +41,7 @@ namespace TraktNET.MoviesModule
         }
 
         [Theory]
-        [InlineData(null, GetMoviePeopleUriWithSlug, "Movies\\moviepeople.json")]
+        [InlineData(null, GetMoviePeopleUriWithSlug, "Movies/moviepeople.json")]
         public async Task TestGetMoviePeopleWithSlug(TraktExtendedInfo? extendedInfo, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -70,7 +70,7 @@ namespace TraktNET.MoviesModule
         }
 
         [Theory]
-        [InlineData(null, GetMoviePeopleUriWithSlug, "Movies\\moviepeople.json")]
+        [InlineData(null, GetMoviePeopleUriWithSlug, "Movies/moviepeople.json")]
         public async Task TestGetMoviePeopleWithIDs(TraktExtendedInfo? extendedInfo, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -111,7 +111,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMoviePeopleWithIDsThrowsArgumentException()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\moviepeople.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/moviepeople.json");
             TraktClient client = ModuleTestUtility.GetClient(GetMoviePeopleUriWithSlug, responseContent);
 
 #pragma warning disable CS8625 // Cannot convert null literal to non-nullable reference type.

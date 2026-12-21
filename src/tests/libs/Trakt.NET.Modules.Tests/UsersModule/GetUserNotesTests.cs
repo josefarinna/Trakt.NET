@@ -21,7 +21,7 @@ namespace TraktNET.UsersModule
         [InlineData(NotesObjectType, ExtendedInfo, Page, NotesItemLimit, $"{GetUserNotesUri}/shows" + $"?extended=full&page=2&limit=4")]
         public async Task TestGetUserNotes(TraktNotesObjectType? notesObjectType, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\notesitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/notesitems.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, NotesItemCount);
 
@@ -41,7 +41,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetUserNotesWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\notesitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/notesitems.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetUserNotesUri, responseContent, 1, 1, 10, NotesItemCount);
             client.IgnoreOAuthIfOptional = false;
@@ -62,7 +62,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetUserNotesWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\notesitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/notesitems.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/me/notes", responseContent, 1, 1, 10, NotesItemCount);
             
@@ -82,7 +82,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetUserNotesPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\notesitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/notesitems.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetUserNotesUri}/{NotesObjectType.ToURI()}" +
                 $"?extended={ExtendedInfo.ToURI()}&page=2&limit={NotesItemLimit}",
@@ -107,7 +107,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetUserNotesPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\notesitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/notesitems.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetUserNotesUri}/{NotesObjectType.ToURI()}" +
                 $"?extended={ExtendedInfo.ToURI()}&page=2&limit={NotesItemLimit}",
@@ -132,7 +132,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetUserNotesPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\notesitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/notesitems.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetUserNotesUri}/{NotesObjectType.ToURI()}" +
                 $"?extended={ExtendedInfo.ToURI()}&page=1&limit={NotesItemLimit}",
@@ -157,7 +157,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetUserNotesPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\notesitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/notesitems.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetUserNotesUri}/{NotesObjectType.ToURI()}" +
                 $"?extended={ExtendedInfo.ToURI()}&page=1&limit={NotesItemLimit}",
@@ -182,7 +182,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetUserNotesPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\notesitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/notesitems.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetUserNotesUri}/{NotesObjectType.ToURI()}" +
                 $"?extended={ExtendedInfo.ToURI()}&page=2&limit={NotesItemLimit}",
@@ -225,7 +225,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetUserNotesPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\notesitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/notesitems.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetUserNotesUri}/{NotesObjectType.ToURI()}" +
                 $"?extended={ExtendedInfo.ToURI()}&page=1&limit={NotesItemLimit}",

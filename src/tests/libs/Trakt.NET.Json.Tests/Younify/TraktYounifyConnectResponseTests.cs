@@ -16,7 +16,7 @@ namespace TraktNET.Json.Younify
         public async Task TestTraktYounifyConnectResponseFromJson()
         {
             TraktYounifyConnectResponse? response =
-                await TestUtility.DeserializeJsonAsync<TraktYounifyConnectResponse>("Younify\\connect.json");
+                await TestUtility.DeserializeJsonAsync<TraktYounifyConnectResponse>("Younify/connect.json");
 
             response.ShouldNotBeNull();
             response.Url.ShouldBe("https://younify.trakt.tv/connect/netflix?token=abcdef");

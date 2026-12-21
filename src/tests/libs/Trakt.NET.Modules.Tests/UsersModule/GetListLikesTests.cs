@@ -20,7 +20,7 @@ namespace TraktNET.UsersModule
         [InlineData(Page, ListLikesLimit, $"{GetListLikesUri}?page=2&limit=3")]
         public async Task TestGetListLikesWithID(uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listlikes.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ListLikesItemCount);
 
@@ -40,7 +40,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListLikesWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listlikes.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"users/{Username}/lists/{ListSlug}/likes",
                 responseContent, 1, 1, 10, ListLikesItemCount);
@@ -61,7 +61,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListLikesWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listlikes.json");
 
             var listIDs = new TraktListIDs
             {
@@ -87,7 +87,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListLikesWithList()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listlikes.json");
 
             var list = new TraktList
             {
@@ -116,7 +116,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListLikesWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listlikes.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetListLikesUri, responseContent, 1, 1, 10, ListLikesItemCount);
             client.IgnoreOAuthIfOptional = false;
@@ -137,7 +137,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListLikesWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listlikes.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/me/lists/{ListID}/likes", responseContent, 1, 1, 10, ListLikesItemCount);
             
@@ -157,7 +157,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListLikesWithIDPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listlikes.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetListLikesUri}?page=2&limit={ListLikesLimit}",
                 responseContent, 2, 5, ListLikesLimit, ListLikesItemCount);
@@ -180,7 +180,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListLikesWithIDPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listlikes.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetListLikesUri}?page=2&limit={ListLikesLimit}",
                 responseContent, 2, 2, ListLikesLimit, ListLikesItemCount);
@@ -203,7 +203,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListLikesWithIDPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listlikes.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetListLikesUri}?page=1&limit={ListLikesLimit}",
                 responseContent, 1, 2, ListLikesLimit, ListLikesItemCount);
@@ -226,7 +226,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListLikesWithIDPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listlikes.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetListLikesUri}?page=1&limit={ListLikesLimit}",
                 responseContent, 1, 1, ListLikesLimit, ListLikesItemCount);
@@ -249,7 +249,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListLikesWithIDPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listlikes.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetListLikesUri}?page=2&limit={ListLikesLimit}",
                 responseContent, 2, 2, ListLikesLimit, ListLikesItemCount);
@@ -289,7 +289,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetListLikesWithIDPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listlikes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/listlikes.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetListLikesUri}?page=1&limit={ListLikesLimit}",
                 responseContent, 1, 2, ListLikesLimit, ListLikesItemCount);

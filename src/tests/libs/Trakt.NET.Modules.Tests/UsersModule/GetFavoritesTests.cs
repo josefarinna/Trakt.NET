@@ -22,7 +22,7 @@ namespace TraktNET.UsersModule
         [InlineData(null, null, null, ExtendedInfo, $"{GetFavoritesUri}?extended=full&page=2&limit=4")]
         public async Task TestGetFavorites(TraktFavoriteObjectType? favoriteObjectType, TraktSortBy? sortBy, TraktSortHow? sortHow, TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\userfavorites.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/userfavorites.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent, Page, 1, Limit, FavoritesItemCount);
 
@@ -42,7 +42,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetFavoritesWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\userfavorites.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/userfavorites.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetFavoritesUri}?page={Page}&limit={Limit}", responseContent, Page, 1, Limit, FavoritesItemCount);
             client.IgnoreOAuthIfOptional = false;
@@ -63,7 +63,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetFavoritesWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\userfavorites.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/userfavorites.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/me/favorites?page={Page}&limit={Limit}", responseContent, Page, 1, Limit, FavoritesItemCount);
 
@@ -83,7 +83,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetFavoritesPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\userfavorites.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/userfavorites.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetFavoritesUri}?page=2&limit={Limit}", responseContent, 2, 5, Limit, FavoritesItemCount);
 
@@ -105,7 +105,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetFavoritesPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\userfavorites.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/userfavorites.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetFavoritesUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, FavoritesItemCount);
 
@@ -127,7 +127,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetFavoritesPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\userfavorites.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/userfavorites.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetFavoritesUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, FavoritesItemCount);
 
@@ -149,7 +149,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetFavoritesPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\userfavorites.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/userfavorites.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetFavoritesUri}?page=1&limit={Limit}", responseContent, 1, 1, Limit, FavoritesItemCount);
 
@@ -171,7 +171,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetFavoritesPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\userfavorites.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/userfavorites.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetFavoritesUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, FavoritesItemCount);
 
@@ -209,7 +209,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetFavoritesPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\userfavorites.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/userfavorites.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetFavoritesUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, FavoritesItemCount);
 

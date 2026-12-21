@@ -106,7 +106,7 @@
         [Fact]
         public async Task TestTraktSeasonIDsFromJson()
         {
-            TraktSeasonIDs? seasonIDs = await TestUtility.DeserializeJsonAsync<TraktSeasonIDs>("Seasons\\seasonids.json");
+            TraktSeasonIDs? seasonIDs = await TestUtility.DeserializeJsonAsync<TraktSeasonIDs>("Seasons/seasonids.json");
 
             seasonIDs.ShouldNotBeNull();
 

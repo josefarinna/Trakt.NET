@@ -19,7 +19,7 @@
         [Fact]
         public async Task TestTraktRatingsItemWithTypeMovieFromMinimalJson()
         {
-            TraktRatingsItem? ratingsItem = await TestUtility.DeserializeJsonAsync<TraktRatingsItem>("Ratings\\ratingsitemmovie_minimal.json");
+            TraktRatingsItem? ratingsItem = await TestUtility.DeserializeJsonAsync<TraktRatingsItem>("Ratings/ratingsitemmovie_minimal.json");
 
             ratingsItem.ShouldNotBeNull();
             ratingsItem.Rating.ShouldBe(10);
@@ -54,7 +54,7 @@
         [Fact]
         public async Task TestTraktRatingsItemWithTypeShowFromMinimalJson()
         {
-            TraktRatingsItem? ratingsItem = await TestUtility.DeserializeJsonAsync<TraktRatingsItem>("Ratings\\ratingsitemshow_minimal.json");
+            TraktRatingsItem? ratingsItem = await TestUtility.DeserializeJsonAsync<TraktRatingsItem>("Ratings/ratingsitemshow_minimal.json");
 
             ratingsItem.ShouldNotBeNull();
             ratingsItem.Rating.ShouldBe(9);
@@ -94,7 +94,7 @@
         [Fact]
         public async Task TestTraktRatingsItemWithTypeSeasonFromMinimalJson()
         {
-            TraktRatingsItem? ratingsItem = await TestUtility.DeserializeJsonAsync<TraktRatingsItem>("Ratings\\ratingsitemseason_minimal.json");
+            TraktRatingsItem? ratingsItem = await TestUtility.DeserializeJsonAsync<TraktRatingsItem>("Ratings/ratingsitemseason_minimal.json");
 
             ratingsItem.ShouldNotBeNull();
             ratingsItem.Rating.ShouldBe(8);
@@ -121,7 +121,7 @@
         [Fact]
         public async Task TestTraktRatingsItemWithTypeEpisodeFromMinimalJson()
         {
-            TraktRatingsItem? ratingsItem = await TestUtility.DeserializeJsonAsync<TraktRatingsItem>("Ratings\\ratingsitemepisode_minimal.json");
+            TraktRatingsItem? ratingsItem = await TestUtility.DeserializeJsonAsync<TraktRatingsItem>("Ratings/ratingsitemepisode_minimal.json");
 
             ratingsItem.ShouldNotBeNull();
             ratingsItem.Rating.ShouldBe(7);
@@ -178,7 +178,7 @@
         [Fact]
         public async Task TestTraktRatingsItemWithTypeMovieFromFullJson()
         {
-            TraktRatingsItem? ratingsItem = await TestUtility.DeserializeJsonAsync<TraktRatingsItem>("Ratings\\ratingsitemmovie.json");
+            TraktRatingsItem? ratingsItem = await TestUtility.DeserializeJsonAsync<TraktRatingsItem>("Ratings/ratingsitemmovie.json");
 
             ratingsItem.ShouldNotBeNull();
             ratingsItem.Rating.ShouldBe(10);
@@ -221,7 +221,7 @@
         [Fact]
         public async Task TestTraktRatingsItemWithTypeShowFromFullJson()
         {
-            TraktRatingsItem? ratingsItem = await TestUtility.DeserializeJsonAsync<TraktRatingsItem>("Ratings\\ratingsitemshow.json");
+            TraktRatingsItem? ratingsItem = await TestUtility.DeserializeJsonAsync<TraktRatingsItem>("Ratings/ratingsitemshow.json");
 
             ratingsItem.ShouldNotBeNull();
             ratingsItem.Rating.ShouldBe(9);
@@ -272,7 +272,7 @@
         [Fact]
         public async Task TestTraktRatingsItemWithTypeSeasonFromFullJson()
         {
-            TraktRatingsItem? ratingsItem = await TestUtility.DeserializeJsonAsync<TraktRatingsItem>("Ratings\\ratingsitemseason.json");
+            TraktRatingsItem? ratingsItem = await TestUtility.DeserializeJsonAsync<TraktRatingsItem>("Ratings/ratingsitemseason.json");
 
             ratingsItem.ShouldNotBeNull();
             ratingsItem.Rating.ShouldBe(8);
@@ -341,7 +341,7 @@
         [Fact]
         public async Task TestTraktRatingsItemWithTypeEpisodeFromFullJson()
         {
-            TraktRatingsItem? ratingsItem = await TestUtility.DeserializeJsonAsync<TraktRatingsItem>("Ratings\\ratingsitemepisode.json");
+            TraktRatingsItem? ratingsItem = await TestUtility.DeserializeJsonAsync<TraktRatingsItem>("Ratings/ratingsitemepisode.json");
 
             ratingsItem.ShouldNotBeNull();
             ratingsItem.Rating.ShouldBe(7);

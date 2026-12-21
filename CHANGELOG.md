@@ -133,6 +133,7 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 
 - **Tests**
   - Module tests now verify the request body sent to every write endpoint, and JSON tests verify the serialization of every request model against `_request.json` and `_request_minimal.json` fixtures.
+  - The tests also run on Linux (net11.0) in the CI, and the paths of the JSON fixtures are written with `/` and the exact casing of their file names, so that they are found on every platform.
   - The source generator tests cover its models and the remaining request and enum cases, raising its coverage from 90.5% to 99.8%.
   - The library tests run on .NET 8 and later without the reflection of System.Text.Json, like a Native AOT application, and `TestUtility.SerializeObject` serializes with the source generation contexts. Tests of a converter alone enable the reflection explicitly with `TestUtility.CreateConverterOptions`.
   - New tests check that the serializer context factory finds every model of the contexts in a context that serializes it.

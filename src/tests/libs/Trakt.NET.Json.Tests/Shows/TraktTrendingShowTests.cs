@@ -39,7 +39,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktTrendingShowFromJsonMinimal()
         {
-            TraktTrendingShow? trendingShow = await TestUtility.DeserializeJsonAsync<TraktTrendingShow>("Shows\\trendingshow_minimal.json");
+            TraktTrendingShow? trendingShow = await TestUtility.DeserializeJsonAsync<TraktTrendingShow>("Shows/trendingshow_minimal.json");
 
             trendingShow.ShouldNotBeNull();
 
@@ -62,7 +62,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktTrendingShowFromJson()
         {
-            TraktTrendingShow? trendingShow = await TestUtility.DeserializeJsonAsync<TraktTrendingShow>("Shows\\trendingshow.json");
+            TraktTrendingShow? trendingShow = await TestUtility.DeserializeJsonAsync<TraktTrendingShow>("Shows/trendingshow.json");
 
             trendingShow.ShouldNotBeNull();
 
@@ -110,7 +110,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktTrendingShowsFromJsonMinimal()
         {
-            IReadOnlyList<TraktTrendingShow>? trendingShows = await TestUtility.DeserializeJsonListAsync<TraktTrendingShow>("Shows\\trendingshows_minimal.json");
+            IReadOnlyList<TraktTrendingShow>? trendingShows = await TestUtility.DeserializeJsonListAsync<TraktTrendingShow>("Shows/trendingshows_minimal.json");
 
             trendingShows.ShouldNotBeNull();
             trendingShows.Count.ShouldBe(2);
@@ -133,7 +133,7 @@ namespace TraktNET.Json.Shows
         [Fact]
         public async Task TestTraktTrendingShowsFromJson()
         {
-            IReadOnlyList<TraktTrendingShow>? trendingShows = await TestUtility.DeserializeJsonListAsync<TraktTrendingShow>("Shows\\trendingshows.json");
+            IReadOnlyList<TraktTrendingShow>? trendingShows = await TestUtility.DeserializeJsonListAsync<TraktTrendingShow>("Shows/trendingshows.json");
 
             trendingShows.ShouldNotBeNull();
             trendingShows.Count.ShouldBe(2);

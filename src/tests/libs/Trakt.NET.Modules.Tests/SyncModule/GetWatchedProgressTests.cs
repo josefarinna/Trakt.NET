@@ -22,7 +22,7 @@ namespace TraktNET.SyncModule
         [InlineData(TraktSortBy.Title, TraktSortHow.Ascending, true, true, false, true, ExtendedInfo, $"{GetWatchedProgressUri}?sort_by=title&sort_how=asc&lifetime_stats=true&hide_completed=true&hide_not_completed=false&only_rewatching=true&extended=full&page=1&limit=10")]
         public async Task TestGetWatchedProgress(TraktSortBy? sortBy, TraktSortHow? sortHow, bool? lifetimeStats, bool? hideCompleted, bool? hideNotCompleted, bool? onlyRewatching, TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Progress\\syncprogresswatched.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Progress/syncprogresswatched.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent, Page, 1, Limit, ItemsCount);
 
@@ -42,7 +42,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchedProgressPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Progress\\syncprogresswatched.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Progress/syncprogresswatched.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetWatchedProgressUri}?extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -67,7 +67,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchedProgressPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Progress\\syncprogresswatched.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Progress/syncprogresswatched.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetWatchedProgressUri}?extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -92,7 +92,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchedProgressPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Progress\\syncprogresswatched.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Progress/syncprogresswatched.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetWatchedProgressUri}?extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",
@@ -117,7 +117,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchedProgressPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Progress\\syncprogresswatched.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Progress/syncprogresswatched.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetWatchedProgressUri}?extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",
@@ -142,7 +142,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchedProgressPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Progress\\syncprogresswatched.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Progress/syncprogresswatched.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetWatchedProgressUri}?extended={ExtendedInfo.ToURI()}&page=2&limit={Limit}",
@@ -185,7 +185,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetWatchedProgressPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Progress\\syncprogresswatched.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Progress/syncprogresswatched.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetWatchedProgressUri}?extended={ExtendedInfo.ToURI()}&page=1&limit={Limit}",

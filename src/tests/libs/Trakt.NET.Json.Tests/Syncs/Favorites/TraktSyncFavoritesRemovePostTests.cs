@@ -38,7 +38,7 @@ namespace TraktNET.Json.Syncs
                 Shows = [new TraktSyncRemovePostShow { Title = "Breaking Bad", Year = 2008U, IDs = new TraktShowIDs { Trakt = 1U } }]
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Favorites\\syncfavoritesremovepost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs/Favorites/syncfavoritesremovepost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
@@ -50,7 +50,7 @@ namespace TraktNET.Json.Syncs
                 Movies = [new TraktSyncRemovePostMovie { IDs = new TraktMovieIDs { Trakt = 1U } }]
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs\\Favorites\\syncfavoritesremovepost_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Syncs/Favorites/syncfavoritesremovepost_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }

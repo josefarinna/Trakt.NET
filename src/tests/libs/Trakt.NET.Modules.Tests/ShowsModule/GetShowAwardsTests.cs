@@ -12,7 +12,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowAwardsWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards\\show_awards.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards/show_awards.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowAwardsUri, responseContent);
 
             TraktListResponse<TraktTitleAward> response = await client.Shows.GetShowAwardsAsync(TestConstants.Shows.TraktShowID, TestContext.Current.CancellationToken);
@@ -50,7 +50,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetAwardsAliasWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards\\show_awards.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards/show_awards.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowAwardsUri, responseContent);
 
             TraktListResponse<TraktTitleAward> response = await client.Shows.GetAwardsAsync(TestConstants.Shows.TraktShowID, TestContext.Current.CancellationToken);
@@ -65,7 +65,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowAwardsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards\\show_awards.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards/show_awards.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowAwardsUriWithSlug, responseContent);
 
             TraktListResponse<TraktTitleAward> response = await client.Shows.GetShowAwardsAsync(TestConstants.Shows.ShowSlug, TestContext.Current.CancellationToken);
@@ -83,7 +83,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetAwardsAliasWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards\\show_awards.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards/show_awards.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowAwardsUriWithSlug, responseContent);
 
             TraktListResponse<TraktTitleAward> response = await client.Shows.GetAwardsAsync(TestConstants.Shows.ShowSlug, TestContext.Current.CancellationToken);
@@ -98,7 +98,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowAwardsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards\\show_awards.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards/show_awards.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowAwardsUriWithSlug, responseContent);
 
             TraktListResponse<TraktTitleAward> response = await client.Shows.GetShowAwardsAsync(TestConstants.Shows.ShowIDs, TestContext.Current.CancellationToken);
@@ -116,7 +116,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetAwardsAliasWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards\\show_awards.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards/show_awards.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowAwardsUriWithSlug, responseContent);
 
             TraktListResponse<TraktTitleAward> response = await client.Shows.GetAwardsAsync(TestConstants.Shows.ShowIDs, TestContext.Current.CancellationToken);
@@ -141,7 +141,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowAwardsWithIDsThrowsArgumentException()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards\\show_awards.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards/show_awards.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowAwardsUriWithSlug, responseContent);
 
 #pragma warning disable CS8625 // Cannot convert null literal to non-nullable reference type.
@@ -158,7 +158,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowAwardsThrowsRequestValidationException()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards\\show_awards.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards/show_awards.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowAwardsUriWithSlug, responseContent);
 
             Func<Task<TraktListResponse<TraktTitleAward>>> act = () => client.Shows.GetShowAwardsAsync(string.Empty, TestContext.Current.CancellationToken);

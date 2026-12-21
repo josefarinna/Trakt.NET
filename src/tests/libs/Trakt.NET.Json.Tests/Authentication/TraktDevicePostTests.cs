@@ -47,7 +47,7 @@ namespace TraktNET.Json.Authentication
                 ClientID = TestConstants.ClientID
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication\\devicepost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Authentication/devicepost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }

@@ -12,7 +12,7 @@ namespace TraktNET.SearchModule
         [Fact]
         public async Task TestAddRecentSearch()
         {
-            string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync("Searchs\\searchrecentpost.json");
+            string requestContent = await TestUtility.GetMinifiedJsonFileContentAsync("Searchs/searchrecentpost.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(AddRecentSearchUri);
             ModuleTestUtility.AddMockExpectationResponse(client, AddRecentSearchUri, requestContent, HttpStatusCode.Created);

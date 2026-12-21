@@ -23,7 +23,7 @@ namespace TraktNET.CommentsModule
         [InlineData(CommentType, ObjectType, true, ExtendedInfo, Page, Limit, $"{GetRecentlyCreatedCommentsUri}/shouts/episodes" + $"?include_replies=true&extended=full&page=2&limit=4")]
         public async Task TestGetRecentlyCreatedComments(TraktCommentType? commentType, TraktCommentObjectType? type, bool? includeReplies, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, CommentsItemCount);
 
@@ -43,7 +43,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetRecentlyCreatedCommentsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetRecentlyCreatedCommentsUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +
@@ -69,7 +69,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetRecentlyCreatedCommentsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetRecentlyCreatedCommentsUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +
@@ -95,7 +95,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetRecentlyCreatedCommentsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetRecentlyCreatedCommentsUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +
@@ -121,7 +121,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetRecentlyCreatedCommentsPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetRecentlyCreatedCommentsUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +
@@ -147,7 +147,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetRecentlyCreatedCommentsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetRecentlyCreatedCommentsUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +
@@ -192,7 +192,7 @@ namespace TraktNET.CommentsModule
         [Fact]
         public async Task TestGetRecentlyCreatedCommentsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetRecentlyCreatedCommentsUri}/{CommentType.ToURI()}/{ObjectType.ToURI()}" +
@@ -238,7 +238,7 @@ namespace TraktNET.CommentsModule
         [InlineData(HttpStatusCode.NotFound, typeof(TraktApiCommentNotFoundException))]
         public async Task TestGetRecentlyCreatedCommentsThrowsApiException(HttpStatusCode statusCode, Type exceptionType)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments\\comments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Comments/comments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetRecentlyCreatedCommentsUri, statusCode);
 

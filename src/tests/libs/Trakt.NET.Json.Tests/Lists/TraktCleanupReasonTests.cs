@@ -19,7 +19,7 @@ namespace TraktNET.Json.Lists
         [Fact]
         public async Task TestTraktCleanupReasonsFromJson()
         {
-            IReadOnlyList<TraktCleanupReason>? reasons = await TestUtility.DeserializeJsonListAsync<TraktCleanupReason>("Lists\\cleanupreasons.json");
+            IReadOnlyList<TraktCleanupReason>? reasons = await TestUtility.DeserializeJsonListAsync<TraktCleanupReason>("Lists/cleanupreasons.json");
 
             reasons.ShouldNotBeNull();
             reasons.Count.ShouldBe(5);

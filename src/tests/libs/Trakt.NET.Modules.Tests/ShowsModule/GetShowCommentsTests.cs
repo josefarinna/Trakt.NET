@@ -21,7 +21,7 @@ namespace TraktNET.ShowsModule
         [InlineData(SortOrder, ExtendedInfo, Page, Limit, $"{GetShowCommentsUri}/newest?extended=full&page=2&limit=4")]
         public async Task TestGetShowCommentsWithID(TraktCommentSortOrder? commentSortOrder, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcomments.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ListItemCount);
 
@@ -41,7 +41,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCommentsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcomments.json");
             
             TraktClient client = ModuleTestUtility.GetClient(GetShowCommentsUriWithSlug, responseContent, 1, 1, 10, ListItemCount);
 
@@ -61,7 +61,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCommentsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcomments.json");
             
             TraktClient client = ModuleTestUtility.GetClient(GetShowCommentsUriWithSlug, responseContent, 1, 1, 10, ListItemCount);
 
@@ -81,7 +81,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TaskTestGetShowCommentsWithExtendedInfoAndLimit()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcomments.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowCommentsUri}?extended={ExtendedInfo.ToURI()}&limit={Limit}", responseContent, 1, 1, Limit, ListItemCount);
 
@@ -101,7 +101,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCommentsWithIDPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcomments.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowCommentsUri}/{SortOrder.ToURI()}?page=2&limit={Limit}", responseContent, 2, 5, Limit, ListItemCount);
 
@@ -123,7 +123,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCommentsWithIDPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcomments.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowCommentsUri}/{SortOrder.ToURI()}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ListItemCount);
 
@@ -145,7 +145,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCommentsWithIDPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcomments.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowCommentsUri}/{SortOrder.ToURI()}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ListItemCount);
 
@@ -167,7 +167,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCommentsWithIDPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcomments.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowCommentsUri}/{SortOrder.ToURI()}?page=1&limit={Limit}", responseContent, 1, 1, Limit, ListItemCount);
 
@@ -189,7 +189,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCommentsWithIDPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcomments.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowCommentsUri}/{SortOrder.ToURI()}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ListItemCount);
 
@@ -227,7 +227,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCommentsWithIDPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcomments.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowCommentsUri}/{SortOrder.ToURI()}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ListItemCount);
 
@@ -263,8 +263,8 @@ namespace TraktNET.ShowsModule
         }
 
         [Theory]
-        [InlineData("es", $"{GetShowCommentsUri}?language=es", "Shows\\showcomments.json")]
-        [InlineData("en", $"{GetShowCommentsUri}?language=en", "Shows\\showcomments.json")]
+        [InlineData("es", $"{GetShowCommentsUri}?language=es", "Shows/showcomments.json")]
+        [InlineData("en", $"{GetShowCommentsUri}?language=en", "Shows/showcomments.json")]
         public async Task TestGetShowCommentsWithLanguage(string language, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);

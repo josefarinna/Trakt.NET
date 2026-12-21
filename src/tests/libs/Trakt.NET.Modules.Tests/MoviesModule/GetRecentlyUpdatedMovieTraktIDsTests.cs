@@ -9,10 +9,10 @@ namespace TraktNET.MoviesModule
         private const string StartDateValue = "2024-09-24T21:00:00Z";
 
         [Theory]
-        [InlineData(null, null, GetRecentlyUpdatedMovieTraktIDsUri, "Movies\\updatedmovieids.json")]
-        [InlineData(4U, null, $"{GetRecentlyUpdatedMovieTraktIDsUri}?page=4", "Movies\\updatedmovieids.json")]
-        [InlineData(null, 20U, $"{GetRecentlyUpdatedMovieTraktIDsUri}?limit=20", "Movies\\updatedmovieids.json")]
-        [InlineData(4U, 20U, $"{GetRecentlyUpdatedMovieTraktIDsUri}?page=4&limit=20", "Movies\\updatedmovieids.json")]
+        [InlineData(null, null, GetRecentlyUpdatedMovieTraktIDsUri, "Movies/updatedmovieids.json")]
+        [InlineData(4U, null, $"{GetRecentlyUpdatedMovieTraktIDsUri}?page=4", "Movies/updatedmovieids.json")]
+        [InlineData(null, 20U, $"{GetRecentlyUpdatedMovieTraktIDsUri}?limit=20", "Movies/updatedmovieids.json")]
+        [InlineData(4U, 20U, $"{GetRecentlyUpdatedMovieTraktIDsUri}?page=4&limit=20", "Movies/updatedmovieids.json")]
         public async Task TestGetRecentlyUpdatedMovieTraktIDs(uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -50,10 +50,10 @@ namespace TraktNET.MoviesModule
         }
 
         [Theory]
-        [InlineData(null, null, $"{GetRecentlyUpdatedMovieTraktIDsUri}/{StartDateValue}", "Movies\\updatedmovieids.json")]
-        [InlineData(4U, null, $"{GetRecentlyUpdatedMovieTraktIDsUri}/{StartDateValue}?page=4", "Movies\\updatedmovieids.json")]
-        [InlineData(null, 20U, $"{GetRecentlyUpdatedMovieTraktIDsUri}/{StartDateValue}?limit=20", "Movies\\updatedmovieids.json")]
-        [InlineData(4U, 20U, $"{GetRecentlyUpdatedMovieTraktIDsUri}/{StartDateValue}?page=4&limit=20", "Movies\\updatedmovieids.json")]
+        [InlineData(null, null, $"{GetRecentlyUpdatedMovieTraktIDsUri}/{StartDateValue}", "Movies/updatedmovieids.json")]
+        [InlineData(4U, null, $"{GetRecentlyUpdatedMovieTraktIDsUri}/{StartDateValue}?page=4", "Movies/updatedmovieids.json")]
+        [InlineData(null, 20U, $"{GetRecentlyUpdatedMovieTraktIDsUri}/{StartDateValue}?limit=20", "Movies/updatedmovieids.json")]
+        [InlineData(4U, 20U, $"{GetRecentlyUpdatedMovieTraktIDsUri}/{StartDateValue}?page=4&limit=20", "Movies/updatedmovieids.json")]
         public async Task TestGetRecentlyUpdatedMovieTraktIDsWithStartDate(uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -93,7 +93,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetRecentlyUpdatedMovieTraktIDsPagingHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\updatedmovieids.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/updatedmovieids.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedMovieTraktIDsUri}?page=2", responseContent, 2, 2, 10, 10);
 
             TraktPagedResponse<uint> response = await client.Movies.GetRecentlyUpdatedMovieTraktIDsAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -117,7 +117,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetRecentlyUpdatedMovieTraktIDsPagingHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\updatedmovieids.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/updatedmovieids.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedMovieTraktIDsUri}?page=1", responseContent, 1, 2, 10, 10);
 
             TraktPagedResponse<uint> response = await client.Movies.GetRecentlyUpdatedMovieTraktIDsAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);
@@ -141,7 +141,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetRecentlyUpdatedMovieTraktIDsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\updatedmovieids.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/updatedmovieids.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedMovieTraktIDsUri}?page=2", responseContent, 2, 3, 10, 10);
 
             TraktPagedResponse<uint> response = await client.Movies.GetRecentlyUpdatedMovieTraktIDsAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -165,7 +165,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetRecentlyUpdatedMovieTraktIDsPagingHasNotPreviousPageAndHasNotNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\updatedmovieids.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/updatedmovieids.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedMovieTraktIDsUri}?page=1", responseContent, 1, 1, 10, 10);
 
             TraktPagedResponse<uint> response = await client.Movies.GetRecentlyUpdatedMovieTraktIDsAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);
@@ -189,7 +189,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetRecentlyUpdatedMovieTraktIDsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\updatedmovieids.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/updatedmovieids.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedMovieTraktIDsUri}?page=2", responseContent, 2, 2, 10, 10);
 
             TraktPagedResponse<uint> response = await client.Movies.GetRecentlyUpdatedMovieTraktIDsAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -232,7 +232,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetRecentlyUpdatedMovieTraktIDsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\updatedmovieids.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/updatedmovieids.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetRecentlyUpdatedMovieTraktIDsUri}?page=1", responseContent, 1, 2, 10, 10);
 
             TraktPagedResponse<uint> response = await client.Movies.GetRecentlyUpdatedMovieTraktIDsAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);

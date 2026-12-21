@@ -15,7 +15,7 @@
         [Fact]
         public async Task TestTraktStudioFromJson()
         {
-            TraktStudio? studio = await TestUtility.DeserializeJsonAsync<TraktStudio>("General\\studio.json");
+            TraktStudio? studio = await TestUtility.DeserializeJsonAsync<TraktStudio>("General/studio.json");
 
             studio.ShouldNotBeNull();
 

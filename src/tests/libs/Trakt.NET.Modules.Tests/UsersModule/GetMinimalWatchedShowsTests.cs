@@ -20,7 +20,7 @@ namespace TraktNET.UsersModule
         [InlineData(true, true, Page, Limit, $"{GetMinimalWatchedShowsUri}?specials=true&season_numbers=true&extended=min&page=2&limit=4")]
         public async Task TestGetMinimalWatchedShows(bool? specials, bool? seasonNumbers, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\getwatchedshowsminimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/getwatchedshowsminimal.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ShowsCount);
 
@@ -45,7 +45,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetMinimalWatchedShowsWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\getwatchedshowsminimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/getwatchedshowsminimal.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{GetMinimalWatchedShowsUri}?extended=min", responseContent, Page, 1, Limit, ShowsCount);
             client.IgnoreOAuthIfOptional = false;
@@ -65,7 +65,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetMinimalWatchedShowsWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\getwatchedshowsminimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/getwatchedshowsminimal.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient("users/me/watched/shows?extended=min", responseContent, Page, 1, Limit, ShowsCount);
 

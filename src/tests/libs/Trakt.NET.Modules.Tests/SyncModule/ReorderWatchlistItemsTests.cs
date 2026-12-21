@@ -10,7 +10,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestReorderWatchlistItems()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists\\listitemsreorderpostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Lists/listitemsreorderpostresponse.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(ReorderWatchlistItemsUri);
             ModuleTestUtility.AddMockExpectationResponse(client, ReorderWatchlistItemsUri, """{"rank":[923,324,98768,456456,345,2,990]}""", responseContent);

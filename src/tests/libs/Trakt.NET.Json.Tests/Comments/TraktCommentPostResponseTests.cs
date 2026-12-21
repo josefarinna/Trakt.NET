@@ -25,7 +25,7 @@ namespace TraktNET.Json.Comments
         [Fact]
         public async Task TestTraktCommentPostResponseFromJson()
         {
-            TraktCommentPostResponse? commentPostResponse = await TestUtility.DeserializeJsonAsync<TraktCommentPostResponse>("Comments\\commentpostresponse.json");
+            TraktCommentPostResponse? commentPostResponse = await TestUtility.DeserializeJsonAsync<TraktCommentPostResponse>("Comments/commentpostresponse.json");
 
             commentPostResponse.ShouldNotBeNull();
             commentPostResponse.ID.ShouldBe(76957U);

@@ -9,7 +9,7 @@ namespace TraktNET.AwardsModule
         [Fact]
         public async Task TestGetCeremonies()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards\\ceremonies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards/ceremonies.json");
             TraktClient client = ModuleTestUtility.GetClient(GetCeremoniesUri, responseContent);
 
             TraktListResponse<TraktUpcomingCeremony> response = await client.Awards.GetCeremoniesAsync(TestContext.Current.CancellationToken);
@@ -57,7 +57,7 @@ namespace TraktNET.AwardsModule
         [Fact]
         public async Task TestGetUpcomingCeremonies()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards\\ceremonies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Awards/ceremonies.json");
             TraktClient client = ModuleTestUtility.GetClient(GetCeremoniesUri, responseContent);
 
             TraktListResponse<TraktUpcomingCeremony> response = await client.Awards.GetUpcomingCeremoniesAsync(TestContext.Current.CancellationToken);

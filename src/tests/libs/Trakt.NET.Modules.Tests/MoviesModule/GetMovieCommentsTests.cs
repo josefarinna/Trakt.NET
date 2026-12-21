@@ -10,17 +10,17 @@ namespace TraktNET.MoviesModule
         private static readonly string GetMovieCommentsUri = $"{GetMovieCommentsUriPrefix}/{TestConstants.Movies.TraktMovieID}/{GetMovieCommentsUriSuffix}";
 
         [Theory]
-        [InlineData(null, null, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}", "Movies\\moviecomments.json")]
-        [InlineData(null, TraktExtendedInfo.None, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}", "Movies\\moviecomments.json")]
-        [InlineData(null, TraktExtendedInfo.Full, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?extended=full", "Movies\\moviecomments.json")]
-        [InlineData(null, null, 4U, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?page=4", "Movies\\moviecomments.json")]
-        [InlineData(null, null, null, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?limit=20", "Movies\\moviecomments.json")]
-        [InlineData(TraktCommentSortOrder.Unspecified, null, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}", "Movies\\moviecomments.json")]
-        [InlineData(TraktCommentSortOrder.Unspecified, TraktExtendedInfo.None, 4U, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?page=4&limit=20", "Movies\\moviecomments.json")]
-        [InlineData(TraktCommentSortOrder.Unspecified, TraktExtendedInfo.Full, 4U, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?extended=full&page=4&limit=20", "Movies\\moviecomments.json")]
-        [InlineData(TraktCommentSortOrder.Likes, null, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}/likes", "Movies\\moviecomments.json")]
-        [InlineData(TraktCommentSortOrder.Likes, TraktExtendedInfo.None, 4U, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}/likes?page=4&limit=20", "Movies\\moviecomments.json")]
-        [InlineData(TraktCommentSortOrder.Likes, TraktExtendedInfo.Full, 4U, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}/likes?extended=full&page=4&limit=20", "Movies\\moviecomments.json")]
+        [InlineData(null, null, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}", "Movies/moviecomments.json")]
+        [InlineData(null, TraktExtendedInfo.None, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}", "Movies/moviecomments.json")]
+        [InlineData(null, TraktExtendedInfo.Full, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?extended=full", "Movies/moviecomments.json")]
+        [InlineData(null, null, 4U, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?page=4", "Movies/moviecomments.json")]
+        [InlineData(null, null, null, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?limit=20", "Movies/moviecomments.json")]
+        [InlineData(TraktCommentSortOrder.Unspecified, null, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}", "Movies/moviecomments.json")]
+        [InlineData(TraktCommentSortOrder.Unspecified, TraktExtendedInfo.None, 4U, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?page=4&limit=20", "Movies/moviecomments.json")]
+        [InlineData(TraktCommentSortOrder.Unspecified, TraktExtendedInfo.Full, 4U, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?extended=full&page=4&limit=20", "Movies/moviecomments.json")]
+        [InlineData(TraktCommentSortOrder.Likes, null, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}/likes", "Movies/moviecomments.json")]
+        [InlineData(TraktCommentSortOrder.Likes, TraktExtendedInfo.None, 4U, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}/likes?page=4&limit=20", "Movies/moviecomments.json")]
+        [InlineData(TraktCommentSortOrder.Likes, TraktExtendedInfo.Full, 4U, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}/likes?extended=full&page=4&limit=20", "Movies/moviecomments.json")]
         public async Task TestGetMovieCommentsWithID(TraktCommentSortOrder? commentSortOrder, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -51,17 +51,17 @@ namespace TraktNET.MoviesModule
         }
 
         [Theory]
-        [InlineData(null, null, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}", "Movies\\moviecomments.json")]
-        [InlineData(null, TraktExtendedInfo.None, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}", "Movies\\moviecomments.json")]
-        [InlineData(null, TraktExtendedInfo.Full, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?extended=full", "Movies\\moviecomments.json")]
-        [InlineData(null, null, 4U, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?page=4", "Movies\\moviecomments.json")]
-        [InlineData(null, null, null, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?limit=20", "Movies\\moviecomments.json")]
-        [InlineData(TraktCommentSortOrder.Unspecified, null, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}", "Movies\\moviecomments.json")]
-        [InlineData(TraktCommentSortOrder.Unspecified, TraktExtendedInfo.None, 4U, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?page=4&limit=20", "Movies\\moviecomments.json")]
-        [InlineData(TraktCommentSortOrder.Unspecified, TraktExtendedInfo.Full, 4U, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?extended=full&page=4&limit=20", "Movies\\moviecomments.json")]
-        [InlineData(TraktCommentSortOrder.Likes, null, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}/likes", "Movies\\moviecomments.json")]
-        [InlineData(TraktCommentSortOrder.Likes, TraktExtendedInfo.None, 4U, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}/likes?page=4&limit=20", "Movies\\moviecomments.json")]
-        [InlineData(TraktCommentSortOrder.Likes, TraktExtendedInfo.Full, 4U, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}/likes?extended=full&page=4&limit=20", "Movies\\moviecomments.json")]
+        [InlineData(null, null, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}", "Movies/moviecomments.json")]
+        [InlineData(null, TraktExtendedInfo.None, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}", "Movies/moviecomments.json")]
+        [InlineData(null, TraktExtendedInfo.Full, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?extended=full", "Movies/moviecomments.json")]
+        [InlineData(null, null, 4U, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?page=4", "Movies/moviecomments.json")]
+        [InlineData(null, null, null, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?limit=20", "Movies/moviecomments.json")]
+        [InlineData(TraktCommentSortOrder.Unspecified, null, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}", "Movies/moviecomments.json")]
+        [InlineData(TraktCommentSortOrder.Unspecified, TraktExtendedInfo.None, 4U, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?page=4&limit=20", "Movies/moviecomments.json")]
+        [InlineData(TraktCommentSortOrder.Unspecified, TraktExtendedInfo.Full, 4U, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?extended=full&page=4&limit=20", "Movies/moviecomments.json")]
+        [InlineData(TraktCommentSortOrder.Likes, null, null, null, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}/likes", "Movies/moviecomments.json")]
+        [InlineData(TraktCommentSortOrder.Likes, TraktExtendedInfo.None, 4U, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}/likes?page=4&limit=20", "Movies/moviecomments.json")]
+        [InlineData(TraktCommentSortOrder.Likes, TraktExtendedInfo.Full, 4U, 20U, $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}/likes?extended=full&page=4&limit=20", "Movies/moviecomments.json")]
         public async Task TestGetMovieCommentsWithIDWithOAuth(TraktCommentSortOrder? commentSortOrder, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -92,7 +92,7 @@ namespace TraktNET.MoviesModule
         }
 
         [Theory]
-        [InlineData(null, null, null, null, GetMovieCommentsUriWithSlug, "Movies\\moviecomments.json")]
+        [InlineData(null, null, null, null, GetMovieCommentsUriWithSlug, "Movies/moviecomments.json")]
         public async Task TestGetMovieCommentsWithSlug(TraktCommentSortOrder? commentSortOrder, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -123,7 +123,7 @@ namespace TraktNET.MoviesModule
         }
 
         [Theory]
-        [InlineData(null, null, null, null, GetMovieCommentsUriWithSlug, "Movies\\moviecomments.json")]
+        [InlineData(null, null, null, null, GetMovieCommentsUriWithSlug, "Movies/moviecomments.json")]
         public async Task TestGetMovieCommentsWithSlugWithOAuth(TraktCommentSortOrder? commentSortOrder, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -154,7 +154,7 @@ namespace TraktNET.MoviesModule
         }
 
         [Theory]
-        [InlineData(null, null, null, null, GetMovieCommentsUriWithSlug, "Movies\\moviecomments.json")]
+        [InlineData(null, null, null, null, GetMovieCommentsUriWithSlug, "Movies/moviecomments.json")]
         public async Task TestGetMovieCommentsWithIDs(TraktCommentSortOrder? commentSortOrder, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -185,7 +185,7 @@ namespace TraktNET.MoviesModule
         }
 
         [Theory]
-        [InlineData(null, null, null, null, GetMovieCommentsUriWithSlug, "Movies\\moviecomments.json")]
+        [InlineData(null, null, null, null, GetMovieCommentsUriWithSlug, "Movies/moviecomments.json")]
         public async Task TestGetMovieCommentsWithIDsWithOAuth(TraktCommentSortOrder? commentSortOrder, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -218,7 +218,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieCommentsWithIDPagingHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\moviecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/moviecomments.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMovieCommentsUri}?page=2", responseContent, 2, 2, 10, 2);
 
             TraktPagedResponse<TraktComment> response = await client.Movies.GetMovieCommentsAsync(TestConstants.Movies.TraktMovieID, page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -242,7 +242,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieCommentsWithIDPagingHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\moviecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/moviecomments.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMovieCommentsUri}?page=1", responseContent, 1, 2, 10, 2);
 
             TraktPagedResponse<TraktComment> response = await client.Movies.GetMovieCommentsAsync(TestConstants.Movies.TraktMovieID, page: 1, cancellationToken: TestContext.Current.CancellationToken);
@@ -266,7 +266,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieCommentsWithIDPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\moviecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/moviecomments.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMovieCommentsUri}?page=2", responseContent, 2, 3, 10, 2);
 
             TraktPagedResponse<TraktComment> response = await client.Movies.GetMovieCommentsAsync(TestConstants.Movies.TraktMovieID, page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -290,7 +290,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieCommentsWithIDPagingHasNotPreviousPageAndHasNotNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\moviecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/moviecomments.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMovieCommentsUri}?page=1", responseContent, 1, 1, 10, 2);
 
             TraktPagedResponse<TraktComment> response = await client.Movies.GetMovieCommentsAsync(TestConstants.Movies.TraktMovieID, page: 1, cancellationToken: TestContext.Current.CancellationToken);
@@ -314,7 +314,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieCommentsWithIDPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\moviecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/moviecomments.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMovieCommentsUri}?page=2", responseContent, 2, 2, 10, 2);
 
             TraktPagedResponse<TraktComment> response = await client.Movies.GetMovieCommentsAsync(TestConstants.Movies.TraktMovieID, page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -357,7 +357,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieCommentsWithIDPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\moviecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/moviecomments.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMovieCommentsUri}?page=1", responseContent, 1, 2, 10, 2);
 
             TraktPagedResponse<TraktComment> response = await client.Movies.GetMovieCommentsAsync(TestConstants.Movies.TraktMovieID, page: 1, cancellationToken: TestContext.Current.CancellationToken);
@@ -408,8 +408,8 @@ namespace TraktNET.MoviesModule
         }
 
         [Theory]
-        [InlineData("es", $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?language=es", "Movies\\moviecomments.json")]
-        [InlineData("en", $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?language=en", "Movies\\moviecomments.json")]
+        [InlineData("es", $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?language=es", "Movies/moviecomments.json")]
+        [InlineData("en", $"{GetMovieCommentsUriPrefix}/293990/{GetMovieCommentsUriSuffix}?language=en", "Movies/moviecomments.json")]
         public async Task TestGetMovieCommentsWithLanguage(string language, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -427,7 +427,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMovieCommentsWithIDsThrowsArgumentException()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\moviecomments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/moviecomments.json");
             TraktClient client = ModuleTestUtility.GetClient(GetMovieCommentsUriWithSlug, responseContent);
 
 #pragma warning disable CS8625 // Cannot convert null literal to non-nullable reference type.

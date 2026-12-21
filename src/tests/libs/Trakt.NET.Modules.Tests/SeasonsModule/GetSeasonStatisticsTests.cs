@@ -10,7 +10,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonStatisticsWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonstatistics.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonstatistics.json");
 
             TraktClient client = ModuleTestUtility.GetClient(GetSeasonStatisticsUri, responseContent);
             
@@ -36,7 +36,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonStatisticsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonstatistics.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonstatistics.json");
             
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/stats", responseContent);
             
@@ -51,7 +51,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonStatisticsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonstatistics.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonstatistics.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/stats", responseContent);
             
@@ -71,7 +71,7 @@ namespace TraktNET.SeasonsModule
                 IDs = TestConstants.Shows.ShowIDs
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasonstatistics.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasonstatistics.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/stats", responseContent);
             

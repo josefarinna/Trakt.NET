@@ -35,7 +35,7 @@ namespace TraktNET.Json.Syncs
         [Fact]
         public async Task TestTraktSyncRatingsPostResponseFromJson()
         {
-            TraktSyncRatingsPostResponse? syncRatingsPostResponse = await TestUtility.DeserializeJsonAsync<TraktSyncRatingsPostResponse>("Syncs\\Ratings\\syncratingspostresponse.json");
+            TraktSyncRatingsPostResponse? syncRatingsPostResponse = await TestUtility.DeserializeJsonAsync<TraktSyncRatingsPostResponse>("Syncs/Ratings/syncratingspostresponse.json");
 
             syncRatingsPostResponse.ShouldNotBeNull();
 

@@ -18,7 +18,7 @@
         [Fact]
         public async Task TestTraktMetadataFromJson()
         {
-            TraktMetadata? traktMetadata = await TestUtility.DeserializeJsonAsync<TraktMetadata>("General\\metadata.json");
+            TraktMetadata? traktMetadata = await TestUtility.DeserializeJsonAsync<TraktMetadata>("General/metadata.json");
 
             traktMetadata.ShouldNotBeNull();
             traktMetadata.MediaType.ShouldBe(TraktMediaType.Digital);

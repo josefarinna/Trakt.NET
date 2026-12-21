@@ -17,7 +17,7 @@ namespace TraktNET.NotesModule
         [InlineData(Spoiler, Privacy, """{"attached_to":{"type":"history","id":43453489},"spoiler":true,"privacy":"friends","notes":"Saw this in Dolby Cinema!"}""")]
         public async Task TestAddHistoryNote(bool? spoiler, TraktListPrivacy? privacy, string requestContent)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Notes\\notepost.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Notes/notepost.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(AddNoteUri);
             ModuleTestUtility.AddMockExpectationResponse(client, AddNoteUri, requestContent, responseContent);

@@ -24,7 +24,7 @@ namespace TraktNET.EpisodesModule
         [InlineData(ListType, ListSortOrder, ExtendedInfo, Page, Limit, $"shows/{TestConstants.Shows.ShowID}/seasons/1/episodes/1/lists/official/comments" + $"?extended=full&page=2&limit=4")]
         public async Task TestGetEpisodeListsWithID(TraktListType? listType, TraktListSortOrder? listSortOrder, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodelists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodelists.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ListItemCount);
 
@@ -44,7 +44,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeListsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodelists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodelists.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/lists", responseContent, 1, 1, 10, ListItemCount);
 
@@ -64,7 +64,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeListsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodelists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodelists.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/lists", responseContent, 1, 1, 10, ListItemCount);
 
@@ -89,7 +89,7 @@ namespace TraktNET.EpisodesModule
                 IDs = TestConstants.Shows.ShowIDs
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodelists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodelists.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/episodes/{EpisodeNr}/lists", responseContent, 1, 1, 10, ListItemCount);
 
@@ -109,7 +109,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeListsWithIDPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodelists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodelists.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetEpisodeListsUri}/{ListType.ToURI()}/{ListSortOrder.ToURI()}?page=2&limit={Limit}",
                                                            responseContent, 2, 5, Limit, ListItemCount);
@@ -133,7 +133,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeListsWithIDPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodelists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodelists.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetEpisodeListsUri}/{ListType.ToURI()}/{ListSortOrder.ToURI()}?page=2&limit={Limit}",
                                                            responseContent, 2, 2, Limit, ListItemCount);
@@ -157,7 +157,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeListsWithIDPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodelists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodelists.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetEpisodeListsUri}/{ListType.ToURI()}/{ListSortOrder.ToURI()}?page=1&limit={Limit}",
                                                            responseContent, 1, 2, Limit, ListItemCount);
@@ -181,7 +181,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeListsWithIDPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodelists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodelists.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetEpisodeListsUri}/{ListType.ToURI()}/{ListSortOrder.ToURI()}?page=1&limit={Limit}",
                                                            responseContent, 1, 1, Limit, ListItemCount);
@@ -205,7 +205,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeListsWithIDPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodelists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodelists.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetEpisodeListsUri}/{ListType.ToURI()}/{ListSortOrder.ToURI()}?page=2&limit={Limit}",
                                                            responseContent, 2, 2, Limit, ListItemCount);
@@ -245,7 +245,7 @@ namespace TraktNET.EpisodesModule
         [Fact]
         public async Task TestGetEpisodeListsWithIDPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes\\episodelists.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Episodes/episodelists.json");
 			
             TraktClient client = ModuleTestUtility.GetClient($"{GetEpisodeListsUri}/{ListType.ToURI()}/{ListSortOrder.ToURI()}?page=1&limit={Limit}",
                                                            responseContent, 1, 2, Limit, ListItemCount);

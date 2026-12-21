@@ -16,7 +16,7 @@ namespace TraktNET.UsersModule
         [InlineData(Slurm, ExtendedInfo, $"{URIPath}?slurm={Slurm}&extended=full")]
         public async Task TestGetAllTimeYearInReview(string? slurm, TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\year_in_review_all.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/year_in_review_all.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -31,7 +31,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetAllTimeYearInReviewWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\year_in_review_all.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/year_in_review_all.json");
             TraktClient client = ModuleTestUtility.GetOAuthClient(URIPath, responseContent);
             client.IgnoreOAuthIfOptional = false;
 
@@ -46,7 +46,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetAllTimeYearInReviewWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\year_in_review_all.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/year_in_review_all.json");
             TraktClient client = ModuleTestUtility.GetOAuthClient("users/me/yir/all", responseContent);
 
             TraktResponse<TraktUserAllTimeYearInReview> response = await client.Users.GetAllTimeYearInReviewAsync("me", cancellationToken: TestContext.Current.CancellationToken);

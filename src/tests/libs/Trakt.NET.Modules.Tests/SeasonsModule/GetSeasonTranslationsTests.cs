@@ -13,7 +13,7 @@ namespace TraktNET.SeasonsModule
         [InlineData(LanguageCode, $"{GetSeasonTranslationsUri}?language={LanguageCode}")]
         public async Task TestGetSeasonTranslationsWithID(string? language, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasontranslations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasontranslations.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -29,7 +29,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonTranslationsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasontranslations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasontranslations.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/translations", responseContent);
 
@@ -45,7 +45,7 @@ namespace TraktNET.SeasonsModule
         [Fact]
         public async Task TestGetSeasonTranslationsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasontranslations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasontranslations.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/translations", responseContent);
 
@@ -66,7 +66,7 @@ namespace TraktNET.SeasonsModule
                 IDs = TestConstants.Shows.ShowIDs
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons\\seasontranslations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Seasons/seasontranslations.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"shows/{TestConstants.Shows.ShowSlug}/seasons/{SeasonNr}/translations", responseContent);
 

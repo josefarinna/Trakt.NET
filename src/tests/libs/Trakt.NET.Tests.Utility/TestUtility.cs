@@ -109,8 +109,9 @@ namespace TraktNET
         public static TimeOnly ParseTime(string time) => TimeOnly.ParseExact(time, "HH:mm", CultureInfo.InvariantCulture);
 #endif
 
+        // The fixture paths are written with '/' (e.g. "Users/profile.json"), which is a directory separator on every platform.
         private static string GetJsonFilepath(string jsonFilename)
-            => Path.Combine(GetLocation(), "..\\..\\..\\..\\JsonData", jsonFilename);
+            => Path.Combine(GetLocation(), "..", "..", "..", "..", "JsonData", jsonFilename);
 
         private static string GetLocation() => _location ??= GetExecutingAssemblyDirectory();
 

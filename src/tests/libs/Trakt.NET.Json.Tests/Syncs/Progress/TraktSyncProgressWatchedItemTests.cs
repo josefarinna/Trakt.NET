@@ -14,7 +14,7 @@ namespace TraktNET.Json.Syncs
         [Fact]
         public async Task TestTraktSyncProgressWatchedItemFromMinimalJson()
         {
-            TraktSyncProgressWatchedItem? item = await TestUtility.DeserializeJsonAsync<TraktSyncProgressWatchedItem>("Syncs\\Progress\\syncprogresswatched_minimal.json");
+            TraktSyncProgressWatchedItem? item = await TestUtility.DeserializeJsonAsync<TraktSyncProgressWatchedItem>("Syncs/Progress/syncprogresswatched_minimal.json");
 
             item.ShouldNotBeNull();
             item.Show.ShouldNotBeNull();
@@ -37,7 +37,7 @@ namespace TraktNET.Json.Syncs
         [Fact]
         public async Task TestTraktSyncProgressWatchedItemFromFullJson()
         {
-            TraktSyncProgressWatchedItem? item = await TestUtility.DeserializeJsonAsync<TraktSyncProgressWatchedItem>("Syncs\\Progress\\syncprogresswatched_item.json");
+            TraktSyncProgressWatchedItem? item = await TestUtility.DeserializeJsonAsync<TraktSyncProgressWatchedItem>("Syncs/Progress/syncprogresswatched_item.json");
 
             item.ShouldNotBeNull();
             item.Show.ShouldNotBeNull();

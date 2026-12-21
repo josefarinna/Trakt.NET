@@ -15,7 +15,7 @@
         [Fact]
         public async Task TestTraktShowAirsFromJson()
         {
-            TraktShowAirs? showAirs = await TestUtility.DeserializeJsonAsync<TraktShowAirs>("Shows\\showairs.json");
+            TraktShowAirs? showAirs = await TestUtility.DeserializeJsonAsync<TraktShowAirs>("Shows/showairs.json");
 
             showAirs.ShouldNotBeNull();
 

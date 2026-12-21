@@ -14,7 +14,7 @@
         [Fact]
         public async Task TestTraktUserSeasonsStatisticsFromJson()
         {
-            TraktUserSeasonsStatistics? userSeasonsStatistics = await TestUtility.DeserializeJsonAsync<TraktUserSeasonsStatistics>("Users\\userseasonsstatistics.json");
+            TraktUserSeasonsStatistics? userSeasonsStatistics = await TestUtility.DeserializeJsonAsync<TraktUserSeasonsStatistics>("Users/userseasonsstatistics.json");
 
             userSeasonsStatistics.ShouldNotBeNull();
             userSeasonsStatistics.Ratings.ShouldBe(6U);

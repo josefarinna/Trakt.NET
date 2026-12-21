@@ -11,7 +11,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestReorderPersonalLists()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistsreorderpostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/customlistsreorderpostresponse.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(ReorderPersonalListsUri);
             ModuleTestUtility.AddMockExpectationResponse(client, ReorderPersonalListsUri, """{"rank":[823,224,88768,356456,245,2,890]}""", responseContent);

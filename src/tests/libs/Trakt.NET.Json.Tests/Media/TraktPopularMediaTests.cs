@@ -15,7 +15,7 @@ namespace TraktNET.Json.Media
         [Fact]
         public async Task TestTraktPopularMediaFromJson()
         {
-            IReadOnlyList<TraktPopularMedia>? media = await TestUtility.DeserializeJsonListAsync<TraktPopularMedia>("Media\\popularmedia.json");
+            IReadOnlyList<TraktPopularMedia>? media = await TestUtility.DeserializeJsonListAsync<TraktPopularMedia>("Media/popularmedia.json");
 
             media.ShouldNotBeNull();
             media.Count.ShouldBe(2);

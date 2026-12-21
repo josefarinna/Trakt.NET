@@ -10,7 +10,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCollectionProgressWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcollectionprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcollectionprogress.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowCollectionProgressUriWithSlug, responseContent);
 
             TraktResponse<TraktShowCollectionProgress> response = await client.Shows.GetShowCollectionProgressAsync(
@@ -25,7 +25,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCollectionProgressWithHidden()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcollectionprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcollectionprogress.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowCollectionProgressUri}?hidden=true", responseContent);
 
             TraktResponse<TraktShowCollectionProgress> response = await client.Shows.GetShowCollectionProgressAsync(
@@ -40,7 +40,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCollectionProgressWithSpecials()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcollectionprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcollectionprogress.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowCollectionProgressUri}?specials=true", responseContent);
 
             TraktResponse<TraktShowCollectionProgress> response = await client.Shows.GetShowCollectionProgressAsync(
@@ -55,7 +55,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCollectionProgressWithCountSpecials()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcollectionprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcollectionprogress.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowCollectionProgressUri}?count_specials=true", responseContent);
 
             TraktResponse<TraktShowCollectionProgress> response = await client.Shows.GetShowCollectionProgressAsync(
@@ -70,7 +70,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCollectionProgressWithLastActivity()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcollectionprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcollectionprogress.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowCollectionProgressUri}?last_activity=collected", responseContent);
 
             TraktResponse<TraktShowCollectionProgress> response = await client.Shows.GetShowCollectionProgressAsync(
@@ -95,7 +95,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCollectionProgressWithAllParameters()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcollectionprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcollectionprogress.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetShowCollectionProgressUri}?hidden=true&specials=true&count_specials=true&last_activity=collected", responseContent);
 
             TraktResponse<TraktShowCollectionProgress> response = await client.Shows.GetShowCollectionProgressAsync(
@@ -111,7 +111,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCollectionProgressWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcollectionprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcollectionprogress.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowCollectionProgressUri, responseContent);
 
             TraktResponse<TraktShowCollectionProgress> response = await client.Shows.GetShowCollectionProgressAsync(
@@ -126,7 +126,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowCollectionProgressWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showcollectionprogress.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showcollectionprogress.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowCollectionProgressUriWithSlug, responseContent);
 
             TraktResponse<TraktShowCollectionProgress> response = await client.Shows.GetShowCollectionProgressAsync(

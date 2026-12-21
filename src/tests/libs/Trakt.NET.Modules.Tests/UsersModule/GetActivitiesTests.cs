@@ -23,7 +23,7 @@ namespace TraktNET.UsersModule
         [InlineData(ExtendedInfo, null, Page, Limit, $"{GetActivitiesUri}?extended=full&page=2&limit=4")]
         public async Task TestGetActivities(TraktExtendedInfo? extendedInfo, string? query, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\activities.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/activities.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page ?? 1U, 1, limit ?? 10U, ItemCount);
 
@@ -58,7 +58,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetActivitiesWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\activities.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/activities.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetActivitiesUri, responseContent, 1, 1, 10, ItemCount);
             client.IgnoreOAuthIfOptional = false;
@@ -80,7 +80,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetActivitiesWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\activities.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/activities.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient("users/me/friends/activities", responseContent, 1, 1, 10, ItemCount);
 
@@ -101,7 +101,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetActivitiesPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\activities.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/activities.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetActivitiesUri}?page=2&limit={Limit}",
@@ -126,7 +126,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetActivitiesPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\activities.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/activities.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetActivitiesUri}?page=2&limit={Limit}",
@@ -151,7 +151,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetActivitiesPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\activities.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/activities.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetActivitiesUri}?page=1&limit={Limit}",
@@ -176,7 +176,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetActivitiesPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\activities.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/activities.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetActivitiesUri}?page=1&limit={Limit}",
@@ -201,7 +201,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetActivitiesPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\activities.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/activities.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetActivitiesUri}?page=2&limit={Limit}",
@@ -244,7 +244,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetActivitiesPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\activities.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/activities.json");
 
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetActivitiesUri}?page=1&limit={Limit}",

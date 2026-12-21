@@ -9,7 +9,7 @@ namespace TraktNET.SyncModule
         [Fact]
         public async Task TestGetLastActivities()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Activities\\synclastactivities.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Activities/synclastactivities.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetLastActivitiesUri, responseContent);
             TraktResponse<TraktSyncLastActivities> response = await client.Sync.GetLastActivitiesAsync(TestContext.Current.CancellationToken);

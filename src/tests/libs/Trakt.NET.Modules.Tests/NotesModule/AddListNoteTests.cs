@@ -15,7 +15,7 @@ namespace TraktNET.NotesModule
         [InlineData(Spoiler, Privacy, """{"spoiler":true,"privacy":"friends","notes":"My favorite Star Wars list!","list":{"name":"Star Wars Movies","ids":{"trakt":55,"slug":"star-wars-movies"}}}""")]
         public async Task TestAddListNote(bool? spoiler, TraktListPrivacy? privacy, string requestContent)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Notes\\notepost.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Notes/notepost.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(AddNoteUri);
             ModuleTestUtility.AddMockExpectationResponse(client, AddNoteUri, requestContent, responseContent);

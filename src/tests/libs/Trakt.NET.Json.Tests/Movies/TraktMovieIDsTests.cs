@@ -118,7 +118,7 @@
         [Fact]
         public async Task TestTraktMovieIDsFromJson()
         {
-            TraktMovieIDs? movieIDs = await TestUtility.DeserializeJsonAsync<TraktMovieIDs>("Movies\\movieids.json");
+            TraktMovieIDs? movieIDs = await TestUtility.DeserializeJsonAsync<TraktMovieIDs>("Movies/movieids.json");
 
             movieIDs.ShouldNotBeNull();
 

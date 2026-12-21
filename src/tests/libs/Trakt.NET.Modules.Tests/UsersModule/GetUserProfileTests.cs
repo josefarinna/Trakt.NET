@@ -13,7 +13,7 @@ namespace TraktNET.UsersModule
         [InlineData(ExtendedInfo, $"{GetUserProfileUri}?extended=full")]
         public async Task TestGetUserProfile(TraktExtendedInfo? extendedInfo, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\profile.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/profile.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent);
 
@@ -40,7 +40,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetUserProfileWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\profile.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/profile.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetUserProfileUri, responseContent);
             client.IgnoreOAuthIfOptional = false;
@@ -70,7 +70,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetUserProfileWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\profile.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/profile.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient("users/me", responseContent);
             

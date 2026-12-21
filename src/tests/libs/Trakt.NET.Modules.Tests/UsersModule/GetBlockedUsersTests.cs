@@ -12,7 +12,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetBlockedUsers()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\blockedusers.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/blockedusers.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetBlockedUsersUri, responseContent);
 

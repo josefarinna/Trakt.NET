@@ -15,7 +15,7 @@ namespace TraktNET.Json.Watchnow
         [Fact]
         public async Task TestTraktStreamingRankFromJson()
         {
-            TraktStreamingRank? streamingRank = await TestUtility.DeserializeJsonAsync<TraktStreamingRank>("Watchnow\\streamingrank.json");
+            TraktStreamingRank? streamingRank = await TestUtility.DeserializeJsonAsync<TraktStreamingRank>("Watchnow/streamingrank.json");
 
             streamingRank.ShouldNotBeNull();
             streamingRank.Rank.ShouldBe(5);

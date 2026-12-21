@@ -25,7 +25,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktUserSettingsPostFromJson()
         {
-            TraktUserSettingsPost? post = await TestUtility.DeserializeJsonAsync<TraktUserSettingsPost>("Users\\usersettingspost.json");
+            TraktUserSettingsPost? post = await TestUtility.DeserializeJsonAsync<TraktUserSettingsPost>("Users/usersettingspost.json");
 
             post.ShouldNotBeNull();
             
@@ -76,7 +76,7 @@ namespace TraktNET.Json.Users
                 }
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users\\usersettingspost.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users/usersettingspost.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
@@ -88,7 +88,7 @@ namespace TraktNET.Json.Users
                 Browsing = new TraktUserSettingsBrowsingPost { WatchOnlyOnce = true }
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users\\usersettingspost_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Users/usersettingspost_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }

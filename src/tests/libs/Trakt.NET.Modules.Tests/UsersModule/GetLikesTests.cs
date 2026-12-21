@@ -19,7 +19,7 @@ namespace TraktNET.UsersModule
         [InlineData(LikeType, Page, LikesLimit, $"{GetLikesUri}/comments?page=2&limit=4")]
         public async Task TestGetLikes(TraktUserLikeType? likeType, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\likes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/likes.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, LikesItemCount);
 
@@ -39,7 +39,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetLikesWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\likes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/likes.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetLikesUri, responseContent, 1, 1, 10, LikesItemCount);
             client.IgnoreOAuthIfOptional = false;
@@ -60,7 +60,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetLikesWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\likes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/likes.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient("users/me/likes", responseContent, 1, 1, 10, LikesItemCount);
             
@@ -80,7 +80,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetLikesPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\likes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/likes.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetLikesUri}/{LikeType.ToURI()}?page=2&limit={LikesLimit}",
@@ -104,7 +104,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetLikesPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\likes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/likes.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetLikesUri}/{LikeType.ToURI()}?page=2&limit={LikesLimit}",
@@ -128,7 +128,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetLikesPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\likes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/likes.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetLikesUri}/{LikeType.ToURI()}?page=1&limit={LikesLimit}",
@@ -152,7 +152,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetLikesPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\likes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/likes.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetLikesUri}/{LikeType.ToURI()}?page=1&limit={LikesLimit}",
@@ -176,7 +176,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetLikesPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\likes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/likes.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetLikesUri}/{LikeType.ToURI()}?page=2&limit={LikesLimit}",
@@ -218,7 +218,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetLikesPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\likes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/likes.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetLikesUri}/{LikeType.ToURI()}?page=1&limit={LikesLimit}",
@@ -261,7 +261,7 @@ namespace TraktNET.UsersModule
         [InlineData(HttpStatusCode.NotFound, typeof(TraktApiNotFoundException))]
         public async Task TestGetLikesThrowsApiException(HttpStatusCode statusCode, Type exceptionType)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\likes.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/likes.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(GetLikesUri, statusCode);
 

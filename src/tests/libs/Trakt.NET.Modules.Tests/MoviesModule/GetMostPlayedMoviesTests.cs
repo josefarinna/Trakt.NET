@@ -7,17 +7,17 @@ namespace TraktNET.MoviesModule
         private const string GetMostPlayedMoviesUri = "movies/played";
 
         [Theory]
-        [InlineData(null, null, null, null, GetMostPlayedMoviesUri, "Movies\\mostpwcmovies_minimal.json")]
-        [InlineData(null, TraktExtendedInfo.None, null, null, GetMostPlayedMoviesUri, "Movies\\mostpwcmovies_minimal.json")]
-        [InlineData(null, TraktExtendedInfo.Full, null, null, $"{GetMostPlayedMoviesUri}?extended=full", "Movies\\mostpwcmovies.json")]
-        [InlineData(null, null, 4U, null, $"{GetMostPlayedMoviesUri}?page=4", "Movies\\mostpwcmovies_minimal.json")]
-        [InlineData(null, null, null, 20U, $"{GetMostPlayedMoviesUri}?limit=20", "Movies\\mostpwcmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Unspecified, null, null, null, GetMostPlayedMoviesUri, "Movies\\mostpwcmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Monthly, null, null, null, $"{GetMostPlayedMoviesUri}/monthly", "Movies\\mostpwcmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Unspecified, TraktExtendedInfo.None, 4U, 20U, $"{GetMostPlayedMoviesUri}?page=4&limit=20", "Movies\\mostpwcmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Monthly, TraktExtendedInfo.None, 4U, 20U, $"{GetMostPlayedMoviesUri}/monthly?page=4&limit=20", "Movies\\mostpwcmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Unspecified, TraktExtendedInfo.Full, 4U, 20U, $"{GetMostPlayedMoviesUri}?extended=full&page=4&limit=20", "Movies\\mostpwcmovies.json")]
-        [InlineData(TraktTimePeriod.Monthly, TraktExtendedInfo.Full, 4U, 20U, $"{GetMostPlayedMoviesUri}/monthly?extended=full&page=4&limit=20", "Movies\\mostpwcmovies.json")]
+        [InlineData(null, null, null, null, GetMostPlayedMoviesUri, "Movies/mostpwcmovies_minimal.json")]
+        [InlineData(null, TraktExtendedInfo.None, null, null, GetMostPlayedMoviesUri, "Movies/mostpwcmovies_minimal.json")]
+        [InlineData(null, TraktExtendedInfo.Full, null, null, $"{GetMostPlayedMoviesUri}?extended=full", "Movies/mostpwcmovies.json")]
+        [InlineData(null, null, 4U, null, $"{GetMostPlayedMoviesUri}?page=4", "Movies/mostpwcmovies_minimal.json")]
+        [InlineData(null, null, null, 20U, $"{GetMostPlayedMoviesUri}?limit=20", "Movies/mostpwcmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Unspecified, null, null, null, GetMostPlayedMoviesUri, "Movies/mostpwcmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Monthly, null, null, null, $"{GetMostPlayedMoviesUri}/monthly", "Movies/mostpwcmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Unspecified, TraktExtendedInfo.None, 4U, 20U, $"{GetMostPlayedMoviesUri}?page=4&limit=20", "Movies/mostpwcmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Monthly, TraktExtendedInfo.None, 4U, 20U, $"{GetMostPlayedMoviesUri}/monthly?page=4&limit=20", "Movies/mostpwcmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Unspecified, TraktExtendedInfo.Full, 4U, 20U, $"{GetMostPlayedMoviesUri}?extended=full&page=4&limit=20", "Movies/mostpwcmovies.json")]
+        [InlineData(TraktTimePeriod.Monthly, TraktExtendedInfo.Full, 4U, 20U, $"{GetMostPlayedMoviesUri}/monthly?extended=full&page=4&limit=20", "Movies/mostpwcmovies.json")]
         public async Task TestGetMostPlayedMovies(TraktTimePeriod? period, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -54,17 +54,17 @@ namespace TraktNET.MoviesModule
         }
 
         [Theory]
-        [InlineData(null, null, null, null, $"{GetMostPlayedMoviesUri}?genres=action,drama&years=2024", "Movies\\mostpwcmovies_minimal.json")]
-        [InlineData(null, TraktExtendedInfo.None, null, null, $"{GetMostPlayedMoviesUri}?genres=action,drama&years=2024", "Movies\\mostpwcmovies_minimal.json")]
-        [InlineData(null, TraktExtendedInfo.Full, null, null, $"{GetMostPlayedMoviesUri}?genres=action,drama&years=2024&extended=full", "Movies\\mostpwcmovies.json")]
-        [InlineData(null, null, 4U, null, $"{GetMostPlayedMoviesUri}?genres=action,drama&years=2024&page=4", "Movies\\mostpwcmovies_minimal.json")]
-        [InlineData(null, null, null, 20U, $"{GetMostPlayedMoviesUri}?genres=action,drama&years=2024&limit=20", "Movies\\mostpwcmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Unspecified, null, null, null, $"{GetMostPlayedMoviesUri}?genres=action,drama&years=2024", "Movies\\mostpwcmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Monthly, null, null, null, $"{GetMostPlayedMoviesUri}/monthly?genres=action,drama&years=2024", "Movies\\mostpwcmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Unspecified, TraktExtendedInfo.None, 4U, 20U, $"{GetMostPlayedMoviesUri}?genres=action,drama&years=2024&page=4&limit=20", "Movies\\mostpwcmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Monthly, TraktExtendedInfo.None, 4U, 20U, $"{GetMostPlayedMoviesUri}/monthly?genres=action,drama&years=2024&page=4&limit=20", "Movies\\mostpwcmovies_minimal.json")]
-        [InlineData(TraktTimePeriod.Unspecified, TraktExtendedInfo.Full, 4U, 20U, $"{GetMostPlayedMoviesUri}?genres=action,drama&years=2024&extended=full&page=4&limit=20", "Movies\\mostpwcmovies.json")]
-        [InlineData(TraktTimePeriod.Monthly, TraktExtendedInfo.Full, 4U, 20U, $"{GetMostPlayedMoviesUri}/monthly?genres=action,drama&years=2024&extended=full&page=4&limit=20", "Movies\\mostpwcmovies.json")]
+        [InlineData(null, null, null, null, $"{GetMostPlayedMoviesUri}?genres=action,drama&years=2024", "Movies/mostpwcmovies_minimal.json")]
+        [InlineData(null, TraktExtendedInfo.None, null, null, $"{GetMostPlayedMoviesUri}?genres=action,drama&years=2024", "Movies/mostpwcmovies_minimal.json")]
+        [InlineData(null, TraktExtendedInfo.Full, null, null, $"{GetMostPlayedMoviesUri}?genres=action,drama&years=2024&extended=full", "Movies/mostpwcmovies.json")]
+        [InlineData(null, null, 4U, null, $"{GetMostPlayedMoviesUri}?genres=action,drama&years=2024&page=4", "Movies/mostpwcmovies_minimal.json")]
+        [InlineData(null, null, null, 20U, $"{GetMostPlayedMoviesUri}?genres=action,drama&years=2024&limit=20", "Movies/mostpwcmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Unspecified, null, null, null, $"{GetMostPlayedMoviesUri}?genres=action,drama&years=2024", "Movies/mostpwcmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Monthly, null, null, null, $"{GetMostPlayedMoviesUri}/monthly?genres=action,drama&years=2024", "Movies/mostpwcmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Unspecified, TraktExtendedInfo.None, 4U, 20U, $"{GetMostPlayedMoviesUri}?genres=action,drama&years=2024&page=4&limit=20", "Movies/mostpwcmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Monthly, TraktExtendedInfo.None, 4U, 20U, $"{GetMostPlayedMoviesUri}/monthly?genres=action,drama&years=2024&page=4&limit=20", "Movies/mostpwcmovies_minimal.json")]
+        [InlineData(TraktTimePeriod.Unspecified, TraktExtendedInfo.Full, 4U, 20U, $"{GetMostPlayedMoviesUri}?genres=action,drama&years=2024&extended=full&page=4&limit=20", "Movies/mostpwcmovies.json")]
+        [InlineData(TraktTimePeriod.Monthly, TraktExtendedInfo.Full, 4U, 20U, $"{GetMostPlayedMoviesUri}/monthly?genres=action,drama&years=2024&extended=full&page=4&limit=20", "Movies/mostpwcmovies.json")]
         public async Task TestGetMostPlayedMoviesWithFilter(TraktTimePeriod? period, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -103,7 +103,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostPlayedMoviesPagingHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostpwcmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostpwcmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostPlayedMoviesUri}?page=2", responseContent, 2, 2, 10, 2);
 
             TraktPagedResponse<TraktMostPlayedMovie> response = await client.Movies.GetMostPlayedMoviesAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -127,7 +127,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostPlayedMoviesPagingHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostpwcmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostpwcmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostPlayedMoviesUri}?page=1", responseContent, 1, 2, 10, 2);
 
             TraktPagedResponse<TraktMostPlayedMovie> response = await client.Movies.GetMostPlayedMoviesAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);
@@ -151,7 +151,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostPlayedMoviesPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostpwcmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostpwcmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostPlayedMoviesUri}?page=2", responseContent, 2, 3, 10, 2);
 
             TraktPagedResponse<TraktMostPlayedMovie> response = await client.Movies.GetMostPlayedMoviesAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -175,7 +175,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostPlayedMoviesPagingHasNotPreviousPageAndHasNotNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostpwcmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostpwcmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostPlayedMoviesUri}?page=1", responseContent, 1, 1, 10, 2);
 
             TraktPagedResponse<TraktMostPlayedMovie> response = await client.Movies.GetMostPlayedMoviesAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);
@@ -199,7 +199,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostPlayedMoviesPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostpwcmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostpwcmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostPlayedMoviesUri}?page=2", responseContent, 2, 2, 10, 2);
 
             TraktPagedResponse<TraktMostPlayedMovie> response = await client.Movies.GetMostPlayedMoviesAsync(page: 2, cancellationToken: TestContext.Current.CancellationToken);
@@ -242,7 +242,7 @@ namespace TraktNET.MoviesModule
         [Fact]
         public async Task TestGetMostPlayedMoviesPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies\\mostpwcmovies_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Movies/mostpwcmovies_minimal.json");
             TraktClient client = ModuleTestUtility.GetClient($"{GetMostPlayedMoviesUri}?page=1", responseContent, 1, 2, 10, 2);
 
             TraktPagedResponse<TraktMostPlayedMovie> response = await client.Movies.GetMostPlayedMoviesAsync(page: 1, cancellationToken: TestContext.Current.CancellationToken);

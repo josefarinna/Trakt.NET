@@ -20,7 +20,7 @@ namespace TraktNET.RecommendationsModule
         [InlineData(ExtendedInfo, null, null, $"{MoviesUri}?extended=full")]
         public async Task TestGetAnticipatedMovieRecommendations(TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\anticipatedmovierecommendations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/anticipatedmovierecommendations.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent, page, 1, limit, ItemsCount);
 
@@ -49,7 +49,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetAnticipatedMovieRecommendationsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\anticipatedmovierecommendations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/anticipatedmovierecommendations.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{MoviesUri}?page=2&limit={Limit}",
                 responseContent, 2, 2, Limit, ItemsCount);
@@ -76,7 +76,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetAnticipatedMovieRecommendationsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\anticipatedmovierecommendations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/anticipatedmovierecommendations.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{MoviesUri}?page=1&limit={Limit}",
                 responseContent, 1, 2, Limit, ItemsCount);
@@ -113,7 +113,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetAnticipatedShowRecommendations()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\anticipatedshowrecommendations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/anticipatedshowrecommendations.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(ShowsUri,
                                                                 responseContent, 1, 1, 10, ItemsCount);
@@ -140,7 +140,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetAnticipatedShowRecommendationsWithPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\anticipatedshowrecommendations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/anticipatedshowrecommendations.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{ShowsUri}?page={Page}",
                                                                 responseContent, Page, 1, 10, ItemsCount);
@@ -161,7 +161,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetAnticipatedShowRecommendationsWithLimit()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\anticipatedshowrecommendations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/anticipatedshowrecommendations.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{ShowsUri}?limit={Limit}",
                                                                 responseContent, 1, 1, Limit, ItemsCount);
@@ -182,7 +182,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetAnticipatedShowRecommendationsWithPageAndLimit()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\anticipatedshowrecommendations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/anticipatedshowrecommendations.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{ShowsUri}?page={Page}&limit={Limit}",
                                                                 responseContent, Page, 1, Limit, ItemsCount);
@@ -203,7 +203,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetAnticipatedShowRecommendationsWithExtendedInfo()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\anticipatedshowrecommendations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/anticipatedshowrecommendations.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{ShowsUri}?extended={ExtendedInfo.ToURI()}",
                                                                 responseContent, 1, 1, 10, ItemsCount);
@@ -224,7 +224,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetAnticipatedShowRecommendationsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\anticipatedshowrecommendations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/anticipatedshowrecommendations.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{ShowsUri}?page=2&limit={Limit}",
                 responseContent, 2, 2, Limit, ItemsCount);
@@ -251,7 +251,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetAnticipatedShowRecommendationsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\anticipatedshowrecommendations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/anticipatedshowrecommendations.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{ShowsUri}?page=1&limit={Limit}",
                 responseContent, 1, 2, Limit, ItemsCount);
@@ -288,7 +288,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetAnticipatedMediaRecommendations()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\anticipatedmediarecommendations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/anticipatedmediarecommendations.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(MediaUri,
                                                                 responseContent, 1, 1, 10, ItemsCount);
@@ -329,7 +329,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetAnticipatedMediaRecommendationsWithPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\anticipatedmediarecommendations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/anticipatedmediarecommendations.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{MediaUri}?page={Page}",
                                                                 responseContent, Page, 1, 10, ItemsCount);
@@ -350,7 +350,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetAnticipatedMediaRecommendationsWithLimit()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\anticipatedmediarecommendations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/anticipatedmediarecommendations.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{MediaUri}?limit={Limit}",
                                                                 responseContent, 1, 1, Limit, ItemsCount);
@@ -371,7 +371,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetAnticipatedMediaRecommendationsWithPageAndLimit()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\anticipatedmediarecommendations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/anticipatedmediarecommendations.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{MediaUri}?page={Page}&limit={Limit}",
                                                                 responseContent, Page, 1, Limit, ItemsCount);
@@ -392,7 +392,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetAnticipatedMediaRecommendationsWithExtendedInfo()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\anticipatedmediarecommendations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/anticipatedmediarecommendations.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{MediaUri}?extended={ExtendedInfo.ToURI()}",
                                                                 responseContent, 1, 1, 10, ItemsCount);
@@ -413,7 +413,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetAnticipatedMediaRecommendationsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\anticipatedmediarecommendations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/anticipatedmediarecommendations.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{MediaUri}?page=2&limit={Limit}",
                 responseContent, 2, 2, Limit, ItemsCount);
@@ -440,7 +440,7 @@ namespace TraktNET.RecommendationsModule
         [Fact]
         public async Task TestGetAnticipatedMediaRecommendationsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations\\anticipatedmediarecommendations.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Recommendations/anticipatedmediarecommendations.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"{MediaUri}?page=1&limit={Limit}",
                 responseContent, 1, 2, Limit, ItemsCount);

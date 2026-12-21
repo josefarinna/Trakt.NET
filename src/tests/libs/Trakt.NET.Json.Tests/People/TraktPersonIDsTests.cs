@@ -118,7 +118,7 @@
         [Fact]
         public async Task TestTraktPersonIDsFromJson()
         {
-            TraktPersonIDs? personIDs = await TestUtility.DeserializeJsonAsync<TraktPersonIDs>("People\\personids.json");
+            TraktPersonIDs? personIDs = await TestUtility.DeserializeJsonAsync<TraktPersonIDs>("People/personids.json");
 
             personIDs.ShouldNotBeNull();
 

@@ -19,7 +19,7 @@ namespace TraktNET.Json.Awards
         [Fact]
         public async Task TestTraktPersonAwardFromJson()
         {
-            TraktPersonAward? personAward = await TestUtility.DeserializeJsonAsync<TraktPersonAward>("Awards\\person_award.json");
+            TraktPersonAward? personAward = await TestUtility.DeserializeJsonAsync<TraktPersonAward>("Awards/person_award.json");
 
             personAward.ShouldNotBeNull();
             personAward.Year.ShouldBe(2024U);
@@ -56,7 +56,7 @@ namespace TraktNET.Json.Awards
         [Fact]
         public async Task TestTraktPersonAwardsFromJson()
         {
-            IReadOnlyList<TraktPersonAward>? personAwards = await TestUtility.DeserializeJsonListAsync<TraktPersonAward>("Awards\\person_awards.json");
+            IReadOnlyList<TraktPersonAward>? personAwards = await TestUtility.DeserializeJsonListAsync<TraktPersonAward>("Awards/person_awards.json");
 
             personAwards.ShouldNotBeNull();
             personAwards.Count.ShouldBe(2);

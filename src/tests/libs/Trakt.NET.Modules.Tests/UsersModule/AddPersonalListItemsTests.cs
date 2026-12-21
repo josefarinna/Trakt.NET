@@ -18,7 +18,7 @@ namespace TraktNET.UsersModule
                 Episodes = [new TraktUserPersonalListItemsPostEpisode { IDs = new TraktEpisodeIDs { Trakt = 16 } }]
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistitempostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/customlistitempostresponse.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(AddPersonalListItemsUri);
             ModuleTestUtility.AddMockExpectationResponse(client, AddPersonalListItemsUri, """{"episodes":[{"ids":{"trakt":16}}]}""", responseContent);
@@ -75,7 +75,7 @@ namespace TraktNET.UsersModule
                 Episodes = [new TraktUserPersonalListItemsPostEpisode { IDs = new TraktEpisodeIDs { Trakt = 16 } }]
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistitempostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/customlistitempostresponse.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/items", responseContent);
 
@@ -96,7 +96,7 @@ namespace TraktNET.UsersModule
                 Episodes = [new TraktUserPersonalListItemsPostEpisode { IDs = new TraktEpisodeIDs { Trakt = 16 } }]
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistitempostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/customlistitempostresponse.json");
 
             var listIDs = new TraktListIDs
             {
@@ -123,7 +123,7 @@ namespace TraktNET.UsersModule
                 Episodes = [new TraktUserPersonalListItemsPostEpisode { IDs = new TraktEpisodeIDs { Trakt = 16 } }]
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistitempostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/customlistitempostresponse.json");
 
             var list = new TraktList
             {

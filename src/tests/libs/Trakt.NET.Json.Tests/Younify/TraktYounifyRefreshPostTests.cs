@@ -21,7 +21,7 @@ namespace TraktNET.Json.Younify
                 SkipSync = true
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Younify\\refreshpost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Younify/refreshpost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }

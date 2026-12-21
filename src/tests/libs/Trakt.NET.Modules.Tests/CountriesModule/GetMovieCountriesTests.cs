@@ -9,7 +9,7 @@ namespace TraktNET.CountriesModule
         [Fact]
         public async Task TestGetMovieCountries()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Countries\\countriesmovies.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Countries/countriesmovies.json");
 
             TraktClient client = ModuleTestUtility.GetClient(MovieCountriesUri, responseContent);
             TraktListResponse<TraktCountry> response = await client.Countries.GetMovieCountriesAsync(TestContext.Current.CancellationToken);

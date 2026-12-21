@@ -8,8 +8,8 @@ namespace TraktNET.CalendarsModule
         private const string GetUserFinalesUri = "calendars/my/shows/finales";
 
         [Theory]
-        [InlineData("2011-04-18T00:00:00.000Z", 7U, null, "calendars/my/shows/finales/2011-04-18/7", "Calendars\\calendarshowsfinales_minimal.json")]
-        [InlineData("2011-04-18T00:00:00.000Z", 7U, TraktExtendedInfo.Full, "calendars/my/shows/finales/2011-04-18/7?extended=full", "Calendars\\calendarshowsfinales.json")]
+        [InlineData("2011-04-18T00:00:00.000Z", 7U, null, "calendars/my/shows/finales/2011-04-18/7", "Calendars/calendarshowsfinales_minimal.json")]
+        [InlineData("2011-04-18T00:00:00.000Z", 7U, TraktExtendedInfo.Full, "calendars/my/shows/finales/2011-04-18/7?extended=full", "Calendars/calendarshowsfinales.json")]
         public async Task TestGetUserFinales(string startDate, uint days, TraktExtendedInfo? extendedInfo, string requestUri, string responseContentFile)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync(responseContentFile);
@@ -41,7 +41,7 @@ namespace TraktNET.CalendarsModule
         [Fact]
         public async Task TestGetUserFinalesWithFilter()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Calendars\\calendarshows_minimal.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Calendars/calendarshows_minimal.json");
             DateTime date = TestUtility.ParseUTCDateTime("2011-04-18T00:00:00.000Z");
 
             var filter = new TraktFilter

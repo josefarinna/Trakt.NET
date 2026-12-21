@@ -18,7 +18,7 @@ namespace TraktNET.MediaModule
         [InlineData(ExtendedInfo, Page, Limit, $"{GetTrendingMediaUri}?extended=full&page=2&limit=4")]
         public async Task TestGetTrendingMedia(TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Media\\trendingmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Media/trendingmedia.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page, 1, limit, ItemCount);
 
@@ -38,7 +38,7 @@ namespace TraktNET.MediaModule
         [Fact]
         public async Task TestGetTrendingMediaPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Media\\trendingmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Media/trendingmedia.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetTrendingMediaUri}?page=2&limit={Limit}", responseContent, 2, 5, Limit, ItemCount);
 
@@ -60,7 +60,7 @@ namespace TraktNET.MediaModule
         [Fact]
         public async Task TestGetTrendingMediaPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Media\\trendingmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Media/trendingmedia.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetTrendingMediaUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -82,7 +82,7 @@ namespace TraktNET.MediaModule
         [Fact]
         public async Task TestGetTrendingMediaPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Media\\trendingmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Media/trendingmedia.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetTrendingMediaUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 
@@ -104,7 +104,7 @@ namespace TraktNET.MediaModule
         [Fact]
         public async Task TestGetTrendingMediaPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Media\\trendingmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Media/trendingmedia.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetTrendingMediaUri}?page=1&limit={Limit}", responseContent, 1, 1, Limit, ItemCount);
 
@@ -126,7 +126,7 @@ namespace TraktNET.MediaModule
         [Fact]
         public async Task TestGetTrendingMediaPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Media\\trendingmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Media/trendingmedia.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetTrendingMediaUri}?page=2&limit={Limit}", responseContent, 2, 2, Limit, ItemCount);
 
@@ -164,7 +164,7 @@ namespace TraktNET.MediaModule
         [Fact]
         public async Task TestGetTrendingMediaPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Media\\trendingmedia.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Media/trendingmedia.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetTrendingMediaUri}?page=1&limit={Limit}", responseContent, 1, 2, Limit, ItemCount);
 

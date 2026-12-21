@@ -23,7 +23,7 @@
         [Fact]
         public async Task TestTraktCrewFromJson()
         {
-            TraktCrew? crew = await TestUtility.DeserializeJsonAsync<TraktCrew>("General\\crew.json");
+            TraktCrew? crew = await TestUtility.DeserializeJsonAsync<TraktCrew>("General/crew.json");
 
             crew.ShouldNotBeNull();
 

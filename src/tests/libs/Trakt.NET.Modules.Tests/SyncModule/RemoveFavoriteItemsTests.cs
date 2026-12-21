@@ -14,7 +14,7 @@ namespace TraktNET.SyncModule
                 Movies = [new TraktSyncRemovePostMovie { IDs = new TraktMovieIDs { Trakt = 1U } }]
             };
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\Favorites\\syncfavoritesremovepostresponse.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs/Favorites/syncfavoritesremovepostresponse.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(RemoveFavoritesUri);
             ModuleTestUtility.AddMockExpectationResponse(client, RemoveFavoritesUri, """{"movies":[{"ids":{"trakt":1}}]}""", responseContent);

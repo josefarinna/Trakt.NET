@@ -48,7 +48,7 @@ namespace TraktNET.Json.Younify
                 SkipSync = true
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Younify\\refreshservicepost_request.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Younify/refreshservicepost_request.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
 
@@ -60,7 +60,7 @@ namespace TraktNET.Json.Younify
                 ServiceID = "netflix"
             };
 
-            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Younify\\refreshservicepost_request_minimal.json");
+            string expectedJson = await TestUtility.GetMinifiedJsonFileContentAsync("Younify/refreshservicepost_request_minimal.json");
             TestUtility.SerializeObject(post).ShouldBe(expectedJson);
         }
     }

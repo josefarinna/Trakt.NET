@@ -79,7 +79,7 @@
         [Fact]
         public async Task TestTraktNetworkIDsFromJson()
         {
-            TraktNetworkIDs? networkIDs = await TestUtility.DeserializeJsonAsync<TraktNetworkIDs>("Networks\\networkids.json");
+            TraktNetworkIDs? networkIDs = await TestUtility.DeserializeJsonAsync<TraktNetworkIDs>("Networks/networkids.json");
 
             networkIDs.ShouldNotBeNull();
             networkIDs.Trakt.ShouldBe(869U);

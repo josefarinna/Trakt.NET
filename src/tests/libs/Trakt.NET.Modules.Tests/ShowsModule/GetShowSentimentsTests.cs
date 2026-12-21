@@ -10,7 +10,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowSentimentsWithID()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showsentiments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showsentiments.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowSentimentsUri, responseContent);
 
             TraktResponse<TraktSentiments> response = await client.Shows.GetShowSentimentsAsync(TestConstants.Shows.TraktShowID, TestContext.Current.CancellationToken);
@@ -37,7 +37,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowSentimentsWithSlug()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showsentiments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showsentiments.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowSentimentsUriWithSlug, responseContent);
 
             TraktResponse<TraktSentiments> response = await client.Shows.GetShowSentimentsAsync(TestConstants.Shows.ShowSlug, TestContext.Current.CancellationToken);
@@ -61,7 +61,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowSentimentsWithIDs()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showsentiments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showsentiments.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowSentimentsUriWithSlug, responseContent);
 
             TraktResponse<TraktSentiments> response = await client.Shows.GetShowSentimentsAsync(TestConstants.Shows.ShowIDs, TestContext.Current.CancellationToken);
@@ -95,7 +95,7 @@ namespace TraktNET.ShowsModule
         [Fact]
         public async Task TestGetShowSentimentsWithIDsThrowsArgumentException()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows\\showsentiments.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Shows/showsentiments.json");
             TraktClient client = ModuleTestUtility.GetClient(GetShowSentimentsUriWithSlug, responseContent);
 
 #pragma warning disable CS8625 // Cannot convert null literal to non-nullable reference type.

@@ -151,7 +151,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktCollectionUserFromJsonMinimal()
         {
-            TraktCollectionUser? collectionUser = await TestUtility.DeserializeJsonAsync<TraktCollectionUser>("Users\\collectionuser_minimal.json");
+            TraktCollectionUser? collectionUser = await TestUtility.DeserializeJsonAsync<TraktCollectionUser>("Users/collectionuser_minimal.json");
 
             collectionUser.ShouldNotBeNull();
             collectionUser.User.ShouldNotBeNull();
@@ -172,7 +172,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktCollectionUserFromJson()
         {
-            TraktCollectionUser? collectionUser = await TestUtility.DeserializeJsonAsync<TraktCollectionUser>("Users\\collectionuser.json");
+            TraktCollectionUser? collectionUser = await TestUtility.DeserializeJsonAsync<TraktCollectionUser>("Users/collectionuser.json");
 
             collectionUser.ShouldNotBeNull();
             collectionUser.User.ShouldNotBeNull();
@@ -214,7 +214,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktCollectionUsersFromJsonMinimal()
         {
-            IReadOnlyList<TraktCollectionUser>? collectionUsers = await TestUtility.DeserializeJsonListAsync<TraktCollectionUser>("Users\\collectionusers_minimal.json");
+            IReadOnlyList<TraktCollectionUser>? collectionUsers = await TestUtility.DeserializeJsonListAsync<TraktCollectionUser>("Users/collectionusers_minimal.json");
 
             collectionUsers.ShouldNotBeNull();
             collectionUsers.Count.ShouldBe(2);
@@ -245,7 +245,7 @@ namespace TraktNET.Json.Users
         [Fact]
         public async Task TestTraktCollectionUsersFromJson()
         {
-            IReadOnlyList<TraktCollectionUser>? collectionUsers = await TestUtility.DeserializeJsonListAsync<TraktCollectionUser>("Users\\collectionusers.json");
+            IReadOnlyList<TraktCollectionUser>? collectionUsers = await TestUtility.DeserializeJsonListAsync<TraktCollectionUser>("Users/collectionusers.json");
 
             collectionUsers.ShouldNotBeNull();
             collectionUsers.Count.ShouldBe(2);

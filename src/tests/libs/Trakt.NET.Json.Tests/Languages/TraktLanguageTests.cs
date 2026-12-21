@@ -15,7 +15,7 @@
         [Fact]
         public async Task TestTraktLanguageFromJson()
         {
-            IReadOnlyList<TraktLanguage>? languages = await TestUtility.DeserializeJsonListAsync<TraktLanguage>("Languages\\languagesmovies.json");
+            IReadOnlyList<TraktLanguage>? languages = await TestUtility.DeserializeJsonListAsync<TraktLanguage>("Languages/languagesmovies.json");
 
             languages.ShouldNotBeNull();
             languages.Count.ShouldBe(177);

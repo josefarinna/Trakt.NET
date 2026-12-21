@@ -18,7 +18,7 @@ namespace TraktNET.Json.Episodes
         [Fact]
         public async Task TestTraktEpisodeTranslationFromJson()
         {
-            TraktEpisodeTranslation? episodeTranslation = await TestUtility.DeserializeJsonAsync<TraktEpisodeTranslation>("Episodes\\episodetranslation.json");
+            TraktEpisodeTranslation? episodeTranslation = await TestUtility.DeserializeJsonAsync<TraktEpisodeTranslation>("Episodes/episodetranslation.json");
 
             episodeTranslation.ShouldNotBeNull();
 

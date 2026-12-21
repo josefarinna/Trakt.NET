@@ -39,7 +39,7 @@ namespace TraktNET.AuthModule
             revokeResponse.IsSuccess.ShouldBeTrue();
             ValidateRevokedState(client);
 
-            string historyJson = await TestUtility.GetJsonFileContentAsync("Users\\history.json");
+            string historyJson = await TestUtility.GetJsonFileContentAsync("Users/history.json");
             AuthenticationHeaderValue? capturedAuthHeader = null;
 
             ModuleTestUtility.SetClient(client, "users/sean/history", requestMessage =>

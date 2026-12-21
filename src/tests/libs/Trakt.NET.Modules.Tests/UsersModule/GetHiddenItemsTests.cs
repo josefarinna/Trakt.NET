@@ -21,7 +21,7 @@ namespace TraktNET.UsersModule
         [InlineData(HiddenItemType, ExtendedInfo, Page, HiddenItemsLimit, "users/hidden/calendar?type=movie" + $"&extended=full&page=2&limit=4")]
         public async Task TestGetHiddenItems(TraktHiddenItemType? hiddenItemType, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\hiddenitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/hiddenitems.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(requestUri, responseContent, page, 1, limit, HiddenItemsCount);
 
@@ -41,7 +41,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetHiddenItemsPagingHasPreviousPageAndHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\hiddenitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/hiddenitems.json");
 			
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetHiddenItemsUri}?type={HiddenItemType.ToURI()}" +
@@ -67,7 +67,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetHiddenItemsPagingOnlyHasPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\hiddenitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/hiddenitems.json");
 			
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetHiddenItemsUri}?type={HiddenItemType.ToURI()}" +
@@ -93,7 +93,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetHiddenItemsPagingOnlyHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\hiddenitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/hiddenitems.json");
 			
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetHiddenItemsUri}?type={HiddenItemType.ToURI()}" +
@@ -119,7 +119,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetHiddenItemsPagingNotHasPreviousPageOrHasNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\hiddenitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/hiddenitems.json");
 			
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetHiddenItemsUri}?type={HiddenItemType.ToURI()}" +
@@ -145,7 +145,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetHiddenItemsPagingGetPreviousPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\hiddenitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/hiddenitems.json");
 			
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetHiddenItemsUri}?type={HiddenItemType.ToURI()}" +
@@ -190,7 +190,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetHiddenItemsPagingGetNextPage()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\hiddenitems.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/hiddenitems.json");
 			
             TraktClient client = ModuleTestUtility.GetOAuthClient(
                 $"{GetHiddenItemsUri}?type={HiddenItemType.ToURI()}" +

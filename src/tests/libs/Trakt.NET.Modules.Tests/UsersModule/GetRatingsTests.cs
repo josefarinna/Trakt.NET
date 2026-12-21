@@ -28,7 +28,7 @@ namespace TraktNET.UsersModule
         [InlineData(RatingsItemType, new uint[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 }, ExtendedInfo, Page, Limit, $"{GetRatingsUri}/movies/1,2,3,4,5,6,7,8,9,10?extended=full&page=2&limit=4")]
         public async Task TestGetRatings(TraktRatingsItemType? ratingsItemType, uint[]? ratingsFilter, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\ratings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/ratings.json");
 
             TraktClient client = ModuleTestUtility.GetClient(requestUri, responseContent, page ?? 1U, 1, limit ?? 10U, RatingsItemCount);
 
@@ -48,7 +48,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetRatingsWithOAuthEnforced()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\ratings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/ratings.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(GetRatingsUri, responseContent, 1, 1, 10, RatingsItemCount);
             client.IgnoreOAuthIfOptional = false;
@@ -69,7 +69,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestGetRatingsWithOAuthEnforcedForUsernameMe()
         {
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\ratings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/ratings.json");
 
             TraktClient client = ModuleTestUtility.GetOAuthClient("users/me/ratings", responseContent, 1, 1, 10, RatingsItemCount);
             
@@ -91,7 +91,7 @@ namespace TraktNET.UsersModule
         {
             uint[] ratingsFilter = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\ratings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/ratings.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetRatingsUri}/{RatingsItemType.ToURI()}" +
@@ -119,7 +119,7 @@ namespace TraktNET.UsersModule
         {
             uint[] ratingsFilter = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\ratings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/ratings.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetRatingsUri}/{RatingsItemType.ToURI()}" +
@@ -147,7 +147,7 @@ namespace TraktNET.UsersModule
         {
             uint[] ratingsFilter = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\ratings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/ratings.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetRatingsUri}/{RatingsItemType.ToURI()}" +
@@ -175,7 +175,7 @@ namespace TraktNET.UsersModule
         {
             uint[] ratingsFilter = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\ratings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/ratings.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetRatingsUri}/{RatingsItemType.ToURI()}" +
@@ -203,7 +203,7 @@ namespace TraktNET.UsersModule
         {
             uint[] ratingsFilter = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\ratings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/ratings.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetRatingsUri}/{RatingsItemType.ToURI()}" +
@@ -250,7 +250,7 @@ namespace TraktNET.UsersModule
         {
             uint[] ratingsFilter = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-            string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\ratings.json");
+            string responseContent = await TestUtility.GetJsonFileContentAsync("Users/ratings.json");
 			
             TraktClient client = ModuleTestUtility.GetClient(
                 $"{GetRatingsUri}/{RatingsItemType.ToURI()}" +

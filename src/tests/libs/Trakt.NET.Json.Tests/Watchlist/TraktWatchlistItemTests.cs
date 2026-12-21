@@ -22,7 +22,7 @@
         [Fact]
         public async Task TestTraktWatchlistItemWithTypeMovieFromMinimalJson()
         {
-            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist\\watchlistitemmovie_minimal.json");
+            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist/watchlistitemmovie_minimal.json");
 
             watchlistItem.ShouldNotBeNull();
             watchlistItem.ID.ShouldBe(101U);
@@ -59,7 +59,7 @@
         [Fact]
         public async Task TestTraktWatchlistItemWithTypeShowFromMinimalJson()
         {
-            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist\\watchlistitemshow_minimal.json");
+            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist/watchlistitemshow_minimal.json");
 
             watchlistItem.ShouldNotBeNull();
             watchlistItem.ID.ShouldBe(101U);
@@ -101,7 +101,7 @@
         [Fact]
         public async Task TestTraktWatchlistItemWithTypeSeasonFromMinimalJson()
         {
-            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist\\watchlistitemseason_minimal.json");
+            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist/watchlistitemseason_minimal.json");
 
             watchlistItem.ShouldNotBeNull();
             watchlistItem.ID.ShouldBe(101U);
@@ -130,7 +130,7 @@
         [Fact]
         public async Task TestTraktWatchlistItemWithTypeEpisodeFromMinimalJson()
         {
-            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist\\watchlistitemepisode_minimal.json");
+            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist/watchlistitemepisode_minimal.json");
 
             watchlistItem.ShouldNotBeNull();
             watchlistItem.ID.ShouldBe(101U);
@@ -189,7 +189,7 @@
         [Fact]
         public async Task TestTraktWatchlistItemWithTypeMovieFromFullJson()
         {
-            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist\\watchlistitemmovie.json");
+            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist/watchlistitemmovie.json");
 
             watchlistItem.ShouldNotBeNull();
             watchlistItem.ID.ShouldBe(101U);
@@ -234,7 +234,7 @@
         [Fact]
         public async Task TestTraktWatchlistItemWithTypeShowFromFullJson()
         {
-            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist\\watchlistitemshow.json");
+            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist/watchlistitemshow.json");
 
             watchlistItem.ShouldNotBeNull();
             watchlistItem.ID.ShouldBe(101U);
@@ -287,7 +287,7 @@
         [Fact]
         public async Task TestTraktWatchlistItemWithTypeSeasonFromFullJson()
         {
-            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist\\watchlistitemseason.json");
+            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist/watchlistitemseason.json");
 
             watchlistItem.ShouldNotBeNull();
             watchlistItem.ID.ShouldBe(101U);
@@ -358,7 +358,7 @@
         [Fact]
         public async Task TestTraktWatchlistItemWithTypeEpisodeFromFullJson()
         {
-            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist\\watchlistitemepisode.json");
+            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist/watchlistitemepisode.json");
 
             watchlistItem.ShouldNotBeNull();
             watchlistItem.ID.ShouldBe(101U);
@@ -443,7 +443,7 @@
         [Fact]
         public async Task TestTraktWatchlistItemWithCleanupReasonsFromJson()
         {
-            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist\\watchlistitemmovie_cleanup.json");
+            TraktWatchlistItem? watchlistItem = await TestUtility.DeserializeJsonAsync<TraktWatchlistItem>("Watchlist/watchlistitemmovie_cleanup.json");
 
             watchlistItem.ShouldNotBeNull();
             watchlistItem.ID.ShouldBe(101U);
