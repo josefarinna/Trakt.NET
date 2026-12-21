@@ -88,6 +88,10 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 - **User Agent (`TraktClient.UserAgent`)**
   - The user agent may contain spaces, as most user agents do (e.g. `MyApp/1.0 (Windows NT 10.0)`). It is validated with the parser of the `User-Agent` header, so an invalid value throws an `ArgumentException` when it is set, instead of a `FormatException` in the first request.
 
+- **HTTP Requests**
+  - The responses are compressed: the HTTP handler of the default provider and the primary handlers registered by `AddTraktClient` decompress them automatically (all methods on .NET 5 and later, gzip and deflate on .NET Standard), so the large responses (e.g. the collection, the history, the watched shows) are several times smaller.
+  - The request messages are disposed with their content after the request, unless a `TraktApiException` is thrown, which exposes the request as `RequestMessage`.
+
 - **JSON Serialization**
   - The serializer context factory finds the context of a type by asking the contexts for it, and caches the result, instead of looking it up in about 1,250 lines of type sets duplicated for .NET 8+ and .NET 6/7, which had to be kept in sync with the contexts by hand. A model now only needs to be registered in its context, and the models contained in others (e.g. `TraktConnections`, `TraktShowStats`) are found too.
   - The array responses are deserialized with the context of the list, instead of the context of its item.

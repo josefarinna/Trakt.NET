@@ -69,7 +69,33 @@ namespace TraktNET
             return pagedResponse;
         }
 
-        private static async Task<RequestResponse> ExecuteRequestAsync(bool withContent, TraktContext context, RequestBase request,
+        private static Task<RequestResponse> ExecuteRequestAsync(bool withContent, TraktContext context, RequestBase request,
+            CancellationToken cancellationToken = default)
+            => DisposeRequestAfterAsync(request, SendRequestAsync(withContent, context, request, cancellationToken));
+
+        /// <summary>
+        /// Awaits the execution of <paramref name="request" /> and then disposes it, with its content, as nothing reads it afterwards.
+        /// <para>
+        /// A <see cref="TraktApiException" /> exposes the request as <see cref="TraktApiException.RequestMessage" />, so the request is
+        /// kept, when the execution throws one: it is then collected together with the exception.
+        /// </para>
+        /// </summary>
+        private static async Task<RequestResponse> DisposeRequestAfterAsync(RequestBase request, Task<RequestResponse> execution)
+        {
+            try
+            {
+                RequestResponse response = await execution.ConfigureAwait(false);
+                request.Dispose();
+                return response;
+            }
+            catch (Exception exception) when (exception is not TraktApiException)
+            {
+                request.Dispose();
+                throw;
+            }
+        }
+
+        private static async Task<RequestResponse> SendRequestAsync(bool withContent, TraktContext context, RequestBase request,
             CancellationToken cancellationToken = default)
         {
             request.Validate();

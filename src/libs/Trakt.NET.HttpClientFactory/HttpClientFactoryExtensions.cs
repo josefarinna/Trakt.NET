@@ -122,11 +122,16 @@ namespace TraktNET
             var baseAuthorizationUri = new Uri(Constants.Api.BaseAuthorizationURL);
             var baseUri = new Uri(Constants.Api.BaseURL);
 
+            // The primary handlers decompress the responses, like the handler of the default provider.
+            Func<HttpMessageHandler> createHandler = HttpClientProvider.CreateHandler;
+
             services.AddHttpClient($"{httpClientName}_auth")
-                .ConfigureHttpClient(httpClient => HttpClientProvider.ConfigureHttpClient(httpClient, baseAuthorizationUri));
+                .ConfigureHttpClient(httpClient => HttpClientProvider.ConfigureHttpClient(httpClient, baseAuthorizationUri))
+                .ConfigurePrimaryHttpMessageHandler(createHandler);
 
             return services.AddHttpClient(httpClientName)
-                .ConfigureHttpClient(httpClient => HttpClientProvider.ConfigureHttpClient(httpClient, baseUri));
+                .ConfigureHttpClient(httpClient => HttpClientProvider.ConfigureHttpClient(httpClient, baseUri))
+                .ConfigurePrimaryHttpMessageHandler(createHandler);
         }
 
         private static IHttpClientBuilder AddTypedClient(this IHttpClientBuilder httpClientBuilder, Func<TraktContext> contextFactory)
