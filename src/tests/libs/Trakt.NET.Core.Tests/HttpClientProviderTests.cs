@@ -72,6 +72,14 @@ namespace TraktNET
             GetAutomaticDecompression(handler).ShouldBe(ExpectedDecompression);
         }
 
+        // The handlers are shared by every client and user of the process, so they must not store and resend cookies.
+        [Fact]
+        public void TestCreateHandlerDoesNotUseCookies()
+        {
+            using HttpMessageHandler handler = HttpClientProvider.CreateHandler();
+            GetUseCookies(handler).ShouldBeFalse();
+        }
+
 #if !TRAKT_NET_4XX_FRAMEWORK_TARGET
         [Fact]
         public void TestAddTraktClientPrimaryHandlersDecompressResponses()
@@ -84,6 +92,19 @@ namespace TraktNET
 
             GetAutomaticDecompression(GetPrimaryHandler(handlerFactory.CreateHandler(httpClientName))).ShouldBe(ExpectedDecompression);
             GetAutomaticDecompression(GetPrimaryHandler(handlerFactory.CreateHandler($"{httpClientName}_auth"))).ShouldBe(ExpectedDecompression);
+        }
+
+        [Fact]
+        public void TestAddTraktClientPrimaryHandlersDoNotUseCookies()
+        {
+            var services = new ServiceCollection();
+            string httpClientName = services.AddTraktClient(TestConstants.ClientID).Name;
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+            IHttpMessageHandlerFactory handlerFactory = serviceProvider.GetRequiredService<IHttpMessageHandlerFactory>();
+
+            GetUseCookies(GetPrimaryHandler(handlerFactory.CreateHandler(httpClientName))).ShouldBeFalse();
+            GetUseCookies(GetPrimaryHandler(handlerFactory.CreateHandler($"{httpClientName}_auth"))).ShouldBeFalse();
         }
 
         private static HttpMessageHandler GetPrimaryHandler(HttpMessageHandler handler)
@@ -273,11 +294,17 @@ namespace TraktNET
 
         private static DecompressionMethods GetAutomaticDecompression(HttpMessageHandler handler)
             => handler.ShouldBeOfType<SocketsHttpHandler>().AutomaticDecompression;
+
+        private static bool GetUseCookies(HttpMessageHandler handler)
+            => handler.ShouldBeOfType<SocketsHttpHandler>().UseCookies;
 #else
         private const DecompressionMethods ExpectedDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
 
         private static DecompressionMethods GetAutomaticDecompression(HttpMessageHandler handler)
             => handler.ShouldBeOfType<HttpClientHandler>().AutomaticDecompression;
+
+        private static bool GetUseCookies(HttpMessageHandler handler)
+            => handler.ShouldBeOfType<HttpClientHandler>().UseCookies;
 #endif
 
         [MethodImpl(MethodImplOptions.NoInlining)]

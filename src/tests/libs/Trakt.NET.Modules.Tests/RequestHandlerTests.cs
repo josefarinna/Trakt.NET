@@ -326,17 +326,24 @@ namespace TraktNET
             IsDisposed(sentRequest.ShouldNotBeNull()).ShouldBeTrue();
         }
 
-        // The exception exposes the request as RequestMessage, so it must not be disposed.
+        // The exception only keeps the URI and the method of the request, so the request, with its secrets, is disposed too.
         [Fact]
-        public async Task TestRequestIsNotDisposedWhenApiExceptionIsThrown()
+        public async Task TestRequestIsDisposedWhenApiExceptionIsThrown()
         {
-            TraktClient client = ModuleTestUtility.GetClient(CheckinUri, _ => CreateResponse(HttpStatusCode.Conflict, "{}"));
+            HttpRequestMessage? sentRequest = null;
+
+            TraktClient client = ModuleTestUtility.GetClient(CheckinUri, request =>
+            {
+                sentRequest = request;
+                return CreateResponse(HttpStatusCode.Conflict, "{}");
+            });
 
             Func<Task<TraktResponse<TraktMovieCheckinResponse>>> act = () => client.Checkins.CheckIntoMovieAsync(s_movieCheckin, cancellationToken: TestContext.Current.CancellationToken);
             TraktApiCheckinException exception = await act.ShouldThrowAsync<TraktApiCheckinException>();
 
-            IsDisposed(exception.RequestMessage).ShouldBeFalse();
+            IsDisposed(sentRequest.ShouldNotBeNull()).ShouldBeTrue();
             exception.RequestUri.AbsolutePath.ShouldEndWith(CheckinUri);
+            exception.HttpMethod.ShouldBe(HttpMethod.Post);
         }
 
         [Fact]

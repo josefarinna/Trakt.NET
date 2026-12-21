@@ -27,7 +27,6 @@ namespace TraktNET.Exceptions
             exception.StatusCode.ShouldBe(httpStatusCode);
             exception.ReasonPhrase.ShouldBe("Response status code does not indicate success: 451");
             exception.HttpMethod.ShouldBe(HttpMethod.Get);
-            exception.RequestMessage.ShouldNotBeNull();
             exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
             exception.ResponseContent.ShouldBe(ExceptionsTestUtility.TestResponseContent);
             exception.Headers.ShouldNotBeNull();

@@ -62,6 +62,7 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 - Removed from the public API the members and types that were public only by mistake, so they are no longer part of the package: the `Get*ImplAsync` methods of `TraktCalendarModule` and `CreateAuthorizationUrlCore`/`CreateAuthorizationUrlWithDefaultStateCore` of `TraktAuthModule` (use their public `Get*Async` and `CreateAuthorizationUrl*` methods), the `*JsonSerializerContext` classes, and the `CreateExceptionMessage` and `CreateReasonPhrase` methods of `TraktApiException`.
 - `TraktContext` and `TraktDefaultContext` are internal, the constructors of the modules (e.g. `TraktMoviesModule`) are internal and `BaseModule` was removed, so the modules are only created by `TraktClient` (`client.Movies`, `client.Sync`…), like the context, which `TraktClient.Context` already kept internal. Use `TraktClient.Create` or `new TraktClient(...)` to create a client.
 - `RequiredMemberAttribute` and `CompilerFeatureRequiredAttribute` (namespace `System.Runtime.CompilerServices`) are internal and only compiled for the targets before .NET 7, which lack them, so they no longer conflict with those of the runtime or of other libraries.
+- Removed `TraktApiException.RequestMessage`: the request message holds the access token in its headers and, in the OAuth endpoints, the client secret, the refresh token, the authorization code or the code verifier in its content, which were exposed by the exception (e.g. in logs that serialize its properties). Use `RequestUri` and `HttpMethod`, which the exception keeps.
 
 ### Improvements & Fixes
 
@@ -96,7 +97,9 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 
 - **HTTP Requests**
   - The responses are compressed: the HTTP handler of the default provider and the primary handlers registered by `AddTraktClient` decompress them automatically (all methods on .NET 5 and later, gzip and deflate on .NET Standard), so the large responses (e.g. the collection, the history, the watched shows) are several times smaller.
-  - The request messages are disposed with their content after the request, unless a `TraktApiException` is thrown, which exposes the request as `RequestMessage`.
+  - The request messages are disposed with their content after the request, also when a `TraktApiException` is thrown.
+  - The HTTP handler of the default provider and the primary handlers registered by `AddTraktClient` no longer store cookies: they are shared by every client and user of the process, so a cookie of a response (e.g. of Cloudflare) was sent with the requests of the other clients. The Trakt API doesn't use cookies.
+  - The `RequestUri` of the `TraktApiAuthenticationDeviceException` thrown by `PollForAuthorizationAsync` (polling timed out or unexpected status code) is the URI of the request, instead of `null`.
 
 - **JSON Serialization**
   - The serializer context factory finds the context of a type by asking the contexts for it, and caches the result, instead of looking it up in about 1,250 lines of type sets duplicated for .NET 8+ and .NET 6/7, which had to be kept in sync with the contexts by hand. A model now only needs to be registered in its context, and the models contained in others (e.g. `TraktConnections`, `TraktShowStats`) are found too.

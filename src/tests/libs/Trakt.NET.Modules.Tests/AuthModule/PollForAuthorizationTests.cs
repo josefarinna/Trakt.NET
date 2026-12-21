@@ -173,6 +173,8 @@ namespace TraktNET.AuthModule
             TraktApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<TraktApiAuthenticationDeviceException>();
             exception.ReasonPhrase.ShouldBe("Device authorization polling timed out.");
             exception.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
+            exception.RequestUri.AbsolutePath.ShouldEndWith(PollForAuthorizationUri);
+            exception.HttpMethod.ShouldBe(HttpMethod.Post);
         }
 
         [Fact]
@@ -186,6 +188,7 @@ namespace TraktNET.AuthModule
             Func<Task<TraktResponse<TraktAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(TestContext.Current.CancellationToken);
             TraktApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<TraktApiAuthenticationDeviceException>();
             exception.StatusCode.ShouldBe(HttpStatusCode.NoContent);
+            exception.RequestUri.AbsolutePath.ShouldEndWith(PollForAuthorizationUri);
         }
 
         [Fact]

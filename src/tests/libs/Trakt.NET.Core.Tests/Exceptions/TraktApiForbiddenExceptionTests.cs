@@ -20,7 +20,6 @@ namespace TraktNET.Exceptions
             exception.StatusCode.ShouldBe(Constants.StatusCodes.Forbidden);
             exception.ReasonPhrase.ShouldBe("Forbidden - invalid API key or unapproved app");
             exception.HttpMethod.ShouldBe(HttpMethod.Get);
-            exception.RequestMessage.ShouldNotBeNull();
             exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
             exception.ResponseContent.ShouldBe(ExceptionsTestUtility.TestResponseContent);
             exception.Headers.ShouldNotBeNull();
