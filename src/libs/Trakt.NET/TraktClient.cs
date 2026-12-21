@@ -58,7 +58,10 @@ namespace TraktNET
             set => _context.IgnoreOAuthIfOptional = value;
         }
 
-        /// <summary>Gets or sets the User Agent that will be used in all API requests.</summary>
+        /// <summary>
+        /// Gets or sets the User Agent that will be used in all API requests, e.g. "MyApp/1.0 (Windows NT 10.0)".
+        /// </summary>
+        /// <exception cref="ArgumentException">Thrown, if the value is null, empty, whitespace or not a valid User-Agent header value.</exception>
         public string UserAgent
         {
             get => _context.UserAgent;

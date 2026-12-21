@@ -151,7 +151,91 @@ namespace TraktNET
 
             var services = new ServiceCollection();
 
-            Should.Throw<ArgumentException>(() => services.AddTraktClient(configuration));
+            Should.Throw<ArgumentException>(() => services.AddTraktClient(configuration))
+                .Message.ShouldContain("TraktNET:ClientID");
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("")]
+        [InlineData("   ")]
+        public void TestAddTraktClientWithConfigurationWithoutClientSecret(string? clientSecret)
+        {
+            IConfiguration configuration = new ConfigurationBuilder()
+                .AddInMemoryCollection(new Dictionary<string, string?>
+                {
+                    ["TraktNET:ClientID"] = TestConstants.ClientID,
+                    ["TraktNET:ClientSecret"] = clientSecret
+                })
+                .Build();
+
+            var services = new ServiceCollection();
+            services.AddTraktClient(configuration);
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+
+            TraktClient client = serviceProvider.GetRequiredService<TraktClient>();
+            client.ClientID.ShouldBe(TestConstants.ClientID);
+            client.ClientSecret.ShouldBeNull();
+            client.UserAgent.ShouldBe(Constants.Request.UserAgent);
+        }
+
+        [Fact]
+        public void TestAddTraktClientWithConfigurationWithUserAgent()
+        {
+            IConfiguration configuration = new ConfigurationBuilder()
+                .AddInMemoryCollection(new Dictionary<string, string?>
+                {
+                    ["TraktNET:ClientID"] = TestConstants.ClientID,
+                    ["TraktNET:UserAgent"] = "CustomAgent/1.0"
+                })
+                .Build();
+
+            var services = new ServiceCollection();
+            services.AddTraktClient(configuration);
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+
+            serviceProvider.GetRequiredService<TraktClient>().UserAgent.ShouldBe("CustomAgent/1.0");
+        }
+
+        [Fact]
+        public void TestAddTraktClientWithoutClientSecret()
+        {
+            var services = new ServiceCollection();
+            services.AddTraktClient(TestConstants.ClientID);
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+
+            TraktClient client = serviceProvider.GetRequiredService<TraktClient>();
+            client.ClientID.ShouldBe(TestConstants.ClientID);
+            client.ClientSecret.ShouldBeNull();
+            client.UserAgent.ShouldBe(Constants.Request.UserAgent);
+        }
+
+        // The values are validated when registering, not when the first client is resolved.
+        [Theory]
+        [InlineData("", null, null)]
+        [InlineData("client id", null, null)]
+        [InlineData(TestConstants.ClientID, "", null)]
+        [InlineData(TestConstants.ClientID, "client secret", null)]
+        [InlineData(TestConstants.ClientID, null, "CustomAgent/1.0 (unclosed comment")]
+        public void TestAddTraktClientThrowsArgumentException(string clientID, string? clientSecret, string? userAgent)
+        {
+            var services = new ServiceCollection();
+
+            Should.Throw<ArgumentException>(() => services.AddTraktClient(clientID, clientSecret, userAgent));
+            services.ShouldBeEmpty();
+        }
+
+        [Fact]
+        public void TestAddTraktClientThrowsArgumentNullException()
+        {
+            IConfiguration configuration = new ConfigurationBuilder().Build();
+
+            Should.Throw<ArgumentNullException>(() => HttpClientFactoryExtensions.AddTraktClient(null!, TestConstants.ClientID));
+            Should.Throw<ArgumentNullException>(() => HttpClientFactoryExtensions.AddTraktClient(null!, configuration));
+            Should.Throw<ArgumentNullException>(() => new ServiceCollection().AddTraktClient((IConfiguration)null!));
         }
 #endif
 

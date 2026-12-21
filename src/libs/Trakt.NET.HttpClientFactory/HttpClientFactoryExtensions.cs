@@ -7,6 +7,7 @@ namespace TraktNET
     {
         private const string ConfigurationKeyClientID = "TraktNET:ClientID";
         private const string ConfigurationKeyClientSecret = "TraktNET:ClientSecret";
+        private const string ConfigurationKeyUserAgent = "TraktNET:UserAgent";
 
         /// <summary>
         /// Adds an <see cref="HttpClient" /> instance to the <paramref name="services" /> collection.
@@ -34,16 +35,18 @@ namespace TraktNET
         /// </summary>
         /// <param name="services">The services collection to which the <see cref="TraktClient" /> is added.</param>
         /// <param name="configuration">
-        /// An <see cref="IConfiguration" /> instance which is used to get the values for the <see cref="TraktClient.ClientID" />
-        /// and <see cref="TraktClient.ClientSecret" /> values.
+        /// An <see cref="IConfiguration" /> instance which is used to get the values for the <see cref="TraktClient.ClientID" />,
+        /// <see cref="TraktClient.ClientSecret" /> and <see cref="TraktClient.UserAgent" /> values.
         /// </param>
         /// <returns>A <see cref="IHttpClientBuilder" /> instance.</returns>
+        /// <exception cref="ArgumentNullException">Thrown, if <paramref name="services" /> or <paramref name="configuration" /> is null.</exception>
+        /// <exception cref="ArgumentException">
+        /// Thrown, if the configuration has no client ID, or if one of its values is invalid (e.g. a client ID with spaces).
+        /// </exception>
         /// <remarks>
-        /// The value for the client ID in the <paramref name="configuration" /> must be saved with the key "TraktNET:ClientID"
-        /// in the configuration root.
-        /// <para />
-        /// The value for the client secret in the <paramref name="configuration" /> must be saved with the key "TraktNET:ClientSecret"
-        /// in the configuration root.
+        /// The values are read from the keys "TraktNET:ClientID", "TraktNET:ClientSecret" and "TraktNET:UserAgent" in the
+        /// configuration root. Only the client ID is required: without a client secret, the client can use the endpoints that
+        /// don't need it, and without a user agent, it uses the default one. An empty or whitespace value is taken as missing.
         /// <para />
         /// Each resolved <see cref="TraktClient" /> instance is independent and starts without an authorization, so setting
         /// <see cref="TraktClient.Authorization" /> on one instance doesn't affect the others. To share the authorization,
@@ -51,12 +54,16 @@ namespace TraktNET
         /// </remarks>
         public static IHttpClientBuilder AddTraktClient(this IServiceCollection services, IConfiguration configuration)
         {
+            ArgumentValidator.ThrowIfNull(services);
             ArgumentValidator.ThrowIfNull(configuration);
 
-            string clientID = configuration[ConfigurationKeyClientID] ?? string.Empty;
-            string clientSecret = configuration[ConfigurationKeyClientSecret] ?? string.Empty;
+            string clientID = GetOptionalValue(configuration, ConfigurationKeyClientID)
+                ?? throw new ArgumentException($"the configuration has no value for the key \"{ConfigurationKeyClientID}\"", nameof(configuration));
 
-            return services.AddTraktClient(clientID, clientSecret, null);
+            string? clientSecret = GetOptionalValue(configuration, ConfigurationKeyClientSecret);
+            string? userAgent = GetOptionalValue(configuration, ConfigurationKeyUserAgent);
+
+            return services.AddTraktClient(clientID, clientSecret, userAgent);
         }
 
         /// <summary>
@@ -85,29 +92,40 @@ namespace TraktNET
         /// </summary>
         /// <param name="services">The services collection to which the <see cref="TraktClient" /> is added.</param>
         /// <param name="clientID">The value for the <see cref="TraktClient.ClientID" />.</param>
-        /// <param name="clientSecret">The value for the <see cref="TraktClient.ClientSecret" />.</param>
-        /// <param name="userAgent">The value for the <see cref="TraktClient.UserAgent" />.</param>
+        /// <param name="clientSecret">The optional value for the <see cref="TraktClient.ClientSecret" />.</param>
+        /// <param name="userAgent">The optional value for the <see cref="TraktClient.UserAgent" />.</param>
         /// <returns>A <see cref="IHttpClientBuilder" /> instance.</returns>
+        /// <exception cref="ArgumentNullException">Thrown, if <paramref name="services" /> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if one of the values is invalid (e.g. an empty client ID).</exception>
         /// <remarks>
         /// Each resolved <see cref="TraktClient" /> instance is independent and starts without an authorization, so setting
         /// <see cref="TraktClient.Authorization" /> on one instance doesn't affect the others. To share the authorization,
         /// keep and reuse a single instance.
         /// </remarks>
-        public static IHttpClientBuilder AddTraktClient(this IServiceCollection services, string clientID, string clientSecret, string? userAgent = null)
+        public static IHttpClientBuilder AddTraktClient(this IServiceCollection services, string clientID, string? clientSecret = null, string? userAgent = null)
         {
-            var context = TraktContext.Create(clientID, clientSecret, userAgent);
-            return services.AddTraktHttpClient(context).AddTypedClient(() => TraktContext.Create(clientID, clientSecret, userAgent));
+            ArgumentValidator.ThrowIfNull(services);
+
+            // The values are validated when registering, instead of when the first client is resolved.
+            // Each resolved client gets its own context (see AddTypedClient), so that its authorization isn't shared with the others.
+            TraktContext.Validate(clientID, clientSecret, userAgent);
+
+            return services.AddTraktHttpClient(Guid.NewGuid().ToString())
+                .AddTypedClient(() => TraktContext.Create(clientID, clientSecret, userAgent));
         }
 
-        private static IHttpClientBuilder AddTraktHttpClient(this IServiceCollection services, TraktContext context)
-        {
-            Uri baseAuthorizationUri = context.BaseAuthorizationUri;
-            Uri baseUri = context.BaseUri;
+        private static string? GetOptionalValue(IConfiguration configuration, string key)
+            => configuration[key] is string value && !string.IsNullOrWhiteSpace(value) ? value : null;
 
-            services.AddHttpClient($"{context.ID}_auth")
+        private static IHttpClientBuilder AddTraktHttpClient(this IServiceCollection services, string httpClientName)
+        {
+            var baseAuthorizationUri = new Uri(Constants.Api.BaseAuthorizationURL);
+            var baseUri = new Uri(Constants.Api.BaseURL);
+
+            services.AddHttpClient($"{httpClientName}_auth")
                 .ConfigureHttpClient(httpClient => HttpClientProvider.ConfigureHttpClient(httpClient, baseAuthorizationUri));
 
-            return services.AddHttpClient(context.ID)
+            return services.AddHttpClient(httpClientName)
                 .ConfigureHttpClient(httpClient => HttpClientProvider.ConfigureHttpClient(httpClient, baseUri));
         }
 
