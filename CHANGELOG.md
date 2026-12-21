@@ -121,6 +121,9 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - The values of the URI path (e.g. a slug, a username, a list ID or a country code) are escaped, so a value with `/`, `?` or `#` can't change the endpoint or add a query, which would send the access token to another endpoint. A value that is a dot segment (`.` or `..`) throws a `TraktRequestValidationException`, as it would remove segments of the path even escaped.
   - The client ID, redirect URI, state, PKCE values, tokens and other values validated against spaces reject any whitespace (tabs, line breaks…), not only spaces.
   - The numeric response headers (e.g. pagination, `X-List-Total-Runtime`) are parsed as digits with the invariant culture.
+  - The dates of the response headers (`X-Start-Date`, `X-End-Date`) without an offset are read as UTC, as every date of the Trakt API, instead of as dates of the time zone of the machine.
+  - `RetryAfter` also reads the `Retry-After` header as an HTTP date (the seconds until then, rounded up; zero for a date in the past, and `uint.MaxValue` for a date beyond the range of the seconds).
+  - A response header without values is ignored, instead of throwing an `InvalidOperationException`.
   - `PollForAuthorizationAsync` is tested to reject a device without interval before polling, which would otherwise send the requests without waiting.
 
 - **Source Generation**
