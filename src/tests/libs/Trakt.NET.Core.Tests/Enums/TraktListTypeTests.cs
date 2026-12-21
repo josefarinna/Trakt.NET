@@ -75,10 +75,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktListType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktListType.Personal, options).ShouldBe("\"personal\"");
             JsonSerializer.Deserialize<TraktListType>("\"personal\"", options).ShouldBe(TraktListType.Personal);

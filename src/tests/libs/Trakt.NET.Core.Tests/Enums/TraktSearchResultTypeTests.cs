@@ -123,10 +123,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktSearchResultType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktSearchResultType.Movie, options).ShouldBe("\"movie\"");
             JsonSerializer.Serialize(TraktSearchResultType.Movie | TraktSearchResultType.Show, options).ShouldBe("null");

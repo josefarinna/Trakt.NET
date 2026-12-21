@@ -60,10 +60,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktCalendarMediaType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktCalendarMediaType.Movie, options).ShouldBe("\"movie\"");
             JsonSerializer.Deserialize<TraktCalendarMediaType>("\"movie\"", options).ShouldBe(TraktCalendarMediaType.Movie);

@@ -93,10 +93,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktMediaAudio)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktMediaAudio.LPCM, options).ShouldBe("\"lpcm\"");
             JsonSerializer.Deserialize<TraktMediaAudio>("\"lpcm\"", options).ShouldBe(TraktMediaAudio.LPCM);

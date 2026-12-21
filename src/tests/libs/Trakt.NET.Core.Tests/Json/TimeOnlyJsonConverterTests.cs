@@ -5,7 +5,7 @@ namespace TraktNET.Json
 {
     public sealed class TimeOnlyJsonConverterTests
     {
-        private static readonly JsonSerializerOptions s_options = new() { Converters = { new TimeOnlyJsonConverter() } };
+        private static readonly JsonSerializerOptions s_options = TestUtility.CreateConverterOptions(new TimeOnlyJsonConverter());
 
         [Theory]
         [InlineData("\"20:30\"", 20, 30, 0)]

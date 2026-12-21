@@ -87,10 +87,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktMediaAudioChannel)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktMediaAudioChannel.Channels10, options).ShouldBe("\"1.0\"");
             JsonSerializer.Deserialize<TraktMediaAudioChannel>("\"1.0\"", options).ShouldBe(TraktMediaAudioChannel.Channels10);

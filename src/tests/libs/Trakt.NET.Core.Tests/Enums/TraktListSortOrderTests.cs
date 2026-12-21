@@ -80,10 +80,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktListSortOrder)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktListSortOrder.Popular, options).ShouldBe("\"popular\"");
             JsonSerializer.Deserialize<TraktListSortOrder>("\"popular\"", options).ShouldBe(TraktListSortOrder.Popular);

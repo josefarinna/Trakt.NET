@@ -2,9 +2,10 @@ using System.Globalization;
 using System.Net.Http;
 using System.Reflection;
 using System.Text.Json;
-
-#if NET6_0_OR_GREATER
 using System.Text.Json.Serialization;
+
+#if NET7_0_OR_GREATER
+using System.Text.Json.Serialization.Metadata;
 #endif
 
 namespace TraktNET
@@ -64,7 +65,40 @@ namespace TraktNET
 #endif
         }
 
-        public static string SerializeObject<T>(T obj) where T : class => JsonSerializer.Serialize<T>(obj, Constants.Json.JsonOptions);
+        /// <summary>Serializes an object as the library does: with the serializer context of <typeparamref name="T" />, where there is source generation.</summary>
+        public static string SerializeObject<T>(T obj) where T : class
+#if NET6_0_OR_GREATER
+            => JsonSerializer.Serialize(obj, typeof(T), JsonSerializerContextFactory.GetContext<T>());
+#else
+            => JsonSerializer.Serialize<T>(obj, Constants.Json.JsonOptions);
+#endif
+
+        /// <summary>Deserializes an object as the library does: with the serializer context of <typeparamref name="T" />, where there is source generation.</summary>
+        public static T? DeserializeObject<T>(string json) where T : class
+#if NET6_0_OR_GREATER
+            => JsonSerializer.Deserialize(json, typeof(T), JsonSerializerContextFactory.GetContext<T>()) as T;
+#else
+            => JsonSerializer.Deserialize<T>(json, Constants.Json.JsonOptions);
+#endif
+
+        /// <summary>
+        /// Creates options to test a converter alone, e.g. with an enum or a DateTime as the root value. They enable the reflection
+        /// explicitly, because the tests run without the reflection of System.Text.Json, like a Native AOT application.
+        /// </summary>
+        public static JsonSerializerOptions CreateConverterOptions(params JsonConverter[] converters)
+        {
+            var options = new JsonSerializerOptions
+            {
+#if NET7_0_OR_GREATER
+                TypeInfoResolver = new DefaultJsonTypeInfoResolver()
+#endif
+            };
+
+            foreach (JsonConverter converter in converters)
+                options.Converters.Add(converter);
+
+            return options;
+        }
 
         public static DateTime ParseUTCDateTime(string dateTime)
             => DateTime.Parse(dateTime, CultureInfo.InvariantCulture).ToUniversalTime();

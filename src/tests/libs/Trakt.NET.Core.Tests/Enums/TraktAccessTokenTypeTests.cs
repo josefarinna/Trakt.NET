@@ -39,10 +39,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktAccessTokenType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktAccessTokenType.Bearer, options).ShouldBe("\"bearer\"");
             JsonSerializer.Deserialize<TraktAccessTokenType>("\"bearer\"", options).ShouldBe(TraktAccessTokenType.Bearer);

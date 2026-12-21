@@ -494,7 +494,7 @@ namespace TraktNET.SourceGeneration.Requests
             if (_requestPayload == null)
                 return;
 
-            string contentAssignment = $"Content = System.Net.Http.Json.JsonContent.Create({_requestPayload.Name}, {_requestPayload.Name}.GetType(), options: Constants.Json.JsonOptions);";
+            string contentAssignment = $"Content = JsonContentFactory.Create({_requestPayload.Name});";
 
             _sourceWriter.WriteEmptyLine();
 

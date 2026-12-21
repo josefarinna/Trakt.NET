@@ -72,10 +72,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktKnownForDepartment)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktKnownForDepartment.Acting, options).ShouldBe("\"acting\"");
             JsonSerializer.Deserialize<TraktKnownForDepartment>("\"acting\"", options).ShouldBe(TraktKnownForDepartment.Acting);

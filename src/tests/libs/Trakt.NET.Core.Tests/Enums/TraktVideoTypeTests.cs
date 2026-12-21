@@ -60,10 +60,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktVideoType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktVideoType.BehindTheScenes, options).ShouldBe("\"behind the scenes\"");
             JsonSerializer.Deserialize<TraktVideoType>("\"behind the scenes\"", options).ShouldBe(TraktVideoType.BehindTheScenes);

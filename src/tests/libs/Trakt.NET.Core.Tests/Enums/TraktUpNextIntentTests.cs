@@ -70,10 +70,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktUpNextIntent)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktUpNextIntent.All, options).ShouldBe("\"all\"");
             JsonSerializer.Deserialize<TraktUpNextIntent>("\"all\"", options).ShouldBe(TraktUpNextIntent.All);

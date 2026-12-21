@@ -60,10 +60,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktUserLikeType)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktUserLikeType.Comment, options).ShouldBe("\"comment\"");
             JsonSerializer.Deserialize<TraktUserLikeType>("\"comment\"", options).ShouldBe(TraktUserLikeType.Comment);

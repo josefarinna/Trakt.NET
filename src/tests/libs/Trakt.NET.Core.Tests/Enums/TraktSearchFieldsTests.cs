@@ -131,10 +131,7 @@ namespace TraktNET.Enums
             converter.CanConvert(typeof(TraktSearchFields)).ShouldBeTrue();
             converter.CanConvert(typeof(int)).ShouldBeFalse();
 
-            var options = new JsonSerializerOptions
-            {
-                Converters = { converter }
-            };
+            var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktSearchFields.Title, options).ShouldBe("\"title\"");
             JsonSerializer.Serialize(TraktSearchFields.Title | TraktSearchFields.Overview, options).ShouldBe("null");
