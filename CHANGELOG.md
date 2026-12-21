@@ -88,6 +88,10 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 - **User Agent (`TraktClient.UserAgent`)**
   - The user agent may contain spaces, as most user agents do (e.g. `MyApp/1.0 (Windows NT 10.0)`). It is validated with the parser of the `User-Agent` header, so an invalid value throws an `ArgumentException` when it is set, instead of a `FormatException` in the first request.
 
+- **HTTP Requests**
+  - The responses are compressed: the HTTP handler of the default provider and the primary handlers registered by `AddTraktClient` decompress them automatically (all methods on .NET 5 and later, gzip and deflate on .NET Standard), so the large responses (e.g. the collection, the history, the watched shows) are several times smaller.
+  - The request messages are disposed with their content after the request, unless a `TraktApiException` is thrown, which exposes the request as `RequestMessage`.
+
 - **Dates**
   - A `DateTime` without a kind (`DateTimeKind.Unspecified`, e.g. `new DateTime(2026, 3, 15)`) is read as UTC in the request parameters, the filters, `TraktWatchedAt`, `TraktCollectedAt` and `TraktAuthorization.CreateWith`, instead of being shifted by the time zone of the machine (e.g. a date at midnight to the previous day). A local time is still converted to UTC.
   - `TraktAuthorization.CreateWith` throws an `ArgumentOutOfRangeException` for a creation date before 1970-01-01 (UTC) (e.g. `default(DateTime)`), instead of creating a timestamp far in the future.

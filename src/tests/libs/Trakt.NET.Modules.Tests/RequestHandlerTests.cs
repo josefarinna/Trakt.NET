@@ -291,6 +291,85 @@ namespace TraktNET
             response.IsSuccess.ShouldBeTrue();
             hasAuthorizationHeader.ShouldBeTrue();
         }
+
+        [Fact]
+        public async Task TestRequestIsDisposedAfterSuccessfulRequest()
+        {
+            HttpRequestMessage? sentRequest = null;
+
+            TraktClient client = ModuleTestUtility.GetClient(MovieGenresUri, request =>
+            {
+                sentRequest = request;
+                return CreateResponse(HttpStatusCode.OK, "[]");
+            });
+
+            TraktListResponse<TraktGenre> response = await client.Genres.GetMovieGenresAsync(cancellationToken: TestContext.Current.CancellationToken);
+
+            response.IsSuccess.ShouldBeTrue();
+            IsDisposed(sentRequest.ShouldNotBeNull()).ShouldBeTrue();
+        }
+
+        [Fact]
+        public async Task TestRequestWithContentIsDisposedAfterSuccessfulRequest()
+        {
+            HttpRequestMessage? sentRequest = null;
+
+            TraktClient client = ModuleTestUtility.GetClient(CheckinUri, request =>
+            {
+                sentRequest = request;
+                return CreateResponse(HttpStatusCode.Created, "{}");
+            });
+
+            TraktResponse<TraktMovieCheckinResponse> response = await client.Checkins.CheckIntoMovieAsync(s_movieCheckin, cancellationToken: TestContext.Current.CancellationToken);
+
+            response.IsSuccess.ShouldBeTrue();
+            IsDisposed(sentRequest.ShouldNotBeNull()).ShouldBeTrue();
+        }
+
+        // The exception exposes the request as RequestMessage, so it must not be disposed.
+        [Fact]
+        public async Task TestRequestIsNotDisposedWhenApiExceptionIsThrown()
+        {
+            TraktClient client = ModuleTestUtility.GetClient(CheckinUri, _ => CreateResponse(HttpStatusCode.Conflict, "{}"));
+
+            Func<Task<TraktResponse<TraktMovieCheckinResponse>>> act = () => client.Checkins.CheckIntoMovieAsync(s_movieCheckin, cancellationToken: TestContext.Current.CancellationToken);
+            TraktApiCheckinException exception = await act.ShouldThrowAsync<TraktApiCheckinException>();
+
+            IsDisposed(exception.RequestMessage).ShouldBeFalse();
+            exception.RequestUri.AbsolutePath.ShouldEndWith(CheckinUri);
+        }
+
+        [Fact]
+        public async Task TestRequestIsDisposedWhenOtherExceptionIsThrown()
+        {
+            HttpRequestMessage? sentRequest = null;
+
+            TraktClient client = ModuleTestUtility.GetClient(MovieGenresUri, request =>
+            {
+                sentRequest = request;
+                throw new HttpRequestException("connection failed");
+            });
+
+            Func<Task<TraktListResponse<TraktGenre>>> act = () => client.Genres.GetMovieGenresAsync(cancellationToken: TestContext.Current.CancellationToken);
+            await act.ShouldThrowAsync<HttpRequestException>();
+
+            IsDisposed(sentRequest.ShouldNotBeNull()).ShouldBeTrue();
+        }
+
+        // A disposed request throws ObjectDisposedException, when one of its properties is set.
+        private static bool IsDisposed(HttpRequestMessage request)
+        {
+            try
+            {
+                request.Method = request.Method;
+                return false;
+            }
+            catch (ObjectDisposedException)
+            {
+                return true;
+            }
+        }
+
         private static HttpResponseMessage CreateResponse(HttpStatusCode statusCode, string content)
             => new()
             {
