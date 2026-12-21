@@ -26,7 +26,8 @@ namespace TraktNET
             CancellationToken cancellationToken = default)
         {
 #if NET6_0_OR_GREATER
-            JsonSerializerContext jsonSerializerContext = JsonSerializerContextFactory.GetContext<TJsonObjectType>();
+            // The context of the list itself: the context of an item (e.g. uint) doesn't need to serialize its list.
+            JsonSerializerContext jsonSerializerContext = JsonSerializerContextFactory.GetContext<IReadOnlyList<TJsonObjectType>>();
 
             return await JsonSerializer.DeserializeAsync(stream, typeof(IReadOnlyList<TJsonObjectType>),
                 jsonSerializerContext, cancellationToken).ConfigureAwait(false) as IReadOnlyList<TJsonObjectType>;
