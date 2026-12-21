@@ -14,7 +14,7 @@ namespace TraktNET
 
             set
             {
-                ArgumentValidator.ThrowIfNullOrWhiteSpace(value, "client ID must not be null or empty or only whitespace", checkSpaces: true);
+                ValidateClientID(value);
                 _clientID = value;
             }
         }
@@ -25,10 +25,7 @@ namespace TraktNET
 
             set
             {
-                if (value != null)
-                {
-                    ArgumentValidator.ThrowIfNullOrWhiteSpace(value, "client secret must not be empty or only whitespace", checkSpaces: true);
-                }
+                ValidateClientSecret(value);
                 _clientSecret = value;
             }
         }
@@ -144,10 +141,37 @@ namespace TraktNET
 
             set
             {
-                ArgumentValidator.ThrowIfNullOrWhiteSpace(value, "user agent must not be null or empty or only whitespace", checkSpaces: true);
+                ValidateUserAgent(value);
                 _userAgent = value;
             }
         }
+
+        /// <summary>
+        /// Validates the values of a context without creating it, e.g. when a client is registered for dependency injection,
+        /// so that an invalid value fails there and not when the first client is resolved.
+        /// </summary>
+        /// <exception cref="ArgumentException">Thrown, if one of the values is invalid.</exception>
+        internal static void Validate(string clientID, string? clientSecret, string? userAgent)
+        {
+            ValidateClientID(clientID);
+            ValidateClientSecret(clientSecret);
+            ValidateUserAgent(GetUserAgentOrDefault(userAgent));
+        }
+
+        private static void ValidateClientID(string clientID)
+            => ArgumentValidator.ThrowIfNullOrWhiteSpace(clientID, "client ID must not be null or empty or only whitespace", checkSpaces: true);
+
+        private static void ValidateClientSecret(string? clientSecret)
+        {
+            if (clientSecret != null)
+                ArgumentValidator.ThrowIfNullOrWhiteSpace(clientSecret, "client secret must not be empty or only whitespace", checkSpaces: true);
+        }
+
+        private static void ValidateUserAgent(string userAgent)
+            => ArgumentValidator.ThrowIfNullOrWhiteSpace(userAgent, "user agent must not be null or empty or only whitespace", checkSpaces: true);
+
+        private static string GetUserAgentOrDefault(string? userAgent)
+            => !string.IsNullOrWhiteSpace(userAgent) ? userAgent! : Constants.Request.UserAgent;
 
         protected TraktContext(string clientID, string? clientSecret, string? userAgent)
         {
@@ -157,7 +181,7 @@ namespace TraktNET
             BaseUri = new Uri(Constants.Api.BaseURL);
             BaseAuthorizationUri = new Uri(Constants.Api.BaseAuthorizationURL);
             HttpClientProvider = new DefaultHttpClientProvider();
-            UserAgent = !string.IsNullOrWhiteSpace(userAgent) ? userAgent! : Constants.Request.UserAgent;
+            UserAgent = GetUserAgentOrDefault(userAgent);
 
             Auth = new TraktAuthModule(this);
             Awards = new TraktAwardsModule(this);

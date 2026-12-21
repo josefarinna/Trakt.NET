@@ -75,6 +75,11 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - `null` notes are still sent in `UpdateFavoriteItemAsync`, `UpdateWatchlistItemAsync`, and `UpdatePersonalListItemAsync`, where they delete the current notes.
   - `TraktPerson.Age` is computed from the birthday and is no longer serialized, so person payloads no longer send `"age":0`.
 
+- **Dependency Injection (`AddTraktClient`)**
+  - `AddTraktClient(IConfiguration)` no longer fails when `TraktNET:ClientSecret` is missing: a missing or empty client secret is `null`, as in `TraktClient.Create`, so a client with only a client ID can use the endpoints that don't need the secret. It also reads `TraktNET:UserAgent`, and a missing client ID throws an `ArgumentException` that names its key.
+  - The `clientSecret` parameter of `AddTraktClient(clientID, clientSecret, userAgent)` is optional and nullable.
+  - The values are validated when registering without creating a context with all its modules, which was only used to name the HTTP clients.
+
 - **Source Generation**
   - The hash code of the arrays cached by the incremental generators is computed from their values, instead of being the same for every array, and no longer throws for `null` values.
   - Required `bool` and `DateTime` request members are no longer validated against `null`, which a value type never is.
