@@ -30,7 +30,7 @@ namespace TraktNET.UsersModule
         [InlineData(null, null, null, null, null, null, null, HistoryLimit, $"{GetWatchedHistoryUri}?limit=4")]
         [InlineData(HistoryItemType, HistoryItemID, HistoryStartAt, HistoryEndAt, null, ExtendedInfo, Page, HistoryLimit,
                     $"{GetWatchedHistoryUri}/episodes/4?start_at={HistoryStartAt}&end_at={HistoryEndAt}&extended=full&page=2&limit=4")]
-        public async Task TestGetWatchedHistory(TraktSyncItemType? historyItemType, uint? itemId, string? startAt, string? endAt, string? query,
+        public async Task TestGetWatchedHistory(TraktSyncItemType? historyItemType, uint? itemID, string? startAt, string? endAt, string? query,
                                                 TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string requestUri)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\history.json");
@@ -39,7 +39,7 @@ namespace TraktNET.UsersModule
 
             TraktFilter? filter = query is not null ? new TraktFilter { Query = query } : null;
 
-            TraktPagedResponse<TraktHistoryItem> response = await client.Users.GetWatchedHistoryAsync(Username, historyItemType, itemId,
+            TraktPagedResponse<TraktHistoryItem> response = await client.Users.GetWatchedHistoryAsync(Username, historyItemType, itemID,
                 startAt is not null ? TestUtility.ParseUTCDateTime(startAt) : null, endAt is not null ? TestUtility.ParseUTCDateTime(endAt) : null,
                 filter, extendedInfo, page, limit, TestContext.Current.CancellationToken);
 

@@ -7,7 +7,7 @@ namespace TraktNET
     public sealed partial class TraktNotesModule
     {
         /// <summary>Returns a single note.</summary>
-        /// <param name="noteId">The id of the note which should is requested.</param>
+        /// <param name="noteID">The id of the note which should is requested.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -24,11 +24,11 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktNote>> GetNoteAsync(ulong noteId, CancellationToken cancellationToken = default)
-            => GetNoteImplAsync(noteId, cancellationToken);
+        public Task<TraktResponse<TraktNote>> GetNoteAsync(ulong noteID, CancellationToken cancellationToken = default)
+            => GetNoteImplAsync(noteID, cancellationToken);
 
         /// <summary>Update a single note (500 maximum characters).</summary>
-        /// <param name="noteId">The id of the note which should be updated.</param>
+        /// <param name="noteID">The id of the note which should be updated.</param>
         /// <param name="notes">The new content of the note.</param>
         /// <param name="spoiler">Optional parameter which determines whether the note contains any spoilers.</param>
         /// <param name="privacy">Optional parameter determining the privacy setting of the note.</param>
@@ -49,12 +49,12 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktPostValidationException">Thrown, if validation of post data fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktNote>> UpdateNoteAsync(ulong noteId, string notes, bool? spoiler = null,
+        public Task<TraktResponse<TraktNote>> UpdateNoteAsync(ulong noteID, string notes, bool? spoiler = null,
             TraktListPrivacy? privacy = null, CancellationToken cancellationToken = default)
-            => UpdateNoteImplAsync(noteId, notes, spoiler, privacy, cancellationToken);
+            => UpdateNoteImplAsync(noteID, notes, spoiler, privacy, cancellationToken);
 
         /// <summary>Delete a single note.</summary>
-        /// <param name="noteId">The id of the note which should be deleted.</param>
+        /// <param name="noteID">The id of the note which should be deleted.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -68,11 +68,11 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse> DeleteNoteAsync(ulong noteId, CancellationToken cancellationToken = default)
-            => DeleteNoteImplAsync(noteId, cancellationToken);
+        public Task<TraktResponse> DeleteNoteAsync(ulong noteID, CancellationToken cancellationToken = default)
+            => DeleteNoteImplAsync(noteID, cancellationToken);
 
         /// <summary>Returns the item this note is attached to.</summary>
-        /// <param name="noteId">The id of the note for which the attached item should is requested.</param>
+        /// <param name="noteID">The id of the note for which the attached item should is requested.</param>
         /// <param name="extendedInfo">
         /// Specifies how much data should be queried about the note item.
         /// <para>See also <seealso cref="TraktExtendedInfo" />.</para>
@@ -93,8 +93,8 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktNoteItem>> GetNoteItemAsync(ulong noteId, TraktExtendedInfo? extendedInfo = null,
+        public Task<TraktResponse<TraktNoteItem>> GetNoteItemAsync(ulong noteID, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
-            => GetNoteItemImplAsync(noteId, extendedInfo, cancellationToken);
+            => GetNoteItemImplAsync(noteID, extendedInfo, cancellationToken);
     }
 }

@@ -6,17 +6,17 @@ namespace TraktNET
     /// </summary>
     public sealed partial class TraktNotesModule(TraktContext context) : BaseModule(context)
     {
-        private Task<TraktResponse<TraktNote>> GetNoteImplAsync(ulong noteId, CancellationToken cancellationToken = default)
+        private Task<TraktResponse<TraktNote>> GetNoteImplAsync(ulong noteID, CancellationToken cancellationToken = default)
         {
             var request = new NoteGetRequest
             {
-                Id = noteId
+                Id = noteID
             };
 
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktNote>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktNote>> UpdateNoteImplAsync(ulong noteId, string notes, bool? spoiler = null,
+        private Task<TraktResponse<TraktNote>> UpdateNoteImplAsync(ulong noteID, string notes, bool? spoiler = null,
             TraktListPrivacy? privacy = null, CancellationToken cancellationToken = default)
         {
             var traktNotePost = new TraktNotePost
@@ -29,29 +29,29 @@ namespace TraktNET
 
             var request = new NoteUpdatePutRequest
             {
-                Id = noteId,
+                Id = noteID,
                 TraktNotePost = traktNotePost
             };
 
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktNote>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> DeleteNoteImplAsync(ulong noteId, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> DeleteNoteImplAsync(ulong noteID, CancellationToken cancellationToken = default)
         {
             var request = new NoteDeleteRequest
             {
-                Id = noteId
+                Id = noteID
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktNoteItem>> GetNoteItemImplAsync(ulong noteId, TraktExtendedInfo? extendedInfo = null,
+        private Task<TraktResponse<TraktNoteItem>> GetNoteItemImplAsync(ulong noteID, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
         {
             var request = new NoteItemGetRequest
             {
-                Id = noteId,
+                Id = noteID,
                 ExtendedInfo = extendedInfo
             };
 

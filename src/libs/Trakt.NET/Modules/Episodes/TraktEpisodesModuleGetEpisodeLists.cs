@@ -3,7 +3,7 @@ namespace TraktNET
     public sealed partial class TraktEpisodesModule
     {
         /// <summary>Gets all <see cref="TraktList" />s containing the given <see cref="TraktEpisode" /> in a show with the given Trakt-Show-Id or -Slug.</summary>
-        /// <param name="showIdOrSlug">The show's Trakt-Id or -Slug. See also <seealso cref="TraktShowIDs" />.</param>
+        /// <param name="showIDOrSlug">The show's Trakt-Id or -Slug. See also <seealso cref="TraktShowIDs" />.</param>
         /// <param name="seasonNumber">The number of the season containing the episode, for which the lists should be queried.</param>
         /// <param name="episodeNumber">The number of the episode, for which the lists should be queried.</param>
         /// <param name="listType">The type of lists, that should be queried. Defaults to personal lists.</param>
@@ -32,10 +32,10 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown if validation of request data fails.</exception>
-        public Task<TraktPagedResponse<TraktList>> GetEpisodeListsAsync(string showIdOrSlug, uint seasonNumber, uint episodeNumber,
+        public Task<TraktPagedResponse<TraktList>> GetEpisodeListsAsync(string showIDOrSlug, uint seasonNumber, uint episodeNumber,
             TraktListType? listType = null, TraktListSortOrder? listSortOrder = null, TraktExtendedInfo? extendedInfo = null,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
-            => GetEpisodeListsImplAsync(showIdOrSlug, seasonNumber, episodeNumber, listType, listSortOrder, extendedInfo, page, limit, cancellationToken);
+            => GetEpisodeListsImplAsync(showIDOrSlug, seasonNumber, episodeNumber, listType, listSortOrder, extendedInfo, page, limit, cancellationToken);
 
         /// <summary>
         /// Gets all <see cref="TraktList" />s containing the given <see cref="TraktEpisode" /> in a show with the given Trakt-Show-Id or -Slug.
@@ -82,7 +82,7 @@ namespace TraktNET
         }
 
         /// <summary>Gets all <see cref="TraktList" />s containing the given <see cref="TraktEpisode" /> in a show with the given Trakt-Show-Id or -Slug.</summary>
-        /// <param name="showIds">The show's ids. See also <seealso cref="TraktShowIDs" />.</param>
+        /// <param name="showIDs">The show's ids. See also <seealso cref="TraktShowIDs" />.</param>
         /// <param name="seasonNumber">The number of the season containing the episode, for which the lists should be queried.</param>
         /// <param name="episodeNumber">The number of the episode, for which the lists should be queried.</param>
         /// <param name="listType">The type of lists, that should be queried. Defaults to personal lists.</param>
@@ -111,17 +111,17 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown if the given <paramref name="showIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown if the given <paramref name="showIds"/> has not any ids set.</exception>
-        public Task<TraktPagedResponse<TraktList>> GetEpisodeListsAsync(TraktShowIDs showIds, uint seasonNumber, uint episodeNumber,
+        /// <exception cref="ArgumentNullException">Thrown if the given <paramref name="showIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown if the given <paramref name="showIDs"/> has not any ids set.</exception>
+        public Task<TraktPagedResponse<TraktList>> GetEpisodeListsAsync(TraktShowIDs showIDs, uint seasonNumber, uint episodeNumber,
             TraktListType? listType = null, TraktListSortOrder? listSortOrder = null, TraktExtendedInfo? extendedInfo = null,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(showIds);
-            if (string.IsNullOrEmpty(showIds.BestID))
-                throw new ArgumentException($"{nameof(showIds)} has not any ids set", nameof(showIds));
+            ArgumentValidator.ThrowIfNull(showIDs);
+            if (string.IsNullOrEmpty(showIDs.BestID))
+                throw new ArgumentException($"{nameof(showIDs)} has not any ids set", nameof(showIDs));
 
-            return GetEpisodeListsAsync(showIds.BestID, seasonNumber, episodeNumber, listType, listSortOrder,
+            return GetEpisodeListsAsync(showIDs.BestID, seasonNumber, episodeNumber, listType, listSortOrder,
                                         extendedInfo, page, limit, cancellationToken);
         }
 

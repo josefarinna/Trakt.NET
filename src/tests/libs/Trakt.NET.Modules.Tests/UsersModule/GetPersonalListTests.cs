@@ -64,7 +64,7 @@ namespace TraktNET.UsersModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\list.json");
             
-            var listIds = new TraktListIDs
+            var listIDs = new TraktListIDs
             {
                 Trakt = TraktListID,
                 Slug = ListSlug
@@ -72,7 +72,7 @@ namespace TraktNET.UsersModule
 
             TraktClient client = ModuleTestUtility.GetClient($"users/{Username}/lists/{ListSlug}", responseContent);
             
-            TraktResponse<TraktList> response = await client.Users.GetPersonalListAsync(Username, listIds, TestContext.Current.CancellationToken);
+            TraktResponse<TraktList> response = await client.Users.GetPersonalListAsync(Username, listIDs, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

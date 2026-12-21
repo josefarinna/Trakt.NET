@@ -4,12 +4,12 @@ namespace TraktNET
 {
     internal static partial class RequestHandler
     {
-        internal static string CreateAuthorizationUrl(TraktContext context, string clientId, string redirectUri,
+        internal static string CreateAuthorizationUrl(TraktContext context, string clientID, string redirectUri,
             string? state = null, bool? showSignupPage = null, bool? forceLoginPrompt = null,
             string? codeChallenge = null, string? codeChallengeMethod = null)
         {
-            ValidateAuthorizationUrlArguments(clientId, redirectUri, state, codeChallenge, codeChallengeMethod);
-            return BuildAuthorizationUrl(context, clientId, redirectUri, state, showSignupPage, forceLoginPrompt, codeChallenge, codeChallengeMethod);
+            ValidateAuthorizationUrlArguments(clientID, redirectUri, state, codeChallenge, codeChallengeMethod);
+            return BuildAuthorizationUrl(context, clientID, redirectUri, state, showSignupPage, forceLoginPrompt, codeChallenge, codeChallengeMethod);
         }
 
         internal static async Task<TraktResponse<TraktDevice>> GetDeviceAsync(TraktContext context, DeviceRequest request,
@@ -157,13 +157,13 @@ namespace TraktNET
             }
         }
 
-        private static string CreateEncodedAuthorizationUriParameters(string clientId, string redirectUri, string? state = null,
+        private static string CreateEncodedAuthorizationUriParameters(string clientID, string redirectUri, string? state = null,
             bool? showSignupPage = null, bool? forceLoginPrompt = null, string? codeChallenge = null, string? codeChallengeMethod = null)
         {
             var uriParams = new Dictionary<string, string>
             {
                 ["response_type"] = "code",
-                ["client_id"] = clientId,
+                ["client_id"] = clientID,
                 ["redirect_uri"] = redirectUri
             };
 
@@ -188,26 +188,26 @@ namespace TraktNET
             return $"?{encodedUri}";
         }
 
-        private static string BuildAuthorizationUrl(TraktContext context, string clientId, string redirectUri, string? state = null,
+        private static string BuildAuthorizationUrl(TraktContext context, string clientID, string redirectUri, string? state = null,
             bool? showSignupPage = null, bool? forceLoginPrompt = null, string? codeChallenge = null, string? codeChallengeMethod = null)
         {
-            string encodedUriParams = CreateEncodedAuthorizationUriParameters(clientId, redirectUri, state, showSignupPage, forceLoginPrompt, codeChallenge, codeChallengeMethod);
+            string encodedUriParams = CreateEncodedAuthorizationUriParameters(clientID, redirectUri, state, showSignupPage, forceLoginPrompt, codeChallenge, codeChallengeMethod);
             return $"{context.BaseAuthorizationUri}oauth/authorize{encodedUriParams}";
         }
 
-        private static void ValidateAuthorizationUrlArguments(string clientId, string redirectUri)
+        private static void ValidateAuthorizationUrlArguments(string clientID, string redirectUri)
         {
-            if (string.IsNullOrEmpty(clientId) || clientId.ContainsWhiteSpace())
-                throw new ArgumentException("client id not valid", nameof(clientId));
+            if (string.IsNullOrEmpty(clientID) || clientID.ContainsWhiteSpace())
+                throw new ArgumentException("client id not valid", nameof(clientID));
 
             if (string.IsNullOrEmpty(redirectUri) || redirectUri.ContainsWhiteSpace())
                 throw new ArgumentException("redirect uri not valid", nameof(redirectUri));
         }
 
-        private static void ValidateAuthorizationUrlArguments(string clientId, string redirectUri, string? state,
+        private static void ValidateAuthorizationUrlArguments(string clientID, string redirectUri, string? state,
             string? codeChallenge = null, string? codeChallengeMethod = null)
         {
-            ValidateAuthorizationUrlArguments(clientId, redirectUri);
+            ValidateAuthorizationUrlArguments(clientID, redirectUri);
 
             if (state != null && (state.Length == 0 || state.ContainsWhiteSpace()))
                 throw new ArgumentException("state not valid", nameof(state));

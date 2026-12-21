@@ -23,7 +23,7 @@ namespace TraktNET.SyncModule
         [InlineData(null, null, null, EndAtString, null, Page, Limit, null, $"{GetWatchedHistoryUri}?end_at={EndAtString}&page=2&limit=4")]
         [InlineData(null, null, null, null, null, Page, Limit, "batman", $"{GetWatchedHistoryUri}?query=batman&page=2&limit=4")]
         [InlineData(TraktSyncItemType.Episode, 251U, StartAtString, EndAtString, ExtendedInfo, 2U, 10U, null, $"{GetWatchedHistoryUri}/episodes/251?start_at={StartAtString}&end_at={EndAtString}&extended=full&page=2&limit=10")]
-        public async Task TestGetWatchedHistory(TraktSyncItemType? historyItemType, uint? itemId, string? startAt, string? endAt, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string? query, string requestUri)
+        public async Task TestGetWatchedHistory(TraktSyncItemType? historyItemType, uint? itemID, string? startAt, string? endAt, TraktExtendedInfo? extendedInfo, uint? page, uint? limit, string? query, string requestUri)
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Syncs\\History\\syncwatchedhistory.json");
 
@@ -31,7 +31,7 @@ namespace TraktNET.SyncModule
 
             TraktFilter? filter = query is not null ? new TraktFilter { Query = query } : null;
 
-            TraktPagedResponse<TraktHistoryItem> response = await client.Sync.GetWatchedHistoryAsync(historyItemType, itemId, startAt is not null ? TestUtility.ParseUTCDateTime(startAt) : null, endAt is not null ? TestUtility.ParseUTCDateTime(endAt) : null, filter, extendedInfo, page, limit, TestContext.Current.CancellationToken);
+            TraktPagedResponse<TraktHistoryItem> response = await client.Sync.GetWatchedHistoryAsync(historyItemType, itemID, startAt is not null ? TestUtility.ParseUTCDateTime(startAt) : null, endAt is not null ? TestUtility.ParseUTCDateTime(endAt) : null, filter, extendedInfo, page, limit, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

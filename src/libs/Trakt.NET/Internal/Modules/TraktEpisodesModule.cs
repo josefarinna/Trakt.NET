@@ -6,12 +6,12 @@ namespace TraktNET
     /// </summary>
     public sealed partial class TraktEpisodesModule(TraktContext context) : BaseModule(context)
     {
-        private Task<TraktResponse<TraktEpisode>> GetEpisodeImplAsync(string showIdOrSlug, uint seasonNumber, uint episodeNumber,
+        private Task<TraktResponse<TraktEpisode>> GetEpisodeImplAsync(string showIDOrSlug, uint seasonNumber, uint episodeNumber,
             TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             var request = new EpisodeGetRequest
             {
-                ShowId = showIdOrSlug,
+                ShowId = showIDOrSlug,
                 SeasonNumber = seasonNumber,
                 EpisodeNumber = episodeNumber,
                 ExtendedInfo = extendedInfo
@@ -20,13 +20,13 @@ namespace TraktNET
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktEpisode>(_context, request, cancellationToken);
         }
 
-        private Task<TraktPagedResponse<TraktComment>> GetEpisodeCommentsImplAsync(string showIdOrSlug, uint seasonNumber, uint episodeNumber,
+        private Task<TraktPagedResponse<TraktComment>> GetEpisodeCommentsImplAsync(string showIDOrSlug, uint seasonNumber, uint episodeNumber,
             TraktCommentSortOrder? commentSortOrder = null, TraktExtendedInfo? extendedInfo = null, string? language = null, uint? page = null, uint? limit = null,
             CancellationToken cancellationToken = default)
         {
             var request = new EpisodeCommentsGetRequest
             {
-                ShowId = showIdOrSlug,
+                ShowId = showIDOrSlug,
                 SeasonNumber = seasonNumber,
                 EpisodeNumber = episodeNumber,
                 SortOrder = commentSortOrder,
@@ -39,7 +39,7 @@ namespace TraktNET
             return RequestHandler.ExecutePagedListRequestAsync<TraktComment>(_context, request, (page, limit)
                 => new EpisodeCommentsGetRequest
                 {
-                    ShowId = showIdOrSlug,
+                    ShowId = showIDOrSlug,
                     SeasonNumber = seasonNumber,
                     EpisodeNumber = episodeNumber,
                     SortOrder = commentSortOrder,
@@ -50,13 +50,13 @@ namespace TraktNET
                 }, cancellationToken);
         }
 
-        private Task<TraktPagedResponse<TraktList>> GetEpisodeListsImplAsync(string showIdOrSlug, uint seasonNumber, uint episodeNumber,
+        private Task<TraktPagedResponse<TraktList>> GetEpisodeListsImplAsync(string showIDOrSlug, uint seasonNumber, uint episodeNumber,
             TraktListType? listType = null, TraktListSortOrder? listSortOrder = null, TraktExtendedInfo? extendedInfo = null,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
             var request = new EpisodeListsGetRequest
             {
-                ShowId = showIdOrSlug,
+                ShowId = showIDOrSlug,
                 SeasonNumber = seasonNumber,
                 EpisodeNumber = episodeNumber,
                 ListType = listType,
@@ -69,7 +69,7 @@ namespace TraktNET
             return RequestHandler.ExecutePagedListRequestAsync<TraktList>(_context, request, (page, limit)
                 => new EpisodeListsGetRequest
                 {
-                    ShowId = showIdOrSlug,
+                    ShowId = showIDOrSlug,
                     SeasonNumber = seasonNumber,
                     EpisodeNumber = episodeNumber,
                     ListType = listType,
@@ -80,12 +80,12 @@ namespace TraktNET
                 }, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktCastAndCrew>> GetEpisodePeopleImplAsync(string showIdOrSlug, uint seasonNumber, uint episodeNumber,
+        private Task<TraktResponse<TraktCastAndCrew>> GetEpisodePeopleImplAsync(string showIDOrSlug, uint seasonNumber, uint episodeNumber,
             TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             var request = new EpisodePeopleGetRequest
             {
-                ShowId = showIdOrSlug,
+                ShowId = showIDOrSlug,
                 SeasonNumber = seasonNumber,
                 EpisodeNumber = episodeNumber,
                 ExtendedInfo = extendedInfo
@@ -94,12 +94,12 @@ namespace TraktNET
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktCastAndCrew>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktRating>> GetEpisodeRatingsImplAsync(string showIdOrSlug, uint seasonNumber, uint episodeNumber,
+        private Task<TraktResponse<TraktRating>> GetEpisodeRatingsImplAsync(string showIDOrSlug, uint seasonNumber, uint episodeNumber,
             TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             var request = new EpisodeRatingsGetRequest
             {
-                ShowId = showIdOrSlug,
+                ShowId = showIDOrSlug,
                 SeasonNumber = seasonNumber,
                 EpisodeNumber = episodeNumber,
                 ExtendedInfo = extendedInfo
@@ -108,12 +108,12 @@ namespace TraktNET
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktRating>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktEpisodeStatistics>> GetEpisodeStatisticsImplAsync(string showIdOrSlug, uint seasonNumber, uint episodeNumber,
+        private Task<TraktResponse<TraktEpisodeStatistics>> GetEpisodeStatisticsImplAsync(string showIDOrSlug, uint seasonNumber, uint episodeNumber,
             CancellationToken cancellationToken = default)
         {
             var request = new EpisodeStatisticsGetRequest
             {
-                ShowId = showIdOrSlug,
+                ShowId = showIDOrSlug,
                 SeasonNumber = seasonNumber,
                 EpisodeNumber = episodeNumber
             };
@@ -121,12 +121,12 @@ namespace TraktNET
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktEpisodeStatistics>(_context, request, cancellationToken);
         }
 
-        private Task<TraktListResponse<TraktEpisodeTranslation>> GetEpisodeTranslationsImplAsync(string showIdOrSlug, uint seasonNumber, uint episodeNumber,
+        private Task<TraktListResponse<TraktEpisodeTranslation>> GetEpisodeTranslationsImplAsync(string showIDOrSlug, uint seasonNumber, uint episodeNumber,
             string? language = null, CancellationToken cancellationToken = default)
         {
             var request = new EpisodeTranslationsGetRequest
             {
-                ShowId = showIdOrSlug,
+                ShowId = showIDOrSlug,
                 SeasonNumber = seasonNumber,
                 EpisodeNumber = episodeNumber,
                 Language = language
@@ -149,12 +149,12 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktVideo>(_context, request, cancellationToken);
         }
 
-        private Task<TraktListResponse<TraktUser>> GetEpisodeWatchingUsersImplAsync(string showIdOrSlug, uint seasonNumber, uint episodeNumber,
+        private Task<TraktListResponse<TraktUser>> GetEpisodeWatchingUsersImplAsync(string showIDOrSlug, uint seasonNumber, uint episodeNumber,
             TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             var request = new EpisodeWatchingGetRequest
             {
-                ShowId = showIdOrSlug,
+                ShowId = showIDOrSlug,
                 SeasonNumber = seasonNumber,
                 EpisodeNumber = episodeNumber,
                 ExtendedInfo = extendedInfo
@@ -164,12 +164,12 @@ namespace TraktNET
         }
 
         private Task<TraktResponse<Dictionary<string, TraktWatchnowSources>>> GetEpisodeWatchnowImplAsync(
-            string showIdOrSlug, uint seasonNumber, uint episodeNumber, string country, bool? links = null,
+            string showIDOrSlug, uint seasonNumber, uint episodeNumber, string country, bool? links = null,
             TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             var request = new EpisodeWatchnowGetRequest
             {
-                ShowId = showIdOrSlug,
+                ShowId = showIDOrSlug,
                 SeasonNumber = seasonNumber,
                 EpisodeNumber = episodeNumber,
                 Country = country,

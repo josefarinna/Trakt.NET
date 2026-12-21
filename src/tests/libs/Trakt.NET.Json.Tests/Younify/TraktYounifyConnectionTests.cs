@@ -12,7 +12,7 @@ namespace TraktNET.Json.Younify
 
             connection.ID.ShouldBeNull();
             connection.Name.ShouldBeNull();
-            connection.Vip.ShouldBeNull();
+            connection.VIP.ShouldBeNull();
             connection.Color.ShouldBeNull();
             connection.Images.ShouldBeNull();
             connection.Connectable.ShouldBeNull();
@@ -34,7 +34,7 @@ namespace TraktNET.Json.Younify
             TraktYounifyConnection connection = connections[0];
             connection.ID.ShouldBe("netflix");
             connection.Name.ShouldBe("Netflix");
-            connection.Vip.ShouldBe(false);
+            connection.VIP.ShouldBe(false);
             connection.Color.ShouldBe("#e50914");
             
             connection.Images.ShouldNotBeNull();

@@ -79,7 +79,7 @@ namespace TraktNET.UsersModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\customlistitemsremovepostresponse.json");
 
-            var listIds = new TraktListIDs
+            var listIDs = new TraktListIDs
             {
                 Trakt = TraktListID,
                 Slug = ListSlug
@@ -89,7 +89,7 @@ namespace TraktNET.UsersModule
                 responseContent);
 
             TraktResponse<TraktUserPersonalListItemsRemovePostResponse> response =
-                await client.Users.RemovePersonalListItemsAsync(Username, listIds, RemovePersonalListItemsPost, TestContext.Current.CancellationToken);
+                await client.Users.RemovePersonalListItemsAsync(Username, listIDs, RemovePersonalListItemsPost, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

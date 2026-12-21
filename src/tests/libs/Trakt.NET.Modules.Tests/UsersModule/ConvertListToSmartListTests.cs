@@ -69,7 +69,7 @@ namespace TraktNET.UsersModule
                 MediaType = TraktSmartListMediaType.Movies
             };
 
-            var listIds = new TraktListIDs
+            var listIDs = new TraktListIDs
             {
                 Trakt = TraktListID,
                 Slug = ListSlug
@@ -79,7 +79,7 @@ namespace TraktNET.UsersModule
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/smart-list-draft/convert", responseContent);
 
-            TraktResponse<TraktSmartListPostResponse> response = await client.Users.ConvertListToSmartListAsync(Username, listIds, smartListPost, TestContext.Current.CancellationToken);
+            TraktResponse<TraktSmartListPostResponse> response = await client.Users.ConvertListToSmartListAsync(Username, listIDs, smartListPost, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

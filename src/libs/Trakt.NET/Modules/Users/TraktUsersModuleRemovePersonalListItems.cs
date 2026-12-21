@@ -4,7 +4,7 @@ namespace TraktNET
     {
         /// <summary>Removes items from an user's personal list. Accepts shows, seasons, episodes and movies.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for which items should be removed from a personal list.</param>
-        /// <param name="listIdOrSlug">The id or slug of the personal list, from which items should be removed.</param>
+        /// <param name="listIDOrSlug">The id or slug of the personal list, from which items should be removed.</param>
         /// <param name="listItemsRemovePost">An <see cref="TraktUserPersonalListItemsRemovePost" /> instance containing all shows, seasons, episodes and movies, which should be removed.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -23,13 +23,13 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktPostValidationException">Thrown, if validation of post data fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktUserPersonalListItemsRemovePostResponse>> RemovePersonalListItemsAsync(string usernameOrSlug, string listIdOrSlug,
+        public Task<TraktResponse<TraktUserPersonalListItemsRemovePostResponse>> RemovePersonalListItemsAsync(string usernameOrSlug, string listIDOrSlug,
             TraktUserPersonalListItemsRemovePost listItemsRemovePost, CancellationToken cancellationToken = default)
-            => RemovePersonalListItemsImplAsync(usernameOrSlug, listIdOrSlug, listItemsRemovePost, cancellationToken);
+            => RemovePersonalListItemsImplAsync(usernameOrSlug, listIDOrSlug, listItemsRemovePost, cancellationToken);
 
         /// <summary>Removes items from an user's personal list. Accepts shows, seasons, episodes and movies.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for which items should be removed from a personal list.</param>
-        /// <param name="traktListId">The Trakt-ID of the personal list, from which items should be removed.</param>
+        /// <param name="traktListID">The Trakt-ID of the personal list, from which items should be removed.</param>
         /// <param name="listItemsRemovePost">An <see cref="TraktUserPersonalListItemsRemovePost" /> instance containing all shows, seasons, episodes and movies, which should be removed.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -48,19 +48,19 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktPostValidationException">Thrown, if validation of post data fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListId"/> is 0.</exception>
-        public Task<TraktResponse<TraktUserPersonalListItemsRemovePostResponse>> RemovePersonalListItemsAsync(string usernameOrSlug, uint traktListId,
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListID"/> is 0.</exception>
+        public Task<TraktResponse<TraktUserPersonalListItemsRemovePostResponse>> RemovePersonalListItemsAsync(string usernameOrSlug, uint traktListID,
             TraktUserPersonalListItemsRemovePost listItemsRemovePost, CancellationToken cancellationToken = default)
         {
-            if (traktListId == 0)
-                throw new ArgumentException("list id must not be 0", nameof(traktListId));
+            if (traktListID == 0)
+                throw new ArgumentException("list id must not be 0", nameof(traktListID));
 
-            return RemovePersonalListItemsAsync(usernameOrSlug, traktListId.ToInvariantCultureString(), listItemsRemovePost, cancellationToken);
+            return RemovePersonalListItemsAsync(usernameOrSlug, traktListID.ToInvariantCultureString(), listItemsRemovePost, cancellationToken);
         }
 
         /// <summary>Removes items from an user's personal list. Accepts shows, seasons, episodes and movies.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for which items should be removed from a personal list.</param>
-        /// <param name="listIds">The ids of the personal list, from which items should be removed.</param>
+        /// <param name="listIDs">The ids of the personal list, from which items should be removed.</param>
         /// <param name="listItemsRemovePost">An <see cref="TraktUserPersonalListItemsRemovePost" /> instance containing all shows, seasons, episodes and movies, which should be removed.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -79,17 +79,17 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktPostValidationException">Thrown, if validation of post data fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIds"/> has not any ids set.</exception>
-        public Task<TraktResponse<TraktUserPersonalListItemsRemovePostResponse>> RemovePersonalListItemsAsync(string usernameOrSlug, TraktListIDs listIds,
+        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIDs"/> has not any ids set.</exception>
+        public Task<TraktResponse<TraktUserPersonalListItemsRemovePostResponse>> RemovePersonalListItemsAsync(string usernameOrSlug, TraktListIDs listIDs,
             TraktUserPersonalListItemsRemovePost listItemsRemovePost, CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(listIds);
+            ArgumentValidator.ThrowIfNull(listIDs);
 
-            if (string.IsNullOrEmpty(listIds.BestID))
-                throw new ArgumentException($"{nameof(listIds)} has not any ids set", nameof(listIds));
+            if (string.IsNullOrEmpty(listIDs.BestID))
+                throw new ArgumentException($"{nameof(listIDs)} has not any ids set", nameof(listIDs));
 
-            return RemovePersonalListItemsAsync(usernameOrSlug, listIds.BestID, listItemsRemovePost, cancellationToken);
+            return RemovePersonalListItemsAsync(usernameOrSlug, listIDs.BestID, listItemsRemovePost, cancellationToken);
         }
 
         /// <summary>Removes items from an user's personal list. Accepts shows, seasons, episodes and movies.</summary>

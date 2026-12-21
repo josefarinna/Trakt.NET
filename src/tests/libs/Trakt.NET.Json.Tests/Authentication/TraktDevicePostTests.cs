@@ -15,7 +15,7 @@ namespace TraktNET.Json.Authentication
         {
             var post = new TraktDevicePost
             {
-                ClientID = "clientId"
+                ClientID = "clientID"
             };
 
             // Valid post
@@ -32,10 +32,10 @@ namespace TraktNET.Json.Authentication
             post.ClientID = "   ";
             act.ShouldThrow<ArgumentException>();
 
-            post.ClientID = "clientId with spaces";
+            post.ClientID = "clientID with spaces";
             act.ShouldThrow<ArgumentException>();
 
-            post.ClientID = "clientId";
+            post.ClientID = "clientID";
             act.ShouldNotThrow();
         }
 

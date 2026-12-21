@@ -8,10 +8,10 @@ namespace TraktNET
     /// </summary>
     public sealed partial class TraktCommentsModule
     {
-        private const string COMMENT_ID_ZERO_MESSAGE = "commentId must not be 0";
+        private const string COMMENT_ID_ZERO_MESSAGE = "commentID must not be 0";
 
         /// <summary>Gets a <see cref="TraktComment" /> or reply with the given id.</summary>
-        /// <param name="commentId">The comment's id.</param>
+        /// <param name="commentID">The comment's id.</param>
         /// <param name="extendedInfo">
         /// Specifies how much data should be queried about the comment.
         /// <para>See also <seealso cref="TraktExtendedInfo" />.</para>
@@ -32,12 +32,12 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktComment>> GetCommentAsync(uint commentId, TraktExtendedInfo? extendedInfo = null,
+        public Task<TraktResponse<TraktComment>> GetCommentAsync(uint commentID, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
-            => GetCommentImplAsync(commentId, extendedInfo, cancellationToken);
+            => GetCommentImplAsync(commentID, extendedInfo, cancellationToken);
 
         /// <summary>Gets the attached media <see cref="TraktCommentItem" /> from a comment with the given id.</summary>
-        /// <param name="commentId">The comment's id.</param>
+        /// <param name="commentID">The comment's id.</param>
         /// <param name="extendedInfo">
         /// Specifies how much data should be queried about the comment's item.
         /// <para>See also <seealso cref="TraktExtendedInfo" />.</para>
@@ -58,12 +58,12 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktCommentItem>> GetCommentItemAsync(uint commentId, TraktExtendedInfo? extendedInfo = null,
+        public Task<TraktResponse<TraktCommentItem>> GetCommentItemAsync(uint commentID, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
-            => GetCommentItemImplAsync(commentId, extendedInfo, cancellationToken);
+            => GetCommentItemImplAsync(commentID, extendedInfo, cancellationToken);
 
         /// <summary>Gets likes for comment with the given id.</summary>
-        /// <param name="commentId">The comment's id.</param>
+        /// <param name="commentID">The comment's id.</param>
         /// <param name="extendedInfo">
         /// Specifies how much data should be queried about the comment's likes.
         /// <para>See also <seealso cref="TraktExtendedInfo" />.</para>
@@ -88,9 +88,9 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktPagedResponse<TraktCommentLike>> GetCommentLikesAsync(uint commentId, TraktExtendedInfo? extendedInfo = null,
+        public Task<TraktPagedResponse<TraktCommentLike>> GetCommentLikesAsync(uint commentID, TraktExtendedInfo? extendedInfo = null,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
-            => GetCommentLikesImplAsync(commentId, extendedInfo, page, limit, cancellationToken);
+            => GetCommentLikesImplAsync(commentID, extendedInfo, page, limit, cancellationToken);
 
         /// <summary>Gets recently updated comments.</summary>
         /// <param name="commentType">Determines, which type of comments should be queried. See also <seealso cref="TraktCommentType" />.</param>
@@ -304,7 +304,7 @@ namespace TraktNET
             => PostListCommentImplAsync(listCommentPost, cancellationToken);
 
         /// <summary>Updates a comment or reply with the given comment id, which was posted within the last hour.</summary>
-        /// <param name="commentId">The id of the comment, which should be updated.</param>
+        /// <param name="commentID">The id of the comment, which should be updated.</param>
         /// <param name="comment">The new comment's content. Should be at least five words long.</param>
         /// <param name="containsSpoiler">Determines, if the <paramref name="comment" /> contains any spoilers.</param>
         /// <param name="cancellationToken">
@@ -324,12 +324,12 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktPostValidationException">Thrown, if validation of post data fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktCommentPostResponse>> UpdateCommentAsync(uint commentId, string comment, bool? containsSpoiler = null,
+        public Task<TraktResponse<TraktCommentPostResponse>> UpdateCommentAsync(uint commentID, string comment, bool? containsSpoiler = null,
             CancellationToken cancellationToken = default)
-            => UpdateCommentImplAsync(commentId, comment, containsSpoiler, null, cancellationToken);
+            => UpdateCommentImplAsync(commentID, comment, containsSpoiler, null, cancellationToken);
 
         /// <summary>Updates a comment or reply with the given comment id, which was posted within the last hour.</summary>
-        /// <param name="commentId">The id of the comment, which should be updated.</param>
+        /// <param name="commentID">The id of the comment, which should be updated.</param>
         /// <param name="comment">The new comment's content. Should be at least five words long if no GIF is attached.</param>
         /// <param name="containsSpoiler">Determines, if the <paramref name="comment" /> contains any spoilers.</param>
         /// <param name="gif">The GIF to attach to the comment.</param>
@@ -350,12 +350,12 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktPostValidationException">Thrown, if validation of post data fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktCommentPostResponse>> UpdateCommentAsync(uint commentId, string? comment, bool? containsSpoiler,
+        public Task<TraktResponse<TraktCommentPostResponse>> UpdateCommentAsync(uint commentID, string? comment, bool? containsSpoiler,
             TraktCommentGif? gif, CancellationToken cancellationToken = default)
-            => UpdateCommentImplAsync(commentId, comment, containsSpoiler, gif, cancellationToken);
+            => UpdateCommentImplAsync(commentID, comment, containsSpoiler, gif, cancellationToken);
 
         /// <summary>Updates a comment or reply with the given comment id, which was posted within the last hour.</summary>
-        /// <param name="commentId">The id of the comment, which should be updated.</param>
+        /// <param name="commentID">The id of the comment, which should be updated.</param>
         /// <param name="commentUpdatePost">An <see cref="TraktCommentUpdatePost" /> instance, which should be updated.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -374,12 +374,12 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktPostValidationException">Thrown, if validation of post data fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktCommentPostResponse>> UpdateCommentAsync(uint commentId, TraktCommentUpdatePost commentUpdatePost,
+        public Task<TraktResponse<TraktCommentPostResponse>> UpdateCommentAsync(uint commentID, TraktCommentUpdatePost commentUpdatePost,
             CancellationToken cancellationToken = default)
-            => UpdateCommentImplAsync(commentId, commentUpdatePost, cancellationToken);
+            => UpdateCommentImplAsync(commentID, commentUpdatePost, cancellationToken);
 
         /// <summary>Posts a reply to a comment with the given comment id.</summary>
-        /// <param name="commentId">The id of the comment, which should be updated.</param>
+        /// <param name="commentID">The id of the comment, which should be updated.</param>
         /// <param name="comment">The new comment's content. Should be at least five words long.</param>
         /// <param name="containsSpoiler">Determines, if the <paramref name="comment" /> contains any spoilers.</param>
         /// <param name="cancellationToken">
@@ -399,12 +399,12 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktPostValidationException">Thrown, if validation of post data fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktCommentPostResponse>> PostCommentReplyAsync(uint commentId, string comment, bool? containsSpoiler = null,
+        public Task<TraktResponse<TraktCommentPostResponse>> PostCommentReplyAsync(uint commentID, string comment, bool? containsSpoiler = null,
             CancellationToken cancellationToken = default)
-            => PostCommentReplyImplAsync(commentId, comment, containsSpoiler, null, cancellationToken);
+            => PostCommentReplyImplAsync(commentID, comment, containsSpoiler, null, cancellationToken);
 
         /// <summary>Posts a reply to a comment with the given comment id.</summary>
-        /// <param name="commentId">The id of the comment, which should be updated.</param>
+        /// <param name="commentID">The id of the comment, which should be updated.</param>
         /// <param name="comment">The new comment's content. Should be at least five words long if no GIF is attached.</param>
         /// <param name="containsSpoiler">Determines, if the <paramref name="comment" /> contains any spoilers.</param>
         /// <param name="gif">The GIF to attach to the comment.</param>
@@ -425,12 +425,12 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktPostValidationException">Thrown, if validation of post data fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktCommentPostResponse>> PostCommentReplyAsync(uint commentId, string? comment, bool? containsSpoiler,
+        public Task<TraktResponse<TraktCommentPostResponse>> PostCommentReplyAsync(uint commentID, string? comment, bool? containsSpoiler,
             TraktCommentGif? gif, CancellationToken cancellationToken = default)
-            => PostCommentReplyImplAsync(commentId, comment, containsSpoiler, gif, cancellationToken);
+            => PostCommentReplyImplAsync(commentID, comment, containsSpoiler, gif, cancellationToken);
 
         /// <summary>Posts a reply to a comment with the given comment id.</summary>
-        /// <param name="commentId">The id of the comment, which should be updated.</param>
+        /// <param name="commentID">The id of the comment, which should be updated.</param>
         /// <param name="commentReplyPost">An <see cref="TraktCommentReplyPost" /> instance, which should be posted.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -449,12 +449,12 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktPostValidationException">Thrown, if validation of post data fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktCommentPostResponse>> PostCommentReplyAsync(uint commentId, TraktCommentReplyPost commentReplyPost,
+        public Task<TraktResponse<TraktCommentPostResponse>> PostCommentReplyAsync(uint commentID, TraktCommentReplyPost commentReplyPost,
             CancellationToken cancellationToken = default)
-            => PostCommentReplyImplAsync(commentId, commentReplyPost, cancellationToken);
+            => PostCommentReplyImplAsync(commentID, commentReplyPost, cancellationToken);
 
         /// <summary>Deletes a comment with the given comment id.</summary>
-        /// <param name="commentId">The id of the comment, which should be deleted.</param>
+        /// <param name="commentID">The id of the comment, which should be deleted.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -470,11 +470,11 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse> DeleteCommentAsync(uint commentId, CancellationToken cancellationToken = default)
-            => DeleteCommentImplAsync(commentId, cancellationToken);
+        public Task<TraktResponse> DeleteCommentAsync(uint commentID, CancellationToken cancellationToken = default)
+            => DeleteCommentImplAsync(commentID, cancellationToken);
 
         /// <summary>Likes a comment with the given comment id.</summary>
-        /// <param name="commentId">The id of the comment, which should be liked.</param>
+        /// <param name="commentID">The id of the comment, which should be liked.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -490,11 +490,11 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse> LikeCommentAsync(uint commentId, CancellationToken cancellationToken = default)
-            => LikeCommentImplAsync(commentId, cancellationToken);
+        public Task<TraktResponse> LikeCommentAsync(uint commentID, CancellationToken cancellationToken = default)
+            => LikeCommentImplAsync(commentID, cancellationToken);
 
         /// <summary>Unlikes a comment with the given comment id.</summary>
-        /// <param name="commentId">The id of the comment, which should be unliked.</param>
+        /// <param name="commentID">The id of the comment, which should be unliked.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -510,11 +510,11 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse> UnlikeCommentAsync(uint commentId, CancellationToken cancellationToken = default)
-            => UnlikeCommentImplAsync(commentId, cancellationToken);
+        public Task<TraktResponse> UnlikeCommentAsync(uint commentID, CancellationToken cancellationToken = default)
+            => UnlikeCommentImplAsync(commentID, cancellationToken);
 
         /// <summary>Gets replies for comment with the given id.</summary>
-        /// <param name="commentId">The comment's id.</param>
+        /// <param name="commentID">The comment's id.</param>
         /// <param name="extendedInfo">
         /// Specifies how much data should be queried about the comment's replies.
         /// <para>See also <seealso cref="TraktExtendedInfo" />.</para>
@@ -539,12 +539,12 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktPagedResponse<TraktComment>> GetCommentRepliesAsync(uint commentId, TraktExtendedInfo? extendedInfo = null,
+        public Task<TraktPagedResponse<TraktComment>> GetCommentRepliesAsync(uint commentID, TraktExtendedInfo? extendedInfo = null,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
-            => GetCommentRepliesImplAsync(commentId, extendedInfo, page, limit, cancellationToken);
+            => GetCommentRepliesImplAsync(commentID, extendedInfo, page, limit, cancellationToken);
 
         /// <summary>Reports a comment for moderator review with the specified comment ID.</summary>
-        /// <param name="commentId">The comment's id.</param>
+        /// <param name="commentID">The comment's id.</param>
         /// <param name="reason">The reason for reporting the comment. See also <seealso cref="TraktReason" />.</param>
         /// <param name="message">An optional message providing additional context for the report.</param>
         /// <param name="cancellationToken">
@@ -560,17 +560,17 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown if the validation of the request fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="commentId"/> is 0.</exception>
-        public Task<TraktResponse> ReportCommentAsync(uint commentId, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="commentID"/> is 0.</exception>
+        public Task<TraktResponse> ReportCommentAsync(uint commentID, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
         {
-            if (commentId == 0)
-                throw new ArgumentException(COMMENT_ID_ZERO_MESSAGE, nameof(commentId));
+            if (commentID == 0)
+                throw new ArgumentException(COMMENT_ID_ZERO_MESSAGE, nameof(commentID));
 
-            return ReportCommentImplAsync(commentId, reason, message, cancellationToken);
+            return ReportCommentImplAsync(commentID, reason, message, cancellationToken);
         }
 
         /// <summary>Gets reaction totals for a comment, grouped by reaction type.</summary>
-        /// <param name="commentId">The comment's id.</param>
+        /// <param name="commentID">The comment's id.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -587,16 +587,16 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktCommentReactionSummary>> GetCommentReactionSummaryAsync(uint commentId, CancellationToken cancellationToken = default)
+        public Task<TraktResponse<TraktCommentReactionSummary>> GetCommentReactionSummaryAsync(uint commentID, CancellationToken cancellationToken = default)
         {
-            if (commentId == 0)
-                throw new ArgumentException(COMMENT_ID_ZERO_MESSAGE, nameof(commentId));
+            if (commentID == 0)
+                throw new ArgumentException(COMMENT_ID_ZERO_MESSAGE, nameof(commentID));
 
-            return GetCommentReactionSummaryImplAsync(commentId, cancellationToken);
+            return GetCommentReactionSummaryImplAsync(commentID, cancellationToken);
         }
 
         /// <summary>Gets users and reaction details for every reaction on a comment.</summary>
-        /// <param name="commentId">The comment's id.</param>
+        /// <param name="commentID">The comment's id.</param>
         /// <param name="extendedInfo">
         /// Specifies how much data should be queried about the comment's reactions.
         /// <para>See also <seealso cref="TraktExtendedInfo" />.</para>
@@ -619,18 +619,18 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="commentId"/> is 0.</exception>
-        public Task<TraktPagedResponse<TraktCommentUserReaction>> GetCommentReactionsAsync(uint commentId, TraktExtendedInfo? extendedInfo = null,
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="commentID"/> is 0.</exception>
+        public Task<TraktPagedResponse<TraktCommentUserReaction>> GetCommentReactionsAsync(uint commentID, TraktExtendedInfo? extendedInfo = null,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
-            if (commentId == 0)
-                throw new ArgumentException(COMMENT_ID_ZERO_MESSAGE, nameof(commentId));
+            if (commentID == 0)
+                throw new ArgumentException(COMMENT_ID_ZERO_MESSAGE, nameof(commentID));
 
-            return GetCommentReactionsImplAsync(commentId, extendedInfo, page, limit, cancellationToken);
+            return GetCommentReactionsImplAsync(commentID, extendedInfo, page, limit, cancellationToken);
         }
 
         /// <summary>Adds a reaction to a comment with the given comment id.</summary>
-        /// <param name="commentId">The id of the comment to react to.</param>
+        /// <param name="commentID">The id of the comment to react to.</param>
         /// <param name="reactionType">The type of reaction to add. See also <seealso cref="TraktReactionType" />.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -645,20 +645,20 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="commentId"/> is 0 or <paramref name="reactionType"/> is unspecified.</exception>
-        public Task<TraktResponse> AddCommentReactionAsync(uint commentId, TraktReactionType reactionType, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="commentID"/> is 0 or <paramref name="reactionType"/> is unspecified.</exception>
+        public Task<TraktResponse> AddCommentReactionAsync(uint commentID, TraktReactionType reactionType, CancellationToken cancellationToken = default)
         {
-            if (commentId == 0)
-                throw new ArgumentException(COMMENT_ID_ZERO_MESSAGE, nameof(commentId));
+            if (commentID == 0)
+                throw new ArgumentException(COMMENT_ID_ZERO_MESSAGE, nameof(commentID));
 
             if (reactionType == TraktReactionType.Unspecified)
                 throw new ArgumentException("reactionType must not be unspecified", nameof(reactionType));
 
-            return AddCommentReactionImplAsync(commentId, reactionType, cancellationToken);
+            return AddCommentReactionImplAsync(commentID, reactionType, cancellationToken);
         }
 
         /// <summary>Removes a reaction from a comment with the given comment id.</summary>
-        /// <param name="commentId">The id of the comment to remove the reaction from.</param>
+        /// <param name="commentID">The id of the comment to remove the reaction from.</param>
         /// <param name="reactionType">The type of reaction to remove. See also <seealso cref="TraktReactionType" />.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -673,16 +673,16 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="commentId"/> is 0 or <paramref name="reactionType"/> is unspecified.</exception>
-        public Task<TraktResponse> RemoveCommentReactionAsync(uint commentId, TraktReactionType reactionType, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="commentID"/> is 0 or <paramref name="reactionType"/> is unspecified.</exception>
+        public Task<TraktResponse> RemoveCommentReactionAsync(uint commentID, TraktReactionType reactionType, CancellationToken cancellationToken = default)
         {
-            if (commentId == 0)
-                throw new ArgumentException(COMMENT_ID_ZERO_MESSAGE, nameof(commentId));
+            if (commentID == 0)
+                throw new ArgumentException(COMMENT_ID_ZERO_MESSAGE, nameof(commentID));
 
             if (reactionType == TraktReactionType.Unspecified)
                 throw new ArgumentException("reactionType must not be unspecified", nameof(reactionType));
 
-            return RemoveCommentReactionImplAsync(commentId, reactionType, cancellationToken);
+            return RemoveCommentReactionImplAsync(commentID, reactionType, cancellationToken);
         }
     }
 }

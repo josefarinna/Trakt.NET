@@ -49,7 +49,7 @@ namespace TraktNET
                 case Constants.StatusCodes.AccountLimitExceeded:
                     throw new TraktApiAccountLimitException(parameters);
                 case Constants.StatusCodes.VIPValidationError:
-                    throw new TraktApiVipValidationException(parameters);
+                    throw new TraktApiVIPValidationException(parameters);
                 case Constants.StatusCodes.RateLimitExceeded:
                     throw await CreateRateLimitExceptionAsync(parameters, cancellationToken).ConfigureAwait(false);
                 case Constants.StatusCodes.Forbidden:

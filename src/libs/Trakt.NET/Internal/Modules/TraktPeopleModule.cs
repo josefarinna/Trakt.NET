@@ -46,13 +46,13 @@ namespace TraktNET
                 }, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktPerson>> GetPersonImplAsync(string personIdOrSlug, string? language = null,
+        private Task<TraktResponse<TraktPerson>> GetPersonImplAsync(string personIDOrSlug, string? language = null,
                                                                     TraktExtendedInfo? extendedInfo = null,
                                                                     CancellationToken cancellationToken = default)
         {
             var request = new PersonSummaryGetRequest
             {
-                Id = personIdOrSlug,
+                Id = personIDOrSlug,
                 Language = language,
                 ExtendedInfo = extendedInfo,
             };
@@ -60,23 +60,23 @@ namespace TraktNET
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktPerson>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktPersonMovieCredits>> GetPersonMovieCreditsImplAsync(string personIdOrSlug, TraktExtendedInfo? extendedInfo = null,
+        private Task<TraktResponse<TraktPersonMovieCredits>> GetPersonMovieCreditsImplAsync(string personIDOrSlug, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
         {
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktPersonMovieCredits>(_context, new PersonMovieCreditsGetRequest
             {
-                Id = personIdOrSlug,
+                Id = personIDOrSlug,
                 ExtendedInfo = extendedInfo
             },
             cancellationToken);
         }
 
-        private Task<TraktResponse<TraktPersonShowCredits>> GetPersonShowCreditsImplAsync(string personIdOrSlug, TraktExtendedInfo? extendedInfo = null,
+        private Task<TraktResponse<TraktPersonShowCredits>> GetPersonShowCreditsImplAsync(string personIDOrSlug, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
         {
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktPersonShowCredits>(_context, new PersonShowCreditsGetRequest
             {
-                Id = personIdOrSlug,
+                Id = personIDOrSlug,
                 ExtendedInfo = extendedInfo
             },
             cancellationToken);
@@ -106,17 +106,17 @@ namespace TraktNET
                 }, cancellationToken);
         }
 
-        private Task<TraktListResponse<TraktPersonAward>> GetPersonAwardsImplAsync(string personIdOrSlug, CancellationToken cancellationToken = default)
+        private Task<TraktListResponse<TraktPersonAward>> GetPersonAwardsImplAsync(string personIDOrSlug, CancellationToken cancellationToken = default)
         {
             var request = new PersonAwardsGetRequest
             {
-                Id = personIdOrSlug
+                Id = personIDOrSlug
             };
 
             return RequestHandler.ExecuteListRequestAsync<TraktPersonAward>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> ReportPersonImplAsync(string personIdOrSlug, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> ReportPersonImplAsync(string personIDOrSlug, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
         {
             var content = new TraktReportPost
             {
@@ -126,7 +126,7 @@ namespace TraktNET
 
             var request = new PersonReportPostRequest
             {
-                Id = personIdOrSlug,
+                Id = personIDOrSlug,
                 TraktReportPost = content
             };
 

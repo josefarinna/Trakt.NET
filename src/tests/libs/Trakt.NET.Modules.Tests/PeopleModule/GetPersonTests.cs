@@ -48,7 +48,7 @@ namespace TraktNET.PeopleModule
         [Fact]
         public async Task TestGetPersonWithIDs()
         {
-            var personIds = new TraktPersonIDs
+            var personIDs = new TraktPersonIDs
             {
                 Trakt = PersonID,
                 Slug = PersonSlug
@@ -57,7 +57,7 @@ namespace TraktNET.PeopleModule
             string responseContent = await TestUtility.GetJsonFileContentAsync("People\\person_minimal.json");
 
             TraktClient client = ModuleTestUtility.GetClient($"people/{PersonSlug}", responseContent);
-            TraktResponse<TraktPerson> response = await client.People.GetPersonAsync(personIds, cancellationToken: TestContext.Current.CancellationToken);
+            TraktResponse<TraktPerson> response = await client.People.GetPersonAsync(personIDs, cancellationToken: TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

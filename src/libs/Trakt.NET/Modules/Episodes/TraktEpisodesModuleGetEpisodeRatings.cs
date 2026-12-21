@@ -3,7 +3,7 @@ namespace TraktNET
     public sealed partial class TraktEpisodesModule
     {
         /// <summary>Gets the ratings for a <see cref="TraktEpisode" /> in a show with the given Trakt-Show-Id or -Slug.</summary>
-        /// <param name="showIdOrSlug">The show's Trakt-Id or -Slug. See also <seealso cref="TraktShowIDs" />.</param>
+        /// <param name="showIDOrSlug">The show's Trakt-Id or -Slug. See also <seealso cref="TraktShowIDs" />.</param>
         /// <param name="seasonNumber">The number of the season containing the episode, for which the ratings should be queried.</param>
         /// <param name="episodeNumber">The number of the episode, for which the ratings should be queried.</param>
         /// <param name="extendedInfo">
@@ -26,9 +26,9 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktRating>> GetEpisodeRatingsAsync(string showIdOrSlug, uint seasonNumber, uint episodeNumber,
+        public Task<TraktResponse<TraktRating>> GetEpisodeRatingsAsync(string showIDOrSlug, uint seasonNumber, uint episodeNumber,
             TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
-            => GetEpisodeRatingsImplAsync(showIdOrSlug, seasonNumber, episodeNumber, extendedInfo, cancellationToken);
+            => GetEpisodeRatingsImplAsync(showIDOrSlug, seasonNumber, episodeNumber, extendedInfo, cancellationToken);
 
         /// <summary>Gets the ratings for a <see cref="TraktEpisode" /> in a show with the given Trakt-Show-Id or -Slug.</summary>
         /// <param name="traktShowID">The show's Trakt-Id. See also <seealso cref="TraktShowIDs" />.</param>
@@ -65,7 +65,7 @@ namespace TraktNET
         }
 
         /// <summary>Gets the ratings for a <see cref="TraktEpisode" /> in a show with the given Trakt-Show-Id or -Slug.</summary>
-        /// <param name="showIds">The show's ids. See also <seealso cref="TraktShowIDs" />.</param>
+        /// <param name="showIDs">The show's ids. See also <seealso cref="TraktShowIDs" />.</param>
         /// <param name="seasonNumber">The number of the season containing the episode, for which the ratings should be queried.</param>
         /// <param name="episodeNumber">The number of the episode, for which the ratings should be queried.</param>
         /// <param name="extendedInfo">
@@ -88,17 +88,17 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="showIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="showIds"/> has not any ids set.</exception>
-        public Task<TraktResponse<TraktRating>> GetEpisodeRatingsAsync(TraktShowIDs showIds, uint seasonNumber, uint episodeNumber,
+        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="showIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="showIDs"/> has not any ids set.</exception>
+        public Task<TraktResponse<TraktRating>> GetEpisodeRatingsAsync(TraktShowIDs showIDs, uint seasonNumber, uint episodeNumber,
             TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(showIds);
+            ArgumentValidator.ThrowIfNull(showIDs);
 
-            if (string.IsNullOrEmpty(showIds.BestID))
-                throw new ArgumentException($"{nameof(showIds)} has not any ids set", nameof(showIds));
+            if (string.IsNullOrEmpty(showIDs.BestID))
+                throw new ArgumentException($"{nameof(showIDs)} has not any ids set", nameof(showIDs));
 
-            return GetEpisodeRatingsAsync(showIds.BestID, seasonNumber, episodeNumber, extendedInfo, cancellationToken);
+            return GetEpisodeRatingsAsync(showIDs.BestID, seasonNumber, episodeNumber, extendedInfo, cancellationToken);
         }
 
         /// <summary>Gets the ratings for a <see cref="TraktEpisode" /> in a show with the given Trakt-Show-Id or -Slug.</summary>

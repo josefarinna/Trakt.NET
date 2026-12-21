@@ -4,7 +4,7 @@ namespace TraktNET
     {
         /// <summary>Gets top level comments for an user's list.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for which the list comments should be queried.</param>
-        /// <param name="listIdOrSlug">The id or slug of the list, for which the comments should be queried.</param>
+        /// <param name="listIDOrSlug">The id or slug of the list, for which the comments should be queried.</param>
         /// <param name="commentSortOrder">The comments sort order. See also <seealso cref="TraktCommentSortOrder" />.</param>
         /// <param name="page">Specifies the page which should be queried. Defaults to the first page.</param>
         /// <param name="limit">Specifies the number of items which should be queried per page. Defaults to 10.</param>
@@ -26,13 +26,13 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktPagedResponse<TraktComment>> GetListCommentsAsync(string usernameOrSlug, string listIdOrSlug,
+        public Task<TraktPagedResponse<TraktComment>> GetListCommentsAsync(string usernameOrSlug, string listIDOrSlug,
             TraktCommentSortOrder? commentSortOrder = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
-            => GetListCommentsImplAsync(usernameOrSlug, listIdOrSlug, commentSortOrder, page, limit, cancellationToken);
+            => GetListCommentsImplAsync(usernameOrSlug, listIDOrSlug, commentSortOrder, page, limit, cancellationToken);
 
         /// <summary>Gets top level comments for an user's list.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for which the list comments should be queried.</param>
-        /// <param name="traktListId">The Trakt-ID of the list, for which the comments should be queried.</param>
+        /// <param name="traktListID">The Trakt-ID of the list, for which the comments should be queried.</param>
         /// <param name="commentSortOrder">The comments sort order. See also <seealso cref="TraktCommentSortOrder" />.</param>
         /// <param name="page">Specifies the page which should be queried. Defaults to the first page.</param>
         /// <param name="limit">Specifies the number of items which should be queried per page. Defaults to 10.</param>
@@ -54,19 +54,19 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListId"/> is 0.</exception>
-        public Task<TraktPagedResponse<TraktComment>> GetListCommentsAsync(string usernameOrSlug, uint traktListId,
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListID"/> is 0.</exception>
+        public Task<TraktPagedResponse<TraktComment>> GetListCommentsAsync(string usernameOrSlug, uint traktListID,
             TraktCommentSortOrder? commentSortOrder = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
-            if (traktListId == 0)
-                throw new ArgumentException("list id must not be 0", nameof(traktListId));
+            if (traktListID == 0)
+                throw new ArgumentException("list id must not be 0", nameof(traktListID));
 
-            return GetListCommentsAsync(usernameOrSlug, traktListId.ToInvariantCultureString(), commentSortOrder, page, limit, cancellationToken);
+            return GetListCommentsAsync(usernameOrSlug, traktListID.ToInvariantCultureString(), commentSortOrder, page, limit, cancellationToken);
         }
 
         /// <summary>Gets top level comments for an user's list.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for which the list comments should be queried.</param>
-        /// <param name="listIds">The ids of the list, for which the comments should be queried.</param>
+        /// <param name="listIDs">The ids of the list, for which the comments should be queried.</param>
         /// <param name="commentSortOrder">The comments sort order. See also <seealso cref="TraktCommentSortOrder" />.</param>
         /// <param name="page">Specifies the page which should be queried. Defaults to the first page.</param>
         /// <param name="limit">Specifies the number of items which should be queried per page. Defaults to 10.</param>
@@ -88,17 +88,17 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIds"/> has not any ids set.</exception>
-        public Task<TraktPagedResponse<TraktComment>> GetListCommentsAsync(string usernameOrSlug, TraktListIDs listIds,
+        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIDs"/> has not any ids set.</exception>
+        public Task<TraktPagedResponse<TraktComment>> GetListCommentsAsync(string usernameOrSlug, TraktListIDs listIDs,
             TraktCommentSortOrder? commentSortOrder = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(listIds);
+            ArgumentValidator.ThrowIfNull(listIDs);
 
-            if (string.IsNullOrEmpty(listIds.BestID))
-                throw new ArgumentException($"{nameof(listIds)} has not any ids set", nameof(listIds));
+            if (string.IsNullOrEmpty(listIDs.BestID))
+                throw new ArgumentException($"{nameof(listIDs)} has not any ids set", nameof(listIDs));
 
-            return GetListCommentsAsync(usernameOrSlug, listIds.BestID, commentSortOrder, page, limit, cancellationToken);
+            return GetListCommentsAsync(usernameOrSlug, listIDs.BestID, commentSortOrder, page, limit, cancellationToken);
         }
 
         /// <summary>Gets top level comments for an user's list.</summary>

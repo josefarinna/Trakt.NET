@@ -3,7 +3,7 @@ namespace TraktNET
     public sealed partial class TraktPeopleModule
     {
         /// <summary>Gets a <see cref="TraktPerson" /> with the given Trakt-Id or -Slug.</summary>
-        /// <param name="personIdOrSlug">The person's Trakt-Id or -Slug. See also <seealso cref="TraktPersonIDs" />.</param>
+        /// <param name="personIDOrSlug">The person's Trakt-Id or -Slug. See also <seealso cref="TraktPersonIDs" />.</param>
         /// <param name="language">
         /// An optional language code (e.g. "pt", "pt-br") to pick the Wikipedia page language.
         /// </param>
@@ -28,12 +28,12 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktPerson>> GetPersonAsync(string personIdOrSlug, string? language = null,
+        public Task<TraktResponse<TraktPerson>> GetPersonAsync(string personIDOrSlug, string? language = null,
             TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
-            => GetPersonImplAsync(personIdOrSlug, language, extendedInfo, cancellationToken);
+            => GetPersonImplAsync(personIDOrSlug, language, extendedInfo, cancellationToken);
 
         /// <summary>Gets a <see cref="TraktPerson" /> with the given Trakt-Id or -Slug.</summary>
-        /// <param name="traktPersonId">The person's Trakt-Id. See also <seealso cref="TraktPersonIDs" />.</param>
+        /// <param name="traktPersonID">The person's Trakt-Id. See also <seealso cref="TraktPersonIDs" />.</param>
         /// <param name="language">
         /// An optional language code (e.g. "pt", "pt-br") to pick the Wikipedia page language.
         /// </param>
@@ -58,18 +58,18 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktPersonId"/> is 0.</exception>
-        public Task<TraktResponse<TraktPerson>> GetPersonAsync(uint traktPersonId, string? language = null,
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktPersonID"/> is 0.</exception>
+        public Task<TraktResponse<TraktPerson>> GetPersonAsync(uint traktPersonID, string? language = null,
             TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
-            if (traktPersonId == 0)
-                throw new ArgumentException("person id must not be 0", nameof(traktPersonId));
+            if (traktPersonID == 0)
+                throw new ArgumentException("person id must not be 0", nameof(traktPersonID));
 
-            return GetPersonImplAsync(traktPersonId.ToInvariantCultureString(), language, extendedInfo, cancellationToken);
+            return GetPersonImplAsync(traktPersonID.ToInvariantCultureString(), language, extendedInfo, cancellationToken);
         }
 
         /// <summary>Gets a <see cref="TraktPerson" /> with the given Trakt-Id or -Slug.</summary>
-        /// <param name="personIds">The person's ids. See also <seealso cref="TraktPersonIDs" />.</param>
+        /// <param name="personIDs">The person's ids. See also <seealso cref="TraktPersonIDs" />.</param>
         /// <param name="language">
         /// An optional language code (e.g. "pt", "pt-br") to pick the Wikipedia page language.
         /// </param>
@@ -94,17 +94,17 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="personIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="personIds"/> has not any ids set.</exception>
-        public Task<TraktResponse<TraktPerson>> GetPersonAsync(TraktPersonIDs personIds, string? language = null,
+        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="personIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="personIDs"/> has not any ids set.</exception>
+        public Task<TraktResponse<TraktPerson>> GetPersonAsync(TraktPersonIDs personIDs, string? language = null,
             TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(personIds);
+            ArgumentValidator.ThrowIfNull(personIDs);
 
-            if (string.IsNullOrEmpty(personIds.BestID))
-                throw new ArgumentException($"{nameof(personIds)} has not any ids set", nameof(personIds));
+            if (string.IsNullOrEmpty(personIDs.BestID))
+                throw new ArgumentException($"{nameof(personIDs)} has not any ids set", nameof(personIDs));
 
-            return GetPersonImplAsync(personIds.BestID, language, extendedInfo, cancellationToken);
+            return GetPersonImplAsync(personIDs.BestID, language, extendedInfo, cancellationToken);
         }
     }
 }

@@ -49,7 +49,7 @@ namespace TraktNET
 
         /// <summary>Gets a user's single smart list.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for whom the smart list should be queried.</param>
-        /// <param name="listIdOrSlug">The id or slug of the smart list, which should be queried.</param>
+        /// <param name="listIDOrSlug">The id or slug of the smart list, which should be queried.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be caught.</para>
@@ -66,13 +66,13 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktSmartList>> GetSmartListAsync(string usernameOrSlug, string listIdOrSlug,
+        public Task<TraktResponse<TraktSmartList>> GetSmartListAsync(string usernameOrSlug, string listIDOrSlug,
             CancellationToken cancellationToken = default)
-            => GetSmartListImplAsync(usernameOrSlug, listIdOrSlug, cancellationToken);
+            => GetSmartListImplAsync(usernameOrSlug, listIDOrSlug, cancellationToken);
 
         /// <summary>Gets a user's single smart list.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for whom the smart list should be queried.</param>
-        /// <param name="traktListId">The Trakt-ID of the smart list, which should be queried.</param>
+        /// <param name="traktListID">The Trakt-ID of the smart list, which should be queried.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be caught.</para>
@@ -89,19 +89,19 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListId"/> is 0.</exception>
-        public Task<TraktResponse<TraktSmartList>> GetSmartListAsync(string usernameOrSlug, uint traktListId,
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListID"/> is 0.</exception>
+        public Task<TraktResponse<TraktSmartList>> GetSmartListAsync(string usernameOrSlug, uint traktListID,
             CancellationToken cancellationToken = default)
         {
-            if (traktListId == 0)
-                throw new ArgumentException("list id must not be 0", nameof(traktListId));
+            if (traktListID == 0)
+                throw new ArgumentException("list id must not be 0", nameof(traktListID));
 
-            return GetSmartListAsync(usernameOrSlug, traktListId.ToInvariantCultureString(), cancellationToken);
+            return GetSmartListAsync(usernameOrSlug, traktListID.ToInvariantCultureString(), cancellationToken);
         }
 
         /// <summary>Gets a user's single smart list.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for whom the smart list should be queried.</param>
-        /// <param name="listIds">The ids of the smart list, which should be queried.</param>
+        /// <param name="listIDs">The ids of the smart list, which should be queried.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be caught.</para>
@@ -118,17 +118,17 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIds"/> has not any ids set.</exception>
-        public Task<TraktResponse<TraktSmartList>> GetSmartListAsync(string usernameOrSlug, TraktListIDs listIds,
+        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIDs"/> has not any ids set.</exception>
+        public Task<TraktResponse<TraktSmartList>> GetSmartListAsync(string usernameOrSlug, TraktListIDs listIDs,
             CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(listIds);
+            ArgumentValidator.ThrowIfNull(listIDs);
 
-            if (string.IsNullOrEmpty(listIds.BestID))
-                throw new ArgumentException($"{nameof(listIds)} has not any ids set", nameof(listIds));
+            if (string.IsNullOrEmpty(listIDs.BestID))
+                throw new ArgumentException($"{nameof(listIDs)} has not any ids set", nameof(listIDs));
 
-            return GetSmartListAsync(usernameOrSlug, listIds.BestID, cancellationToken);
+            return GetSmartListAsync(usernameOrSlug, listIDs.BestID, cancellationToken);
         }
 
         /// <summary>Gets a user's single smart list.</summary>
@@ -160,7 +160,7 @@ namespace TraktNET
 
         /// <summary>Updates a user's smart list.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for whom the smart list should be updated.</param>
-        /// <param name="listIdOrSlug">The id or slug of the smart list, which should be updated.</param>
+        /// <param name="listIDOrSlug">The id or slug of the smart list, which should be updated.</param>
         /// <param name="smartListPost">An <see cref="TraktSmartListPost" /> instance containing the data about the list to be updated.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -179,13 +179,13 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktPostValidationException">Thrown, if validation of post data fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktSmartList>> UpdateSmartListAsync(string usernameOrSlug, string listIdOrSlug,
+        public Task<TraktResponse<TraktSmartList>> UpdateSmartListAsync(string usernameOrSlug, string listIDOrSlug,
             TraktSmartListPost smartListPost, CancellationToken cancellationToken = default)
-            => UpdateSmartListImplAsync(usernameOrSlug, listIdOrSlug, smartListPost, cancellationToken);
+            => UpdateSmartListImplAsync(usernameOrSlug, listIDOrSlug, smartListPost, cancellationToken);
 
         /// <summary>Updates a user's smart list.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for whom the smart list should be updated.</param>
-        /// <param name="traktListId">The Trakt-ID of the smart list, which should be updated.</param>
+        /// <param name="traktListID">The Trakt-ID of the smart list, which should be updated.</param>
         /// <param name="smartListPost">An <see cref="TraktSmartListPost" /> instance containing the data about the list to be updated.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -204,19 +204,19 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktPostValidationException">Thrown, if validation of post data fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListId"/> is 0.</exception>
-        public Task<TraktResponse<TraktSmartList>> UpdateSmartListAsync(string usernameOrSlug, uint traktListId,
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListID"/> is 0.</exception>
+        public Task<TraktResponse<TraktSmartList>> UpdateSmartListAsync(string usernameOrSlug, uint traktListID,
             TraktSmartListPost smartListPost, CancellationToken cancellationToken = default)
         {
-            if (traktListId == 0)
-                throw new ArgumentException("list id must not be 0", nameof(traktListId));
+            if (traktListID == 0)
+                throw new ArgumentException("list id must not be 0", nameof(traktListID));
 
-            return UpdateSmartListAsync(usernameOrSlug, traktListId.ToInvariantCultureString(), smartListPost, cancellationToken);
+            return UpdateSmartListAsync(usernameOrSlug, traktListID.ToInvariantCultureString(), smartListPost, cancellationToken);
         }
 
         /// <summary>Updates a user's smart list.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for whom the smart list should be updated.</param>
-        /// <param name="listIds">The ids of the smart list, which should be updated.</param>
+        /// <param name="listIDs">The ids of the smart list, which should be updated.</param>
         /// <param name="smartListPost">An <see cref="TraktSmartListPost" /> instance containing the data about the list to be updated.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -235,17 +235,17 @@ namespace TraktNET
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktPostValidationException">Thrown, if validation of post data fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIds"/> has not any ids set.</exception>
-        public Task<TraktResponse<TraktSmartList>> UpdateSmartListAsync(string usernameOrSlug, TraktListIDs listIds,
+        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIDs"/> has not any ids set.</exception>
+        public Task<TraktResponse<TraktSmartList>> UpdateSmartListAsync(string usernameOrSlug, TraktListIDs listIDs,
             TraktSmartListPost smartListPost, CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(listIds);
+            ArgumentValidator.ThrowIfNull(listIDs);
 
-            if (string.IsNullOrEmpty(listIds.BestID))
-                throw new ArgumentException($"{nameof(listIds)} has not any ids set", nameof(listIds));
+            if (string.IsNullOrEmpty(listIDs.BestID))
+                throw new ArgumentException($"{nameof(listIDs)} has not any ids set", nameof(listIDs));
 
-            return UpdateSmartListAsync(usernameOrSlug, listIds.BestID, smartListPost, cancellationToken);
+            return UpdateSmartListAsync(usernameOrSlug, listIDs.BestID, smartListPost, cancellationToken);
         }
 
         /// <summary>Updates a user's smart list.</summary>
@@ -279,7 +279,7 @@ namespace TraktNET
 
         /// <summary>Deletes a user's smart list.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for whom the smart list should be deleted.</param>
-        /// <param name="listIdOrSlug">The id or slug of the smart list, which should be deleted.</param>
+        /// <param name="listIDOrSlug">The id or slug of the smart list, which should be deleted.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be caught.</para>
@@ -293,13 +293,13 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse> DeleteSmartListAsync(string usernameOrSlug, string listIdOrSlug,
+        public Task<TraktResponse> DeleteSmartListAsync(string usernameOrSlug, string listIDOrSlug,
             CancellationToken cancellationToken = default)
-            => DeleteSmartListImplAsync(usernameOrSlug, listIdOrSlug, cancellationToken);
+            => DeleteSmartListImplAsync(usernameOrSlug, listIDOrSlug, cancellationToken);
 
         /// <summary>Deletes a user's smart list.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for whom the smart list should be deleted.</param>
-        /// <param name="traktListId">The Trakt-ID of the smart list, which should be deleted.</param>
+        /// <param name="traktListID">The Trakt-ID of the smart list, which should be deleted.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be caught.</para>
@@ -313,19 +313,19 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListId"/> is 0.</exception>
-        public Task<TraktResponse> DeleteSmartListAsync(string usernameOrSlug, uint traktListId,
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListID"/> is 0.</exception>
+        public Task<TraktResponse> DeleteSmartListAsync(string usernameOrSlug, uint traktListID,
             CancellationToken cancellationToken = default)
         {
-            if (traktListId == 0)
-                throw new ArgumentException("list id must not be 0", nameof(traktListId));
+            if (traktListID == 0)
+                throw new ArgumentException("list id must not be 0", nameof(traktListID));
 
-            return DeleteSmartListAsync(usernameOrSlug, traktListId.ToInvariantCultureString(), cancellationToken);
+            return DeleteSmartListAsync(usernameOrSlug, traktListID.ToInvariantCultureString(), cancellationToken);
         }
 
         /// <summary>Deletes a user's smart list.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for whom the smart list should be deleted.</param>
-        /// <param name="listIds">The ids of the smart list, which should be deleted.</param>
+        /// <param name="listIDs">The ids of the smart list, which should be deleted.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be caught.</para>
@@ -339,17 +339,17 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIds"/> has not any ids set.</exception>
-        public Task<TraktResponse> DeleteSmartListAsync(string usernameOrSlug, TraktListIDs listIds,
+        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIDs"/> has not any ids set.</exception>
+        public Task<TraktResponse> DeleteSmartListAsync(string usernameOrSlug, TraktListIDs listIDs,
             CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(listIds);
+            ArgumentValidator.ThrowIfNull(listIDs);
 
-            if (string.IsNullOrEmpty(listIds.BestID))
-                throw new ArgumentException($"{nameof(listIds)} has not any ids set", nameof(listIds));
+            if (string.IsNullOrEmpty(listIDs.BestID))
+                throw new ArgumentException($"{nameof(listIDs)} has not any ids set", nameof(listIDs));
 
-            return DeleteSmartListAsync(usernameOrSlug, listIds.BestID, cancellationToken);
+            return DeleteSmartListAsync(usernameOrSlug, listIDs.BestID, cancellationToken);
         }
 
         /// <summary>Deletes a user's smart list.</summary>

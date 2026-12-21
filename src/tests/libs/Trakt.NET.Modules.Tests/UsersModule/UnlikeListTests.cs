@@ -33,14 +33,14 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestUnlikeListWithIDs()
         {
-            var listIds = new TraktListIDs
+            var listIDs = new TraktListIDs
             {
                 Trakt = TraktListID,
                 Slug = ListSlug
             };
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/like", HttpStatusCode.NoContent);
-            TraktResponse response = await client.Users.UnlikeListAsync(Username, listIds, TestContext.Current.CancellationToken);
+            TraktResponse response = await client.Users.UnlikeListAsync(Username, listIDs, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

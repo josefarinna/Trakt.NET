@@ -242,7 +242,7 @@ namespace TraktNET
             return RequestHandler.ExecuteSingleItemRequestAsync<Dictionary<string, string>>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> ReportMovieImplAsync(string movieIdOrSlug, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> ReportMovieImplAsync(string movieIDOrSlug, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
         {
             var content = new TraktReportPost
             {
@@ -252,18 +252,18 @@ namespace TraktNET
 
             var request = new MovieReportPostRequest
             {
-                Id = movieIdOrSlug,
+                Id = movieIDOrSlug,
                 TraktReportPost = content
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> RefreshMovieJustWatchLinksImplAsync(string movieIdOrSlug, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> RefreshMovieJustWatchLinksImplAsync(string movieIDOrSlug, CancellationToken cancellationToken = default)
         {
             var request = new MovieRefreshJustWatchPostRequest
             {
-                Id = movieIdOrSlug
+                Id = movieIDOrSlug
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);

@@ -89,7 +89,7 @@ namespace TraktNET.UsersModule
                 Name = NewListName
             };
 
-            var listIds = new TraktListIDs
+            var listIDs = new TraktListIDs
             {
                 Trakt = TraktListID,
                 Slug = ListSlug
@@ -97,7 +97,7 @@ namespace TraktNET.UsersModule
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}", responseContent);
             
-            TraktResponse<TraktList> response = await client.Users.UpdatePersonalListAsync(Username, listIds, content, TestContext.Current.CancellationToken);
+            TraktResponse<TraktList> response = await client.Users.UpdatePersonalListAsync(Username, listIDs, content, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

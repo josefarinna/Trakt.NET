@@ -59,14 +59,14 @@ namespace TraktNET.UsersModule
         {
             string responseContent = await TestUtility.GetJsonFileContentAsync("Users\\listitems.json");
 
-            var listIds = new TraktListIDs
+            var listIDs = new TraktListIDs
             {
                 Trakt = TraktListID
             };
 
             TraktClient client = ModuleTestUtility.GetClient($"{GetPersonalListItemsUri}?page={Page}&limit={Limit}", responseContent, Page, 1, Limit, 10);
 
-            TraktPagedResponse<TraktListItem> response = await client.Users.GetPersonalListItemsAsync(Username, listIds, page: Page, limit: Limit, cancellationToken: TestContext.Current.CancellationToken);
+            TraktPagedResponse<TraktListItem> response = await client.Users.GetPersonalListItemsAsync(Username, listIDs, page: Page, limit: Limit, cancellationToken: TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

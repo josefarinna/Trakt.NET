@@ -58,7 +58,7 @@ namespace TraktNET
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktListItemsReorderPostResponse>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> UpdateFavoriteItemImplAsync(uint listItemId, string? notes = null, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> UpdateFavoriteItemImplAsync(uint listItemID, string? notes = null, CancellationToken cancellationToken = default)
         {
             var content = new TraktListItemUpdatePost
             {
@@ -67,7 +67,7 @@ namespace TraktNET
 
             var request = new SyncFavoriteItemUpdatePostRequest
             {
-                ListItemId = listItemId,
+                ListItemId = listItemID,
                 TraktListItemUpdatePost = content
             };
 
@@ -102,14 +102,14 @@ namespace TraktNET
                 }, cancellationToken);
         }
 
-        private Task<TraktResponse> RemovePlaybackItemImplAsync(uint playbackId, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> RemovePlaybackItemImplAsync(uint playbackID, CancellationToken cancellationToken = default)
         {
-            if (playbackId == 0)
-                throw new TraktRequestValidationException(nameof(playbackId), "playback id not valid");
+            if (playbackID == 0)
+                throw new TraktRequestValidationException(nameof(playbackID), "playback id not valid");
 
             var request = new SyncPlaybackDeleteRequest
             {
-                Id = playbackId
+                Id = playbackID
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
@@ -410,14 +410,14 @@ namespace TraktNET
                 }, cancellationToken);
         }
 
-        private Task<TraktPagedResponse<TraktHistoryItem>> GetWatchedHistoryImplAsync(TraktSyncItemType? historyItemType = null, uint? itemId = null,
+        private Task<TraktPagedResponse<TraktHistoryItem>> GetWatchedHistoryImplAsync(TraktSyncItemType? historyItemType = null, uint? itemID = null,
             DateTime? startAt = null, DateTime? endAt = null, TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
             var request = new SyncWatchedHistoryGetRequest
             {
                 Type = historyItemType,
-                ItemId = itemId,
+                ItemId = itemID,
                 StartAt = startAt,
                 EndAt = endAt,
                 ExtendedInfo = extendedInfo,
@@ -430,7 +430,7 @@ namespace TraktNET
                 => new SyncWatchedHistoryGetRequest
                 {
                     Type = historyItemType,
-                    ItemId = itemId,
+                    ItemId = itemID,
                     StartAt = startAt,
                     EndAt = endAt,
                     ExtendedInfo = extendedInfo,
@@ -577,7 +577,7 @@ namespace TraktNET
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktListItemsReorderPostResponse>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> UpdateWatchlistItemImplAsync(uint listItemId, string? notes = null, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> UpdateWatchlistItemImplAsync(uint listItemID, string? notes = null, CancellationToken cancellationToken = default)
         {
             var content = new TraktListItemUpdatePost
             {
@@ -586,7 +586,7 @@ namespace TraktNET
             
             var request = new SyncWatchlistItemUpdatePostRequest
             {
-                ListItemId = listItemId,
+                ListItemId = listItemID,
                 TraktListItemUpdatePost = content
             };
 

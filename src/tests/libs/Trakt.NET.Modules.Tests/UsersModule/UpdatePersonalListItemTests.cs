@@ -38,14 +38,14 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestUpdatePersonalListItemWithIDs()
         {
-            var listIds = new TraktListIDs
+            var listIDs = new TraktListIDs
             {
                 Trakt = TraktListID,
                 Slug = ListSlug
             };
 
             TraktClient client = ModuleTestUtility.GetOAuthClient($"users/{Username}/lists/{ListSlug}/items/{ListItemID}", HttpStatusCode.NoContent);
-            TraktResponse response = await client.Users.UpdatePersonalListItemAsync(Username, listIds, ListItemID, Notes, TestContext.Current.CancellationToken);
+            TraktResponse response = await client.Users.UpdatePersonalListItemAsync(Username, listIDs, ListItemID, Notes, TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

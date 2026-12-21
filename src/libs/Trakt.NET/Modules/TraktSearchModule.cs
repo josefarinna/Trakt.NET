@@ -47,8 +47,8 @@ namespace TraktNET
             => GetTextQueryResultsImplAsync(searchResultTypes, searchQuery, searchFields, filter, extendedInfo, page, limit, cancellationToken);
 
         /// <summary>Looks up items by their Trakt-, IMDB-, TMDB-, TVDB- or TVRage-Id.</summary>
-        /// <param name="searchIdType">The id type, which should be looked up. See also <seealso cref="TraktSearchIDType" />.</param>
-        /// <param name="lookupId">The Trakt-, IMDB-, TMDB-, TVDB- or TVRage-Id, which will be looked up.</param>
+        /// <param name="searchIDType">The id type, which should be looked up. See also <seealso cref="TraktSearchIDType" />.</param>
+        /// <param name="lookupID">The Trakt-, IMDB-, TMDB-, TVDB- or TVRage-Id, which will be looked up.</param>
         /// <param name="searchResultTypes">The object type(s), which will be looked up. See also <seealso cref="TraktSearchResultType" />.</param>
         /// <param name="extendedInfo">
         /// The extended info, which determines how much data about the movies, shows, episodes, people and / or lists should be queried.
@@ -74,14 +74,14 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown if the validation of the request fails.</exception>
-        public Task<TraktPagedResponse<TraktSearchResult>> GetIDLookupResultsAsync(TraktSearchIDType searchIdType, string lookupId,
+        public Task<TraktPagedResponse<TraktSearchResult>> GetIDLookupResultsAsync(TraktSearchIDType searchIDType, string lookupID,
             TraktSearchResultType? searchResultTypes = null, TraktExtendedInfo? extendedInfo = null,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
-            => GetIDLookupResultsImplAsync(searchIdType, lookupId, searchResultTypes, extendedInfo, page, limit, cancellationToken);
+            => GetIDLookupResultsImplAsync(searchIDType, lookupID, searchResultTypes, extendedInfo, page, limit, cancellationToken);
 
         /// <summary>Adds a recent search query to the history of the authenticated user.</summary>
         /// <param name="searchQuery">The search query to add.</param>
-        /// <param name="itemId">The Trakt ID of the item.</param>
+        /// <param name="itemID">The Trakt ID of the item.</param>
         /// <param name="type">The type of the search item. See also <seealso cref="TraktSearchRecentType" />.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -99,9 +99,9 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown if the validation of the request fails.</exception>
-        public Task<TraktResponse> AddRecentSearchAsync(string searchQuery, uint itemId, TraktSearchRecentType type,
+        public Task<TraktResponse> AddRecentSearchAsync(string searchQuery, uint itemID, TraktSearchRecentType type,
             CancellationToken cancellationToken = default)
-            => AddRecentSearchImplAsync(searchQuery, itemId, type, cancellationToken);
+            => AddRecentSearchImplAsync(searchQuery, itemID, type, cancellationToken);
 
         /// <summary>Searches for exact movie or show matches with the given search query.</summary>
         /// <param name="searchResultTypes">

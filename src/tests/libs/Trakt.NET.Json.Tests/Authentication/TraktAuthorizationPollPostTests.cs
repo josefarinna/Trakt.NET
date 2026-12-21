@@ -116,7 +116,7 @@ namespace TraktNET.Json.Authentication
         [InlineData("")]
         [InlineData("   ")]
         [InlineData("client id with spaces")]
-        public void TestTraktAuthorizationPollPostValidateThrowsExceptionWhenClientIDIsInvalid(string? clientId)
+        public void TestTraktAuthorizationPollPostValidateThrowsExceptionWhenClientIDIsInvalid(string? clientID)
         {
             var post = new TraktAuthorizationPollPost
             {
@@ -128,7 +128,7 @@ namespace TraktNET.Json.Authentication
                     ExpiresIn = TestConstants.DeviceExpiresIn,
                     Interval = TestConstants.DeviceInterval
                 },
-                ClientID = clientId,
+                ClientID = clientID,
                 ClientSecret = TestConstants.ClientSecret
             };
 

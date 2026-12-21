@@ -15,13 +15,13 @@ namespace TraktNET
         private Task<TraktResponse> RefreshServiceImplAsync(TraktYounifyRefreshServicePost post, CancellationToken cancellationToken = default)
             => RequestHandler.ExecuteNoContentRequestAsync(_context, new YounifyRefreshServicePostRequest { TraktYounifyRefreshServicePost = post }, cancellationToken);
 
-        private Task<TraktResponse> RefreshImplAsync(string serviceId, TraktYounifyRefreshPost? post = null, CancellationToken cancellationToken = default)
-            => RequestHandler.ExecuteNoContentRequestAsync(_context, new YounifyRefreshPostRequest { ServiceId = serviceId, TraktYounifyRefreshPost = post }, cancellationToken);
+        private Task<TraktResponse> RefreshImplAsync(string serviceID, TraktYounifyRefreshPost? post = null, CancellationToken cancellationToken = default)
+            => RequestHandler.ExecuteNoContentRequestAsync(_context, new YounifyRefreshPostRequest { ServiceId = serviceID, TraktYounifyRefreshPost = post }, cancellationToken);
 
-        private Task<TraktResponse> RefreshAllImplAsync(string serviceId, bool allData = true, TraktYounifyRefreshPost? post = null, CancellationToken cancellationToken = default)
-            => RequestHandler.ExecuteNoContentRequestAsync(_context, new YounifyRefreshAllPostRequest { ServiceId = serviceId, AllData = allData, TraktYounifyRefreshPost = post }, cancellationToken);
+        private Task<TraktResponse> RefreshAllImplAsync(string serviceID, bool allData = true, TraktYounifyRefreshPost? post = null, CancellationToken cancellationToken = default)
+            => RequestHandler.ExecuteNoContentRequestAsync(_context, new YounifyRefreshAllPostRequest { ServiceId = serviceID, AllData = allData, TraktYounifyRefreshPost = post }, cancellationToken);
 
-        private Task<TraktResponse> DisconnectImplAsync(string serviceId, CancellationToken cancellationToken = default)
-            => RequestHandler.ExecuteNoContentRequestAsync(_context, new YounifyDisconnectDeleteRequest { ServiceId = serviceId }, cancellationToken);
+        private Task<TraktResponse> DisconnectImplAsync(string serviceID, CancellationToken cancellationToken = default)
+            => RequestHandler.ExecuteNoContentRequestAsync(_context, new YounifyDisconnectDeleteRequest { ServiceId = serviceID }, cancellationToken);
     }
 }

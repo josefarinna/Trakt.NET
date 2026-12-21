@@ -6,21 +6,21 @@ namespace TraktNET
     /// </summary>
     public sealed partial class TraktAuthModule(TraktContext context) : BaseModule(context)
     {
-        public string CreateAuthorizationUrlCore(string clientId, string redirectUri, string? state = null,
+        public string CreateAuthorizationUrlCore(string clientID, string redirectUri, string? state = null,
             bool? showSignupPage = null, bool? forceLoginPrompt = null, string? codeChallenge = null, string? codeChallengeMethod = null)
-            => RequestHandler.CreateAuthorizationUrl(_context, clientId, redirectUri, state, showSignupPage, forceLoginPrompt, codeChallenge, codeChallengeMethod);
+            => RequestHandler.CreateAuthorizationUrl(_context, clientID, redirectUri, state, showSignupPage, forceLoginPrompt, codeChallenge, codeChallengeMethod);
 
-        public string CreateAuthorizationUrlWithDefaultStateCore(string clientId, string redirectUri,
+        public string CreateAuthorizationUrlWithDefaultStateCore(string clientID, string redirectUri,
             bool? showSignupPage = null, bool? forceLoginPrompt = null, string? codeChallenge = null, string? codeChallengeMethod = null)
-            => RequestHandler.CreateAuthorizationUrl(_context, clientId, redirectUri, _context.AntiForgeryToken, showSignupPage, forceLoginPrompt, codeChallenge, codeChallengeMethod);
+            => RequestHandler.CreateAuthorizationUrl(_context, clientID, redirectUri, _context.AntiForgeryToken, showSignupPage, forceLoginPrompt, codeChallenge, codeChallengeMethod);
 
-        private Task<TraktResponse<TraktAuthorization>> GetAuthorizationImplAsync(string code, string? codeVerifier, string clientId, string? clientSecret, string redirectUri, CancellationToken cancellationToken = default)
+        private Task<TraktResponse<TraktAuthorization>> GetAuthorizationImplAsync(string code, string? codeVerifier, string clientID, string? clientSecret, string redirectUri, CancellationToken cancellationToken = default)
         {
             var traktAuthorizationPost = new TraktAuthorizationPost
             {
                 Code = code,
                 CodeVerifier = codeVerifier,
-                ClientID = clientId,
+                ClientID = clientID,
                 ClientSecret = clientSecret,
                 RedirectUri = redirectUri
             };
@@ -34,11 +34,11 @@ namespace TraktNET
             return RequestHandler.GetAuthorizationAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktAuthorization>> RefreshAuthorizationImplAsync(string refreshToken, string clientId, string? clientSecret, string redirectUri, CancellationToken cancellationToken = default)
+        private Task<TraktResponse<TraktAuthorization>> RefreshAuthorizationImplAsync(string refreshToken, string clientID, string? clientSecret, string redirectUri, CancellationToken cancellationToken = default)
         {
             var traktAuthorizationRefreshPost = new TraktAuthorizationRefreshPost
             {
-                ClientID = clientId,
+                ClientID = clientID,
                 ClientSecret = clientSecret,
                 RedirectUri = redirectUri,
                 RefreshToken = refreshToken
@@ -53,12 +53,12 @@ namespace TraktNET
             return RequestHandler.RefreshAuthorizationAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> RevokeAuthorizationImplAsync(string accessToken, string clientId, string? clientSecret, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> RevokeAuthorizationImplAsync(string accessToken, string clientID, string? clientSecret, CancellationToken cancellationToken = default)
         {
             var traktAuthorizationRevokePost = new TraktAuthorizationRevokePost
             {
                 Token = accessToken,
-                ClientID = clientId,
+                ClientID = clientID,
                 ClientSecret = clientSecret
             };
 
@@ -71,11 +71,11 @@ namespace TraktNET
             return RequestHandler.RevokeAuthorizationAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktDevice>> GenerateDeviceImplAsync(string clientId, CancellationToken cancellationToken = default)
+        private Task<TraktResponse<TraktDevice>> GenerateDeviceImplAsync(string clientID, CancellationToken cancellationToken = default)
         {
             var traktDevicePost = new TraktDevicePost
             {
-                ClientID = clientId
+                ClientID = clientID
             };
 
             var request = new DeviceRequest
@@ -87,12 +87,12 @@ namespace TraktNET
             return RequestHandler.GetDeviceAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktAuthorization>> PollForAuthorizationImplAsync(TraktDevice device, string clientId, string? clientSecret, CancellationToken cancellationToken = default)
+        private Task<TraktResponse<TraktAuthorization>> PollForAuthorizationImplAsync(TraktDevice device, string clientID, string? clientSecret, CancellationToken cancellationToken = default)
         {
             var traktAuthorizationPollPost = new TraktAuthorizationPollPost
             {
                 Device = device,
-                ClientID = clientId,
+                ClientID = clientID,
                 ClientSecret = clientSecret
             };
 

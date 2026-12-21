@@ -35,14 +35,14 @@ namespace TraktNET
                 cancellationToken);
         }
 
-        private Task<TraktPagedResponse<TraktSearchResult>> GetIDLookupResultsImplAsync(TraktSearchIDType searchIdType, string lookupId,
+        private Task<TraktPagedResponse<TraktSearchResult>> GetIDLookupResultsImplAsync(TraktSearchIDType searchIDType, string lookupID,
             TraktSearchResultType? searchResultTypes = null, TraktExtendedInfo? extendedInfo = null,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
             var request = new SearchIDLookupGetRequest
             {
-                IdType = searchIdType,
-                LookupId = lookupId,
+                IdType = searchIDType,
+                LookupId = lookupID,
                 ResultTypes = searchResultTypes,
                 ExtendedInfo = extendedInfo,
                 Page = page,
@@ -52,8 +52,8 @@ namespace TraktNET
             return RequestHandler.ExecutePagedListRequestAsync<TraktSearchResult>(_context, request, (page, limit)
                 => new SearchIDLookupGetRequest
                 {
-                    IdType = searchIdType,
-                    LookupId = lookupId,
+                    IdType = searchIDType,
+                    LookupId = lookupID,
                     ResultTypes = searchResultTypes,
                     ExtendedInfo = extendedInfo,
                     Page = page,
@@ -62,7 +62,7 @@ namespace TraktNET
                 cancellationToken);
         }
 
-        private Task<TraktResponse> AddRecentSearchImplAsync(string searchQuery, uint itemId, TraktSearchRecentType type,
+        private Task<TraktResponse> AddRecentSearchImplAsync(string searchQuery, uint itemID, TraktSearchRecentType type,
             CancellationToken cancellationToken = default)
         {
             var request = new SearchRecentAddPostRequest
@@ -70,7 +70,7 @@ namespace TraktNET
                 TraktSearchRecentPost = new TraktSearchRecentPost
                 {
                     Query = searchQuery,
-                    ID = itemId,
+                    ID = itemID,
                     Type = type
                 }
             };

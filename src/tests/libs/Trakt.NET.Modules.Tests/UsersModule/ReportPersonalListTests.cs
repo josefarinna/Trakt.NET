@@ -45,7 +45,7 @@ namespace TraktNET.UsersModule
         [Fact]
         public async Task TestReportPersonalListWithIDs()
         {
-            var listIds = new TraktListIDs
+            var listIDs = new TraktListIDs
             {
                 Trakt = TraktListID,
                 Slug = ListSlug
@@ -53,7 +53,7 @@ namespace TraktNET.UsersModule
 
             TraktClient client = ModuleTestUtility.GetOAuthClient(ReportPersonalListUriWithSlug, HttpStatusCode.Created);
 
-            TraktResponse response = await client.Users.ReportPersonalListAsync(Username, listIds, TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
+            TraktResponse response = await client.Users.ReportPersonalListAsync(Username, listIDs, TraktReason.Spam, cancellationToken: TestContext.Current.CancellationToken);
 
             response.ShouldNotBeNull();
             response.IsSuccess.ShouldBeTrue();

@@ -325,35 +325,35 @@ namespace TraktNET
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktUserFollower>> ApproveFollowRequestImplAsync(uint followerRequestId, CancellationToken cancellationToken = default)
+        private Task<TraktResponse<TraktUserFollower>> ApproveFollowRequestImplAsync(uint followerRequestID, CancellationToken cancellationToken = default)
         {
             var request = new UserApproveFollowerPostRequest
             {
-                Id = followerRequestId
+                Id = followerRequestID
             };
 
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktUserFollower>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> DenyFollowRequestImplAsync(uint followerRequestId, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> DenyFollowRequestImplAsync(uint followerRequestID, CancellationToken cancellationToken = default)
         {
             var request = new UserDenyFollowerDeleteRequest
             {
-                Id = followerRequestId
+                Id = followerRequestID
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
         private Task<TraktPagedResponse<TraktHistoryItem>> GetWatchedHistoryImplAsync(string usernameOrSlug, TraktSyncItemType? historyItemType = null,
-            uint? itemId = null, DateTime? startAt = null, DateTime? endAt = null, TraktFilter? filter = null,
+            uint? itemID = null, DateTime? startAt = null, DateTime? endAt = null, TraktFilter? filter = null,
             TraktExtendedInfo? extendedInfo = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
             var request = new UserWatchedHistoryGetRequest
             {
                 Id = usernameOrSlug,
                 Type = historyItemType,
-                ItemID = itemId,
+                ItemID = itemID,
                 StartAt = startAt,
                 EndAt = endAt,
                 ExtendedInfo = extendedInfo,
@@ -367,7 +367,7 @@ namespace TraktNET
                 {
                     Id = usernameOrSlug,
                     Type = historyItemType,
-                    ItemID = itemId,
+                    ItemID = itemID,
                     StartAt = startAt,
                     EndAt = endAt,
                     ExtendedInfo = extendedInfo,
@@ -684,7 +684,7 @@ namespace TraktNET
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> ReportUserListImplAsync(string usernameOrSlug, string listIdOrSlug, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> ReportUserListImplAsync(string usernameOrSlug, string listIDOrSlug, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
         {
             var content = new TraktReportPost
             {
@@ -695,44 +695,44 @@ namespace TraktNET
             var request = new UserPersonalListReportPostRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug,
+                ListId = listIDOrSlug,
                 TraktReportPost = content
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktUserPersonalListItemsPostResponse>> AddPersonalListItemsImplAsync(string usernameOrSlug, string listIdOrSlug,
+        private Task<TraktResponse<TraktUserPersonalListItemsPostResponse>> AddPersonalListItemsImplAsync(string usernameOrSlug, string listIDOrSlug,
             TraktUserPersonalListItemsPost listItemsPost, CancellationToken cancellationToken = default)
         {
             var request = new UserPersonalListItemsAddPostRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug,
+                ListId = listIDOrSlug,
                 TraktUserPersonalListItemsPost = listItemsPost
             };
 
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktUserPersonalListItemsPostResponse>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> DeletePersonalListImplAsync(string usernameOrSlug, string listIdOrSlug, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> DeletePersonalListImplAsync(string usernameOrSlug, string listIDOrSlug, CancellationToken cancellationToken = default)
         {
             var request = new UserPersonalListDeleteRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug
+                ListId = listIDOrSlug
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktPagedResponse<TraktComment>> GetListCommentsImplAsync(string usernameOrSlug, string listIdOrSlug,
+        private Task<TraktPagedResponse<TraktComment>> GetListCommentsImplAsync(string usernameOrSlug, string listIDOrSlug,
             TraktCommentSortOrder? commentSortOrder = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
             var request = new UserListCommentsGetRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug,
+                ListId = listIDOrSlug,
                 Sort = commentSortOrder,
                 Page = page,
                 Limit = limit
@@ -742,20 +742,20 @@ namespace TraktNET
                 => new UserListCommentsGetRequest
                 {
                     Id = usernameOrSlug,
-                    ListId = listIdOrSlug,
+                    ListId = listIDOrSlug,
                     Sort = commentSortOrder,
                     Page = page,
                     Limit = limit
                 }, cancellationToken);
         }
 
-        private Task<TraktPagedResponse<TraktListLike>> GetListLikesImplAsync(string usernameOrSlug, string listIdOrSlug,
+        private Task<TraktPagedResponse<TraktListLike>> GetListLikesImplAsync(string usernameOrSlug, string listIDOrSlug,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
             var request = new UserListLikesGetRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug,
+                ListId = listIDOrSlug,
                 Page = page,
                 Limit = limit
             };
@@ -764,25 +764,25 @@ namespace TraktNET
                 => new UserListLikesGetRequest
                 {
                     Id = usernameOrSlug,
-                    ListId = listIdOrSlug,
+                    ListId = listIDOrSlug,
                     Page = page,
                     Limit = limit
                 }, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktList>> GetPersonalListImplAsync(string usernameOrSlug, string listIdOrSlug,
+        private Task<TraktResponse<TraktList>> GetPersonalListImplAsync(string usernameOrSlug, string listIDOrSlug,
             CancellationToken cancellationToken = default)
         {
             var request = new UserPersonalSingleListGetRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug
+                ListId = listIDOrSlug
             };
 
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktList>(_context, request, cancellationToken);
         }
 
-        private Task<TraktPagedResponse<TraktListItem>> GetPersonalListItemsImplAsync(string usernameOrSlug, string listIdOrSlug,
+        private Task<TraktPagedResponse<TraktListItem>> GetPersonalListItemsImplAsync(string usernameOrSlug, string listIDOrSlug,
             TraktListItemType? listItemType = null, TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
@@ -792,7 +792,7 @@ namespace TraktNET
             var request = new UserPersonalListItemsGetRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug,
+                ListId = listIDOrSlug,
                 Type = listItemType,
                 ExtendedInfo = extendedInfo,
                 Filter = filter,
@@ -804,7 +804,7 @@ namespace TraktNET
                 => new UserPersonalListItemsGetRequest
                 {
                     Id = usernameOrSlug,
-                    ListId = listIdOrSlug,
+                    ListId = listIDOrSlug,
                     Type = listItemType,
                     ExtendedInfo = extendedInfo,
                     Filter = filter,
@@ -813,31 +813,31 @@ namespace TraktNET
                 }, cancellationToken);
         }
 
-        private Task<TraktResponse> LikeListImplAsync(string usernameOrSlug, string listIdOrSlug, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> LikeListImplAsync(string usernameOrSlug, string listIDOrSlug, CancellationToken cancellationToken = default)
         {
             var request = new UserListLikePostRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug
+                ListId = listIDOrSlug
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktUserPersonalListItemsRemovePostResponse>> RemovePersonalListItemsImplAsync(string usernameOrSlug, string listIdOrSlug,
+        private Task<TraktResponse<TraktUserPersonalListItemsRemovePostResponse>> RemovePersonalListItemsImplAsync(string usernameOrSlug, string listIDOrSlug,
             TraktUserPersonalListItemsRemovePost listItemsRemovePost, CancellationToken cancellationToken = default)
         {
             var request = new UserPersonalListItemsRemovePostRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug,
+                ListId = listIDOrSlug,
                 TraktUserPersonalListItemsRemovePost = listItemsRemovePost
             };
 
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktUserPersonalListItemsRemovePostResponse>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktListItemsReorderPostResponse>> ReorderPersonalListItemsImplAsync(string usernameOrSlug, string listIdOrSlug,
+        private Task<TraktResponse<TraktListItemsReorderPostResponse>> ReorderPersonalListItemsImplAsync(string usernameOrSlug, string listIDOrSlug,
             List<uint> reorderedListItemsRank, CancellationToken cancellationToken = default)
         {
             var content = new TraktListItemsReorderPost
@@ -848,24 +848,24 @@ namespace TraktNET
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktListItemsReorderPostResponse>(_context, new UserPersonalListItemsReorderPostRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug,
+                ListId = listIDOrSlug,
                 TraktListItemsReorderPost = content
             },
             cancellationToken);
         }
 
-        private Task<TraktResponse> UnlikeListImplAsync(string usernameOrSlug, string listIdOrSlug, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> UnlikeListImplAsync(string usernameOrSlug, string listIDOrSlug, CancellationToken cancellationToken = default)
         {
             var request = new UserListUnlikeDeleteRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug
+                ListId = listIDOrSlug
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktList>> UpdatePersonalListImplAsync(string usernameOrSlug, string listIdOrSlug,
+        private Task<TraktResponse<TraktList>> UpdatePersonalListImplAsync(string usernameOrSlug, string listIDOrSlug,
             TraktUserPersonalListPost personalListPost, CancellationToken cancellationToken = default)
         {
             ArgumentValidator.ThrowIfNull(personalListPost);
@@ -873,14 +873,14 @@ namespace TraktNET
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktList>(_context, new UserPersonalListUpdatePutRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug,
+                ListId = listIDOrSlug,
                 TraktUserPersonalListPost = personalListPost
             },
             cancellationToken);
         }
 
-        private Task<TraktResponse> UpdatePersonalListItemImplAsync(string usernameOrSlug, string listIdOrSlug,
-            uint listItemId, string? notes = null, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> UpdatePersonalListItemImplAsync(string usernameOrSlug, string listIDOrSlug,
+            uint listItemID, string? notes = null, CancellationToken cancellationToken = default)
         {
             var content = new TraktListItemUpdatePost
             {
@@ -890,8 +890,8 @@ namespace TraktNET
             return RequestHandler.ExecuteNoContentRequestAsync(_context, new UserPersonalListItemUpdatePutRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug,
-                ListItemId = listItemId,
+                ListId = listIDOrSlug,
+                ListItemId = listItemID,
                 TraktListItemUpdatePost = content
             }, cancellationToken);
         }
@@ -918,22 +918,22 @@ namespace TraktNET
             }, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktSmartListPostResponse>> ConvertListToSmartListImplAsync(string usernameOrSlug, string listIdOrSlug, TraktSmartListPost smartListPost, CancellationToken cancellationToken = default)
+        private Task<TraktResponse<TraktSmartListPostResponse>> ConvertListToSmartListImplAsync(string usernameOrSlug, string listIDOrSlug, TraktSmartListPost smartListPost, CancellationToken cancellationToken = default)
         {
             ArgumentValidator.ThrowIfNull(smartListPost);
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktSmartListPostResponse>(_context, new UserListConvertToSmartListPostRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug,
+                ListId = listIDOrSlug,
                 TraktSmartListPost = smartListPost
             }, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktSmartListDraft>> GetSmartListDraftImplAsync(string usernameOrSlug, string listIdOrSlug, CancellationToken cancellationToken = default)
+        private Task<TraktResponse<TraktSmartListDraft>> GetSmartListDraftImplAsync(string usernameOrSlug, string listIDOrSlug, CancellationToken cancellationToken = default)
             => RequestHandler.ExecuteSingleItemRequestAsync<TraktSmartListDraft>(_context, new UserSmartListDraftGetRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug
+                ListId = listIDOrSlug
             }, cancellationToken);
 
         private Task<TraktResponse<TraktSmartListDraftsSummary>> GetSmartListDraftsSummaryImplAsync(string usernameOrSlug, CancellationToken cancellationToken = default)
@@ -942,29 +942,29 @@ namespace TraktNET
                 Id = usernameOrSlug
             }, cancellationToken);
 
-        private Task<TraktResponse<TraktSmartList>> GetSmartListImplAsync(string usernameOrSlug, string listIdOrSlug, CancellationToken cancellationToken = default)
+        private Task<TraktResponse<TraktSmartList>> GetSmartListImplAsync(string usernameOrSlug, string listIDOrSlug, CancellationToken cancellationToken = default)
             => RequestHandler.ExecuteSingleItemRequestAsync<TraktSmartList>(_context, new UserSmartListGetRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug
+                ListId = listIDOrSlug
             }, cancellationToken);
 
-        private Task<TraktResponse<TraktSmartList>> UpdateSmartListImplAsync(string usernameOrSlug, string listIdOrSlug, TraktSmartListPost smartListPost, CancellationToken cancellationToken = default)
+        private Task<TraktResponse<TraktSmartList>> UpdateSmartListImplAsync(string usernameOrSlug, string listIDOrSlug, TraktSmartListPost smartListPost, CancellationToken cancellationToken = default)
         {
             ArgumentValidator.ThrowIfNull(smartListPost);
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktSmartList>(_context, new UserSmartListUpdatePutRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug,
+                ListId = listIDOrSlug,
                 TraktSmartListPost = smartListPost
             }, cancellationToken);
         }
 
-        private Task<TraktResponse> DeleteSmartListImplAsync(string usernameOrSlug, string listIdOrSlug, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> DeleteSmartListImplAsync(string usernameOrSlug, string listIDOrSlug, CancellationToken cancellationToken = default)
             => RequestHandler.ExecuteNoContentRequestAsync(_context, new UserSmartListDeleteRequest
             {
                 Id = usernameOrSlug,
-                ListId = listIdOrSlug
+                ListId = listIDOrSlug
             }, cancellationToken);
 
         private Task<TraktResponse> UpdateAvatarImplAsync(string avatar, CancellationToken cancellationToken = default)
@@ -991,12 +991,12 @@ namespace TraktNET
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> UpdateCoverImageImplAsync(TraktCoverType coverType, uint coverId, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> UpdateCoverImageImplAsync(TraktCoverType coverType, uint coverID, CancellationToken cancellationToken = default)
         {
             var coverPost = new TraktUserCoverPost
             {
                 CoverType = coverType,
-                CoverID = coverId
+                CoverID = coverID
             };
 
             var request = new UserCoverPutRequest
@@ -1069,33 +1069,33 @@ namespace TraktNET
                 }, cancellationToken);
         }
 
-        private Task<TraktResponse<TraktUserSync>> GetSyncDetailsImplAsync(ulong syncId,
+        private Task<TraktResponse<TraktUserSync>> GetSyncDetailsImplAsync(ulong syncID,
             CancellationToken cancellationToken = default)
         {
             var request = new UserSyncDetailsGetRequest
             {
-                Id = syncId
+                Id = syncID
             };
 
             return RequestHandler.ExecuteSingleItemRequestAsync<TraktUserSync>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> UndoSyncImplAsync(ulong syncId, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> UndoSyncImplAsync(ulong syncID, CancellationToken cancellationToken = default)
         {
             var request = new UserSyncUndoDeleteRequest
             {
-                Id = syncId
+                Id = syncID
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktPagedResponse<TraktUserSyncItem>> GetSyncPausedItemsImplAsync(ulong syncId,
+        private Task<TraktPagedResponse<TraktUserSyncItem>> GetSyncPausedItemsImplAsync(ulong syncID,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
             var request = new UserSyncPausedGetRequest
             {
-                Id = syncId,
+                Id = syncID,
                 Page = page,
                 Limit = limit
             };
@@ -1103,18 +1103,18 @@ namespace TraktNET
             return RequestHandler.ExecutePagedListRequestAsync<TraktUserSyncItem>(_context, request, (page, limit)
                 => new UserSyncPausedGetRequest
                 {
-                    Id = syncId,
+                    Id = syncID,
                     Page = page,
                     Limit = limit
                 }, cancellationToken);
         }
 
-        private Task<TraktPagedResponse<TraktUserSyncItem>> GetSyncSkippedItemsImplAsync(ulong syncId,
+        private Task<TraktPagedResponse<TraktUserSyncItem>> GetSyncSkippedItemsImplAsync(ulong syncID,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
             var request = new UserSyncSkippedGetRequest
             {
-                Id = syncId,
+                Id = syncID,
                 Page = page,
                 Limit = limit
             };
@@ -1122,7 +1122,7 @@ namespace TraktNET
             return RequestHandler.ExecutePagedListRequestAsync<TraktUserSyncItem>(_context, request, (page, limit)
                 => new UserSyncSkippedGetRequest
                 {
-                    Id = syncId,
+                    Id = syncID,
                     Page = page,
                     Limit = limit
                 }, cancellationToken);

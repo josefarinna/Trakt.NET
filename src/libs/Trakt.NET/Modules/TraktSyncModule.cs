@@ -87,7 +87,7 @@ namespace TraktNET
             => ReorderFavoritedItemsImplAsync(reorderedFavoritedItemRanks, cancellationToken);
 
         /// <summary>Update the notes on a single favorite item.</summary>
-        /// <param name="listItemId">The id of the favorite item which should be updated.</param>
+        /// <param name="listItemID">The id of the favorite item which should be updated.</param>
         /// <param name="notes">The new favorite item's notes value. Can be null to delete the content of the notes.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -102,8 +102,8 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse> UpdateFavoriteItemAsync(uint listItemId, string? notes = null, CancellationToken cancellationToken = default)
-            => UpdateFavoriteItemImplAsync(listItemId, notes, cancellationToken);
+        public Task<TraktResponse> UpdateFavoriteItemAsync(uint listItemID, string? notes = null, CancellationToken cancellationToken = default)
+            => UpdateFavoriteItemImplAsync(listItemID, notes, cancellationToken);
 
         /// <summary>Gets the user's saved playback progress of scrobbles that are paused.</summary>
         /// <param name="objectType">Determines, which type of items should be queried. By default, all types will be returned. See also <seealso cref="TraktSyncType" />.</param>
@@ -142,7 +142,7 @@ namespace TraktNET
             => GetPlaybackProgressImplAsync(objectType, startAt, endAt, filter, extendedInfo, page, limit, cancellationToken);
 
         /// <summary>Removes a playback progress item from the user's playback progress list.</summary>
-        /// <param name="playbackId">The id of the playback progress item, which should be removed.</param>
+        /// <param name="playbackID">The id of the playback progress item, which should be removed.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -156,8 +156,8 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse> RemovePlaybackItemAsync(uint playbackId, CancellationToken cancellationToken = default)
-            => RemovePlaybackItemImplAsync(playbackId, cancellationToken);
+        public Task<TraktResponse> RemovePlaybackItemAsync(uint playbackID, CancellationToken cancellationToken = default)
+            => RemovePlaybackItemImplAsync(playbackID, cancellationToken);
 
         /// <summary>Gets all collected movies in the user's collection.</summary>
         /// <param name="extendedInfo">
@@ -552,7 +552,7 @@ namespace TraktNET
 
         /// <summary>Gets all movies, shows, seasons and / or episodes the user has watched, sorted by most recent.</summary>
         /// <param name="historyItemType">Determines, which type of history items should be queried. See also <seealso cref="TraktSyncItemType" />.</param>
-        /// <param name="itemId">The Trakt Id for the item, which should be specifically queried. Will be ignored, if <paramref name="historyItemType" /> is not set or unspecified.</param>
+        /// <param name="itemID">The Trakt Id for the item, which should be specifically queried. Will be ignored, if <paramref name="historyItemType" /> is not set or unspecified.</param>
         /// <param name="startAt">The datetime, after which history items should be queried. Will be converted to the Trakt UTC-datetime and -format.</param>
         /// <param name="endAt">The datetime, until which history items should be queried. Will be converted to the Trakt UTC-datetime and -format.</param>
         /// <param name="filter">
@@ -582,10 +582,10 @@ namespace TraktNET
         /// </see></para>
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
-        public Task<TraktPagedResponse<TraktHistoryItem>> GetWatchedHistoryAsync(TraktSyncItemType? historyItemType = null, uint? itemId = null,
+        public Task<TraktPagedResponse<TraktHistoryItem>> GetWatchedHistoryAsync(TraktSyncItemType? historyItemType = null, uint? itemID = null,
             DateTime? startAt = null, DateTime? endAt = null, TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
-            => GetWatchedHistoryImplAsync(historyItemType, itemId, startAt, endAt, filter, extendedInfo, page, limit, cancellationToken);
+            => GetWatchedHistoryImplAsync(historyItemType, itemID, startAt, endAt, filter, extendedInfo, page, limit, cancellationToken);
 
         /// <summary>Adds items to the user's watch history. Accepts shows, seasons, episodes and movies.</summary>
         /// <param name="historyPost">An <see cref="TraktSyncHistoryPost" /> instance containing all shows, seasons, episodes and movies, which should be added.</param>
@@ -821,7 +821,7 @@ namespace TraktNET
             => ReorderWatchlistItemsImplAsync(reorderedWatchlistItemRanks, cancellationToken);
 
         /// <summary>Update the notes on a watchlist item.</summary>
-        /// <param name="listItemId">The id of the watchlist item which should be updated.</param>
+        /// <param name="listItemID">The id of the watchlist item which should be updated.</param>
         /// <param name="notes">The new watchlist item's notes value. Can be null to delete the content of the notes.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
@@ -837,8 +837,8 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse> UpdateWatchlistItemAsync(uint listItemId, string? notes = null, CancellationToken cancellationToken = default)
-            => UpdateWatchlistItemImplAsync(listItemId, notes, cancellationToken);
+        public Task<TraktResponse> UpdateWatchlistItemAsync(uint listItemID, string? notes = null, CancellationToken cancellationToken = default)
+            => UpdateWatchlistItemImplAsync(listItemID, notes, cancellationToken);
 
         /// <summary>Adds items to the user's watchlist. Accepts shows, seasons, episodes and movies.</summary>
         /// <param name="watchlistPost">An <see cref="TraktSyncWatchlistPost" /> instance containing all shows, seasons, episodes and movies, which should be added.</param>

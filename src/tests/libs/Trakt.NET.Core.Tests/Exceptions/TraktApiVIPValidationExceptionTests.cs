@@ -4,10 +4,10 @@ using System.Net.Http;
 
 namespace TraktNET.Exceptions
 {
-    public class TraktApiVipValidationExceptionTests
+    public class TraktApiVIPValidationExceptionTests
     {
         [Fact]
-        public async Task TestTraktApiVipValidationExceptionCreate()
+        public async Task TestTraktApiVIPValidationExceptionCreate()
         {
             ExceptionParameters parameters = await ExceptionsTestUtility.CreateMockExceptionParametersAsync(
                 Constants.StatusCodes.VIPValidationError, HttpMethod.Get);
@@ -27,7 +27,7 @@ namespace TraktNET.Exceptions
             exception.ContentHeaders.ShouldNotBeNull();
             exception.Message.ShouldBe("Trakt API request failed. VIP Only - user must upgrade to VIP");
 
-            var vipValidationException = exception as TraktApiVipValidationException;
+            var vipValidationException = exception as TraktApiVIPValidationException;
 
             vipValidationException.ShouldNotBeNull();
             vipValidationException.UpgradeURL.ShouldBe("upgrade/url");

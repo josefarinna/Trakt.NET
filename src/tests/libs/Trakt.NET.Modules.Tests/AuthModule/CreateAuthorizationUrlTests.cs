@@ -83,7 +83,7 @@ namespace TraktNET.AuthModule
         {
             TraktClient client = ModuleTestUtility.GetOAuthClient(RequestUri, "{}");
 
-            Action act = () => client.Auth.CreateAuthorizationUrl(clientId: default!);
+            Action act = () => client.Auth.CreateAuthorizationUrl(clientID: default!);
             act.ShouldThrow<ArgumentException>();
 
             act = () => client.Auth.CreateAuthorizationUrl(string.Empty);

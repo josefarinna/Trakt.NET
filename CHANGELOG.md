@@ -46,6 +46,8 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 ### Breaking Changes
 
 - Renamed `Id`/`Ids` to `ID`/`IDs` in the method and property names that still used them (e.g. `GetIDLookupResultsAsync`, `ClientID`). JSON property names are unchanged.
+- Renamed the method parameters that still used `Id`/`Ids` to `ID`/`IDs` (e.g. `listIds` → `listIDs`, `listIdOrSlug` → `listIDOrSlug`, `clientId` → `clientID`, `commentId` → `commentID`), which breaks only the calls with named arguments, and the `ParamName` of the `ArgumentException` thrown for them.
+- Renamed `TraktYounifyConnection.Vip` to `VIP`, `TraktVipVeteranTitle` to `TraktVIPVeteranTitle` (with its extensions and JSON converter) and `TraktApiVipValidationException` to `TraktApiVIPValidationException`, like `TraktUser.VIP`. JSON property names are unchanged.
 - Renamed `RtMeters`, `RtUserMeters`, and `MalRatings` in `TraktSmartListFilters` to `RottenTomatoesMeters`, `RottenTomatoesUserMeters`, and `MALRatings`.
 - `TraktUserComment` no longer inherits from `TraktCommentItem` and declares its own properties directly.
 - Removed `TraktCommentSortOrder.Watched`, which is rejected with `400 invalid_sort` by the Trakt API on all comment endpoints.

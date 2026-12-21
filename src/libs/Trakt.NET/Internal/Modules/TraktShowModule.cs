@@ -325,7 +325,7 @@ namespace TraktNET
             return RequestHandler.ExecuteSingleItemRequestAsync<Dictionary<string, string>>(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> ReportShowImplAsync(string showIdOrSlug, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> ReportShowImplAsync(string showIDOrSlug, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
         {
             var content = new TraktReportPost
             {
@@ -335,14 +335,14 @@ namespace TraktNET
 
             var request = new ShowReportPostRequest
             {
-                Id = showIdOrSlug,
+                Id = showIDOrSlug,
                 TraktReportPost = content
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> ReportShowSeasonImplAsync(string showIdOrSlug, uint seasonNumber, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> ReportShowSeasonImplAsync(string showIDOrSlug, uint seasonNumber, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
         {
             var content = new TraktReportPost
             {
@@ -352,7 +352,7 @@ namespace TraktNET
 
             var request = new ShowSeasonReportPostRequest
             {
-                ShowId = showIdOrSlug,
+                ShowId = showIDOrSlug,
                 SeasonNumber = seasonNumber,
                 TraktReportPost = content
             };
@@ -360,7 +360,7 @@ namespace TraktNET
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> ReportShowEpisodeImplAsync(string showIdOrSlug, uint seasonNumber, uint episodeNumber, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> ReportShowEpisodeImplAsync(string showIDOrSlug, uint seasonNumber, uint episodeNumber, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
         {
             var content = new TraktReportPost
             {
@@ -370,7 +370,7 @@ namespace TraktNET
 
             var request = new ShowEpisodeReportPostRequest
             {
-                ShowId = showIdOrSlug,
+                ShowId = showIDOrSlug,
                 SeasonNumber = seasonNumber,
                 EpisodeNumber = episodeNumber,
                 TraktReportPost = content
@@ -379,11 +379,11 @@ namespace TraktNET
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
         }
 
-        private Task<TraktResponse> RefreshShowJustWatchLinksImplAsync(string showIdOrSlug, CancellationToken cancellationToken = default)
+        private Task<TraktResponse> RefreshShowJustWatchLinksImplAsync(string showIDOrSlug, CancellationToken cancellationToken = default)
         {
             var request = new ShowRefreshJustWatchPostRequest
             {
-                Id = showIdOrSlug
+                Id = showIDOrSlug
             };
 
             return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);

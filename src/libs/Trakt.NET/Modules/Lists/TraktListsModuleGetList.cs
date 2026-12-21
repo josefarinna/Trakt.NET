@@ -3,7 +3,7 @@ namespace TraktNET
     public sealed partial class TraktListsModule
     {
         /// <summary>Gets a <see cref="TraktList" /> with the given Trakt-ID.</summary>
-        /// <param name="listIdOrSlug">The list's Trakt-ID or -Slug. See also <seealso cref="TraktListIDs" />.</param>
+        /// <param name="listIDOrSlug">The list's Trakt-ID or -Slug. See also <seealso cref="TraktListIDs" />.</param>
         /// <param name="extendedInfo">
         /// Specifies how much data should be queried about the list items.
         /// <para>See also <seealso cref="TraktExtendedInfo" />.</para>
@@ -24,12 +24,12 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktList>> GetListAsync(string listIdOrSlug, TraktExtendedInfo? extendedInfo = null,
+        public Task<TraktResponse<TraktList>> GetListAsync(string listIDOrSlug, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
-            => GetListImplAsync(listIdOrSlug, extendedInfo, cancellationToken);
+            => GetListImplAsync(listIDOrSlug, extendedInfo, cancellationToken);
 
         /// <summary>Gets a <see cref="TraktList" /> with the given Trakt-ID.</summary>
-        /// <param name="traktListId">The list's Trakt-ID. See also <seealso cref="TraktListIDs" />.</param>
+        /// <param name="traktListID">The list's Trakt-ID. See also <seealso cref="TraktListIDs" />.</param>
         /// <param name="extendedInfo">
         /// Specifies how much data should be queried about the list items.
         /// <para>See also <seealso cref="TraktExtendedInfo" />.</para>
@@ -50,18 +50,18 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListId"/> is 0.</exception>
-        public Task<TraktResponse<TraktList>> GetListAsync(uint traktListId, TraktExtendedInfo? extendedInfo = null,
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListID"/> is 0.</exception>
+        public Task<TraktResponse<TraktList>> GetListAsync(uint traktListID, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
         {
-            if (traktListId == 0)
-                throw new ArgumentException("list id must not be 0", nameof(traktListId));
+            if (traktListID == 0)
+                throw new ArgumentException("list id must not be 0", nameof(traktListID));
 
-            return GetListAsync(traktListId.ToInvariantCultureString(), extendedInfo, cancellationToken);
+            return GetListAsync(traktListID.ToInvariantCultureString(), extendedInfo, cancellationToken);
         }
 
         /// <summary>Gets a <see cref="TraktList" /> with the given Trakt-ID.</summary>
-        /// <param name="listIds">The list's ids. See also <seealso cref="TraktListIDs" />.</param>
+        /// <param name="listIDs">The list's ids. See also <seealso cref="TraktListIDs" />.</param>
         /// <param name="extendedInfo">
         /// Specifies how much data should be queried about the list items.
         /// <para>See also <seealso cref="TraktExtendedInfo" />.</para>
@@ -82,17 +82,17 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIds"/> has not any ids set.</exception>
-        public Task<TraktResponse<TraktList>> GetListAsync(TraktListIDs listIds, TraktExtendedInfo? extendedInfo = null,
+        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIDs"/> has not any ids set.</exception>
+        public Task<TraktResponse<TraktList>> GetListAsync(TraktListIDs listIDs, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(listIds);
+            ArgumentValidator.ThrowIfNull(listIDs);
 
-            if (string.IsNullOrEmpty(listIds.BestID))
-                throw new ArgumentException($"{nameof(listIds)} has not any ids set", nameof(listIds));
+            if (string.IsNullOrEmpty(listIDs.BestID))
+                throw new ArgumentException($"{nameof(listIDs)} has not any ids set", nameof(listIDs));
 
-            return GetListAsync(listIds.BestID, extendedInfo, cancellationToken);
+            return GetListAsync(listIDs.BestID, extendedInfo, cancellationToken);
         }
     }
 }

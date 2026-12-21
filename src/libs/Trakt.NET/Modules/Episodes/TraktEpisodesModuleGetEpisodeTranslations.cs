@@ -3,7 +3,7 @@ namespace TraktNET
     public sealed partial class TraktEpisodesModule
     {
         /// <summary>Gets all translations for a <see cref="TraktEpisode" /> with the given Trakt-Id or -Slug.</summary>
-        /// <param name="showIdOrSlug">The show's Trakt-Id or -Slug. See also <seealso cref="TraktShowIDs" />.</param>
+        /// <param name="showIDOrSlug">The show's Trakt-Id or -Slug. See also <seealso cref="TraktShowIDs" />.</param>
         /// <param name="seasonNumber">The number of the season containing the episode, for which the translations should be queried.</param>
         /// <param name="episodeNumber">The number of the episode, for which the translations should be queried.</param>
         /// <param name="language">An optional two letter language code to query a specific translation language.</param>
@@ -23,9 +23,9 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktListResponse<TraktEpisodeTranslation>> GetEpisodeTranslationsAsync(string showIdOrSlug, uint seasonNumber, uint episodeNumber,
+        public Task<TraktListResponse<TraktEpisodeTranslation>> GetEpisodeTranslationsAsync(string showIDOrSlug, uint seasonNumber, uint episodeNumber,
             string? language = null, CancellationToken cancellationToken = default)
-            => GetEpisodeTranslationsImplAsync(showIdOrSlug, seasonNumber, episodeNumber, language, cancellationToken);
+            => GetEpisodeTranslationsImplAsync(showIDOrSlug, seasonNumber, episodeNumber, language, cancellationToken);
 
         /// <summary>Gets all translations for a <see cref="TraktEpisode" /> with the given Trakt-Id or -Slug.</summary>
         /// <param name="traktShowID">The show's Trakt-Id. See also <seealso cref="TraktShowIDs" />.</param>
@@ -59,7 +59,7 @@ namespace TraktNET
         }
 
         /// <summary>Gets all translations for a <see cref="TraktEpisode" /> with the given Trakt-Id or -Slug.</summary>
-        /// <param name="showIds">The show's ids. See also <seealso cref="TraktShowIDs" />.</param>
+        /// <param name="showIDs">The show's ids. See also <seealso cref="TraktShowIDs" />.</param>
         /// <param name="seasonNumber">The number of the season containing the episode, for which the translations should be queried.</param>
         /// <param name="episodeNumber">The number of the episode, for which the translations should be queried.</param>
         /// <param name="language">An optional two letter language code to query a specific translation language.</param>
@@ -79,17 +79,17 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="showIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="showIds"/> has not any ids set.</exception>
-        public Task<TraktListResponse<TraktEpisodeTranslation>> GetEpisodeTranslationsAsync(TraktShowIDs showIds, uint seasonNumber, uint episodeNumber,
+        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="showIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="showIDs"/> has not any ids set.</exception>
+        public Task<TraktListResponse<TraktEpisodeTranslation>> GetEpisodeTranslationsAsync(TraktShowIDs showIDs, uint seasonNumber, uint episodeNumber,
             string? language = null, CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(showIds);
+            ArgumentValidator.ThrowIfNull(showIDs);
 
-            if (string.IsNullOrEmpty(showIds.BestID))
-                throw new ArgumentException($"{nameof(showIds)} has not any ids set", nameof(showIds));
+            if (string.IsNullOrEmpty(showIDs.BestID))
+                throw new ArgumentException($"{nameof(showIDs)} has not any ids set", nameof(showIDs));
 
-            return GetEpisodeTranslationsAsync(showIds.BestID, seasonNumber, episodeNumber, language, cancellationToken);
+            return GetEpisodeTranslationsAsync(showIDs.BestID, seasonNumber, episodeNumber, language, cancellationToken);
         }
 
         /// <summary>Gets all translations for a <see cref="TraktEpisode" /> with the given Trakt-Id or -Slug.</summary>

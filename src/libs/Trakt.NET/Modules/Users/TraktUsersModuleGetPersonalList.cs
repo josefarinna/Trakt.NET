@@ -4,7 +4,7 @@ namespace TraktNET
     {
         /// <summary>Gets an user's single personal list.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for which the personal list should be queried.</param>
-        /// <param name="listIdOrSlug">The id or slug of the personal list, which should be queried.</param>
+        /// <param name="listIDOrSlug">The id or slug of the personal list, which should be queried.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -21,13 +21,13 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse<TraktList>> GetPersonalListAsync(string usernameOrSlug, string listIdOrSlug,
+        public Task<TraktResponse<TraktList>> GetPersonalListAsync(string usernameOrSlug, string listIDOrSlug,
             CancellationToken cancellationToken = default)
-            => GetPersonalListImplAsync(usernameOrSlug, listIdOrSlug, cancellationToken);
+            => GetPersonalListImplAsync(usernameOrSlug, listIDOrSlug, cancellationToken);
 
         /// <summary>Gets an user's single personal list.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for which the personal list should be queried.</param>
-        /// <param name="traktListId">The Trakt-ID of the personal list, which should be queried.</param>
+        /// <param name="traktListID">The Trakt-ID of the personal list, which should be queried.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -44,19 +44,19 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListId"/> is 0.</exception>
-        public Task<TraktResponse<TraktList>> GetPersonalListAsync(string usernameOrSlug, uint traktListId,
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListID"/> is 0.</exception>
+        public Task<TraktResponse<TraktList>> GetPersonalListAsync(string usernameOrSlug, uint traktListID,
             CancellationToken cancellationToken = default)
         {
-            if (traktListId == 0)
-                throw new ArgumentException("list id must not be 0", nameof(traktListId));
+            if (traktListID == 0)
+                throw new ArgumentException("list id must not be 0", nameof(traktListID));
 
-            return GetPersonalListAsync(usernameOrSlug, traktListId.ToInvariantCultureString(), cancellationToken);
+            return GetPersonalListAsync(usernameOrSlug, traktListID.ToInvariantCultureString(), cancellationToken);
         }
 
         /// <summary>Gets an user's single personal list.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for which the personal list should be queried.</param>
-        /// <param name="listIds">The ids of the personal list, which should be queried.</param>
+        /// <param name="listIDs">The ids of the personal list, which should be queried.</param>
         /// <param name="cancellationToken">
         /// Propagates notification that the request should be canceled.
         /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be catched.</para>
@@ -73,17 +73,17 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIds"/> has not any ids set.</exception>
-        public Task<TraktResponse<TraktList>> GetPersonalListAsync(string usernameOrSlug, TraktListIDs listIds,
+        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIDs"/> has not any ids set.</exception>
+        public Task<TraktResponse<TraktList>> GetPersonalListAsync(string usernameOrSlug, TraktListIDs listIDs,
             CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(listIds);
+            ArgumentValidator.ThrowIfNull(listIDs);
 
-            if (string.IsNullOrEmpty(listIds.BestID))
-                throw new ArgumentException($"{nameof(listIds)} has not any ids set", nameof(listIds));
+            if (string.IsNullOrEmpty(listIDs.BestID))
+                throw new ArgumentException($"{nameof(listIDs)} has not any ids set", nameof(listIDs));
 
-            return GetPersonalListAsync(usernameOrSlug, listIds.BestID, cancellationToken);
+            return GetPersonalListAsync(usernameOrSlug, listIDs.BestID, cancellationToken);
         }
     }
 }

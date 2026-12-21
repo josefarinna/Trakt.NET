@@ -3,7 +3,7 @@ namespace TraktNET
     public sealed partial class TraktListsModule
     {
         /// <summary>Gets top level comments for a list.</summary>
-        /// <param name="listIdOrSlug">The id or slug of the list, for which the comments should be queried.</param>
+        /// <param name="listIDOrSlug">The id or slug of the list, for which the comments should be queried.</param>
         /// <param name="commentSortOrder">The comments sort order. See also <seealso cref="TraktCommentSortOrder" />.</param>
         /// <param name="extendedInfo">
         /// Specifies how much data should be queried about the comment's media item.
@@ -29,12 +29,12 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktPagedResponse<TraktComment>> GetListCommentsAsync(string listIdOrSlug, TraktCommentSortOrder? commentSortOrder = null,
+        public Task<TraktPagedResponse<TraktComment>> GetListCommentsAsync(string listIDOrSlug, TraktCommentSortOrder? commentSortOrder = null,
             TraktExtendedInfo? extendedInfo = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
-            => GetListCommentsImplAsync(listIdOrSlug, commentSortOrder, extendedInfo, page, limit, cancellationToken);
+            => GetListCommentsImplAsync(listIDOrSlug, commentSortOrder, extendedInfo, page, limit, cancellationToken);
 
         /// <summary>Gets top level comments for a list.</summary>
-        /// <param name="traktListId">The list's Trakt-ID. See also <seealso cref="TraktListIDs" />.</param>
+        /// <param name="traktListID">The list's Trakt-ID. See also <seealso cref="TraktListIDs" />.</param>
         /// <param name="commentSortOrder">The comments sort order. See also <seealso cref="TraktCommentSortOrder" />.</param>
         /// <param name="extendedInfo">
         /// Specifies how much data should be queried about the comment's media item.
@@ -60,18 +60,18 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListId"/> is 0.</exception>
-        public Task<TraktPagedResponse<TraktComment>> GetListCommentsAsync(uint traktListId, TraktCommentSortOrder? commentSortOrder = null,
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListID"/> is 0.</exception>
+        public Task<TraktPagedResponse<TraktComment>> GetListCommentsAsync(uint traktListID, TraktCommentSortOrder? commentSortOrder = null,
             TraktExtendedInfo? extendedInfo = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
-            if (traktListId == 0)
-                throw new ArgumentException("list id must not be 0", nameof(traktListId));
+            if (traktListID == 0)
+                throw new ArgumentException("list id must not be 0", nameof(traktListID));
 
-            return GetListCommentsAsync(traktListId.ToInvariantCultureString(), commentSortOrder, extendedInfo, page, limit, cancellationToken);
+            return GetListCommentsAsync(traktListID.ToInvariantCultureString(), commentSortOrder, extendedInfo, page, limit, cancellationToken);
         }
 
         /// <summary>Gets top level comments for a list.</summary>
-        /// <param name="listIds">The list's ids. See also <seealso cref="TraktListIDs" />.</param>
+        /// <param name="listIDs">The list's ids. See also <seealso cref="TraktListIDs" />.</param>
         /// <param name="commentSortOrder">The comments sort order. See also <seealso cref="TraktCommentSortOrder" />.</param>
         /// <param name="extendedInfo">
         /// Specifies how much data should be queried about the comment's media item.
@@ -97,17 +97,17 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIds"/> has not any ids set.</exception>
-        public Task<TraktPagedResponse<TraktComment>> GetListCommentsAsync(TraktListIDs listIds, TraktCommentSortOrder? commentSortOrder = null,
+        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIDs"/> has not any ids set.</exception>
+        public Task<TraktPagedResponse<TraktComment>> GetListCommentsAsync(TraktListIDs listIDs, TraktCommentSortOrder? commentSortOrder = null,
             TraktExtendedInfo? extendedInfo = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(listIds);
+            ArgumentValidator.ThrowIfNull(listIDs);
 
-            if (string.IsNullOrEmpty(listIds.BestID))
-                throw new ArgumentException($"{nameof(listIds)} has not any ids set", nameof(listIds));
+            if (string.IsNullOrEmpty(listIDs.BestID))
+                throw new ArgumentException($"{nameof(listIDs)} has not any ids set", nameof(listIDs));
 
-            return GetListCommentsAsync(listIds.BestID, commentSortOrder, extendedInfo, page, limit, cancellationToken);
+            return GetListCommentsAsync(listIDs.BestID, commentSortOrder, extendedInfo, page, limit, cancellationToken);
         }
 
         /// <summary>Gets top level comments for a list.</summary>

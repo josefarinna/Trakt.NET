@@ -20,7 +20,7 @@ namespace TraktNET.Json.Authentication
             var post = new TraktAuthorizationRefreshPost
             {
                 RefreshToken = "refreshToken",
-                ClientID = "clientId",
+                ClientID = "clientID",
                 ClientSecret = "clientSecret",
                 RedirectUri = "https://trakt.tv/callback"
             };
@@ -54,10 +54,10 @@ namespace TraktNET.Json.Authentication
             post.ClientID = "   ";
             act.ShouldThrow<ArgumentException>();
 
-            post.ClientID = "clientId with spaces";
+            post.ClientID = "clientID with spaces";
             act.ShouldThrow<ArgumentException>();
 
-            post.ClientID = "clientId";
+            post.ClientID = "clientID";
 
             // ClientSecret is optional (valid when null for public/PKCE clients)
             post.ClientSecret = null;

@@ -3,7 +3,7 @@ namespace TraktNET
     public sealed partial class TraktListsModule
     {
         /// <summary>Reports a list for moderator review with the specified Trakt-ID or -Slug.</summary>
-        /// <param name="listIdOrSlug">The id or slug of the list, which should be reported. See also <seealso cref="TraktListIDs" />.</param>
+        /// <param name="listIDOrSlug">The id or slug of the list, which should be reported. See also <seealso cref="TraktListIDs" />.</param>
         /// <param name="reason">The reason for reporting the list. See also <seealso cref="TraktReason" />.</param>
         /// <param name="message">An optional message providing additional context for the report.</param>
         /// <param name="cancellationToken">
@@ -19,11 +19,11 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        public Task<TraktResponse> ReportListAsync(string listIdOrSlug, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
-            => ReportListImplAsync(listIdOrSlug, reason, message, cancellationToken);
+        public Task<TraktResponse> ReportListAsync(string listIDOrSlug, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
+            => ReportListImplAsync(listIDOrSlug, reason, message, cancellationToken);
 
         /// <summary>Reports a list for moderator review with the specified Trakt ID.</summary>
-        /// <param name="traktListId">The Trakt ID of the list, which should be reported. See also <seealso cref="TraktListIDs" />.</param>
+        /// <param name="traktListID">The Trakt ID of the list, which should be reported. See also <seealso cref="TraktListIDs" />.</param>
         /// <param name="reason">The reason for reporting the list. See also <seealso cref="TraktReason" />.</param>
         /// <param name="message">An optional message providing additional context for the report.</param>
         /// <param name="cancellationToken">
@@ -39,17 +39,17 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListId"/> is 0.</exception>
-        public Task<TraktResponse> ReportListAsync(uint traktListId, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="traktListID"/> is 0.</exception>
+        public Task<TraktResponse> ReportListAsync(uint traktListID, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
         {
-            if (traktListId == 0)
-                throw new ArgumentException("list id must not be 0", nameof(traktListId));
+            if (traktListID == 0)
+                throw new ArgumentException("list id must not be 0", nameof(traktListID));
 
-            return ReportListAsync(traktListId.ToInvariantCultureString(), reason, message, cancellationToken);
+            return ReportListAsync(traktListID.ToInvariantCultureString(), reason, message, cancellationToken);
         }
 
         /// <summary>Reports a list for moderator review with the specified <see cref="TraktListIDs" />.</summary>
-        /// <param name="listIds">The ids of the list, which should be reported. See also <seealso cref="TraktListIDs" />.</param>
+        /// <param name="listIDs">The ids of the list, which should be reported. See also <seealso cref="TraktListIDs" />.</param>
         /// <param name="reason">The reason for reporting the list. See also <seealso cref="TraktReason" />.</param>
         /// <param name="message">An optional message providing additional context for the report.</param>
         /// <param name="cancellationToken">
@@ -65,16 +65,16 @@ namespace TraktNET
         /// </remarks>
         /// <exception cref="TraktApiException">Thrown, if the request fails.</exception>
         /// <exception cref="TraktRequestValidationException">Thrown, if validation of request data fails.</exception>
-        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIds"/> is null.</exception>
-        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIds"/> has not any ids set.</exception>
-        public Task<TraktResponse> ReportListAsync(TraktListIDs listIds, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
+        /// <exception cref="ArgumentNullException">Thrown, if the given <paramref name="listIDs"/> is null.</exception>
+        /// <exception cref="ArgumentException">Thrown, if the given <paramref name="listIDs"/> has not any ids set.</exception>
+        public Task<TraktResponse> ReportListAsync(TraktListIDs listIDs, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
         {
-            ArgumentValidator.ThrowIfNull(listIds);
+            ArgumentValidator.ThrowIfNull(listIDs);
 
-            if (string.IsNullOrEmpty(listIds.BestID))
-                throw new ArgumentException($"{nameof(listIds)} has not any ids set", nameof(listIds));
+            if (string.IsNullOrEmpty(listIDs.BestID))
+                throw new ArgumentException($"{nameof(listIDs)} has not any ids set", nameof(listIDs));
 
-            return ReportListAsync(listIds.BestID, reason, message, cancellationToken);
+            return ReportListAsync(listIDs.BestID, reason, message, cancellationToken);
         }
 
         /// <summary>Reports a list for moderator review with the specified <see cref="TraktList" />.</summary>
