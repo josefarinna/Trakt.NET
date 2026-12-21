@@ -164,12 +164,40 @@
             authorization.ToString().ShouldBe("no valid access token (expired)");
 
             authorization.AccessToken = "accessToken";
-            authorization.ToString().ShouldBe($"{authorization.AccessToken} (expired)");
+            authorization.RefreshToken = "refreshToken";
+            authorization.ToString().ShouldBe("valid access token (expired)");
 
             authorization.CreatedAt = (ulong)differenceSeconds;
             authorization.CreatedAtDateTime.ShouldBe(origin.AddSeconds(differenceSeconds));
             authorization.ExpiresIn = 600;
-            authorization.ToString().ShouldBe($"{authorization.AccessToken} (valid until {authorization.CreatedAtDateTime.AddSeconds(authorization.ExpiresInSeconds)})");
+            authorization.ToString().ShouldBe($"valid access token (valid until {authorization.CreatedAtDateTime.AddSeconds(authorization.ExpiresInSeconds)})");
+        }
+
+        // A derived record prints the members of the base record with its PrintMembers, which must not show the tokens.
+        [Fact]
+        public void TestTraktAuthorizationDerivedRecordToStringRedactsTokens()
+        {
+            var authorization = new DerivedAuthorization
+            {
+                AccessToken = "accessToken",
+                RefreshToken = "refreshToken",
+                TokenType = TraktAccessTokenType.Bearer,
+                Scope = TraktAccessScope.Public,
+                CreatedAt = 1797760800,
+                ExpiresIn = 600,
+                Name = "custom"
+            };
+
+            authorization.ToString().ShouldBe($"DerivedAuthorization {{ AccessToken = ***, RefreshToken = ***, TokenType = {TraktAccessTokenType.Bearer}, "
+                + $"Scope = {TraktAccessScope.Public}, CreatedAt = 1797760800, ExpiresIn = 600, IgnoreExpiration = False, Name = custom }}");
+
+            new DerivedAuthorization().ToString().ShouldBe("DerivedAuthorization { AccessToken = , RefreshToken = , TokenType = , "
+                + "Scope = , CreatedAt = , ExpiresIn = , IgnoreExpiration = False, Name =  }");
+        }
+
+        private sealed record class DerivedAuthorization : TraktAuthorization
+        {
+            public string? Name { get; set; }
         }
 
         [Fact]

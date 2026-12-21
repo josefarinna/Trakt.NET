@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json.Serialization;
 
 namespace TraktNET
@@ -67,16 +68,40 @@ namespace TraktNET
         [JsonIgnore]
         public bool IgnoreExpiration { get; set; }
 
-        /// <summary>Gets a string representation of the authorization token.</summary>
-        /// <returns>A string representation of the authorization token.</returns>
+        /// <summary>
+        /// Gets a string representation of the authorization, without the tokens, so that it can be logged
+        /// (e.g. "valid access token (valid until ...)").
+        /// </summary>
+        /// <returns>A string representation of the authorization.</returns>
         public override string ToString()
         {
-            string value = IsValid ? AccessToken! : "no valid access token";
+            string value = IsValid ? "valid access token" : "no valid access token";
             value += IsExpired ? " (expired)" : $" (valid until {CreatedAtDateTime.AddSeconds(ExpiresInSeconds)})";
             return value;
         }
 
-        /// <summary>Gets a string representation of the access token in the Bearer: &lt;access-token&gt; format.</summary>
+        /// <summary>
+        /// Prints the members for the <see cref="object.ToString" /> of a derived record, with the tokens replaced by <c>***</c>, so
+        /// that it can be logged.
+        /// </summary>
+        /// <param name="builder">The builder of the string representation.</param>
+        /// <returns><see langword="true" />, because members were printed.</returns>
+        protected virtual bool PrintMembers(StringBuilder builder)
+        {
+            builder.Append("AccessToken = ").Append(SecretFormatter.Redact(AccessToken))
+                .Append(", RefreshToken = ").Append(SecretFormatter.Redact(RefreshToken))
+                .Append(", TokenType = ").Append(TokenType)
+                .Append(", Scope = ").Append(Scope)
+                .Append(", CreatedAt = ").Append(CreatedAt)
+                .Append(", ExpiresIn = ").Append(ExpiresIn)
+                .Append(", IgnoreExpiration = ").Append(IgnoreExpiration);
+            return true;
+        }
+
+        /// <summary>
+        /// Gets a string representation of the access token in the Bearer: &lt;access-token&gt; format.
+        /// <para>It contains the access token: don't log it.</para>
+        /// </summary>
         /// <returns>A string representation of the access token in the Bearer: &lt;access-token&gt; format.</returns>
         public string AsBearerToken() => $"Bearer: {AccessToken ?? "invalid access token"}";
 

@@ -148,5 +148,13 @@ namespace TraktNET.Parameters
             act = () => TraktPkce.CalculateCodeChallenge("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~");
             act.ShouldNotThrow();
         }
+
+        [Fact]
+        public void TestTraktPkceChallengeToStringRedactsCodeVerifier()
+        {
+            var challenge = new TraktPkceChallenge("dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk", "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM");
+
+            challenge.ToString().ShouldBe("TraktPkceChallenge { CodeVerifier = ***, CodeChallenge = E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM, CodeChallengeMethod = S256 }");
+        }
     }
 }

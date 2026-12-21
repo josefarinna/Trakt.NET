@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json.Serialization;
 
 namespace TraktNET
@@ -51,13 +52,33 @@ namespace TraktNET
 
         public TraktDevice() => CreatedAt = DateTime.UtcNow;
 
-        /// <summary>Gets a string representation of the device.</summary>
+        /// <summary>
+        /// Gets a string representation of the device with its user code, which is shown to the user, and without its device code,
+        /// so that it can be logged (e.g. "ABCD1234 (valid until ...)").
+        /// </summary>
         /// <returns>A string representation of the device.</returns>
         public override string ToString()
         {
-            string value = IsValid ? DeviceCode! : "no valid device code";
+            string value = IsValid ? UserCode! : "no valid device code";
             value += IsExpiredUnused ? " (expired unused)" : $" (valid until {CreatedAt.AddSeconds(ExpiresInSeconds)})";
             return value;
+        }
+
+        /// <summary>
+        /// Prints the members for the <see cref="object.ToString" /> of a derived record, with the device code replaced by <c>***</c>,
+        /// so that it can be logged.
+        /// </summary>
+        /// <param name="builder">The builder of the string representation.</param>
+        /// <returns><see langword="true" />, because members were printed.</returns>
+        protected virtual bool PrintMembers(StringBuilder builder)
+        {
+            builder.Append("DeviceCode = ").Append(SecretFormatter.Redact(DeviceCode))
+                .Append(", UserCode = ").Append(UserCode)
+                .Append(", VerificationUrl = ").Append(VerificationUrl)
+                .Append(", ExpiresIn = ").Append(ExpiresIn)
+                .Append(", Interval = ").Append(Interval)
+                .Append(", CreatedAt = ").Append(CreatedAt);
+            return true;
         }
 
         [JsonIgnore]
