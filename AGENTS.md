@@ -155,6 +155,7 @@ Every new or modified data model class or DTO must include JSON unit tests:
 Every new or modified enumeration (`Trakt...Enum`) must include enum tests:
 - **String Conversion & Display Names**: Verify conversion between enum values and API string values (`ToURI()`, `DisplayName()`).
 - **Default & Null Handling**: Verify default enum values and invalid/unknown string parsing.
+- **Converter Registration**: The JSON converter generated for a `[TraktEnum]` enum must be added to `Constants.Json.JsonOptions.Converters` (checked by `ModelConventionsTests`, which also checks that every model of the contexts is a `record class`).
 
 ### 4. Request Builder Tests (`Trakt.NET.Requests.Tests/`)
 Every new or modified request object must include request tests:

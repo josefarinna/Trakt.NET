@@ -1,7 +1,7 @@
 namespace TraktNET
 {
     /// <summary>A note post.</summary>
-    public class TraktNotePost
+    public record class TraktNotePost
     {
         /// <summary>
         /// Gets or sets the info to which collection, history item or rating this note is attached.
@@ -54,6 +54,10 @@ namespace TraktNET
         /// </summary>
         public TraktList? List { get; set; }
 
+        /// <summary>Validates the note post.</summary>
+        /// <exception cref="TraktPostValidationException">
+        /// Thrown, if <see cref="Notes" /> is null or empty, or if the post contains no media object to attach the note to.
+        /// </exception>
         public void Validate()
         {
             if (string.IsNullOrEmpty(Notes))
