@@ -64,6 +64,8 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 - `RequiredMemberAttribute` and `CompilerFeatureRequiredAttribute` (namespace `System.Runtime.CompilerServices`) are internal and only compiled for the targets before .NET 7, which lack them, so they no longer conflict with those of the runtime or of other libraries.
 - Removed `TraktApiException.RequestMessage`: the request message holds the access token in its headers and, in the OAuth endpoints, the client secret, the refresh token, the authorization code or the code verifier in its content, which were exposed by the exception (e.g. in logs that serialize its properties). Use `RequestUri` and `HttpMethod`, which the exception keeps.
 - `TraktClient.AntiForgeryToken` is 32 cryptographically random bytes, Base64url encoded (43 characters), instead of a GUID, and each authorization URL created with the default state (`CreateAuthorizationUrlWithDefaultState` and `CreateAuthorizationUrlWithDefaultStateAndPkce`) gets a new one, so that no state is used for two authorizations: read it after creating the URL, not before. A call with invalid arguments keeps the state of the last URL.
+- `TraktApiException.ReasonPhrase` is the reason phrase of the server (e.g. `Not Found`), as documented, instead of the description of the error, which stays in `Message` (e.g. `Trakt API request failed. Not Found - method exists, but no record found`).
+- `TraktApiAuthenticationOAuthException` and `TraktApiAuthenticationDeviceException` derive from `TraktApiAuthenticationException`, which is no longer sealed, so that `catch (TraktApiAuthenticationException)` catches every authentication error, not only the `404` of `RevokeAuthorizationAsync`.
 
 ### Improvements & Fixes
 
@@ -99,6 +101,7 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 - **HTTP Requests**
   - The responses are compressed: the HTTP handler of the default provider and the primary handlers registered by `AddTraktClient` decompress them automatically (all methods on .NET 5 and later, gzip and deflate on .NET Standard), so the large responses (e.g. the collection, the history, the watched shows) are several times smaller.
   - The request messages are disposed with their content after the request, also when a `TraktApiException` is thrown.
+  - On .NET Framework, the `ContentHeaders` of an exception for a response without content have no `Content-Type` (instead of `text/plain`) and can be read after the response is disposed (`ContentLength` threw an `ObjectDisposedException`).
   - The HTTP handler of the default provider and the primary handlers registered by `AddTraktClient` no longer store cookies: they are shared by every client and user of the process, so a cookie of a response (e.g. of Cloudflare) was sent with the requests of the other clients. The Trakt API doesn't use cookies.
   - The `RequestUri` of the `TraktApiAuthenticationDeviceException` thrown by `PollForAuthorizationAsync` (polling timed out or unexpected status code) is the URI of the request, instead of `null`.
 
@@ -106,6 +109,10 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - The device code expires by the clock: the time of the requests counts too, not only the sum of the intervals, and the polling times out without waiting for the next poll when the code expires before it. A code that expires between the polls throws a `TraktApiAuthenticationDeviceException` instead of a `TraktRequestValidationException`, as the device is only validated before the first poll.
   - Each pending response is released before waiting for the next poll, instead of at the end of the polling.
   - A `200` response without an authorization (no content, an empty one or `null`) throws a `TraktApiAuthenticationDeviceException`, instead of failing to read the JSON, or returning a response without content and setting `TraktClient.Authorization` to `null`.
+
+- **Responses (`TraktResponse`, `TraktListResponse`, `TraktPagedResponse`)**
+  - The implicit conversion to `bool` of a `null` response is `false`, instead of throwing a `NullReferenceException`.
+  - `HasPreviousPage` is `false` for a response without pages (`PageCount` is `0`), whatever the requested page.
 
 - **JSON Serialization**
   - The serializer context factory finds the context of a type by asking the contexts for it, and caches the result, instead of looking it up in about 1,250 lines of type sets duplicated for .NET 8+ and .NET 6/7, which had to be kept in sync with the contexts by hand. A model now only needs to be registered in its context, and the models contained in others (e.g. `TraktConnections`, `TraktShowStats`) are found too.

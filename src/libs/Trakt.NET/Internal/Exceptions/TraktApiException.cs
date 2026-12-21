@@ -31,22 +31,15 @@ namespace TraktNET
             };
 
         internal TraktApiException(ExceptionParameters parameters, Exception? innerException = null)
-            : base(CreateExceptionMessage(parameters.StatusCode), innerException)
+            : this(CreateReasonPhrase(parameters.StatusCode), parameters, innerException)
         {
-            StatusCode = parameters.StatusCode;
-            ReasonPhrase = CreateReasonPhrase(parameters.StatusCode);
-            HttpMethod = parameters.Method;
-            RequestUri = parameters.Request.RequestUri!;
-            ResponseContent = parameters.ResponseContent;
-            Headers = parameters.Headers;
-            ContentHeaders = parameters.ContentHeaders;
         }
 
         internal TraktApiException(string exceptionMessage, ExceptionParameters parameters, Exception? innerException = null)
             : base(CreateExceptionMessage(exceptionMessage), innerException)
         {
             StatusCode = parameters.StatusCode;
-            ReasonPhrase = exceptionMessage;
+            ReasonPhrase = parameters.ReasonPhrase;
             HttpMethod = parameters.Method;
             RequestUri = parameters.Request.RequestUri!;
             ResponseContent = parameters.ResponseContent;
@@ -55,8 +48,6 @@ namespace TraktNET
         }
 
         private static string CreateExceptionMessage(string message) => $"Trakt API request failed. {message}";
-
-        private static string CreateExceptionMessage(HttpStatusCode httpStatusCode) => $"Trakt API request failed. {CreateReasonPhrase(httpStatusCode)}";
 
         private static string CreateReasonPhrase(HttpStatusCode httpStatusCode)
             => httpStatusCode switch

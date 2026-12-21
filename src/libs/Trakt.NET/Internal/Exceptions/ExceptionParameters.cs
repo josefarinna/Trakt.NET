@@ -43,14 +43,22 @@ namespace TraktNET
         {
 #if NET5_0_OR_GREATER
             string responseContent = await responseMessage.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+            HttpContentHeaders contentHeaders = responseMessage.Content.Headers;
 #else
-            HttpContent content = new StringContent(string.Empty);
             string responseContent = string.Empty;
+            HttpContentHeaders contentHeaders;
 
             if (responseMessage.Content != null)
             {
-                content = responseMessage.Content;
-                responseContent = await content.ReadAsStringAsync().ConfigureAwait(false);
+                responseContent = await responseMessage.Content.ReadAsStringAsync().ConfigureAwait(false);
+                contentHeaders = responseMessage.Content.Headers;
+            }
+            else
+            {
+                // A response without content has none on .NET Framework: the headers of a new empty content are used, without
+                // a Content-Type. It is not disposed, as .NET Framework computes the Content-Length through it (it holds no
+                // resources), and it is not shared, as the headers of the exception can be changed.
+                contentHeaders = new ByteArrayContent([]).Headers;
             }
 #endif
 
@@ -63,11 +71,7 @@ namespace TraktNET
                 ReasonPhrase = responseMessage.ReasonPhrase ?? string.Empty,
                 Headers = responseMessage.Headers,
                 TraktHeaders = traktHeaders,
-#if NET5_0_OR_GREATER
-                ContentHeaders = responseMessage.Content.Headers,
-#else
-                ContentHeaders = responseMessage.Content != null ? responseMessage.Content.Headers : content.Headers,
-#endif
+                ContentHeaders = contentHeaders,
                 Flags = request.Flags,
                 RequestObjectType = request.RequestObjectType,
                 ObjectID = request.ObjectID,

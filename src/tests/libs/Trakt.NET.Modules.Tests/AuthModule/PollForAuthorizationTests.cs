@@ -172,7 +172,7 @@ namespace TraktNET.AuthModule
 
             Func<Task<TraktResponse<TraktAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(device, TestContext.Current.CancellationToken);
             TraktApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<TraktApiAuthenticationDeviceException>();
-            exception.ReasonPhrase.ShouldBe("Device authorization polling timed out.");
+            exception.Message.ShouldBe("Trakt API request failed. Device authorization polling timed out.");
             exception.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
             exception.RequestUri.AbsolutePath.ShouldEndWith(PollForAuthorizationUri);
             exception.HttpMethod.ShouldBe(HttpMethod.Post);
@@ -243,7 +243,7 @@ namespace TraktNET.AuthModule
             Func<Task<TraktResponse<TraktAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(CreateDevice(30, 2),
                 TestContext.Current.CancellationToken);
             TraktApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<TraktApiAuthenticationDeviceException>();
-            exception.ReasonPhrase.ShouldBe("Device authorization polling timed out.");
+            exception.Message.ShouldBe("Trakt API request failed. Device authorization polling timed out.");
             stopwatch.Elapsed.ShouldBeLessThan(TimeSpan.FromSeconds(10));
         }
 
@@ -261,7 +261,7 @@ namespace TraktNET.AuthModule
             Func<Task<TraktResponse<TraktAuthorization>>> act = () => client.Auth.PollForAuthorizationAsync(CreateDevice(1, 3),
                 TestContext.Current.CancellationToken);
             TraktApiAuthenticationDeviceException exception = await act.ShouldThrowAsync<TraktApiAuthenticationDeviceException>();
-            exception.ReasonPhrase.ShouldBe("Device authorization polling timed out.");
+            exception.Message.ShouldBe("Trakt API request failed. Device authorization polling timed out.");
             exception.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         }
 

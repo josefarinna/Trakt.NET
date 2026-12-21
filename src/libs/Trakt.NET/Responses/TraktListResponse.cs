@@ -41,7 +41,7 @@ namespace TraktNET
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
         /// <summary>Implicit conversion to bool for this response.</summary>
-        /// <param name="response">The <see cref="TraktListResponse{TResponseContentType}" /> instance, which will be converted to bool.</param>
-        public static implicit operator bool(TraktListResponse<TResponseContentType> response) => response.IsSuccess && response.HasValue;
+        /// <param name="response">The <see cref="TraktListResponse{TResponseContentType}" /> instance, which will be converted to bool. A <see langword="null" /> response is <see langword="false" />.</param>
+        public static implicit operator bool(TraktListResponse<TResponseContentType>? response) => response?.IsSuccess == true && response.HasValue;
     }
 }

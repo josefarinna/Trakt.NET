@@ -13,14 +13,14 @@ namespace TraktNET
         public uint? ItemCount => TraktHeaders?.ItemCount;
 
         /// <summary>Returns whether the response can retrieve the previous page.</summary>
-        public bool HasPreviousPage => Page.HasValue && PageCount.HasValue && Page.Value > 1;
+        public bool HasPreviousPage => Page.HasValue && PageCount.HasValue && Page.Value > 1 && PageCount.Value > 0;
 
         /// <summary>Returns whether the response can retrieve the next page.</summary>
         public bool HasNextPage => Page.HasValue && PageCount.HasValue && Page.Value < PageCount.Value;
 
         /// <summary>Implicit conversion to bool for this response.</summary>
-        /// <param name="response">The <see cref="TraktPagedResponse{TResponseContentType}" /> instance, which will be converted to bool.</param>
-        public static implicit operator bool(TraktPagedResponse<TResponseContentType> response) => response.IsSuccess && response.HasValue;
+        /// <param name="response">The <see cref="TraktPagedResponse{TResponseContentType}" /> instance, which will be converted to bool. A <see langword="null" /> response is <see langword="false" />.</param>
+        public static implicit operator bool(TraktPagedResponse<TResponseContentType>? response) => response?.IsSuccess == true && response.HasValue;
 
         /// <summary>
         /// Gets the previous retrievable page for this response, if <see cref="HasPreviousPage" /> is true.

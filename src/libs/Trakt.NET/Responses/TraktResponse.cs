@@ -87,8 +87,8 @@ namespace TraktNET
         public uint? ListTotalRuntime => TraktHeaders?.ListTotalRuntime;
 
         /// <summary>Implicit conversion to bool for this response.</summary>
-        /// <param name="response">The <see cref="TraktResponse" /> instance, which will be converted to bool.</param>
-        public static implicit operator bool(TraktResponse response) => response.IsSuccess;
+        /// <param name="response">The <see cref="TraktResponse" /> instance, which will be converted to bool. A <see langword="null" /> response is <see langword="false" />.</param>
+        public static implicit operator bool(TraktResponse? response) => response?.IsSuccess == true;
     }
 
     /// <summary>A Trakt response with content of type <typeparamref name="TResponseContentType" />.</summary>
@@ -109,7 +109,7 @@ namespace TraktNET
         public HttpContentHeaders? ContentHeaders { get; internal set; }
 
         /// <summary>Implicit conversion to bool for this response.</summary>
-        /// <param name="response">The <see cref="TraktResponse{TResponseContentType}" /> instance, which will be converted to bool.</param>
-        public static implicit operator bool(TraktResponse<TResponseContentType> response) => response.IsSuccess && response.HasValue;
+        /// <param name="response">The <see cref="TraktResponse{TResponseContentType}" /> instance, which will be converted to bool. A <see langword="null" /> response is <see langword="false" />.</param>
+        public static implicit operator bool(TraktResponse<TResponseContentType>? response) => response?.IsSuccess == true && response.HasValue;
     }
 }

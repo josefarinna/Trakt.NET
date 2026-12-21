@@ -12,6 +12,9 @@ namespace TraktNET.Exceptions
         internal const string TestUri = "tests/exceptions/mock";
         internal const string TestResponseContent = "response content";
 
+        // A reason phrase of the server, which differs from the descriptions of the errors, so that the exceptions show which one they keep.
+        internal const string TestReasonPhrase = "Mock Reason Phrase";
+
         internal static Task<ExceptionParameters> CreateMockExceptionParametersAsync(HttpStatusCode statusCode, HttpMethod httpMethod,
             string? objectID = null, uint? seasonNumber = null, uint? episodeNumber = null)
         {
@@ -21,6 +24,7 @@ namespace TraktNET.Exceptions
             var responseMessage = new HttpResponseMessage
             {
                 StatusCode = statusCode,
+                ReasonPhrase = TestReasonPhrase,
                 Content = new StringContent(TestResponseContent, Encoding.UTF8)
             };
 
