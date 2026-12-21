@@ -14,6 +14,8 @@ namespace TraktNET
         /// <summary>Gets or sets the GIF to attach to the comment.</summary>
         public TraktCommentGif? Gif { get; set; }
 
+        /// <summary>Validates this instance, before it is sent to the Trakt API.</summary>
+        /// <exception cref="TraktPostValidationException">Thrown, if this instance is not valid.</exception>
         public virtual void Validate()
         {
             if (Gif == null || string.IsNullOrWhiteSpace(Gif.Url))

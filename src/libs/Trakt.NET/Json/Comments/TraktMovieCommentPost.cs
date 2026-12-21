@@ -9,6 +9,7 @@
         /// </summary>
         public TraktMovie? Movie { get; set; }
 
+        /// <inheritdoc />
         public override void Validate()
         {
             base.Validate();

@@ -36,7 +36,7 @@ namespace TraktNET
     [JsonSerializable(typeof(IReadOnlyList<TraktPersonSocialIDs>))]
     [JsonSerializable(typeof(TraktRecentlyUpdatedPerson))]
     [JsonSerializable(typeof(IReadOnlyList<TraktRecentlyUpdatedPerson>))]
-    public sealed partial class PeopleJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class PeopleJsonSerializerContext : JsonSerializerContext
     {
     }
 }

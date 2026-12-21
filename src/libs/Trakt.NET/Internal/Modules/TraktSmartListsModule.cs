@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to smart lists.
     /// <para>This module contains all methods of the "Trakt API Documentation - Smart Lists" section.</para>
     /// </summary>
-    public sealed partial class TraktSmartListsModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktSmartListsModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktSmartListsModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<TraktResponse<TraktSmartList>> GetSmartListImplAsync(string listIDOrSlug, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
         {

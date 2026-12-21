@@ -7,7 +7,7 @@ namespace TraktNET
     [ExcludeFromCodeCoverage]
     [JsonSerializable(typeof(TraktLanguage))]
     [JsonSerializable(typeof(IReadOnlyList<TraktLanguage>))]
-    public sealed partial class LanguagesJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class LanguagesJsonSerializerContext : JsonSerializerContext
     {
     }
 }

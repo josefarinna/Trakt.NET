@@ -7,7 +7,7 @@ namespace TraktNET
     [ExcludeFromCodeCoverage]
     [JsonSerializable(typeof(TraktHistoryItem))]
     [JsonSerializable(typeof(IReadOnlyList<TraktHistoryItem>))]
-    public sealed partial class HistoryJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class HistoryJsonSerializerContext : JsonSerializerContext
     {
     }
 }

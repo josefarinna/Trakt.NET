@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to episodes.
     /// <para>This module contains all methods of the "Trakt API Documentation - Episodes" section.</para>
     /// </summary>
-    public sealed partial class TraktEpisodesModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktEpisodesModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktEpisodesModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<TraktResponse<TraktEpisode>> GetEpisodeImplAsync(string showIDOrSlug, uint seasonNumber, uint episodeNumber,
             TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {

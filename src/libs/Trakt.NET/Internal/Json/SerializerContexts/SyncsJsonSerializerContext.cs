@@ -104,7 +104,7 @@ namespace TraktNET
     [JsonSerializable(typeof(TraktSyncRemovePostShow))]
     [JsonSerializable(typeof(TraktSyncRemovePostShowEpisode))]
     [JsonSerializable(typeof(TraktSyncRemovePostShowSeason))]
-    public sealed partial class SyncsJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class SyncsJsonSerializerContext : JsonSerializerContext
     {
     }
 }

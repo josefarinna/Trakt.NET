@@ -10,7 +10,7 @@ namespace TraktNET
     [JsonSerializable(typeof(TraktSearchRecentPost))]
     [JsonSerializable(typeof(TraktTrendingSearchResult))]
     [JsonSerializable(typeof(IReadOnlyList<TraktTrendingSearchResult>))]
-    public sealed partial class SearchsJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class SearchsJsonSerializerContext : JsonSerializerContext
     {
     }
 }

@@ -7,7 +7,7 @@ namespace TraktNET
     [ExcludeFromCodeCoverage]
     [JsonSerializable(typeof(TraktRatingsItem))]
     [JsonSerializable(typeof(IReadOnlyList<TraktRatingsItem>))]
-    public sealed partial class RatingsJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class RatingsJsonSerializerContext : JsonSerializerContext
     {
     }
 }

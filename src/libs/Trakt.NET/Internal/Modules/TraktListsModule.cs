@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to lists.
     /// <para>This module contains all methods of the "Trakt API Documentation - Lists" section.</para>
     /// </summary>
-    public sealed partial class TraktListsModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktListsModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktListsModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<TraktPagedResponse<TraktTrendingList>> GetTrendingListsImplAsync(TraktExtendedInfo? extendedInfo = null,
             uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {

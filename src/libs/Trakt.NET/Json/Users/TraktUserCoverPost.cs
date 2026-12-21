@@ -9,6 +9,8 @@ namespace TraktNET
         /// <summary>Gets or sets the cover image ID.</summary>
         public uint CoverID { get; set; }
 
+        /// <summary>Validates this instance, before it is sent to the Trakt API.</summary>
+        /// <exception cref="TraktPostValidationException">Thrown, if this instance is not valid.</exception>
         public void Validate()
         {
             if (CoverType == TraktCoverType.Unspecified)

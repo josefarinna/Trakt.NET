@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to Younify connections.
     /// <para>This module contains all methods of the "Trakt API Documentation - Younify" section.</para>
     /// </summary>
-    public sealed partial class TraktYounifyModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktYounifyModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktYounifyModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<TraktListResponse<TraktYounifyConnection>> GetConnectionsImplAsync(CancellationToken cancellationToken = default)
             => RequestHandler.ExecuteListRequestAsync<TraktYounifyConnection>(_context, new YounifyConnectionsGetRequest(), cancellationToken);
 

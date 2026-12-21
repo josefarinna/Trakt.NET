@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to scrobbles.
     /// <para>This module contains all methods of the <see href="https://docs.trakt.tv/reference/about-scrobble">Trakt API Documentation - Scrobble</see> section.</para>
     /// </summary>
-    public sealed partial class TraktScrobbleModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktScrobbleModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktScrobbleModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<TraktResponse<TraktMovieScrobblePostResponse>> StartMovieImplAsync(TraktMovieScrobblePost movieScrobblePost,
             CancellationToken cancellationToken = default)
         {

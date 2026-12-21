@@ -19,7 +19,7 @@ namespace TraktNET
     [JsonSerializable(typeof(IReadOnlyList<TraktTitleAward>))]
     [JsonSerializable(typeof(TraktPersonAward))]
     [JsonSerializable(typeof(IReadOnlyList<TraktPersonAward>))]
-    public sealed partial class AwardsJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class AwardsJsonSerializerContext : JsonSerializerContext
     {
     }
 }

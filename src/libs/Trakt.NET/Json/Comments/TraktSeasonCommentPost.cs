@@ -9,6 +9,7 @@
         /// </summary>
         public TraktSeason? Season { get; set; }
 
+        /// <inheritdoc />
         public override void Validate()
         {
             base.Validate();

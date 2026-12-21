@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to notes.
     /// <para>This module contains all methods of the "Trakt API Documentation - Notes" section.</para>
     /// </summary>
-    public sealed partial class TraktNotesModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktNotesModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktNotesModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<TraktResponse<TraktNote>> GetNoteImplAsync(ulong noteID, CancellationToken cancellationToken = default)
         {
             var request = new NoteGetRequest

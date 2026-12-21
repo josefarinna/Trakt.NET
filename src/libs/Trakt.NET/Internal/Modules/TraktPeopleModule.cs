@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to people.
     /// <para>This module contains all methods of the "Trakt API Documentation - People" section.</para>
     /// </summary>
-    public sealed partial class TraktPeopleModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktPeopleModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktPeopleModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<TraktPagedResponse<uint>> GetRecentlyUpdatedPeopleIDsImplAsync(DateTime? startDate = null, uint? page = null, uint? limit = null,
             CancellationToken cancellationToken = default)
         {

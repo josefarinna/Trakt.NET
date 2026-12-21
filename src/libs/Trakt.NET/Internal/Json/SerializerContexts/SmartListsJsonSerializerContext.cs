@@ -27,7 +27,7 @@ namespace TraktNET
     [JsonSerializable(typeof(IReadOnlyList<TraktListItem>))]
     [JsonSerializable(typeof(TraktSmartListTemplate))]
     [JsonSerializable(typeof(IReadOnlyList<TraktSmartListTemplate>))]
-    public sealed partial class SmartListsJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class SmartListsJsonSerializerContext : JsonSerializerContext
     {
     }
 }

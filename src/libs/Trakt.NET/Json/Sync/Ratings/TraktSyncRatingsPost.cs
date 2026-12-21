@@ -30,6 +30,8 @@
         /// </summary>
         public List<TraktSyncRatingsPostEpisode>? Episodes { get; set; }
 
+        /// <summary>Validates this instance, before it is sent to the Trakt API.</summary>
+        /// <exception cref="TraktPostValidationException">Thrown, if this instance is not valid.</exception>
         public void Validate()
         {
             bool anyItemPresent = ValidateItems(Movies, movie => movie.Validate());

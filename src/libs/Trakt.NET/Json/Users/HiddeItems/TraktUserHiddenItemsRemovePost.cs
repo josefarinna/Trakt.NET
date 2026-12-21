@@ -27,6 +27,8 @@
         /// <summary>An optional list of <see cref="TraktUser" />s.</summary>
         public List<TraktUser>? Users { get; set; }
 
+        /// <summary>Validates this instance, before it is sent to the Trakt API.</summary>
+        /// <exception cref="TraktPostValidationException">Thrown, if this instance is not valid.</exception>
         public void Validate()
         {
             bool bHasNoMovies = Movies == null || Movies.Count == 0;

@@ -1,6 +1,6 @@
 ﻿namespace TraktNET
 {
-    ///// <summary>Determines the sort order for lists of <see cref="ITraktList" />.</summary>
+    /// <summary>Determines the sort order for lists of <see cref="TraktList" />.</summary>
     [TraktEnum(HasPathSupport = true)]
     public enum TraktListSortOrder
     {
@@ -19,10 +19,10 @@
         /// <summary>Lists will be sorted by the number of items first.</summary>
         Items,
 
-        ///// <summary>Lists will be sorted by <see cref="ITraktList.CreatedAt" /> first.</summary>
+        /// <summary>Lists will be sorted by <see cref="TraktList.CreatedAt" /> first.</summary>
         Added,
 
-        ///// <summary>Lists will be sorted by <see cref="ITraktList.UpdatedAt" /> first.</summary>
+        /// <summary>Lists will be sorted by <see cref="TraktList.UpdatedAt" /> first.</summary>
         Updated
     }
 }

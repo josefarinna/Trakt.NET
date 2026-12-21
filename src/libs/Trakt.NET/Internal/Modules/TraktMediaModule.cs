@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to media (movies and shows).
     /// <para>This module contains all methods of the "Trakt API Documentation - Media" section.</para>
     /// </summary>
-    public sealed partial class TraktMediaModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktMediaModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktMediaModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<TraktPagedResponse<TraktTrendingMedia>> GetTrendingMediaImplAsync(TraktExtendedInfo? extendedInfo = null,
             TraktFilter? filter = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {

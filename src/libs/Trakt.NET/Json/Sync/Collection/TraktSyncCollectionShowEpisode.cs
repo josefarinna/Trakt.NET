@@ -1,5 +1,6 @@
 namespace TraktNET
 {
+    /// <summary>A collected episode of a show in the collection of the user.</summary>
     public record class TraktSyncCollectionShowEpisode
     {
         /// <summary>The episode number.</summary>

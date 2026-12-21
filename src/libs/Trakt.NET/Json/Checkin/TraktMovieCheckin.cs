@@ -4,6 +4,7 @@ namespace TraktNET
     public record class TraktMovieCheckin : TraktCheckin
     {
 #if NET5_0 || NET6_0 || NET7_0
+        /// <summary>Initializes a new <see cref="TraktMovieCheckin" />.</summary>
         [System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
         public TraktMovieCheckin() => Movie = default!;
 #endif
@@ -14,6 +15,7 @@ namespace TraktNET
         /// </summary>
         public required TraktMovie Movie { get; set; }
 
+        /// <inheritdoc />
         public override void Validate()
         {
             ArgumentValidator.ThrowIfNull(Movie);

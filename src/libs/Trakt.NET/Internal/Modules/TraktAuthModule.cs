@@ -4,13 +4,21 @@ namespace TraktNET
     /// Provides access to OAuth and device authentication and authorization.
     /// <para>This module contains all methods of the <see href="https://docs.trakt.tv/reference/auth">Trakt API Documentation - Authentication</see> section</para>
     /// </summary>
-    public sealed partial class TraktAuthModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktAuthModule
     {
-        public string CreateAuthorizationUrlCore(string clientID, string redirectUri, string? state = null,
+        private readonly TraktContext _context;
+
+        internal TraktAuthModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
+        private string CreateAuthorizationUrlCore(string clientID, string redirectUri, string? state = null,
             bool? showSignupPage = null, bool? forceLoginPrompt = null, string? codeChallenge = null, string? codeChallengeMethod = null)
             => RequestHandler.CreateAuthorizationUrl(_context, clientID, redirectUri, state, showSignupPage, forceLoginPrompt, codeChallenge, codeChallengeMethod);
 
-        public string CreateAuthorizationUrlWithDefaultStateCore(string clientID, string redirectUri,
+        private string CreateAuthorizationUrlWithDefaultStateCore(string clientID, string redirectUri,
             bool? showSignupPage = null, bool? forceLoginPrompt = null, string? codeChallenge = null, string? codeChallengeMethod = null)
             => RequestHandler.CreateAuthorizationUrl(_context, clientID, redirectUri, _context.AntiForgeryToken, showSignupPage, forceLoginPrompt, codeChallenge, codeChallengeMethod);
 

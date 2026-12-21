@@ -2,6 +2,7 @@
 
 namespace TraktNET
 {
+    /// <summary>The response of a scrobble post.</summary>
     public record class TraktScrobblePostResponse
     {
         /// <summary>Gets or sets the history id for the scrobble response.</summary>

@@ -9,6 +9,7 @@
         /// </summary>
         public TraktShow? Show { get; set; }
 
+        /// <inheritdoc />
         public override void Validate()
         {
             base.Validate();

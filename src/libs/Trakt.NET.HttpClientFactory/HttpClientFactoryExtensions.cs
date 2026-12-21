@@ -3,6 +3,10 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace TraktNET
 {
+    /// <summary>
+    /// Provides extension methods for <see cref="IServiceCollection" />, which register a <see cref="TraktClient" /> using
+    /// <see cref="System.Net.Http.IHttpClientFactory" />.
+    /// </summary>
     public static class HttpClientFactoryExtensions
     {
         private const string ConfigurationKeyClientID = "TraktNET:ClientID";

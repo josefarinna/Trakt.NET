@@ -196,7 +196,7 @@ namespace TraktNET
     [JsonSerializable(typeof(IReadOnlyList<TraktUserAllTimeYearInReview>))]
     [JsonSerializable(typeof(Dictionary<string, List<string>>))]
     [JsonSerializable(typeof(Dictionary<string, Dictionary<string, Dictionary<string, List<string>>>>))]
-    public sealed partial class UsersJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class UsersJsonSerializerContext : JsonSerializerContext
     {
     }
 }

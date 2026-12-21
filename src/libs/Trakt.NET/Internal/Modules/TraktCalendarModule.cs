@@ -4,9 +4,17 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to calendars.
     /// <para>This module contains all methods of the <see href="https://docs.trakt.tv/reference/about-calendars">Trakt API Documentation - Calendars</see> section.</para>
     /// </summary>
-    public sealed partial class TraktCalendarModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktCalendarModule
     {
-        public Task<TraktListResponse<TraktCalendarShow>> GetUserShowsImplAsync(DateTime startDate, uint days,
+        private readonly TraktContext _context;
+
+        internal TraktCalendarModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
+        private Task<TraktListResponse<TraktCalendarShow>> GetUserShowsImplAsync(DateTime startDate, uint days,
             TraktCalendarGroup? group = null, TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -23,7 +31,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarShow>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarShow>> GetUserNewShowsImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarShow>> GetUserNewShowsImplAsync(DateTime startDate, uint days,
             TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -39,7 +47,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarShow>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarShow>> GetUserSeasonPremieresImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarShow>> GetUserSeasonPremieresImplAsync(DateTime startDate, uint days,
             TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -55,7 +63,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarShow>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarShow>> GetUserFinalesImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarShow>> GetUserFinalesImplAsync(DateTime startDate, uint days,
             TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -71,7 +79,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarShow>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarMovie>> GetUserMoviesImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarMovie>> GetUserMoviesImplAsync(DateTime startDate, uint days,
             TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -87,7 +95,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarMovie>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarMovie>> GetUserStreamingMoviesImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarMovie>> GetUserStreamingMoviesImplAsync(DateTime startDate, uint days,
             TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -103,7 +111,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarMovie>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarMovie>> GetUserDVDMoviesImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarMovie>> GetUserDVDMoviesImplAsync(DateTime startDate, uint days,
             TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -119,7 +127,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarMovie>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarShow>> GetAllShowsImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarShow>> GetAllShowsImplAsync(DateTime startDate, uint days,
             TraktCalendarGroup? group = null, TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -136,7 +144,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarShow>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarShow>> GetAllNewShowsImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarShow>> GetAllNewShowsImplAsync(DateTime startDate, uint days,
             TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -152,7 +160,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarShow>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarShow>> GetAllSeasonPremieresImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarShow>> GetAllSeasonPremieresImplAsync(DateTime startDate, uint days,
             TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -168,7 +176,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarShow>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarShow>> GetAllFinalesImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarShow>> GetAllFinalesImplAsync(DateTime startDate, uint days,
             TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -184,7 +192,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarShow>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarMovie>> GetAllMoviesImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarMovie>> GetAllMoviesImplAsync(DateTime startDate, uint days,
             TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -200,7 +208,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarMovie>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarMovie>> GetAllStreamingMoviesImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarMovie>> GetAllStreamingMoviesImplAsync(DateTime startDate, uint days,
             TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -216,7 +224,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarMovie>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarMovie>> GetAllDVDMoviesImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarMovie>> GetAllDVDMoviesImplAsync(DateTime startDate, uint days,
             TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -232,7 +240,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarMovie>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarMedia>> GetHotReleasesImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarMedia>> GetHotReleasesImplAsync(DateTime startDate, uint days,
             TraktCalendarMediaType? type = null, TraktCalendarGroup? group = null, TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -250,7 +258,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarMedia>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarMedia>> GetUserMediaImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarMedia>> GetUserMediaImplAsync(DateTime startDate, uint days,
             TraktCalendarMediaType? type = null, TraktCalendarGroup? group = null, TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -268,7 +276,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarMedia>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarMedia>> GetAllMediaImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarMedia>> GetAllMediaImplAsync(DateTime startDate, uint days,
             TraktCalendarMediaType? type = null, TraktCalendarGroup? group = null, TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -286,7 +294,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarMedia>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarShow>> GetHotPremieresImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarShow>> GetHotPremieresImplAsync(DateTime startDate, uint days,
             TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -302,7 +310,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarShow>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarShow>> GetHotFinalesImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarShow>> GetHotFinalesImplAsync(DateTime startDate, uint days,
             TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);
@@ -318,7 +326,7 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktCalendarShow>(_context, request, cancellationToken);
         }
 
-        public Task<TraktListResponse<TraktCalendarShow>> GetHotNewShowsImplAsync(DateTime startDate, uint days,
+        private Task<TraktListResponse<TraktCalendarShow>> GetHotNewShowsImplAsync(DateTime startDate, uint days,
             TraktFilter? filter = null, TraktExtendedInfo? extendedInfo = null, CancellationToken cancellationToken = default)
         {
             ValidateCalendarParameters(startDate);

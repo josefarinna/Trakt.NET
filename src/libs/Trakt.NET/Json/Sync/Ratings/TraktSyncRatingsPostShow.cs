@@ -24,6 +24,8 @@ namespace TraktNET
         /// </summary>
         public new List<TraktSyncRatingsPostShowSeason>? Seasons { get; set; }
 
+        /// <summary>Validates this instance, before it is sent to the Trakt API.</summary>
+        /// <exception cref="TraktPostValidationException">Thrown, if this instance is not valid.</exception>
         public void Validate()
         {
             bool hasSeasons = Seasons != null && Seasons.Count > 0;

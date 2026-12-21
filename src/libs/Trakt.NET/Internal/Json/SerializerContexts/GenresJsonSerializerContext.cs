@@ -9,7 +9,7 @@ namespace TraktNET
     [JsonSerializable(typeof(IReadOnlyList<TraktGenre>))]
     [JsonSerializable(typeof(TraktSubgenre))]
     [JsonSerializable(typeof(IReadOnlyList<TraktSubgenre>))]
-    public sealed partial class GenresJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class GenresJsonSerializerContext : JsonSerializerContext
     {
     }
 }

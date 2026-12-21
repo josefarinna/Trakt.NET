@@ -437,8 +437,10 @@ namespace TraktNET.SourceGeneration.Enums
             _sourceWriter.WriteLine($"public sealed class {_enumName}JsonConverter : JsonConverter<{_enumName}>");
             _sourceWriter.WriteLine('{');
             _sourceWriter.Indent();
+            _sourceWriter.WriteLine("/// <inheritdoc />");
             _sourceWriter.WriteLine($"public override bool CanConvert(Type typeToConvert) => typeof({_enumName}) == typeToConvert;");
             _sourceWriter.WriteEmptyLine();
+            _sourceWriter.WriteLine("/// <inheritdoc />");
             _sourceWriter.WriteLine($"public override {_enumName} Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)");
             _sourceWriter.WriteLine('{');
             _sourceWriter.Indent();
@@ -470,6 +472,7 @@ namespace TraktNET.SourceGeneration.Enums
             _sourceWriter.DecrementIndent();
             _sourceWriter.WriteLine('}');
             _sourceWriter.WriteEmptyLine();
+            _sourceWriter.WriteLine("/// <inheritdoc />");
             _sourceWriter.WriteLine($"public override void Write(Utf8JsonWriter writer, {_enumName} value, JsonSerializerOptions options)");
             _sourceWriter.Indent();
             _sourceWriter.WriteLine("=> writer.WriteStringValue(value.ToJson());");

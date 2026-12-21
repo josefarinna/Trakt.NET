@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to users.
     /// <para>This module contains all methods of the "Trakt API Documentation - Users" section.</para>
     /// </summary>
-    public sealed partial class TraktUsersModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktUsersModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktUsersModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<TraktResponse<TraktUserSettings>> GetSettingsImplAsync(CancellationToken cancellationToken = default)
         {
             var request = new UserSettingsGetRequest();

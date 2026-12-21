@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to seasons.
     /// <para>This module contains all methods of the "Trakt API Documentation - Seasons" section.</para>
     /// </summary>
-    public partial class TraktSeasonsModule(TraktContext context) : BaseModule(context)
+    public partial class TraktSeasonsModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktSeasonsModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<TraktListResponse<TraktSeason>> GetAllSeasonsImplAsync(string showIDOrSlug, TraktExtendedInfo? extendedInfo = null,
             string? translationLanguageCode = null, CancellationToken cancellationToken = default)
         {

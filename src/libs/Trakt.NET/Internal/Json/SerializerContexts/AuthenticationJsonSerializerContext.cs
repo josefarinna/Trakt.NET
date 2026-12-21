@@ -12,7 +12,7 @@ namespace TraktNET
     [JsonSerializable(typeof(TraktAuthorizationRevokePost))]
     [JsonSerializable(typeof(TraktDevice))]
     [JsonSerializable(typeof(TraktDevicePost))]
-    public sealed partial class AuthenticationJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class AuthenticationJsonSerializerContext : JsonSerializerContext
     {
     }
 }

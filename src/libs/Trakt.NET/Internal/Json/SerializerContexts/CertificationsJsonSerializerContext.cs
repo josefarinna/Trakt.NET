@@ -8,7 +8,7 @@ namespace TraktNET
     [JsonSerializable(typeof(TraktCertification))]
     [JsonSerializable(typeof(IReadOnlyList<TraktCertification>))]
     [JsonSerializable(typeof(TraktCertifications))]
-    public sealed partial class CertificationsJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class CertificationsJsonSerializerContext : JsonSerializerContext
     {
     }
 }

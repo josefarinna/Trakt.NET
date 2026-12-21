@@ -1,8 +1,9 @@
 ﻿namespace TraktNET
 {
+    /// <summary>A show in the collection of the user, with its collected seasons.</summary>
     public record class TraktSyncCollectionShow : TraktCollectionShow
     {
-        /// <summary>The watcher count for the <see cref="TraktCollectionShow.Show" />.</summary>
+        /// <summary>The object type.</summary>
         public TraktFavoriteObjectType? Type { get; set; }
 
         /// <summary>The collected date for the <see cref="TraktCollectionShow.Show" />.</summary>

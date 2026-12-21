@@ -4,6 +4,7 @@ namespace TraktNET
     public record class TraktMovieScrobblePost : TraktScrobblePost
     {
 #if NET5_0 || NET6_0 || NET7_0
+        /// <summary>Initializes a new <see cref="TraktMovieScrobblePost" />.</summary>
         [System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
         public TraktMovieScrobblePost()
         {
@@ -16,6 +17,7 @@ namespace TraktNET
         /// </summary>
         public TraktMovie? Movie { get; set; }
 
+        /// <inheritdoc />
         public override void Validate()
         {
             base.Validate();

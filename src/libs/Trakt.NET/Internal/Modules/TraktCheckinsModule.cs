@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to checkins.
     /// <para>This module contains all methods of the <see href="https://docs.trakt.tv/reference/about-checkin">Trakt API Documentation - Checkins</see> section.</para>
     /// </summary>
-    public sealed partial class TraktCheckinsModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktCheckinsModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktCheckinsModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<TraktResponse<TraktMovieCheckinResponse>> CheckIntoMovieImplAsync(TraktMovieCheckin movieCheckin, CancellationToken cancellationToken = default)
         {
             var request = new CheckinPostRequest

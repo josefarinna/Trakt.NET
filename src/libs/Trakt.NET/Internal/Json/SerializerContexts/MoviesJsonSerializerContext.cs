@@ -42,7 +42,7 @@ namespace TraktNET
     [JsonSerializable(typeof(IReadOnlyList<TraktTrendingMovie>))]
     [JsonSerializable(typeof(TraktUpdatedMovie))]
     [JsonSerializable(typeof(IReadOnlyList<TraktUpdatedMovie>))]
-    public sealed partial class MoviesJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class MoviesJsonSerializerContext : JsonSerializerContext
     {
     }
 }

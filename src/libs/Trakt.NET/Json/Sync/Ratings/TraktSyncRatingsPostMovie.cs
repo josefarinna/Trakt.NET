@@ -14,6 +14,8 @@ namespace TraktNET
         /// <summary>Gets or sets the optional UTC datetime, when the Trakt movie was rated.</summary>
         public DateTime? RatedAt { get; set; }
 
+        /// <summary>Validates this instance, before it is sent to the Trakt API.</summary>
+        /// <exception cref="TraktPostValidationException">Thrown, if this instance is not valid.</exception>
         public void Validate()
         {
             if (Rating == null || (Rating < 1 || Rating > 10))

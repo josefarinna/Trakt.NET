@@ -12,7 +12,7 @@ namespace TraktNET
     [JsonSerializable(typeof(TraktYounifyConnectResponse))]
     [JsonSerializable(typeof(TraktYounifyRefreshPost))]
     [JsonSerializable(typeof(TraktYounifyRefreshServicePost))]
-    public sealed partial class YounifyJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class YounifyJsonSerializerContext : JsonSerializerContext
     {
     }
 }

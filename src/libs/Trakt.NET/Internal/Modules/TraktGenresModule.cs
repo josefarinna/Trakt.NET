@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to genres.
     /// <para>This module contains all methods of the "Trakt API Documentation - Genres" section.</para>
     /// </summary>
-    public sealed partial class TraktGenresModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktGenresModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktGenresModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private async Task<TraktListResponse<TraktGenre>> GetMovieGenresImplAsync(TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
         {

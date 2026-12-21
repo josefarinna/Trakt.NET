@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to comments.
     /// <para>This module contains all methods of the <see href="https://docs.trakt.tv/reference/about-comments">Trakt API Documentation - Comments</see> section.</para>
     /// </summary>
-    public sealed partial class TraktCommentsModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktCommentsModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktCommentsModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<TraktResponse<TraktComment>> GetCommentImplAsync(uint commentID, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
         {

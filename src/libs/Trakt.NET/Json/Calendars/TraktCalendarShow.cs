@@ -3,7 +3,7 @@
     /// <summary>A Trakt calendar show, containing episode and show information.</summary>
     public record class TraktCalendarShow
     {
-        // <summary>The UTC datetime when the episode was first aired.</summary>
+        /// <summary>Gets or sets the UTC datetime, when the episode was first aired.</summary>
         public DateTime? FirstAired { get; set; }
 
         /// <summary>

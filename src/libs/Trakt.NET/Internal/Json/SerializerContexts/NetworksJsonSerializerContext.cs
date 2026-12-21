@@ -8,7 +8,7 @@ namespace TraktNET
     [JsonSerializable(typeof(TraktNetwork))]
     [JsonSerializable(typeof(IReadOnlyList<TraktNetwork>))]
     [JsonSerializable(typeof(TraktNetworkIDs))]
-    public sealed partial class NetworksJsonSerializerContext : JsonSerializerContext
+    internal sealed partial class NetworksJsonSerializerContext : JsonSerializerContext
     {
     }
 }

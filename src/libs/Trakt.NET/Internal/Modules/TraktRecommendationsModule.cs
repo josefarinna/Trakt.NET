@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to recommendations.
     /// <para>This module contains all methods of the "Trakt API Documentation - Recommendations" section.</para>
     /// </summary>
-    public sealed partial class TraktRecommendationsModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktRecommendationsModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktRecommendationsModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<TraktPagedResponse<TraktRecommendedMovie>> GetMovieRecommendationsImplAsync(bool? ignoreCollected = null, bool? ignoreWatchlisted = null,
             TraktExtendedInfo? extendedInfo = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
         {

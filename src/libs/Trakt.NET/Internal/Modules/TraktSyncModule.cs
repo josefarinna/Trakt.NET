@@ -4,8 +4,16 @@ namespace TraktNET
     /// Provides access to data retrieving methods specific to sync.
     /// <para>This module contains all methods of the "Trakt API Documentation - Sync" section.</para>
     /// </summary>
-    public sealed partial class TraktSyncModule(TraktContext context) : BaseModule(context)
+    public sealed partial class TraktSyncModule
     {
+        private readonly TraktContext _context;
+
+        internal TraktSyncModule(TraktContext context)
+        {
+            ArgumentValidator.ThrowIfNull(context);
+            _context = context;
+        }
+
         private Task<TraktResponse<TraktSyncLastActivities>> GetLastActivitiesImplAsync(CancellationToken cancellationToken = default)
         {
             var request = new SyncLastActivitiesGetRequest();
