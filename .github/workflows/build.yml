@@ -188,7 +188,8 @@ jobs:
             ${{ inputs.artifacts_root_directory }}/Trakt.NET*.snupkg
 
   # The library is cross-platform: the tests also run on Linux, to find problems of paths, file name casing or culture.
-  # Only the .NET targets run there (net472 needs Windows), and without coverage, which the Windows job reports.
+  # The platform matters there, not the runtime version, which the Windows job covers with all the targets: only net11.0 runs,
+  # without coverage, which the Windows job reports.
   test-linux:
     if: ${{ inputs.should_run }}
     runs-on: ubuntu-latest
@@ -208,9 +209,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: |
-            ${{ env.DOTNET_VERSION_CURRENT_STABLE }}
-            ${{ env.DOTNET_10_VERSION_STABLE }}
+          dotnet-version: ${{ env.DOTNET_VERSION_CURRENT_STABLE }}
 
       - name: Cache NuGet packages
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -225,10 +224,6 @@ jobs:
 
       - name: Build solution
         run: dotnet build --configuration ${{ inputs.build_configuration }} --no-restore
-        working-directory: ${{ inputs.working_directory }}
-
-      - name: Run tests (net10.0)
-        run: dotnet test --configuration ${{ inputs.build_configuration }} --no-build --no-restore --framework net10.0
         working-directory: ${{ inputs.working_directory }}
 
       - name: Run tests (net11.0)

@@ -102,7 +102,7 @@ The official Trakt developer portal has migrated to `developer.trakt.tv`. Note t
    - **NuGet.org Account**: `jose.farinna`
    - **Deployment Workflow**: `.github/workflows/ci.yml` -> `build.yml`
    - Requires `id-token: write` permission in CI jobs to generate ephemeral OIDC tokens.
-   - The tests run on Windows (all targets, with coverage) and on Linux (`test-linux` job, net10.0 and net11.0), and the packages are only published if both pass.
+   - The tests run on Windows (all targets, with coverage) and on Linux (`test-linux` job, net11.0), and the packages are only published if both pass.
 3. **Documentation Publishing**:
    - The DocFX site is built on every CI run, but deployed to GitHub Pages (`gh-pages`) only from `v*` tags (`.github/workflows/documentation.yml`), so it always matches the released package. To redeploy it, run the CI workflow manually on the release tag.
 4. **Release Process**:
