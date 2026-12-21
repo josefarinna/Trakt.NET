@@ -90,7 +90,7 @@ namespace TraktNET
                     if (totalExpiredSeconds >= device.ExpiresInSeconds)
                     {
                         throw new TraktApiAuthenticationDeviceException("Device authorization polling timed out.",
-                            await ExceptionParameters.CreateAsync(request, response.ResponseMessage, response.TraktHeaders, true, cancellationToken).ConfigureAwait(false));
+                            await ExceptionParameters.CreateAsync(requestMessageBuilder, response.ResponseMessage, response.TraktHeaders, true, cancellationToken).ConfigureAwait(false));
                     }
 
                     await Task.Delay((int)device.IntervalInMilliseconds, cancellationToken).ConfigureAwait(false);
@@ -100,17 +100,16 @@ namespace TraktNET
                 // Unsuccessful status codes are already handled while executing the request,
                 // so only unexpected successful status codes remain here.
                 throw new TraktApiAuthenticationDeviceException("Device authorization polling failed - unexpected response status code",
-                    await ExceptionParameters.CreateAsync(request, response.ResponseMessage, response.TraktHeaders, true, cancellationToken).ConfigureAwait(false));
+                    await ExceptionParameters.CreateAsync(requestMessageBuilder, response.ResponseMessage, response.TraktHeaders, true, cancellationToken).ConfigureAwait(false));
             }
         }
 
-        private static Task<RequestResponse> ExecutePollingRequestAsync(TraktContext context, RequestBase request,
-            CancellationToken cancellationToken = default)
-            => DisposeRequestAfterAsync(request, SendPollingRequestAsync(context, request, cancellationToken));
-
-        private static async Task<RequestResponse> SendPollingRequestAsync(TraktContext context, RequestBase request,
+        private static async Task<RequestResponse> ExecutePollingRequestAsync(TraktContext context, RequestBase request,
             CancellationToken cancellationToken = default)
         {
+            // The request is disposed with its content, as nothing reads it afterwards: a TraktApiException only keeps its URI and method.
+            using RequestBase disposedRequest = request;
+
             request.Validate();
             request.BuildUri();
             AddRequestMessageHeaders(context, request);

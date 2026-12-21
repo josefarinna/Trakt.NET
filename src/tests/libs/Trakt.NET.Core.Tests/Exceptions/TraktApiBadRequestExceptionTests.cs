@@ -18,7 +18,6 @@ namespace TraktNET.Exceptions
             exception.StatusCode.ShouldBe(Constants.StatusCodes.BadRequest);
             exception.ReasonPhrase.ShouldBe("Bad Request - request couldn't be parsed");
             exception.HttpMethod.ShouldBe(HttpMethod.Get);
-            exception.RequestMessage.ShouldNotBeNull();
             exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
             exception.ResponseContent.ShouldBe(ExceptionsTestUtility.TestResponseContent);
             exception.Headers.ShouldNotBeNull();

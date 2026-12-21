@@ -18,7 +18,6 @@ namespace TraktNET.Exceptions
             exception.StatusCode.ShouldBe(Constants.StatusCodes.LockedUserAccount);
             exception.ReasonPhrase.ShouldBe("Locked User Account - have the user contact support");
             exception.HttpMethod.ShouldBe(HttpMethod.Get);
-            exception.RequestMessage.ShouldNotBeNull();
             exception.RequestUri.ShouldBe(new Uri(ExceptionsTestUtility.TestUri, UriKind.Relative));
             exception.ResponseContent.ShouldBe(ExceptionsTestUtility.TestResponseContent);
             exception.Headers.ShouldNotBeNull();

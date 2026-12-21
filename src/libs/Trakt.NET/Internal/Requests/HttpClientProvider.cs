@@ -31,20 +31,25 @@ namespace TraktNET
 
         // The handler decompresses the responses, which the Trakt API compresses when the request accepts it (the handler adds
         // the Accept-Encoding header): the large ones (e.g. the collection, the history, the watched shows) are several times smaller.
+        // The handlers are shared by every client and user of the process: a cookie stored from the response of one user (e.g. a
+        // load balancer cookie of Cloudflare) would be sent with the requests of all others. The Trakt API doesn't use cookies,
+        // so they are disabled.
 #if NET5_0_OR_GREATER
-        /// <summary>Creates the message handler of the HTTP clients, which decompresses the responses.</summary>
+        /// <summary>Creates the message handler of the HTTP clients, which decompresses the responses and doesn't store cookies.</summary>
         internal static SocketsHttpHandler CreateHandler()
             // Recycle pooled connections periodically, so DNS changes are picked up by the long-lived shared handler.
             => new()
             {
+                UseCookies = false,
                 PooledConnectionLifetime = TimeSpan.FromMinutes(2),
                 AutomaticDecompression = DecompressionMethods.All
             };
 #else
-        /// <summary>Creates the message handler of the HTTP clients, which decompresses the responses.</summary>
+        /// <summary>Creates the message handler of the HTTP clients, which decompresses the responses and doesn't store cookies.</summary>
         internal static HttpClientHandler CreateHandler()
             => new()
             {
+                UseCookies = false,
                 AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate
             };
 #endif

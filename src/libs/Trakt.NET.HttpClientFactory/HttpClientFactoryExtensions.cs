@@ -126,7 +126,7 @@ namespace TraktNET
             var baseAuthorizationUri = new Uri(Constants.Api.BaseAuthorizationURL);
             var baseUri = new Uri(Constants.Api.BaseURL);
 
-            // The primary handlers decompress the responses, like the handler of the default provider.
+            // The primary handlers decompress the responses and don't store cookies, like the handler of the default provider.
             Func<HttpMessageHandler> createHandler = HttpClientProvider.CreateHandler;
 
             services.AddHttpClient($"{httpClientName}_auth")

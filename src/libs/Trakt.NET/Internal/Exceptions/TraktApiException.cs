@@ -36,7 +36,7 @@ namespace TraktNET
             StatusCode = parameters.StatusCode;
             ReasonPhrase = CreateReasonPhrase(parameters.StatusCode);
             HttpMethod = parameters.Method;
-            RequestMessage = parameters.Request;
+            RequestUri = parameters.Request.RequestUri!;
             ResponseContent = parameters.ResponseContent;
             Headers = parameters.Headers;
             ContentHeaders = parameters.ContentHeaders;
@@ -48,7 +48,7 @@ namespace TraktNET
             StatusCode = parameters.StatusCode;
             ReasonPhrase = exceptionMessage;
             HttpMethod = parameters.Method;
-            RequestMessage = parameters.Request;
+            RequestUri = parameters.Request.RequestUri!;
             ResponseContent = parameters.ResponseContent;
             Headers = parameters.Headers;
             ContentHeaders = parameters.ContentHeaders;

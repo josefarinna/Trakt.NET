@@ -5,8 +5,10 @@ namespace TraktNET
 {
     /// <summary>
     /// Base class for all Trakt.NET API exceptions.
-    /// <para>Can contain additional information like the response's status code, the request's url, a reason phrase of the server,</para>
-    /// the request body, if it was a post or put request and the actual response content.
+    /// <para>
+    /// Contains the status code, the reason phrase, the headers and the content of the response, and the URI and method of the
+    /// request. The request message is not kept, as it can hold secrets (see <see cref="RequestUri" />).
+    /// </para>
     /// </summary>
     public partial class TraktApiException : TraktException
     {
@@ -20,10 +22,12 @@ namespace TraktNET
         public HttpMethod HttpMethod { get; }
 
         /// <summary><see cref="Uri"/> used to send the request.</summary>
-        public Uri RequestUri => RequestMessage.RequestUri!;
-
-        /// <summary>Request message used to send the request.</summary>
-        public HttpRequestMessage RequestMessage { get; }
+        /// <remarks>
+        /// The request message itself is not kept: its headers and content hold the access token, the client secret, the refresh
+        /// token, the authorization code or the code verifier, which would be exposed by the exception (e.g. in logs that serialize
+        /// its properties).
+        /// </remarks>
+        public Uri RequestUri { get; }
 
         /// <summary>HTTP response content as string.</summary>
         public string ResponseContent { get; }
