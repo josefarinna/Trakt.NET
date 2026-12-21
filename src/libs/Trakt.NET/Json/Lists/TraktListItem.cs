@@ -3,7 +3,7 @@
 namespace TraktNET
 {
     /// <summary>Represents a Trakt user list item.</summary>
-    public class TraktListItem
+    public record class TraktListItem
     {
         /// <summary>Gets or sets the ranking number of the list item.</summary>
         public uint? Rank { get; set; }

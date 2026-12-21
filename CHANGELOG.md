@@ -56,6 +56,7 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 - Changed `MinutesLeft` in `TraktShowStats` and `TraktSeasonStats` from `uint?` to `int?`, because the Trakt API can return negative values (e.g. in `GET /sync/progress/watched`), which made deserialization throw a `JsonException`.
 - `BestID` of `TraktShowIDs`, `TraktMovieIDs`, `TraktPersonIDs`, `TraktSeasonIDs`, `TraktEpisodeIDs`, `TraktNetworkIDs`, and `TraktStudioIDs` no longer falls back to the TMDB or TVDB ID, because the Trakt API does not accept them in request URLs and interpreted them as Trakt IDs, returning a different item. Methods that take an IDs object now throw an `ArgumentException` if only TMDB or TVDB IDs are set; use `client.Search.GetIDLookupResultsAsync` to resolve them first.
 - The string representations no longer contain secrets, so that they can be logged: `TraktAuthorization.ToString()` returns `valid access token (valid until ...)` instead of the access token, and `TraktDevice.ToString()` returns the user code instead of the device code. The records derived from them, the OAuth posts (`TraktAuthorizationPost`, `TraktAuthorizationPollPost`, `TraktAuthorizationRefreshPost`, `TraktAuthorizationRevokePost`) and `TraktPkceChallenge` print their tokens, codes, code verifiers and client secrets as `***`. Use `AccessToken` or `AsBearerToken()` to read the access token.
+- `TraktListItem`, `TraktListLike`, `TraktNoteItem` and `TraktNotePost` are `record class` types, like every other model: they are compared by value instead of by reference (`Equals`, `==`, `GetHashCode`, e.g. in a `HashSet` or as dictionary keys), `ToString()` prints their properties, and they support `with` expressions.
 
 ### Improvements & Fixes
 
@@ -95,6 +96,8 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 - **JSON Serialization**
   - The serializer context factory finds the context of a type by asking the contexts for it, and caches the result, instead of looking it up in about 1,250 lines of type sets duplicated for .NET 8+ and .NET 6/7, which had to be kept in sync with the contexts by hand. A model now only needs to be registered in its context, and the models contained in others (e.g. `TraktConnections`, `TraktShowStats`) are found too.
   - The array responses are deserialized with the context of the list, instead of the context of its item.
+  - The JSON converters of `TraktCalendarGroup` and `TraktSmartListItemType` are registered in the serializer options, like those of every other enum, so they are written with their API values (e.g. `"day"`) instead of numbers.
+  - New tests check that every model of the serializer contexts is a record and that every enum has its converter in the serializer options.
 
 - **Dates**
   - A `DateTime` without a kind (`DateTimeKind.Unspecified`, e.g. `new DateTime(2026, 3, 15)`) is read as UTC in the request parameters, the filters, `TraktWatchedAt`, `TraktCollectedAt` and `TraktAuthorization.CreateWith`, instead of being shifted by the time zone of the machine (e.g. a date at midnight to the previous day). A local time is still converted to UTC.

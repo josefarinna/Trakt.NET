@@ -1,7 +1,7 @@
 namespace TraktNET
 {
     /// <summary>A Trakt user note item containing the note including the media object to which the note is attached.</summary>
-    public class TraktNoteItem
+    public record class TraktNoteItem
     {
         /// <summary>
         /// Gets or sets information to which this note item is attached.
