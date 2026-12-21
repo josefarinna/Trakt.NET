@@ -74,6 +74,10 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - Properties with a `null` value are no longer sent in request bodies (e.g. `"spoiler":null` or `"privacy":null`), so the Trakt API applies its own defaults.
   - `null` notes are still sent in `UpdateFavoriteItemAsync`, `UpdateWatchlistItemAsync`, and `UpdatePersonalListItemAsync`, where they delete the current notes.
   - `TraktPerson.Age` is computed from the birthday and is no longer serialized, so person payloads no longer send `"age":0`.
+  - Request bodies are serialized with the source generation contexts, as responses already were, instead of reflection, so they also work in Native AOT and trimmed applications (.NET 6 and later).
+
+- **Native AOT & Trimming**
+  - The assemblies are now marked as trimmable (.NET 6 and later), and the trim (.NET 6 and later) and AOT (.NET 8 and later) analyzers run on their build: `IsTrimmable` and `IsAotCompatible` were never set, because their condition read `DefineConstants` before the SDK defines the target framework symbols.
 
 - **Source Generation**
   - The hash code of the arrays cached by the incremental generators is computed from their values, instead of being the same for every array, and no longer throws for `null` values.

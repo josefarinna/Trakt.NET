@@ -11,10 +11,10 @@ namespace TraktNET
 {
     internal static class JsonSerializerContextFactory
     {
-        internal static JsonSerializerContext GetContext<TJsonObjectType>()
-        {
-            Type jsonObjectType = typeof(TJsonObjectType);
+        internal static JsonSerializerContext GetContext<TJsonObjectType>() => GetContext(typeof(TJsonObjectType));
 
+        internal static JsonSerializerContext GetContext(Type jsonObjectType)
+        {
             foreach ((IReadOnlySet<Type> jsonTypes, string contextCacheKey) in s_contextLookup)
             {
                 if (jsonTypes.Contains(jsonObjectType))
