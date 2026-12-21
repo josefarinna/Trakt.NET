@@ -20,7 +20,16 @@ namespace TraktNET
 
         private string CreateAuthorizationUrlWithDefaultStateCore(string clientID, string redirectUri,
             bool? showSignupPage = null, bool? forceLoginPrompt = null, string? codeChallenge = null, string? codeChallengeMethod = null)
-            => RequestHandler.CreateAuthorizationUrl(_context, clientID, redirectUri, _context.AntiForgeryToken, showSignupPage, forceLoginPrompt, codeChallenge, codeChallengeMethod);
+        {
+            // Each URL gets a new state, so that no state is used for two authorizations.
+            string state = TraktPkce.GenerateCodeVerifier();
+            string authorizationUrl = CreateAuthorizationUrlCore(clientID, redirectUri, state, showSignupPage, forceLoginPrompt, codeChallenge, codeChallengeMethod);
+
+            // The state is only stored for a created URL: invalid arguments keep the state of the last URL.
+            _context.AntiForgeryToken = state;
+
+            return authorizationUrl;
+        }
 
         private Task<TraktResponse<TraktAuthorization>> GetAuthorizationImplAsync(string code, string? codeVerifier, string clientID, string? clientSecret, string redirectUri, CancellationToken cancellationToken = default)
         {

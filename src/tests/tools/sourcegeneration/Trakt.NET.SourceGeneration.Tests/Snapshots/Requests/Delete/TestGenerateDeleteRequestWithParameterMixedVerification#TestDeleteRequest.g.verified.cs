@@ -33,7 +33,7 @@ namespace SourceGeneraterTestNamespace
 
         internal override void BuildUri()
         {
-            string requestUri = $"notes/{Id1}/{Id2}/{Id3}/{Id4}/{Nr1}/{Nr2}/{Nr3}/{Nr4}".Replace("//", "/");
+            string requestUri = $"notes/{Id1.ToPathSegment()}/{Id2?.ToPathSegment()}/{Id3.ToPathSegment()}/{Id4?.ToPathSegment()}/{Nr1}/{Nr2}/{Nr3}/{Nr4}".Replace("//", "/");
             RequestUri = new Uri(requestUri, UriKind.Relative);
         }
 
@@ -49,6 +49,11 @@ namespace SourceGeneraterTestNamespace
                 throw new TraktRequestValidationException(nameof(Id1), "Id1 must not contain any spaces");
             }
 
+            if (Id1.IsDotSegment())
+            {
+                throw new TraktRequestValidationException(nameof(Id1), "Id1 must not be a dot segment");
+            }
+
             if (string.IsNullOrWhiteSpace(Id2))
             {
                 throw new TraktRequestValidationException(nameof(Id2), "Id2 must not be null or empty");
@@ -57,6 +62,11 @@ namespace SourceGeneraterTestNamespace
             if (Id2.ContainsWhiteSpace())
             {
                 throw new TraktRequestValidationException(nameof(Id2), "Id2 must not contain any spaces");
+            }
+
+            if (Id2.IsDotSegment())
+            {
+                throw new TraktRequestValidationException(nameof(Id2), "Id2 must not be a dot segment");
             }
 
             if (string.IsNullOrWhiteSpace(Id3))
@@ -69,6 +79,11 @@ namespace SourceGeneraterTestNamespace
                 throw new TraktRequestValidationException(nameof(Id3), "Id3 must not contain any spaces");
             }
 
+            if (Id3.IsDotSegment())
+            {
+                throw new TraktRequestValidationException(nameof(Id3), "Id3 must not be a dot segment");
+            }
+
             if (string.IsNullOrWhiteSpace(Id4))
             {
                 throw new TraktRequestValidationException(nameof(Id4), "Id4 must not be null or empty");
@@ -77,6 +92,11 @@ namespace SourceGeneraterTestNamespace
             if (Id4.ContainsWhiteSpace())
             {
                 throw new TraktRequestValidationException(nameof(Id4), "Id4 must not contain any spaces");
+            }
+
+            if (Id4.IsDotSegment())
+            {
+                throw new TraktRequestValidationException(nameof(Id4), "Id4 must not be a dot segment");
             }
 
             if (Nr1 == 0)

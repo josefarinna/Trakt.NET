@@ -40,8 +40,11 @@ namespace TraktNET
 
         public TraktDevice? Device { get; set; } = new TraktDevice();
 
-        /// <summary>Gets a GUID, which can be used for OAuth authentication requests.</summary>
-        public string AntiForgeryToken { get; } = Guid.NewGuid().ToString();
+        /// <summary>
+        /// Gets the state of the last authorization URL with the default state: 32 cryptographically random bytes, Base64url
+        /// encoded. A new one is generated for each URL, so that no state is used for two authorizations.
+        /// </summary>
+        public string AntiForgeryToken { get; internal set; } = TraktPkce.GenerateCodeVerifier();
 
         public bool IgnoreOAuthIfOptional { get; set; }
 

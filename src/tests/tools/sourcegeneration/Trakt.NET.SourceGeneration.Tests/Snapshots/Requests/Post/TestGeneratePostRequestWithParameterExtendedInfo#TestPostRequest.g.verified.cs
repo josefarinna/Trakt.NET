@@ -21,7 +21,7 @@ namespace SourceGeneraterTestNamespace
 
         internal override void BuildUri()
         {
-            string requestUri = $"notes/{Id}";
+            string requestUri = $"notes/{Id.ToPathSegment()}";
 
             if (ExtendedInfo.HasValue && ExtendedInfo.Value != TraktExtendedInfo.None)
             {
@@ -29,6 +29,14 @@ namespace SourceGeneraterTestNamespace
             }
 
             RequestUri = new Uri(requestUri, UriKind.Relative);
+        }
+
+        internal override void Validate()
+        {
+            if (Id.IsDotSegment())
+            {
+                throw new TraktRequestValidationException(nameof(Id), "Id must not be a dot segment");
+            }
         }
     }
 }
