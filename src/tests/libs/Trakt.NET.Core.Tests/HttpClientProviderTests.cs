@@ -5,6 +5,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 #endif
 
+using System.Net;
 using System.Runtime.CompilerServices;
 
 namespace TraktNET
@@ -64,7 +65,35 @@ namespace TraktNET
             contextReference.IsAlive.ShouldBeFalse();
         }
 
+        [Fact]
+        public void TestCreateHandlerDecompressesResponses()
+        {
+            using HttpMessageHandler handler = HttpClientProvider.CreateHandler();
+            GetAutomaticDecompression(handler).ShouldBe(ExpectedDecompression);
+        }
+
 #if !TRAKT_NET_4XX_FRAMEWORK_TARGET
+        [Fact]
+        public void TestAddTraktClientPrimaryHandlersDecompressResponses()
+        {
+            var services = new ServiceCollection();
+            string httpClientName = services.AddTraktClient(TestConstants.ClientID).Name;
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+            IHttpMessageHandlerFactory handlerFactory = serviceProvider.GetRequiredService<IHttpMessageHandlerFactory>();
+
+            GetAutomaticDecompression(GetPrimaryHandler(handlerFactory.CreateHandler(httpClientName))).ShouldBe(ExpectedDecompression);
+            GetAutomaticDecompression(GetPrimaryHandler(handlerFactory.CreateHandler($"{httpClientName}_auth"))).ShouldBe(ExpectedDecompression);
+        }
+
+        private static HttpMessageHandler GetPrimaryHandler(HttpMessageHandler handler)
+        {
+            while (handler is DelegatingHandler delegatingHandler)
+                handler = delegatingHandler.InnerHandler.ShouldNotBeNull();
+
+            return handler;
+        }
+
         [Fact]
         public void TestAddTraktClientCreatesIsolatedContextPerResolvedClient()
         {
@@ -237,6 +266,18 @@ namespace TraktNET
             Should.Throw<ArgumentNullException>(() => HttpClientFactoryExtensions.AddTraktClient(null!, configuration));
             Should.Throw<ArgumentNullException>(() => new ServiceCollection().AddTraktClient((IConfiguration)null!));
         }
+#endif
+
+#if NET5_0_OR_GREATER
+        private const DecompressionMethods ExpectedDecompression = DecompressionMethods.All;
+
+        private static DecompressionMethods GetAutomaticDecompression(HttpMessageHandler handler)
+            => handler.ShouldBeOfType<SocketsHttpHandler>().AutomaticDecompression;
+#else
+        private const DecompressionMethods ExpectedDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate;
+
+        private static DecompressionMethods GetAutomaticDecompression(HttpMessageHandler handler)
+            => handler.ShouldBeOfType<HttpClientHandler>().AutomaticDecompression;
 #endif
 
         [MethodImpl(MethodImplOptions.NoInlining)]
