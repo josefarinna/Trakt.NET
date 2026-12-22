@@ -337,5 +337,34 @@
                 "SourceGeneration.QueryEnumMemberNullDisplayNameTests", source,
                 customFilename: nameof(TestGeneratesQueryEnumExtensionsWithCustomEnumMemberNullDisplayName));
         }
+
+        // A combination of flags with its own member has its own display name and URI value, when the value is exactly that
+        // combination.
+        [Fact]
+        public Task TestGeneratesQueryEnumExtensionsWithCombinedFlagsMember()
+        {
+            string source = """
+                using System;
+                using TraktNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [TraktEnum(QueryName = "testenum", HasQuerySupport = true, HasPathSupport = true)]
+                    [Flags]
+                    public enum TestEnum
+                    {
+                        Unspecified = 0,
+                        ValueOne = 1,
+                        ValueTwo = 2,
+                        Both = ValueOne | ValueTwo,
+                        ValueThree = 4
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<TraktEnumSourceGenerator>("Enums/QueryEnum",
+                "SourceGeneration.QueryEnumCombinedFlagsTests", source,
+                customFilename: nameof(TestGeneratesQueryEnumExtensionsWithCombinedFlagsMember));
+        }
     }
 }

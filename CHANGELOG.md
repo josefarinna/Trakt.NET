@@ -144,6 +144,11 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - The diagnostics for conflicting request property attributes and an empty request URI path point to the property or the attribute usage, instead of having no location or pointing to the attribute declaration.
   - Unused code and unreachable checks were removed.
   - The members of the generated enum JSON converters (`CanConvert`, `Read`, `Write`) inherit their XML documentation (`<inheritdoc />`).
+  - The flags enums (`TraktExtendedInfo`, `TraktSearchFields`, `TraktSearchResultType`) convert combinations of flags: `ToJson()` and `ToURI()` return their comma-separated values (e.g. `full,images`) instead of `null` or an empty string, and `To<Enum>()` and the JSON converters read them (e.g. `"full,images".ToTraktExtendedInfo()`) instead of returning `None`. A value with bits that are not flags of the enum has no value, instead of the values of its known flags.
+  - `AsQuery()` returns an empty string for a value without a URI value (e.g. an unknown value), instead of a query without value (e.g. `type=`).
+  - The JSON converters of the enums which read numbers skip another value (e.g. an object or an array), so that the reader continues after it, and read the numbers of the members without reflection.
+  - The integers of the request paths and queries are formatted with the invariant culture, instead of the culture of the thread.
+  - The omitted optional placeholders of a request path no longer leave a slash at its start or end, or two slashes when two of them are omitted in a row.
 
 - **NuGet Packages & Documentation**
   - Every public type and member of the libraries has XML documentation, and a missing one is reported again (`CS1591`) in their build, which suppressed it. Fixed the comments that were not XML documentation (e.g. `TraktCalendarMovie.Released`, `TraktListSortOrder.Added`).

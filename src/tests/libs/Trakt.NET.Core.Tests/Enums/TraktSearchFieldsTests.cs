@@ -18,7 +18,7 @@ namespace TraktNET.Enums
             TraktSearchFields.Biography.ToJson().ShouldBe("biography");
             TraktSearchFields.Description.ToJson().ShouldBe("description");
             TraktSearchFields titleAndOverview = TraktSearchFields.Title | TraktSearchFields.Overview;
-            titleAndOverview.ToJson().ShouldBeNull();
+            titleAndOverview.ToJson().ShouldBe("title,overview");
             ((TraktSearchFields)9999).ToJson().ShouldBeNull();
         }
 
@@ -39,6 +39,11 @@ namespace TraktNET.Enums
             string? nullValue = null;
             nullValue.ToTraktSearchFields().ShouldBe(TraktSearchFields.Unspecified);
             "invalid".ToTraktSearchFields().ShouldBe(TraktSearchFields.Unspecified);
+
+            // A combination of flags is read from their comma-separated values, and a list with an unknown value is not valid.
+            "title,overview".ToTraktSearchFields().ShouldBe(TraktSearchFields.Title | TraktSearchFields.Overview);
+            "title,invalid".ToTraktSearchFields().ShouldBe(TraktSearchFields.Unspecified);
+            "title,".ToTraktSearchFields().ShouldBe(TraktSearchFields.Unspecified);
             "".ToTraktSearchFields().ShouldBe(TraktSearchFields.Unspecified);
         }
 
@@ -56,7 +61,7 @@ namespace TraktNET.Enums
             TraktSearchFields.Biography.ToURI().ShouldBe("biography");
             TraktSearchFields.Description.ToURI().ShouldBe("description");
             TraktSearchFields titleAndOverview = TraktSearchFields.Title | TraktSearchFields.Overview;
-            titleAndOverview.ToURI().ShouldBe(string.Empty);
+            titleAndOverview.ToURI().ShouldBe("title,overview");
             ((TraktSearchFields)9999).ToURI().ShouldBe(string.Empty);
         }
 
@@ -125,6 +130,18 @@ namespace TraktNET.Enums
         }
 
         [Fact]
+        public void TestTraktSearchFieldsWithUnknownFlagsHasNoValue()
+        {
+            // A value with other bits than the flags of the enum has no value, instead of the values of its known flags.
+            TraktSearchFields withUnknownFlag = TraktSearchFields.Title | (TraktSearchFields)(1 << 30);
+
+            withUnknownFlag.ToJson().ShouldBeNull();
+            withUnknownFlag.ToURI().ShouldBe(string.Empty);
+            withUnknownFlag.AsQuery().ShouldBe(string.Empty);
+            (TraktSearchFields.Title | TraktSearchFields.Overview).AsQuery().ShouldBe("fields=title,overview");
+        }
+
+        [Fact]
         public void TestTraktSearchFieldsJsonConverter()
         {
             var converter = new TraktSearchFieldsJsonConverter();
@@ -134,7 +151,7 @@ namespace TraktNET.Enums
             var options = TestUtility.CreateConverterOptions(converter);
 
             JsonSerializer.Serialize(TraktSearchFields.Title, options).ShouldBe("\"title\"");
-            JsonSerializer.Serialize(TraktSearchFields.Title | TraktSearchFields.Overview, options).ShouldBe("null");
+            JsonSerializer.Serialize(TraktSearchFields.Title | TraktSearchFields.Overview, options).ShouldBe("\"title,overview\"");
             JsonSerializer.Deserialize<TraktSearchFields>("\"title\"", options).ShouldBe(TraktSearchFields.Title);
             JsonSerializer.Deserialize<TraktSearchFields>("\"\"", options).ShouldBe(TraktSearchFields.Unspecified);
             JsonSerializer.Deserialize<TraktSearchFields>("\"invalid\"", options).ShouldBe(TraktSearchFields.Unspecified);

@@ -46,6 +46,34 @@ namespace TraktNET.SourceGeneration.Enums
                 "SourceGeneration.EnumSupportNumberDeserializationTests", source, customFilename: nameof(TestGeneratesEnumExtensionsWithSupportNumberDeserialization));
         }
 
+        // A flags enum converts combinations of its flags from and to their values; the numbers are read for any underlying type.
+        [Fact]
+        public Task TestGeneratesEnumExtensionsWithFlagsAndSupportNumberDeserialization()
+        {
+            string source = """
+                using System;
+                using TraktNET;
+
+                namespace SourceGeneraterTestNamespace
+                {
+                    [Flags]
+                    [TraktEnum(QueryName = "type", HasQuerySupport = true, SupportNumberDeserialization = true)]
+                    public enum TestEnum : ulong
+                    {
+                        None = 0,
+                        ValueOne = 1,
+                        ValueTwo = 2,
+                        Large = 4294967296,
+                        Huge = 9223372036854775808,
+                        Both = ValueOne | ValueTwo
+                    }
+                }
+                """;
+
+            return TestHelper.Verify<TraktEnumSourceGenerator>("Enums/Enum",
+                "SourceGeneration.EnumTests", source, customFilename: nameof(TestGeneratesEnumExtensionsWithFlagsAndSupportNumberDeserialization));
+        }
+
         [Fact]
         public Task TestGeneratesEnumExtensionsWithCustomJsonSeparator()
         {

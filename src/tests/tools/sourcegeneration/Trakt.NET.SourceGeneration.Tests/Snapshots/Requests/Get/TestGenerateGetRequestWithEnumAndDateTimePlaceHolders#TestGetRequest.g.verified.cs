@@ -23,7 +23,7 @@ namespace SourceGeneraterTestNamespace
 
         internal override void BuildUri()
         {
-            string requestUri = $"lists/{Type?.AsPathParameter()}/{Reaction?.AsPathParameter()}/{Date}".Replace("//", "/");
+            string requestUri = string.Join("/", $"lists/{Type?.AsPathParameter()}/{Reaction?.AsPathParameter()}/{Date}".Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries));
             RequestUri = new Uri(requestUri, UriKind.Relative);
         }
 

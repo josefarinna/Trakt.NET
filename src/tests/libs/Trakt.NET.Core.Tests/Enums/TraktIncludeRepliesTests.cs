@@ -55,7 +55,7 @@ namespace TraktNET.Enums
             TraktIncludeReplies.True.AsQuery().ShouldBe("include_replies=true");
             TraktIncludeReplies.False.AsQuery().ShouldBe("include_replies=false");
             TraktIncludeReplies.Only.AsQuery().ShouldBe("include_replies=only");
-            ((TraktIncludeReplies)99).AsQuery().ShouldBe("include_replies=");
+            ((TraktIncludeReplies)99).AsQuery().ShouldBe(string.Empty);
         }
 
         [Fact]

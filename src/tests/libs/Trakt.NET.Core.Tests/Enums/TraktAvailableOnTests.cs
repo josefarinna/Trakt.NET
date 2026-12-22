@@ -60,7 +60,7 @@ namespace TraktNET.Enums
             TraktAvailableOn.Other.AsQuery().ShouldBe("available_on=other");
             TraktAvailableOn.Plex.AsQuery().ShouldBe("available_on=plex");
             TraktAvailableOn.Jellyfin.AsQuery().ShouldBe("available_on=jellyfin");
-            ((TraktAvailableOn)99).AsQuery().ShouldBe("available_on=");
+            ((TraktAvailableOn)99).AsQuery().ShouldBe(string.Empty);
         }
 
         [Fact]

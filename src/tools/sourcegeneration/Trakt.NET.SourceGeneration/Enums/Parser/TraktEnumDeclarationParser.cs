@@ -2,6 +2,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using System.Collections.Immutable;
 using System.Diagnostics;
+using System.Globalization;
 using TraktNET.SourceGeneration.Common;
 using TraktNET.SourceGeneration.Models;
 
@@ -191,6 +192,8 @@ namespace TraktNET.SourceGeneration.Enums
             memberSpecification = new EnumMemberGenerationSpecification
             {
                 Name = enumMemberName,
+                NumericValue = GetNumericValue(enumField.ConstantValue),
+                IsSingleBit = IsSingleBit(enumField.ConstantValue),
                 HasTraktEnumMemberAttribute = hasTraktEnumMemberAttribute,
                 JsonValue = jsonValue,
                 // Without a custom URI value, the URI value is the same as the (possibly custom) JSON value.
@@ -199,6 +202,25 @@ namespace TraktNET.SourceGeneration.Enums
             };
 
             return true;
+        }
+
+        /// <summary>
+        /// Gets the value of an enum member as a literal of <see langword="long" />, or <see langword="null" />, if it doesn't fit
+        /// (a <see langword="ulong" /> value above <see cref="long.MaxValue" />).
+        /// </summary>
+        private static string? GetNumericValue(object? constantValue)
+            => constantValue is ulong value && value > long.MaxValue
+                ? null
+                : Convert.ToInt64(constantValue, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture);
+
+        /// <summary>
+        /// Whether the value of an enum member is a single bit. A negative value (the highest bit of a signed type) has the bits of a
+        /// <see langword="long" />, so it is not.
+        /// </summary>
+        private static bool IsSingleBit(object? constantValue)
+        {
+            ulong bits = constantValue is ulong value ? value : unchecked((ulong)Convert.ToInt64(constantValue, CultureInfo.InvariantCulture));
+            return bits != 0 && (bits & (bits - 1)) == 0;
         }
 
         private bool TryParseEnumMemberAttribute(AttributeData attributeData, out string? jsonValue, out string? uriValue, out string? displayName)

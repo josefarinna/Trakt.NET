@@ -9,6 +9,9 @@ namespace TraktNET.SourceGeneration.Requests
         private const string RequestUriName = "requestUri";
         private const string ToTraktDateTimeMethodName = "ToTraktLongDateTimeString";
         private const string ToTraktCacheEfficientDateTimeMethodName = "ToTraktCacheEfficientLongDateTimeString";
+        private const string ToInvariantString = ".ToString(System.Globalization.CultureInfo.InvariantCulture)";
+
+        private static readonly HashSet<string> s_integerTypeNames = ["byte", "sbyte", "short", "ushort", "int", "uint", "long", "ulong"];
 
         private readonly SourceWriter _sourceWriter = new();
 
@@ -264,9 +267,10 @@ namespace TraktNET.SourceGeneration.Requests
                     : new UriValueEntry($"!string.IsNullOrWhiteSpace({name})", $"{name}!.ToPathSegment()"),
                 SpecialType.System_DateTime => new UriValueEntry(isRequired ? null : $"{name}.HasValue",
                     WriteDateTimeValue(name, requestParameter.UseCacheEfficientDateTime, isRequired)),
+                // Formatted independently of the culture of the thread.
                 _ when IsIntegerSpecialType(requestParameter.SpecialType) => isRequired
-                    ? new UriValueEntry(null, name, string.Empty)
-                    : new UriValueEntry($"{name}.HasValue && {name}.Value > 0", $"{name}.Value", string.Empty),
+                    ? new UriValueEntry(null, $"{name}{ToInvariantString}", string.Empty)
+                    : new UriValueEntry($"{name}.HasValue && {name}.Value > 0", $"{name}.Value{ToInvariantString}", string.Empty),
                 SpecialType.System_Boolean => isRequired
                     ? new UriValueEntry(null, $"{name}.ToLowerCase()", string.Empty)
                     : new UriValueEntry($"{name}.HasValue", $"{name}.Value.ToLowerCase()", string.Empty),
@@ -343,8 +347,8 @@ namespace TraktNET.SourceGeneration.Requests
                 SpecialType.System_DateTime => new UriValueEntry(isRequired ? null : $"{name}.HasValue",
                     WriteDateTimeValue(name, requestQuery.UseCacheEfficientDateTime, isRequired), queryPrefix),
                 _ when IsIntegerSpecialType(requestQuery.SpecialType) => isRequired
-                    ? new UriValueEntry(null, name, queryPrefix)
-                    : new UriValueEntry($"{name}.HasValue && {name}.Value > 0", $"{name}.Value", queryPrefix),
+                    ? new UriValueEntry(null, $"{name}{ToInvariantString}", queryPrefix)
+                    : new UriValueEntry($"{name}.HasValue && {name}.Value > 0", $"{name}.Value{ToInvariantString}", queryPrefix),
                 SpecialType.System_Boolean => isRequired
                     ? new UriValueEntry(null, $"{name}.ToLowerCase()", queryPrefix)
                     : new UriValueEntry($"{name}.HasValue", $"{name}.Value.ToLowerCase()", queryPrefix),
@@ -446,9 +450,11 @@ namespace TraktNET.SourceGeneration.Requests
                 return;
             }
 
-            // Omitted optional placeholders leave double slashes in the resolved path.
-            string replaceDoubleSlashes = _hasOptionalPlaceholders ? ".Replace(\"//\", \"/\")" : string.Empty;
-            _sourceWriter.WriteLine($"string {RequestUriName} = $\"{_resolvedUriPath}\"{replaceDoubleSlashes};");
+            // Omitted optional placeholders leave empty segments in the resolved path (several slashes in a row, or a slash at its
+            // start or end), which are removed. The values can't add slashes: strings are escaped.
+            _sourceWriter.WriteLine(_hasOptionalPlaceholders
+                ? $"string {RequestUriName} = string.Join(\"/\", $\"{_resolvedUriPath}\".Split(new[] {{ '/' }}, StringSplitOptions.RemoveEmptyEntries));"
+                : $"string {RequestUriName} = $\"{_resolvedUriPath}\";");
 
             if (_hasOptionalParameters)
             {
@@ -709,6 +715,8 @@ namespace TraktNET.SourceGeneration.Requests
         private static bool NeedsMemberValidation(bool isTraktEnum, SpecialType specialType)
             => isTraktEnum || specialType is SpecialType.System_String or SpecialType.None || IsIntegerSpecialType(specialType);
 
+        private static bool IsIntegerTypeName(string valueType) => s_integerTypeNames.Contains(valueType.TrimEnd('?'));
+
         private static bool IsIntegerSpecialType(SpecialType specialType)
             => specialType is SpecialType.System_Int16 or SpecialType.System_Int32 or SpecialType.System_Int64
                 or SpecialType.System_UInt16 or SpecialType.System_UInt32 or SpecialType.System_UInt64;
@@ -867,6 +875,8 @@ namespace TraktNET.SourceGeneration.Requests
                     _output.Append(isOptional ? "?.AsPathParameter()" : ".AsPathParameter()");
                 else if (placeHolderType.TrimEnd('?') == "string")
                     _output.Append(isOptional ? "?.ToPathSegment()" : ".ToPathSegment()");
+                else if (IsIntegerTypeName(placeHolderType))
+                    _output.Append(isOptional ? "?" : string.Empty).Append(ToInvariantString);
 
                 _output.Append(currentCharacter);
                 _state = UriParserState.Default;
