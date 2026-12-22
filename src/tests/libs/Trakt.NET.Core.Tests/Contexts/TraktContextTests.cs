@@ -10,7 +10,6 @@ namespace TraktNET.Contexts
         {
             var context = new TraktDefaultContext(ClientID, ClientSecret, null);
 
-            context.ID.ShouldNotBeNullOrEmpty();
             context.ClientID.ShouldBe(ClientID);
             context.ClientSecret.ShouldBe(ClientSecret);
             context.Authorization.ShouldBeNull();
@@ -39,7 +38,6 @@ namespace TraktNET.Contexts
 
             context.ShouldNotBeNull();
             context.ShouldBeOfType<TraktDefaultContext>();
-            context.ID.ShouldNotBeNullOrEmpty();
             context.ClientID.ShouldBe(ClientID);
             context.ClientSecret.ShouldBe(ClientSecret);
             context.BaseUri.AbsoluteUri.ShouldBe("https://api.trakt.tv/");

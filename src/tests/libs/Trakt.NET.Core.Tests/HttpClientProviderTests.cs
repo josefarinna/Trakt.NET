@@ -3,9 +3,12 @@ using System.Net.Http;
 #else
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Http;
+using Microsoft.Extensions.Options;
 #endif
 
 using System.Net;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 
 namespace TraktNET
@@ -91,7 +94,7 @@ namespace TraktNET
             IHttpMessageHandlerFactory handlerFactory = serviceProvider.GetRequiredService<IHttpMessageHandlerFactory>();
 
             GetAutomaticDecompression(GetPrimaryHandler(handlerFactory.CreateHandler(httpClientName))).ShouldBe(ExpectedDecompression);
-            GetAutomaticDecompression(GetPrimaryHandler(handlerFactory.CreateHandler($"{httpClientName}_auth"))).ShouldBe(ExpectedDecompression);
+            GetAutomaticDecompression(GetPrimaryHandler(handlerFactory.CreateHandler(HttpClientFactoryExtensions.AuthHttpClientName))).ShouldBe(ExpectedDecompression);
         }
 
         [Fact]
@@ -104,7 +107,7 @@ namespace TraktNET
             IHttpMessageHandlerFactory handlerFactory = serviceProvider.GetRequiredService<IHttpMessageHandlerFactory>();
 
             GetUseCookies(GetPrimaryHandler(handlerFactory.CreateHandler(httpClientName))).ShouldBeFalse();
-            GetUseCookies(GetPrimaryHandler(handlerFactory.CreateHandler($"{httpClientName}_auth"))).ShouldBeFalse();
+            GetUseCookies(GetPrimaryHandler(handlerFactory.CreateHandler(HttpClientFactoryExtensions.AuthHttpClientName))).ShouldBeFalse();
         }
 
         private static HttpMessageHandler GetPrimaryHandler(HttpMessageHandler handler)
@@ -165,6 +168,145 @@ namespace TraktNET
             authHttpClient.BaseAddress.ShouldBe(new Uri(Constants.Api.BaseAuthorizationURL));
             authHttpClient.DefaultRequestHeaders.Accept.ShouldContain(h => h.MediaType == "application/json");
         }
+
+        [Fact]
+        public void TestAddTraktClientUsesConstantHttpClientNames()
+        {
+            var services = new ServiceCollection();
+            IHttpClientBuilder httpClientBuilder = services.AddTraktClient(TestConstants.ClientID);
+
+            httpClientBuilder.Name.ShouldBe("TraktNET");
+            HttpClientFactoryExtensions.HttpClientName.ShouldBe("TraktNET");
+            HttpClientFactoryExtensions.AuthHttpClientName.ShouldBe("TraktNET.Auth");
+        }
+
+        // The configuration of the returned builder (e.g. a timeout or delegating handlers) also applies to the authorization requests.
+        [Fact]
+        public void TestAddTraktClientConfiguresAuthHttpClientLikeHttpClient()
+        {
+            var services = new ServiceCollection();
+
+            services.AddTraktClient(TestConstants.ClientID)
+                .ConfigureHttpClient(httpClient => httpClient.Timeout = TimeSpan.FromSeconds(7))
+                .AddHttpMessageHandler(() => new TestDelegatingHandler());
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+
+            TraktClient client = serviceProvider.GetRequiredService<TraktClient>();
+
+            HttpClient httpClient = client.Context.GetHttpClient();
+            HttpClient authHttpClient = client.Context.GetHttpClient(baseAuthRequest: true);
+
+            httpClient.Timeout.ShouldBe(TimeSpan.FromSeconds(7));
+            httpClient.BaseAddress.ShouldBe(new Uri(Constants.Api.BaseURL));
+            authHttpClient.Timeout.ShouldBe(TimeSpan.FromSeconds(7));
+            authHttpClient.BaseAddress.ShouldBe(new Uri(Constants.Api.BaseAuthorizationURL));
+            authHttpClient.DefaultRequestHeaders.Accept.Count(h => h.MediaType == "application/json").ShouldBe(1);
+
+            IHttpMessageHandlerFactory handlerFactory = serviceProvider.GetRequiredService<IHttpMessageHandlerFactory>();
+            CountHandlers<TestDelegatingHandler>(handlerFactory.CreateHandler(HttpClientFactoryExtensions.HttpClientName)).ShouldBe(1);
+
+            HttpMessageHandler authHandler = handlerFactory.CreateHandler(HttpClientFactoryExtensions.AuthHttpClientName);
+            CountHandlers<TestDelegatingHandler>(authHandler).ShouldBe(1);
+            GetUseCookies(GetPrimaryHandler(authHandler)).ShouldBeFalse();
+        }
+
+        // The defaults of all clients (e.g. resilience or telemetry handlers of Aspire) apply once to each client, also when they are
+        // added after the Trakt client or when the Trakt client is added twice.
+        [Theory]
+        [InlineData(true, 1)]
+        [InlineData(false, 1)]
+        [InlineData(true, 2)]
+        public void TestAddTraktClientWithHttpClientDefaults(bool defaultsFirst, int traktClientCount)
+        {
+            var services = new ServiceCollection();
+
+            if (defaultsFirst)
+                AddHttpClientDefaults(services);
+
+            for (int i = 0; i < traktClientCount; i++)
+                services.AddTraktClient(TestConstants.ClientID);
+
+            if (!defaultsFirst)
+                AddHttpClientDefaults(services);
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+
+            IHttpMessageHandlerFactory handlerFactory = serviceProvider.GetRequiredService<IHttpMessageHandlerFactory>();
+            CountHandlers<TestDelegatingHandler>(handlerFactory.CreateHandler(HttpClientFactoryExtensions.HttpClientName)).ShouldBe(1);
+            CountHandlers<TestDelegatingHandler>(handlerFactory.CreateHandler(HttpClientFactoryExtensions.AuthHttpClientName)).ShouldBe(1);
+
+            static void AddHttpClientDefaults(IServiceCollection services)
+                => services.ConfigureHttpClientDefaults(builder => builder.AddHttpMessageHandler(() => new TestDelegatingHandler()));
+        }
+
+        // As documented, the authorization client takes the configuration of the client TraktNET by name, and its own one is discarded.
+        [Fact]
+        public void TestAddTraktClientCopiesNamedConfigurationToAuthHttpClient()
+        {
+            var services = new ServiceCollection();
+            services.AddTraktClient(TestConstants.ClientID);
+            services.AddHttpClient(HttpClientFactoryExtensions.HttpClientName).AddHttpMessageHandler(() => new TestDelegatingHandler());
+            services.AddHttpClient(HttpClientFactoryExtensions.AuthHttpClientName).AddHttpMessageHandler(() => new TestDelegatingHandler());
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+
+            IHttpMessageHandlerFactory handlerFactory = serviceProvider.GetRequiredService<IHttpMessageHandlerFactory>();
+            CountHandlers<TestDelegatingHandler>(handlerFactory.CreateHandler(HttpClientFactoryExtensions.HttpClientName)).ShouldBe(1);
+            CountHandlers<TestDelegatingHandler>(handlerFactory.CreateHandler(HttpClientFactoryExtensions.AuthHttpClientName)).ShouldBe(1);
+        }
+
+        [Fact]
+        public void TestAddTraktClientWithHandlerLifetimeAndHeaderRedaction()
+        {
+            var services = new ServiceCollection();
+
+            services.AddTraktClient(TestConstants.ClientID)
+                .SetHandlerLifetime(TimeSpan.FromMinutes(3))
+                .RedactLoggedHeaders(["X-Test"]);
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+
+            IOptionsMonitor<HttpClientFactoryOptions> optionsMonitor = serviceProvider.GetRequiredService<IOptionsMonitor<HttpClientFactoryOptions>>();
+            HttpClientFactoryOptions options = optionsMonitor.Get(HttpClientFactoryExtensions.AuthHttpClientName);
+
+            options.HandlerLifetime.ShouldBe(TimeSpan.FromMinutes(3));
+            options.ShouldRedactHeaderValue("X-Test").ShouldBeTrue();
+            options.ShouldRedactHeaderValue("X-Other").ShouldBeFalse();
+        }
+
+        // The provider of the factory replaces the default provider, which is therefore never created.
+        [Fact]
+        public void TestAddTraktClientDoesNotCreateDefaultHttpClientProvider()
+        {
+            var services = new ServiceCollection();
+            services.AddTraktClient(TestConstants.ClientID);
+
+            using ServiceProvider serviceProvider = services.BuildServiceProvider();
+
+            TraktClient client = serviceProvider.GetRequiredService<TraktClient>();
+
+            object? provider = GetHttpClientProviderField(client.Context);
+            provider.ShouldNotBeNull();
+            provider.GetType().Name.ShouldBe("HttpClientFactoryProvider");
+        }
+
+        private static int CountHandlers<THandler>(HttpMessageHandler handler) where THandler : DelegatingHandler
+        {
+            int count = 0;
+
+            while (handler is DelegatingHandler delegatingHandler)
+            {
+                if (delegatingHandler is THandler)
+                    count++;
+
+                handler = delegatingHandler.InnerHandler!;
+            }
+
+            return count;
+        }
+
+        private sealed class TestDelegatingHandler : DelegatingHandler;
 
         [Fact]
         public void TestAddTraktClientWithConfigurationCreatesIsolatedContextAndHeaders()
@@ -306,6 +448,24 @@ namespace TraktNET
         private static bool GetUseCookies(HttpMessageHandler handler)
             => handler.ShouldBeOfType<HttpClientHandler>().UseCookies;
 #endif
+
+        // The default provider is only created when it is used.
+        [Fact]
+        public void TestContextCreatesDefaultHttpClientProviderOnFirstUse()
+        {
+            var context = TraktContext.Create(TestConstants.ClientID);
+
+            GetHttpClientProviderField(context).ShouldBeNull();
+
+            HttpClientProvider provider = context.HttpClientProvider;
+
+            provider.ShouldBeOfType<DefaultHttpClientProvider>();
+            context.HttpClientProvider.ShouldBeSameAs(provider);
+            GetHttpClientProviderField(context).ShouldBeSameAs(provider);
+        }
+
+        private static object? GetHttpClientProviderField(TraktContext context)
+            => typeof(TraktContext).GetField("_httpClientProvider", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(context);
 
         [MethodImpl(MethodImplOptions.NoInlining)]
         private static WeakReference CreateContextAndUseHttpClient()

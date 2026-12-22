@@ -3,8 +3,8 @@
     {
       "src": [
         {
-          "files": [ "**/bin/Release/net9.0/Trakt.NET*.dll" ],
-          "src": "../src/libs"
+          "files": [ "Trakt.NET.Ex.dll", "Trakt.NET.Ex.HttpClientFactory.dll" ],
+          "src": "../artifacts/docs"
         }
       ],
       "dest": "api",

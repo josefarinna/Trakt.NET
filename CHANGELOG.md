@@ -96,6 +96,9 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - `AddTraktClient(IConfiguration)` no longer fails when `TraktNET:ClientSecret` is missing: a missing or empty client secret is `null`, as in `TraktClient.Create`, so a client with only a client ID can use the endpoints that don't need the secret. It also reads `TraktNET:UserAgent`, and a missing client ID throws an `ArgumentException` that names its key.
   - The `clientSecret` parameter of `AddTraktClient(clientID, clientSecret, userAgent)` is optional and nullable.
   - The values are validated when registering without creating a context with all its modules, which was only used to name the HTTP clients.
+  - The HTTP clients have constant names, `HttpClientFactoryExtensions.HttpClientName` (`TraktNET`) and `AuthHttpClientName` (`TraktNET.Auth`), instead of a new GUID in each registration, so they can be configured with `services.AddHttpClient(HttpClientFactoryExtensions.HttpClientName)`.
+  - The configuration added to the returned `IHttpClientBuilder` (e.g. a timeout, resilience or delegating handlers), and the defaults of all clients (`ConfigureHttpClientDefaults`), also apply to the client of the authorization requests (`client.Auth`), which only keeps its own base address. They are applied once, also when `AddTraktClient` is called twice.
+  - A resolved client no longer creates the default HTTP client provider, which `AddTraktClient` replaced right away: a context creates it on first use.
 
 - **User Agent (`TraktClient.UserAgent`)**
   - The user agent may contain spaces, as most user agents do (e.g. `MyApp/1.0 (Windows NT 10.0)`). It is validated with the parser of the `User-Agent` header, so an invalid value throws an `ArgumentException` when it is set, instead of a `FormatException` in the first request.
@@ -154,6 +157,8 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 
 - **NuGet Packages & Documentation**
   - Every public type and member of the libraries has XML documentation, and a missing one is reported again (`CS1591`) in their build, which suppressed it. Fixed the comments that were not XML documentation (e.g. `TraktCalendarMovie.Released`, `TraktListSortOrder.Added`).
+  - `Trakt.NET.Ex.HttpClientFactory` depends on `Microsoft.Extensions.Configuration.Abstractions` and `Microsoft.Extensions.DependencyInjection.Abstractions` instead of the full packages, and on .NET Standard no longer on `System.Text.Json` and `System.Net.Http.Json` directly, which it gets through `Trakt.NET.Ex`. It has its own description and tags. An application that used `ConfigurationBuilder` or `ServiceCollection` only through this package must reference `Microsoft.Extensions.Configuration` or `Microsoft.Extensions.DependencyInjection`.
+  - The API reference documents `Trakt.NET.Ex.HttpClientFactory` (`HttpClientFactoryExtensions`), and is generated from the newest target framework of the libraries (now .NET 11, instead of .NET 9), which is computed from the list of target frameworks, so neither `docfx.json` nor the workflow names a version.
   - The NuGet package analysis runs on `dotnet pack` (`NoPackageAnalysis` removed) and reports no warnings.
   - The packages no longer require accepting the MIT license when they are installed (`PackageRequireLicenseAcceptance` is `false`).
   - Updated the package copyright of José Fariña and Contributors to 2025 - 2026.
