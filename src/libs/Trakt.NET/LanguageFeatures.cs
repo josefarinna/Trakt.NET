@@ -6,6 +6,15 @@ namespace System.Runtime.CompilerServices
     [EditorBrowsable(EditorBrowsableState.Never)]
     internal sealed class IsExternalInit { }
 
+#if NETSTANDARD2_0 || NETSTANDARD2_1
+    // Fix for the name of the argument in ArgumentValidator, which .NET Core 3.0 and later have.
+    [AttributeUsage(AttributeTargets.Parameter, AllowMultiple = false, Inherited = false)]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+#pragma warning disable CS9113 // Parameter is unread.
+    internal sealed class CallerArgumentExpressionAttribute(string parameterName) : Attribute { }
+#pragma warning restore CS9113 // Parameter is unread.
+#endif
+
 #if !NET7_0_OR_GREATER
     // The polyfills are internal: public ones would be part of the API of the library and conflict with the types of the
     // runtime and of other libraries in the applications. .NET 7 and later have them.

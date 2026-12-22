@@ -120,6 +120,25 @@ namespace TraktNET
             client.UserAgent.ShouldBe(Constants.Request.UserAgent);
         }
 
+        // The constructor rejects the same values as the setter: only null uses the default user agent.
+        [Theory]
+        [InlineData("")]
+        [InlineData("   ")]
+        [InlineData("MyApp/1.0 (unclosed comment")]
+        public void TestTraktClientWithInvalidUserAgentThrowsArgumentException(string userAgent)
+        {
+            Should.Throw<ArgumentException>(() => new TraktClient(TestConstants.ClientID, TestConstants.ClientSecret, userAgent));
+            Should.Throw<ArgumentException>(() => TraktClient.Create(TestConstants.ClientID, TestConstants.ClientSecret, userAgent));
+            Should.Throw<ArgumentException>(() => TraktContext.Validate(TestConstants.ClientID, TestConstants.ClientSecret, userAgent));
+        }
+
+        [Fact]
+        public void TestTraktClientWithoutUserAgentUsesDefault()
+        {
+            new TraktClient(TestConstants.ClientID, TestConstants.ClientSecret, null).UserAgent.ShouldBe(Constants.Request.UserAgent);
+            Should.NotThrow(() => TraktContext.Validate(TestConstants.ClientID, TestConstants.ClientSecret, null));
+        }
+
         // The user agent is sent with the parser that validates it, so a valid value never fails in a request.
         [Fact]
         public async Task TestTraktClientSendsUserAgentWithSpaces()
