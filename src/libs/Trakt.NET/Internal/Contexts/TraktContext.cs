@@ -5,8 +5,7 @@ namespace TraktNET
         private string _clientID = string.Empty;
         private string? _clientSecret;
         private string _userAgent = string.Empty;
-
-        internal string ID { get; }
+        private HttpClientProvider? _httpClientProvider;
 
         internal string ClientID
         {
@@ -136,7 +135,12 @@ namespace TraktNET
 
         internal Uri BaseAuthorizationUri { get; set; }
 
-        internal HttpClientProvider HttpClientProvider { get; set; }
+        // The default provider is created on first use: AddTraktClient replaces it with the provider of the factory.
+        internal HttpClientProvider HttpClientProvider
+        {
+            get => LazyInitializer.EnsureInitialized(ref _httpClientProvider, static () => new DefaultHttpClientProvider())!;
+            set => _httpClientProvider = value;
+        }
 
         internal string UserAgent
         {
@@ -184,12 +188,10 @@ namespace TraktNET
 
         protected TraktContext(string clientID, string? clientSecret, string? userAgent)
         {
-            ID = Guid.NewGuid().ToString();
             ClientID = clientID;
             ClientSecret = clientSecret;
             BaseUri = new Uri(Constants.Api.BaseURL);
             BaseAuthorizationUri = new Uri(Constants.Api.BaseAuthorizationURL);
-            HttpClientProvider = new DefaultHttpClientProvider();
             // Only null uses the default: an empty or invalid value is rejected, like the setter of TraktClient.UserAgent does.
             UserAgent = userAgent ?? Constants.Request.UserAgent;
 
