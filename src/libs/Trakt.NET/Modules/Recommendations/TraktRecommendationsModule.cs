@@ -66,6 +66,25 @@ namespace TraktNET
             TraktExtendedInfo? extendedInfo = null, uint? page = null, uint? limit = null, CancellationToken cancellationToken = default)
             => GetShowRecommendationsImplAsync(ignoreCollected, ignoreWatchlisted, extendedInfo, page, limit, cancellationToken);
 
+        /// <summary>Gets up to 24 actors, directors, writers and creators the authenticated user may want to follow.</summary>
+        /// <param name="cancellationToken">
+        /// Propagates notification that the request should be canceled.
+        /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be caught.</para>
+        /// </param>
+        /// <returns>
+        /// A response of type <see cref="TraktResponse{TResponseContentType}" /> containing the recommended people and recommendation source.
+        /// <para>See also <seealso cref="TraktResponse{TResponseContentType}" /> and <seealso cref="TraktRecommendedPeople" />.</para>
+        /// </returns>
+        /// <remarks>
+        /// OAuth authorization is required. VIP only.
+        /// <para><see href="https://developer.trakt.tv/reference/getrecommendationspeoplerecommend">
+        /// Trakt API Documentation: Recommendations: Get people to follow
+        /// </see></para>
+        /// </remarks>
+        /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
+        public Task<TraktResponse<TraktRecommendedPeople>> GetPeopleRecommendationsAsync(CancellationToken cancellationToken = default)
+            => GetPeopleRecommendationsImplAsync(cancellationToken);
+
         /// <summary>Gets personalized anticipated movie recommendations for an user.</summary>
         /// <param name="extendedInfo">
         /// Specifies how much data should be queried about the movies.

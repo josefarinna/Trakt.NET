@@ -71,5 +71,8 @@ namespace TraktNET
 
         /// <summary>Gets or sets when the person was lastly updated.</summary>
         public DateTime? UpdatedAt { get; set; }
+
+        /// <summary>Gets or sets whether users can follow this person. Only returned when getting a single person.</summary>
+        public bool? Followable { get; set; }
     }
 }

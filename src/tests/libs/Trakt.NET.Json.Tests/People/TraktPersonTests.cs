@@ -21,6 +21,7 @@ namespace TraktNET.Json.People
             person.KnownForDepartment.ShouldBeNull();
             person.Gender.ShouldBeNull();
             person.UpdatedAt.ShouldBeNull();
+            person.Followable.ShouldBeNull();
         }
 
         [Theory]
@@ -145,6 +146,7 @@ namespace TraktNET.Json.People
             person.KnownForDepartment.ShouldBe(TraktKnownForDepartment.Acting);
             person.Gender.ShouldBe(TraktGender.Male);
             person.UpdatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2024-03-22T08:01:24.000Z"));
+            person.Followable.ShouldBe(true);
         }
 
         [Fact]

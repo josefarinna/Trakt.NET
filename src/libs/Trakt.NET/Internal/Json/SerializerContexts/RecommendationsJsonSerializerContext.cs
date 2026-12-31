@@ -15,6 +15,12 @@ namespace TraktNET
     [JsonSerializable(typeof(IReadOnlyList<TraktFavoritedBy>))]
     [JsonSerializable(typeof(TraktRecommendedMovie))]
     [JsonSerializable(typeof(IReadOnlyList<TraktRecommendedMovie>))]
+    [JsonSerializable(typeof(TraktRecommendedPeople))]
+    [JsonSerializable(typeof(IReadOnlyList<TraktRecommendedPeople>))]
+    [JsonSerializable(typeof(TraktRecommendedPerson))]
+    [JsonSerializable(typeof(IReadOnlyList<TraktRecommendedPerson>))]
+    [JsonSerializable(typeof(TraktRecommendedPersonTitle))]
+    [JsonSerializable(typeof(IReadOnlyList<TraktRecommendedPersonTitle>))]
     [JsonSerializable(typeof(TraktRecommendedShow))]
     [JsonSerializable(typeof(IReadOnlyList<TraktRecommendedShow>))]
     internal sealed partial class RecommendationsJsonSerializerContext : JsonSerializerContext

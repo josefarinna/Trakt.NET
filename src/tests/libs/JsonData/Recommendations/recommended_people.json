@@ -1,0 +1,75 @@
+{
+  "source": "taste",
+  "people": [
+    {
+      "person": {
+        "name": "Danny Boyle",
+        "ids": {
+          "trakt": 1,
+          "slug": "danny-boyle",
+          "imdb": "nm0000965",
+          "tmdb": 2034
+        }
+      },
+      "role": "directing",
+      "watched_count": 7,
+      "titles": [
+        {
+          "type": "movie",
+          "movie": {
+            "title": "Trainspotting",
+            "year": 1996,
+            "ids": {
+              "trakt": 100,
+              "slug": "trainspotting-1996",
+              "imdb": "tt0117951",
+              "tmdb": 627
+            }
+          }
+        },
+        {
+          "type": "show",
+          "show": {
+            "title": "Trust",
+            "year": 2018,
+            "ids": {
+              "trakt": 200,
+              "slug": "trust-2018",
+              "imdb": "tt5664952",
+              "tmdb": 76669
+            }
+          }
+        }
+      ]
+    },
+    {
+      "person": {
+        "name": "Vince Gilligan",
+        "ids": {
+          "trakt": 2,
+          "slug": "vince-gilligan",
+          "imdb": "nm0319213",
+          "tmdb": 66633
+        }
+      },
+      "role": "making",
+      "watched_count": 0,
+      "titles": [
+        {
+          "type": "show",
+          "show": {
+            "title": "Breaking Bad",
+            "year": 2008,
+            "ids": {
+              "trakt": 1388,
+              "slug": "breaking-bad",
+              "imdb": "tt0903747",
+              "tmdb": 1396
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+

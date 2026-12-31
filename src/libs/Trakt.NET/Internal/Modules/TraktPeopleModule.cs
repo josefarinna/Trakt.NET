@@ -124,6 +124,26 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktPersonAward>(_context, request, cancellationToken);
         }
 
+        private Task<TraktResponse<TraktFollowedPerson>> FollowPersonImplAsync(string personIDOrSlug, CancellationToken cancellationToken = default)
+        {
+            var request = new PersonFollowPostRequest
+            {
+                Id = personIDOrSlug
+            };
+
+            return RequestHandler.ExecuteSingleItemRequestAsync<TraktFollowedPerson>(_context, request, cancellationToken);
+        }
+
+        private Task<TraktResponse> UnfollowPersonImplAsync(string personIDOrSlug, CancellationToken cancellationToken = default)
+        {
+            var request = new PersonUnfollowDeleteRequest
+            {
+                Id = personIDOrSlug
+            };
+
+            return RequestHandler.ExecuteNoContentRequestAsync(_context, request, cancellationToken);
+        }
+
         private Task<TraktResponse> ReportPersonImplAsync(string personIDOrSlug, TraktReason reason, string? message = null, CancellationToken cancellationToken = default)
         {
             var content = new TraktReportPost

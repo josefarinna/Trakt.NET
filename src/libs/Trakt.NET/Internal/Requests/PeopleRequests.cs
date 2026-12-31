@@ -59,12 +59,28 @@ namespace TraktNET
     // POST Requests
     // -------------------------------------------------------
 
+    [TraktPostRequest("people/{id!!}/follow", OAuthRequirement = TraktOAuthRequirement.Required)]
+    internal sealed partial class PersonFollowPostRequest
+    {
+        internal override TraktRequestObjectType RequestObjectType => TraktRequestObjectType.Person;
+    }
+
     [TraktPostRequest("people/{id!!}/report", OAuthRequirement = TraktOAuthRequirement.Required)]
     internal sealed partial class PersonReportPostRequest
     {
         [TraktRequestPayload]
         internal required TraktReportPost TraktReportPost { get; set; }
 
+        internal override TraktRequestObjectType RequestObjectType => TraktRequestObjectType.Person;
+    }
+
+    // -------------------------------------------------------
+    // DELETE Requests
+    // -------------------------------------------------------
+
+    [TraktDeleteRequest("people/{id!!}/follow", OAuthRequirement = TraktOAuthRequirement.Required)]
+    internal sealed partial class PersonUnfollowDeleteRequest
+    {
         internal override TraktRequestObjectType RequestObjectType => TraktRequestObjectType.Person;
     }
 }
