@@ -29,7 +29,7 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - Added `TraktAward`, `TraktAwardCeremony`, `TraktUpcomingCeremony`, `TraktTitleAward`, `TraktPersonAward`, `TraktAwardCatalogCeremony`, and `TraktAwardCatalogAward`.
   - Added `TraktAwardKind` and `TraktAwardMediaType` enumerations.
 - **Recommendation Models**
-  - Added `TraktAnticipatedMovieRecommendation`, `TraktAnticipatedShowRecommendation`, and `TraktAnticipatedMediaRecommendation`.
+  - Added `TraktAnticipatedMovieRecommendation`, `TraktAnticipatedShowRecommendation`, and `TraktAnticipatedMediaRecommendation` (including `FollowedPeople` / `followed_people`).
 - **Smart List Models**
   - Added `Awards`, `AwardYears`, and `AwardWon` to `TraktSmartListFilters`.
 - **Notes, Comments & Hidden Items Models**

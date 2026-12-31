@@ -10,6 +10,7 @@ namespace TraktNET.Json.Recommendations
             item.Show.ShouldBeNull();
             item.Score.ShouldBeNull();
             item.Released.ShouldBeNull();
+            item.FollowedPeople.ShouldBeNull();
             item.ToString().ShouldBe(string.Empty);
         }
 
@@ -27,6 +28,8 @@ namespace TraktNET.Json.Recommendations
             item.Show.IDs.Slug.ShouldBe("euphoria-2019");
             item.Score.ShouldBe(0.4f);
             item.Released.ShouldBeNull();
+            item.FollowedPeople.ShouldNotBeNull();
+            item.FollowedPeople.ShouldBeEmpty();
             item.ToString().ShouldBe(item.Show.ToString());
         }
 
@@ -68,6 +71,8 @@ namespace TraktNET.Json.Recommendations
             items[0].Show!.Title.ShouldBe("Euphoria");
             items[0].Score.ShouldBe(0.4f);
             items[0].Released.ShouldBeNull();
+            items[0].FollowedPeople.ShouldNotBeNull();
+            items[0].FollowedPeople.ShouldBeEmpty();
 
             items[1].Show.ShouldNotBeNull();
             items[1].Show!.Title.ShouldBe("Stranger Things");
@@ -77,6 +82,11 @@ namespace TraktNET.Json.Recommendations
 #else
             items[1].Released.ShouldBe(TestUtility.ParseUTCDateTime("2025-11-06T00:00:00.000Z"));
 #endif
+            items[1].FollowedPeople.ShouldNotBeNull();
+            items[1].FollowedPeople!.Count.ShouldBe(1);
+            items[1].FollowedPeople![0].Person.ShouldNotBeNull();
+            items[1].FollowedPeople![0].Person!.Name.ShouldBe("Matt Duffer");
+            items[1].FollowedPeople![0].Roles.ShouldBe([TraktFollowedPersonRole.Creating, TraktFollowedPersonRole.Writing]);
         }
     }
 }

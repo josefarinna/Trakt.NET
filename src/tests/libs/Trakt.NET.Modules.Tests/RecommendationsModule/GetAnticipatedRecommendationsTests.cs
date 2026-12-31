@@ -44,6 +44,11 @@ namespace TraktNET.RecommendationsModule
 #else
             item.Released.ShouldBe(TestUtility.ParseUTCDateTime("2027-03-12T00:00:00.000Z"));
 #endif
+            item.FollowedPeople.ShouldNotBeNull();
+            item.FollowedPeople.Count.ShouldBe(1);
+            item.FollowedPeople[0].Person.ShouldNotBeNull();
+            item.FollowedPeople[0].Person!.Name.ShouldBe("Denis Villeneuve");
+            item.FollowedPeople[0].Roles.ShouldBe([TraktFollowedPersonRole.Directing, TraktFollowedPersonRole.Writing]);
         }
 
         [Fact]
@@ -135,6 +140,8 @@ namespace TraktNET.RecommendationsModule
             item.Show.Title.ShouldBe("Euphoria");
             item.Score.ShouldBe(0.4f);
             item.Released.ShouldBeNull();
+            item.FollowedPeople.ShouldNotBeNull();
+            item.FollowedPeople.ShouldBeEmpty();
         }
 
         [Fact]
@@ -316,6 +323,11 @@ namespace TraktNET.RecommendationsModule
             movieItem.Released.ShouldBe(TestUtility.ParseUTCDateTime("2027-03-12T00:00:00.000Z"));
 #endif
             movieItem.Type.ShouldBe(TraktSearchResultType.Movie);
+            movieItem.FollowedPeople.ShouldNotBeNull();
+            movieItem.FollowedPeople.Count.ShouldBe(1);
+            movieItem.FollowedPeople[0].Person.ShouldNotBeNull();
+            movieItem.FollowedPeople[0].Person!.Name.ShouldBe("Denis Villeneuve");
+            movieItem.FollowedPeople[0].Roles.ShouldBe([TraktFollowedPersonRole.Directing, TraktFollowedPersonRole.Writing]);
 
             TraktAnticipatedMediaRecommendation showItem = response.Content[1];
             showItem.Movie.ShouldBeNull();
@@ -323,6 +335,8 @@ namespace TraktNET.RecommendationsModule
             showItem.Show.Title.ShouldBe("Euphoria");
             showItem.Score.ShouldBe(0.5f);
             showItem.Released.ShouldBeNull();
+            showItem.FollowedPeople.ShouldNotBeNull();
+            showItem.FollowedPeople.ShouldBeEmpty();
             showItem.Type.ShouldBe(TraktSearchResultType.Show);
         }
 

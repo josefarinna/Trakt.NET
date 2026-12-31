@@ -17,6 +17,13 @@ namespace TraktNET
         public DateTime? Released { get; set; }
 #endif
 
+        /// <summary>
+        /// Gets or sets the people the user follows who worked on the movie, with their roles.
+        /// Empty when nobody the user follows worked on it.
+        /// See also <seealso cref="TraktFollowedPersonTitleCredit" />.
+        /// </summary>
+        public IReadOnlyList<TraktFollowedPersonTitleCredit>? FollowedPeople { get; set; }
+
         /// <summary>Gets a string representation of the movie recommendation.</summary>
         /// <returns>A string representation of the movie recommendation.</returns>
         public override string ToString()
