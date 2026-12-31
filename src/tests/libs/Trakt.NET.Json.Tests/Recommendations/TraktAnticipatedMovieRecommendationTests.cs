@@ -10,6 +10,7 @@ namespace TraktNET.Json.Recommendations
             item.Movie.ShouldBeNull();
             item.Score.ShouldBeNull();
             item.Released.ShouldBeNull();
+            item.FollowedPeople.ShouldBeNull();
             item.ToString().ShouldBe(string.Empty);
         }
 
@@ -31,6 +32,11 @@ namespace TraktNET.Json.Recommendations
 #else
             item.Released.ShouldBe(TestUtility.ParseUTCDateTime("2027-03-12T00:00:00.000Z"));
 #endif
+            item.FollowedPeople.ShouldNotBeNull();
+            item.FollowedPeople.Count.ShouldBe(1);
+            item.FollowedPeople[0].Person.ShouldNotBeNull();
+            item.FollowedPeople[0].Person!.Name.ShouldBe("Denis Villeneuve");
+            item.FollowedPeople[0].Roles.ShouldBe([TraktFollowedPersonRole.Directing, TraktFollowedPersonRole.Writing]);
             item.ToString().ShouldBe(item.Movie.ToString());
         }
 
@@ -76,11 +82,18 @@ namespace TraktNET.Json.Recommendations
 #else
             items[0].Released.ShouldBe(TestUtility.ParseUTCDateTime("2027-03-12T00:00:00.000Z"));
 #endif
+            items[0].FollowedPeople.ShouldNotBeNull();
+            items[0].FollowedPeople!.Count.ShouldBe(1);
+            items[0].FollowedPeople![0].Person.ShouldNotBeNull();
+            items[0].FollowedPeople![0].Person!.Name.ShouldBe("Denis Villeneuve");
+            items[0].FollowedPeople![0].Roles.ShouldBe([TraktFollowedPersonRole.Directing, TraktFollowedPersonRole.Writing]);
 
             items[1].Movie.ShouldNotBeNull();
             items[1].Movie!.Title.ShouldBe("Blade Runner 2099");
             items[1].Score.ShouldBe(0.75f);
             items[1].Released.ShouldBeNull();
+            items[1].FollowedPeople.ShouldNotBeNull();
+            items[1].FollowedPeople.ShouldBeEmpty();
         }
     }
 }

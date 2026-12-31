@@ -9,7 +9,22 @@
       }
     },
     "score": 0.9,
-    "released": "2027-03-12"
+    "released": "2027-03-12",
+    "followed_people": [
+      {
+        "person": {
+          "name": "Denis Villeneuve",
+          "ids": {
+            "trakt": 3,
+            "slug": "denis-villeneuve"
+          }
+        },
+        "roles": [
+          "directing",
+          "writing"
+        ]
+      }
+    ]
   },
   {
     "show": {
@@ -21,6 +36,7 @@
       }
     },
     "score": 0.5,
-    "released": null
+    "released": null,
+    "followed_people": []
   }
 ]

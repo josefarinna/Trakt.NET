@@ -22,6 +22,13 @@ namespace TraktNET
         public DateTime? Released { get; set; }
 #endif
 
+        /// <summary>
+        /// Gets or sets the people the user follows who worked on the media item, with their roles.
+        /// Empty when nobody the user follows worked on it.
+        /// See also <seealso cref="TraktFollowedPersonTitleCredit" />.
+        /// </summary>
+        public IReadOnlyList<TraktFollowedPersonTitleCredit>? FollowedPeople { get; set; }
+
         /// <summary>Gets the media item type. See also <seealso cref="TraktSearchResultType" />.</summary>
         [JsonIgnore]
         public TraktSearchResultType? Type

@@ -11,6 +11,7 @@ namespace TraktNET.Json.Recommendations
             item.Show.ShouldBeNull();
             item.Score.ShouldBeNull();
             item.Released.ShouldBeNull();
+            item.FollowedPeople.ShouldBeNull();
             item.Type.ShouldBeNull();
             item.ToString().ShouldBe(string.Empty);
         }
@@ -35,6 +36,11 @@ namespace TraktNET.Json.Recommendations
             item.Released.ShouldBe(TestUtility.ParseUTCDateTime("2027-03-12T00:00:00.000Z"));
 #endif
             item.Type.ShouldBe(TraktSearchResultType.Movie);
+            item.FollowedPeople.ShouldNotBeNull();
+            item.FollowedPeople.Count.ShouldBe(1);
+            item.FollowedPeople[0].Person.ShouldNotBeNull();
+            item.FollowedPeople[0].Person!.Name.ShouldBe("Denis Villeneuve");
+            item.FollowedPeople[0].Roles.ShouldBe([TraktFollowedPersonRole.Directing, TraktFollowedPersonRole.Writing]);
             item.ToString().ShouldBe(item.Movie.ToString());
         }
 
@@ -112,12 +118,19 @@ namespace TraktNET.Json.Recommendations
             items[0].Released.ShouldBe(TestUtility.ParseUTCDateTime("2027-03-12T00:00:00.000Z"));
 #endif
             items[0].Type.ShouldBe(TraktSearchResultType.Movie);
+            items[0].FollowedPeople.ShouldNotBeNull();
+            items[0].FollowedPeople!.Count.ShouldBe(1);
+            items[0].FollowedPeople![0].Person.ShouldNotBeNull();
+            items[0].FollowedPeople![0].Person!.Name.ShouldBe("Denis Villeneuve");
+            items[0].FollowedPeople![0].Roles.ShouldBe([TraktFollowedPersonRole.Directing, TraktFollowedPersonRole.Writing]);
 
             items[1].Movie.ShouldBeNull();
             items[1].Show.ShouldNotBeNull();
             items[1].Show!.Title.ShouldBe("Euphoria");
             items[1].Score.ShouldBe(0.5f);
             items[1].Released.ShouldBeNull();
+            items[1].FollowedPeople.ShouldNotBeNull();
+            items[1].FollowedPeople.ShouldBeEmpty();
             items[1].Type.ShouldBe(TraktSearchResultType.Show);
         }
     }
