@@ -71,14 +71,14 @@
 
   <!-- Tools Source Generators Dependencies -->
   <ItemGroup>
-    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0" />
-    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.13.0" />
   </ItemGroup>
 
   <!-- Tests Source Generators Dependencies -->
   <ItemGroup>
     <PackageVersion Include="Verify.SourceGenerators" Version="2.5.0" />
-    <PackageVersion Include="Verify.XunitV3" Version="33.9.4" />
+    <PackageVersion Include="Verify.XunitV3" Version="33.10.0" />
   </ItemGroup>
 
 </Project>
