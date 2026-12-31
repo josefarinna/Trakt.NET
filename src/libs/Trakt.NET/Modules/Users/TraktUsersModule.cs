@@ -475,6 +475,50 @@ namespace TraktNET
             CancellationToken cancellationToken = default)
             => GetFollowingImplAsync(usernameOrSlug, extendedInfo, cancellationToken);
 
+        /// <summary>Gets the actors, directors, writers and creators the authenticated user follows, newest first.</summary>
+        /// <param name="cancellationToken">
+        /// Propagates notification that the request should be canceled.
+        /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be caught.</para>
+        /// </param>
+        /// <returns>
+        /// A list response of type <see cref="TraktListResponse{TResponseContentType}" /> containing the followed people.
+        /// <para>See also <seealso cref="TraktListResponse{TResponseContentType}" /> and <seealso cref="TraktFollowedPerson" />.</para>
+        /// </returns>
+        /// <remarks>
+        /// OAuth authorization is required. VIP only.
+        /// <para><see href="https://developer.trakt.tv/reference/getusersfollowedpeopleall">
+        /// Trakt API Documentation: Users: Get followed people
+        /// </see></para>
+        /// </remarks>
+        /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
+        public Task<TraktListResponse<TraktFollowedPerson>> GetFollowedPeopleAsync(CancellationToken cancellationToken = default)
+            => GetFollowedPeopleImplAsync(cancellationToken);
+
+        /// <summary>
+        /// Gets upcoming movies and shows that are not out yet and have a followed person acting, directing, writing or creating,
+        /// soonest first (titles with no date last).
+        /// </summary>
+        /// <param name="page">Specifies the page which should be queried. Defaults to the first page.</param>
+        /// <param name="limit">Specifies the number of items which should be queried per page. Defaults to 10.</param>
+        /// <param name="cancellationToken">
+        /// Propagates notification that the request should be canceled.
+        /// <para>If provided, the exception <see cref="OperationCanceledException" /> should be caught.</para>
+        /// </param>
+        /// <returns>
+        /// A paged response of type <see cref="TraktPagedResponse{TResponseContentType}" /> containing the upcoming titles.
+        /// <para>See also <seealso cref="TraktPagedResponse{TResponseContentType}" /> and <seealso cref="TraktFollowedPersonTitle" />.</para>
+        /// </returns>
+        /// <remarks>
+        /// OAuth authorization is required. VIP only.
+        /// <para><see href="https://developer.trakt.tv/reference/getusersfollowedpeopletitles">
+        /// Trakt API Documentation: Users: Get upcoming titles from followed people
+        /// </see></para>
+        /// </remarks>
+        /// <exception cref="TraktApiException">Thrown if the request fails.</exception>
+        public Task<TraktPagedResponse<TraktFollowedPersonTitle>> GetFollowedPeopleTitlesAsync(uint? page = null, uint? limit = null,
+            CancellationToken cancellationToken = default)
+            => GetFollowedPeopleTitlesImplAsync(page, limit, cancellationToken);
+
         /// <summary>Gets an user's friends.</summary>
         /// <param name="usernameOrSlug">The username or slug of the user, for which the friends should be queried.</param>
         /// <param name="extendedInfo">

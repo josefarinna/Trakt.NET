@@ -14060,63 +14060,63 @@
           ]
         },
         {
-            "name": "Show Episodes",
-            "item": [
-                {
-                    "name": "Get show episode credits (Trakt ID)",
-                    "request": {
-                        "method": "GET",
-                        "header": [
-                            {
-                                "key": "Content-Type",
-                                "value": "application/json",
-                                "type": "text"
-                            },
-                            {
-                                "key": "trakt-api-version",
-                                "value": "{{API_VERSION}}",
-                                "type": "text"
-                            },
-                            {
-                                "key": "trakt-api-key",
-                                "value": "{{CLIENT_ID}}",
-                                "type": "text"
-                            }
-                        ],
-                        "url": {
-                            "raw": "{{API_URL}}/people/{{TRAKT_PERSON_ID}}/shows/{{TRAKT_SHOW_ID}}/episodes",
-                            "host": [
-                                "{{API_URL}}"
-                            ],
-                            "path": [
-                                "people",
-                                "{{TRAKT_PERSON_ID}}",
-                                "shows",
-                                "{{TRAKT_SHOW_ID}}",
-                                "episodes"
-                            ],
-                            "query": [
-                                {
-                                    "key": "extended",
-                                    "value": "full",
-                                    "disabled": true
-                                },
-                                {
-                                    "key": "page",
-                                    "value": "1",
-                                    "disabled": true
-                                },
-                                {
-                                    "key": "limit",
-                                    "value": "10",
-                                    "disabled": true
-                                }
-                            ]
-                        }
+          "name": "Show Episodes",
+          "item": [
+            {
+              "name": "Get show episode credits (Trakt ID)",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "trakt-api-version",
+                    "value": "{{API_VERSION}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "trakt-api-key",
+                    "value": "{{CLIENT_ID}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{API_URL}}/people/{{TRAKT_PERSON_ID}}/shows/{{TRAKT_SHOW_ID}}/episodes",
+                  "host": [
+                    "{{API_URL}}"
+                  ],
+                  "path": [
+                    "people",
+                    "{{TRAKT_PERSON_ID}}",
+                    "shows",
+                    "{{TRAKT_SHOW_ID}}",
+                    "episodes"
+                  ],
+                  "query": [
+                    {
+                      "key": "extended",
+                      "value": "full",
+                      "disabled": true
                     },
-                    "response": []
+                    {
+                      "key": "page",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10",
+                      "disabled": true
+                    }
+                  ]
                 }
-            ]
+              },
+              "response": []
+            }
+          ]
         },
         {
           "name": "Awards",
@@ -14246,6 +14246,115 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "Follow",
+          "item": [
+            {
+              "name": "Follow a person",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ACCESS_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "trakt-api-version",
+                    "value": "{{API_VERSION}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "trakt-api-key",
+                    "value": "{{CLIENT_ID}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{API_URL}}/people/:id/follow",
+                  "host": [
+                    "{{API_URL}}"
+                  ],
+                  "path": [
+                    "people",
+                    ":id",
+                    "follow"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "bryan-cranston",
+                      "description": "Trakt ID, Trakt slug, or IMDB ID"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Unfollow a person",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ACCESS_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "trakt-api-version",
+                    "value": "{{API_VERSION}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "trakt-api-key",
+                    "value": "{{CLIENT_ID}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{API_URL}}/people/:id/follow",
+                  "host": [
+                    "{{API_URL}}"
+                  ],
+                  "path": [
+                    "people",
+                    ":id",
+                    "follow"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "bryan-cranston",
+                      "description": "Trakt ID, Trakt slug, or IMDB ID"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
         }
       ],
       "auth": {
@@ -14828,6 +14937,161 @@
                     "recommendations",
                     "shows",
                     "{{IMDB_TO_BE_HIDDEN_SHOW_ID}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "People",
+          "item": [
+            {
+              "name": "Get people recommendations",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ACCESS_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "trakt-api-version",
+                    "value": "{{API_VERSION}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "trakt-api-key",
+                    "value": "{{CLIENT_ID}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{API_URL}}/recommendations/people",
+                  "host": [
+                    "{{API_URL}}"
+                  ],
+                  "path": [
+                    "recommendations",
+                    "people"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Hide person recommendation",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ACCESS_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "trakt-api-version",
+                    "value": "{{API_VERSION}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "trakt-api-key",
+                    "value": "{{CLIENT_ID}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{API_URL}}/recommendations/people/:id/hide",
+                  "host": [
+                    "{{API_URL}}"
+                  ],
+                  "path": [
+                    "recommendations",
+                    "people",
+                    ":id",
+                    "hide"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "bryan-cranston",
+                      "description": "Trakt ID, Trakt slug, or IMDB ID"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Unhide person recommendation",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ACCESS_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "trakt-api-version",
+                    "value": "{{API_VERSION}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "trakt-api-key",
+                    "value": "{{CLIENT_ID}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{API_URL}}/recommendations/people/:id/hide",
+                  "host": [
+                    "{{API_URL}}"
+                  ],
+                  "path": [
+                    "recommendations",
+                    "people",
+                    ":id",
+                    "hide"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "bryan-cranston",
+                      "description": "Trakt ID, Trakt slug, or IMDB ID"
+                    }
                   ]
                 }
               },
@@ -35749,6 +36013,114 @@
                       "key": "token",
                       "value": "{{ACCESS_TOKEN}}",
                       "type": "string"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Followed People",
+          "item": [
+            {
+              "name": "Get followed people",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ACCESS_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "trakt-api-version",
+                    "value": "{{API_VERSION}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "trakt-api-key",
+                    "value": "{{CLIENT_ID}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{API_URL}}/users/me/following/people",
+                  "host": [
+                    "{{API_URL}}"
+                  ],
+                  "path": [
+                    "users",
+                    "me",
+                    "following",
+                    "people"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Get upcoming titles from followed people",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{ACCESS_TOKEN}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "trakt-api-version",
+                    "value": "{{API_VERSION}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "trakt-api-key",
+                    "value": "{{CLIENT_ID}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{API_URL}}/users/me/following/people/titles?page=1&limit=10",
+                  "host": [
+                    "{{API_URL}}"
+                  ],
+                  "path": [
+                    "users",
+                    "me",
+                    "following",
+                    "people",
+                    "titles"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
                     }
                   ]
                 }

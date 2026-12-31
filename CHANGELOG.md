@@ -18,6 +18,11 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
 - **People Show Episode Credits (`client.People`)**
   - Added `GetPersonShowEpisodeCreditsAsync` (`GET /people/{id}/shows/{show_id}/episodes`) with pagination and extended info support.
 
+- **Follow & Recommend People (`client.People`, `client.Users`, `client.Recommendations`)**
+  - Added `FollowPersonAsync` (`POST /people/{id}/follow`) and `UnfollowPersonAsync` (`DELETE /people/{id}/follow`) to `TraktPeopleModule`.
+  - Added `GetFollowedPeopleAsync` (`GET /users/me/following/people`) and `GetFollowedPeopleTitlesAsync` (`GET /users/me/following/people/titles`, paginated) to `TraktUsersModule`.
+  - Added `GetPeopleRecommendationsAsync` (`GET /recommendations/people`), `HidePersonRecommendationAsync` (`POST /recommendations/people/{id}/hide`), and `UnhidePersonRecommendationAsync` (`DELETE /recommendations/people/{id}/hide`) to `TraktRecommendationsModule`.
+
 ### Added & Updated Data Models
 
 - **Awards Models**
@@ -42,6 +47,9 @@ All notable changes to Trakt.NET are documented in this file. Changes for 1.x an
   - Added `TraktSortBy.ForYou` (`for_you`) and `TraktSortBy.Cleanup` (`cleanup`) watchlist VIP sort values.
 - **People Models**
   - Added `TraktPersonShowEpisodeCredit`.
+  - Added optional `Followable` (`followable`) to `TraktPerson`.
+  - Added `TraktFollowedPerson`, `TraktFollowedPersonTitle`, `TraktFollowedPersonTitleCredit`, `TraktRecommendedPeople`, `TraktRecommendedPerson`, `TraktRecommendedPersonTitle`, and `TraktSyncPeopleLastActivities` (exposed as `People` on `TraktSyncLastActivities`).
+  - Added `TraktPersonTitleType`, `TraktFollowedPersonRole`, `TraktRecommendedPersonRole`, and `TraktPeopleRecommendationSource` enumerations.
 
 ### Breaking Changes
 

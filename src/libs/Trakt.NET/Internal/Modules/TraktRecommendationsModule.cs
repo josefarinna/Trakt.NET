@@ -60,6 +60,13 @@ namespace TraktNET
                 }, cancellationToken);
         }
 
+        private Task<TraktResponse<TraktRecommendedPeople>> GetPeopleRecommendationsImplAsync(CancellationToken cancellationToken = default)
+        {
+            var request = new UserPeopleRecommendationsGetRequest();
+
+            return RequestHandler.ExecuteSingleItemRequestAsync<TraktRecommendedPeople>(_context, request, cancellationToken);
+        }
+
         private Task<TraktResponse> HideMovieRecommendationImplAsync(string movieIDOrSlug, CancellationToken cancellationToken = default)
         {
             return RequestHandler.ExecuteNoContentRequestAsync(_context, new UserRecommendationHideMovieDeleteRequest
@@ -74,6 +81,24 @@ namespace TraktNET
             return RequestHandler.ExecuteNoContentRequestAsync(_context, new UserRecommendationHideShowDeleteRequest
             {
                 Id = showIDOrSlug
+            },
+            cancellationToken);
+        }
+
+        private Task<TraktResponse> HidePersonRecommendationImplAsync(string personIDOrSlug, CancellationToken cancellationToken = default)
+        {
+            return RequestHandler.ExecuteNoContentRequestAsync(_context, new UserRecommendationHidePersonPostRequest
+            {
+                Id = personIDOrSlug
+            },
+            cancellationToken);
+        }
+
+        private Task<TraktResponse> UnhidePersonRecommendationImplAsync(string personIDOrSlug, CancellationToken cancellationToken = default)
+        {
+            return RequestHandler.ExecuteNoContentRequestAsync(_context, new UserRecommendationUnhidePersonDeleteRequest
+            {
+                Id = personIDOrSlug
             },
             cancellationToken);
         }

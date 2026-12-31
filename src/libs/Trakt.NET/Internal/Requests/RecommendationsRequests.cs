@@ -26,6 +26,21 @@
         internal bool? IgnoreWatchlisted { get; set; }
     }
 
+    [TraktGetRequest("recommendations/people", OAuthRequirement = TraktOAuthRequirement.Required)]
+    internal sealed partial class UserPeopleRecommendationsGetRequest
+    {
+    }
+
+    // -------------------------------------------------------
+    // POST Requests
+    // -------------------------------------------------------
+
+    [TraktPostRequest("recommendations/people/{id!!}/hide", OAuthRequirement = TraktOAuthRequirement.Required)]
+    internal sealed partial class UserRecommendationHidePersonPostRequest
+    {
+        internal override TraktRequestObjectType RequestObjectType => TraktRequestObjectType.Person;
+    }
+
     // -------------------------------------------------------
     // DELETE Requests
     // -------------------------------------------------------
@@ -40,5 +55,11 @@
     internal sealed partial class UserRecommendationHideShowDeleteRequest
     {
         internal override TraktRequestObjectType RequestObjectType => TraktRequestObjectType.Show;
+    }
+
+    [TraktDeleteRequest("recommendations/people/{id!!}/hide", OAuthRequirement = TraktOAuthRequirement.Required)]
+    internal sealed partial class UserRecommendationUnhidePersonDeleteRequest
+    {
+        internal override TraktRequestObjectType RequestObjectType => TraktRequestObjectType.Person;
     }
 }

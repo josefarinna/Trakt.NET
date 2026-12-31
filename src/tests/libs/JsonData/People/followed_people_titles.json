@@ -1,0 +1,63 @@
+[
+  {
+    "type": "movie",
+    "movie": {
+      "title": "Antarctica",
+      "year": null,
+      "ids": {
+        "trakt": 3,
+        "slug": "antarctica",
+        "imdb": null,
+        "tmdb": 9001
+      }
+    },
+    "people": [
+      {
+        "person": {
+          "name": "Danny Boyle",
+          "ids": {
+            "trakt": 1,
+            "slug": "danny-boyle",
+            "imdb": "nm0000965",
+            "tmdb": 2034
+          }
+        },
+        "roles": [
+          "directing",
+          "writing"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "show",
+    "show": {
+      "title": "Upcoming Drama",
+      "year": 2027,
+      "ids": {
+        "trakt": 42,
+        "slug": "upcoming-drama",
+        "imdb": "tt1234567",
+        "tmdb": 55555
+      }
+    },
+    "people": [
+      {
+        "person": {
+          "name": "Bryan Cranston",
+          "ids": {
+            "trakt": 297737,
+            "slug": "bryan-cranston",
+            "imdb": "nm0186505",
+            "tmdb": 17419
+          }
+        },
+        "roles": [
+          "acting",
+          "creating"
+        ]
+      }
+    ]
+  }
+]
+

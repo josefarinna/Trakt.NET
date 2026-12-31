@@ -14,6 +14,7 @@
             lastActivities.Seasons.ShouldBeNull();
             lastActivities.Comments.ShouldBeNull();
             lastActivities.Lists.ShouldBeNull();
+            lastActivities.People.ShouldBeNull();
             lastActivities.Watchlist.ShouldBeNull();
             lastActivities.Favorites.ShouldBeNull();
             lastActivities.Recommendations.ShouldBeNull();
@@ -75,6 +76,10 @@
             lastActivities.Lists.ReactedAt.ShouldBe(TestUtility.ParseUTCDateTime("2012-10-09T13:13:26.000Z"));
             lastActivities.Lists.UpdatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2022-10-14T21:47:15.000Z"));
             lastActivities.Lists.CommentedAt.ShouldBe(TestUtility.ParseUTCDateTime("2015-02-18T12:54:39.000Z"));
+
+            lastActivities.People.ShouldNotBeNull();
+            lastActivities.People.FollowedAt.ShouldBe(TestUtility.ParseUTCDateTime("2026-12-28T16:08:56.000Z"));
+            lastActivities.People.HiddenAt.ShouldBe(TestUtility.ParseUTCDateTime("2026-12-28T17:10:00.000Z"));
 
             lastActivities.Watchlist.ShouldNotBeNull();
             lastActivities.Watchlist.UpdatedAt.ShouldBe(TestUtility.ParseUTCDateTime("2023-06-22T16:39:23.000Z"));

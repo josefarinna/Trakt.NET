@@ -300,6 +300,30 @@ namespace TraktNET
             return RequestHandler.ExecuteListRequestAsync<TraktUserFollower>(_context, request, cancellationToken);
         }
 
+        private Task<TraktListResponse<TraktFollowedPerson>> GetFollowedPeopleImplAsync(CancellationToken cancellationToken = default)
+        {
+            var request = new UserFollowedPeopleGetRequest();
+
+            return RequestHandler.ExecuteListRequestAsync<TraktFollowedPerson>(_context, request, cancellationToken);
+        }
+
+        private Task<TraktPagedResponse<TraktFollowedPersonTitle>> GetFollowedPeopleTitlesImplAsync(uint? page = null, uint? limit = null,
+            CancellationToken cancellationToken = default)
+        {
+            var request = new UserFollowedPeopleTitlesGetRequest
+            {
+                Page = page,
+                Limit = limit
+            };
+
+            return RequestHandler.ExecutePagedListRequestAsync<TraktFollowedPersonTitle>(_context, request, (nextPage, nextLimit)
+                => new UserFollowedPeopleTitlesGetRequest
+                {
+                    Page = nextPage,
+                    Limit = nextLimit
+                }, cancellationToken);
+        }
+
         private Task<TraktListResponse<TraktUserFriend>> GetFriendsImplAsync(string usernameOrSlug, TraktExtendedInfo? extendedInfo = null,
             CancellationToken cancellationToken = default)
         {

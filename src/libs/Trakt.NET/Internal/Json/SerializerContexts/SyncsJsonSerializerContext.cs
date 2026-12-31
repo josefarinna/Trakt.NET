@@ -14,6 +14,7 @@ namespace TraktNET
     [JsonSerializable(typeof(TraktSyncListsLastActivities))]
     [JsonSerializable(typeof(TraktSyncMoviesLastActivities))]
     [JsonSerializable(typeof(TraktSyncNotesLastActivities))]
+    [JsonSerializable(typeof(TraktSyncPeopleLastActivities))]
     [JsonSerializable(typeof(TraktSyncRecommendationsLastActivities))]
     [JsonSerializable(typeof(TraktSyncSavedFiltersLastActivities))]
     [JsonSerializable(typeof(TraktSyncSeasonsLastActivities))]

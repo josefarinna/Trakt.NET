@@ -1,0 +1,27 @@
+[
+  {
+    "followed_at": "2026-12-28T16:08:56.000Z",
+    "person": {
+      "name": "Danny Boyle",
+      "ids": {
+        "trakt": 1,
+        "slug": "danny-boyle",
+        "imdb": "nm0000965",
+        "tmdb": 2034
+      }
+    }
+  },
+  {
+    "followed_at": "2026-12-27T10:30:00.000Z",
+    "person": {
+      "name": "Bryan Cranston",
+      "ids": {
+        "trakt": 297737,
+        "slug": "bryan-cranston",
+        "imdb": "nm0186505",
+        "tmdb": 17419
+      }
+    }
+  }
+]
+

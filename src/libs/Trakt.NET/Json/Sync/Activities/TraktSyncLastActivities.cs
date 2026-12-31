@@ -43,6 +43,12 @@
         public TraktSyncListsLastActivities? Lists { get; set; }
 
         /// <summary>
+        /// Gets or sets a collection of UTC datetimes of last activities for people.
+        /// See also <seealso cref="TraktSyncPeopleLastActivities" />.
+        /// </summary>
+        public TraktSyncPeopleLastActivities? People { get; set; }
+
+        /// <summary>
         /// Gets or sets a collection of UTC datetimes of last activities for watchlists.
         /// See also <seealso cref="TraktSyncWatchlistLastActivities" />.
         /// </summary>

@@ -5,6 +5,12 @@ using System.Text.Json.Serialization;
 namespace TraktNET
 {
     [ExcludeFromCodeCoverage]
+    [JsonSerializable(typeof(TraktFollowedPerson))]
+    [JsonSerializable(typeof(IReadOnlyList<TraktFollowedPerson>))]
+    [JsonSerializable(typeof(TraktFollowedPersonTitle))]
+    [JsonSerializable(typeof(IReadOnlyList<TraktFollowedPersonTitle>))]
+    [JsonSerializable(typeof(TraktFollowedPersonTitleCredit))]
+    [JsonSerializable(typeof(IReadOnlyList<TraktFollowedPersonTitleCredit>))]
     [JsonSerializable(typeof(TraktPerson))]
     [JsonSerializable(typeof(IReadOnlyList<TraktPerson>))]
     [JsonSerializable(typeof(TraktPersonIDs))]

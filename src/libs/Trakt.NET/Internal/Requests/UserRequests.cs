@@ -61,6 +61,16 @@ namespace TraktNET
     {
     }
 
+    [TraktGetRequest("users/me/following/people", OAuthRequirement = TraktOAuthRequirement.Required)]
+    internal sealed partial class UserFollowedPeopleGetRequest
+    {
+    }
+
+    [TraktGetRequest("users/me/following/people/titles", SupportsPagination = true, OAuthRequirement = TraktOAuthRequirement.Required)]
+    internal sealed partial class UserFollowedPeopleTitlesGetRequest
+    {
+    }
+
     [TraktGetRequest("users/requests", SupportsExtendedInfo = true, OAuthRequirement = TraktOAuthRequirement.Required)]
     internal sealed partial class UserFollowRequestsGetRequest
     {
